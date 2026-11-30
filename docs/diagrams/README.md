@@ -1,4 +1,4 @@
-# System analysis diagrams — Naseej | نَسيج
+# System analysis diagrams — Marjea | مرجع
 
 Diagrams for the patient-first prototype (PRD 2.1). The signed-in user is the patient; a clinician has no account and can only read what the patient shares through a temporary link or QR code; AI is optional and cannot write to the health record.
 

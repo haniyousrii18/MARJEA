@@ -1,4 +1,4 @@
-# User guide — Naseej | نَسيج
+# User guide — Marjea | مرجع
 
 Demo patient: `patient@naseej.health` / `Password123!` (synthetic). Language and theme switch from the top bar.
 
@@ -18,7 +18,7 @@ Tabs for conditions, medicines, allergies, surgeries/procedures, measurements, v
 Add a PDF or photo with a title, type, date and provider. Search and filter. The original is always available. If AI reading is connected you may allow it **per file**: results appear as suggestions that are not in your record until you press "I confirm this is correct". Deleted documents go to "Deleted" and can be restored.
 
 ## 5. Visits and preparation
-Choose a date (or none) and write the reason. Naseej builds a draft from your record, each item with its source. Edit text, remove items or sections, choose documents, add questions. Preview what the doctor will see, then approve. The summary is not a diagnosis or advice.
+Choose a date (or none) and write the reason. Marjea builds a draft from your record, each item with its source. Edit text, remove items or sections, choose documents, add questions. Preview what the doctor will see, then approve. The summary is not a diagnosis or advice.
 
 ## 6. Assistant
 Ask about your record (answers cite sources or say it is not recorded), dictate or answer step-by-step questions to record a symptom, or ask it to open a screen. Anything it drafts is shown for your review and nothing is saved until you save it. It cannot diagnose, advise treatment or change a dose; for anything that sounds urgent it shows a fixed message to contact emergency services. Turn it on or off in Settings → Privacy and assistant.

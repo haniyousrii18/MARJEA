@@ -1,4 +1,4 @@
-// Generates docs/samples/synthetic-lab-report.pdf: a two-page, fully synthetic lab report for trying Naseej's
+// Generates docs/samples/synthetic-lab-report.pdf: a two-page, fully synthetic lab report for trying Marjea's
 // AI document reading. Run from the repository root: node docs/samples/make-sample-pdf.mjs
 import fs from 'fs';
 
@@ -9,7 +9,7 @@ const rule = (y) => `0.6 w 50 ${y} m 562 ${y} l S`;
 const page1 =
   text([
     [50, 740, 18, 1, 'Al-Noor Medical Center - Clinical Laboratory'],
-    [50, 720, 10, 0, 'SYNTHETIC DEMO DOCUMENT. Not a real patient. For Naseej testing only.'],
+    [50, 720, 10, 0, 'SYNTHETIC DEMO DOCUMENT. Not a real patient. For Marjea testing only.'],
     [50, 685, 11, 1, 'Patient: Mohammed Al-Mansoor'], [330, 685, 11, 0, 'MRN: N-1001'],
     [50, 668, 11, 0, 'Date of birth: 1990-04-12'], [330, 668, 11, 0, 'Collected: 2026-09-30'],
     [50, 640, 13, 1, 'Complete Blood Count and Chemistry'],

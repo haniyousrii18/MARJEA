@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="frontend/public/logo.png" alt="Naseej Logo" width="96" height="96" />
+<img src="frontend/public/logo.png" alt="Marjea Logo" width="96" height="96" />
 
-# Naseej | نَسيج
+# Marjea | مرجع
 ### A patient-owned health history and visit-preparation app
 **سجلك الصحي منظَّم، وزيارتك جاهزة**
 
@@ -17,9 +17,9 @@
 
 ---
 
-## 1. What Naseej is
+## 1. What Marjea is
 
-Naseej helps a patient organize their medical history, explain their symptoms clearly in a consultation, and share **only what they choose** with any doctor, clinic or hospital.
+Marjea helps a patient organize their medical history, explain their symptoms clearly in a consultation, and share **only what they choose** with any doctor, clinic or hospital.
 
 The core loop:
 
@@ -144,7 +144,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/README.md](docs/README.md): index of the whole documentation folder.
 - [docs/diagrams/](docs/diagrams/README.md): system analysis diagrams (context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and mapping).
 - [docs/guides/test-plan.md](docs/guides/test-plan.md), [docs/guides/user-guide.md](docs/guides/user-guide.md), [docs/guides/team-guide.md](docs/guides/team-guide.md).
-- [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [Naseej-PRD.md](Naseej-PRD.md).
+- [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [Marjea-PRD.md](Marjea-PRD.md).
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
 - [docs/academic-deliverables.md](docs/academic-deliverables.md): capstone deliverables.
 
@@ -152,4 +152,4 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 
 ## 8. Limits and disclaimer
 
-Naseej is a graduation prototype. It is not certified, not clinically validated and not production-ready, and it claims no compliance with any healthcare regulation. All names and data are synthetic. The software does not diagnose, prescribe or give treatment advice, and AI output never replaces a clinician's judgment. Deployment requirements (encryption at rest, retention jobs, shared rate-limit store, clinical review, a data-processing agreement with any AI provider) are listed in [docs/features/patient-record.md](docs/features/patient-record.md).
+Marjea is a graduation prototype. It is not certified, not clinically validated and not production-ready, and it claims no compliance with any healthcare regulation. All names and data are synthetic. The software does not diagnose, prescribe or give treatment advice, and AI output never replaces a clinician's judgment. Deployment requirements (encryption at rest, retention jobs, shared rate-limit store, clinical review, a data-processing agreement with any AI provider) are listed in [docs/features/patient-record.md](docs/features/patient-record.md).

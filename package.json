@@ -1,7 +1,7 @@
 {
   "name": "naseej-platform",
   "version": "1.0.0",
-  "description": "Naseej | نَسيج — Multi-Tenant Healthcare SaaS Platform",
+  "description": "Marjea | مرجع — Multi-Tenant Healthcare SaaS Platform",
   "scripts": {
     "dev": "concurrently -n \"backend,frontend\" -c \"blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "npm --prefix backend run dev",

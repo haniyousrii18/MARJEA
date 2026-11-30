@@ -1,7 +1,7 @@
 {
   "name": "naseej-backend",
   "version": "1.0.0",
-  "description": "Naseej Multi-Tenant Healthcare API Service",
+  "description": "Marjea Multi-Tenant Healthcare API Service",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

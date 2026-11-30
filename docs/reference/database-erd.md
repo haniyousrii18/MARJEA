@@ -1,4 +1,4 @@
-# Database Design & Entity Relationship — Naseej | نَسيج
+# Database Design & Entity Relationship — Marjea | مرجع
 
 > **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/12-erd.png) (editable source `diagrams/source/erd-diagram.drawio`, mapped to relational form in `diagrams/exports/13-erd-mapping.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables.
 

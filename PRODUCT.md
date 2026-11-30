@@ -1,6 +1,6 @@
 # PRODUCT.md
 
-# Product: Marja | مرجع (formerly Naseej | نَسيج)
+# Product: Marjea | مرجع (formerly Naseej | نَسيج)
 
 <!-- impeccable:product-schema 1 -->
 
@@ -28,11 +28,11 @@ The earlier multi-center clinic platform (doctor, reception, center manager, car
 
 ## Product Purpose
 
-Naseej is a patient-owned health history and visit-preparation app. It helps a patient organize their medical journey, explain symptoms clearly during a consultation, and securely share selected information with any doctor, clinic or hospital. It makes no diagnosis, treatment recommendation or autonomous clinical decision.
+Marjea is a patient-owned health history and visit-preparation app. It helps a patient organize their medical journey, explain symptoms clearly during a consultation, and securely share selected information with any doctor, clinic or hospital. It makes no diagnosis, treatment recommendation or autonomous clinical decision.
 
 ## Positioning
 
-Unlike clinic EHRs that keep a patient's information inside one provider, Naseej puts the record with the patient. Sharing is an explicit act: choose the content, preview it, set an expiry, confirm, and revoke whenever you like.
+Unlike clinic EHRs that keep a patient's information inside one provider, Marjea puts the record with the patient. Sharing is an explicit act: choose the content, preview it, set an expiry, confirm, and revoke whenever you like.
 
 ## Operating Context
 
@@ -59,14 +59,14 @@ Design and rules: `docs/features/patient-record.md`.
 
 ## Brand Commitments
 
-- Name: **Marja | مرجع** (reference). Renamed from Naseej | نَسيج in Nov 2026; internal identifiers (package names, storage keys, database, demo emails) keep the old name.
+- Name: **Marjea | مرجع** (reference). Renamed from Naseej | نَسيج in Nov 2026; internal identifiers (package names, storage keys, database, demo emails) keep the old name.
 - Tagline: «تاريخك الطبي كله في مرجع واحد».
 - Logo: the glass orbit mark, `frontend/public/logo-mark.svg` (a medical file tile at the centre, heartbeat, stethoscope, drop, capsule and document orbiting it), sky `#38CFE0` to deep `#0F7E96`. The wordmark is Cairo Black. Favicons and app icons in `frontend/public/icons/` are rendered from the SVG.
 - Visual language: calm clinical teal. A pale mist canvas (light) and deep slate (dark) with one teal brand and action color, defined in `DESIGN.md`.
 
 ## Evidence on Hand
 
-- `docs/features/patient-record.md`, `Naseej-PRD.md`, `docs/guides/test-plan.md`, `DESIGN.md`, `logo.png`.
+- `docs/features/patient-record.md`, `Marjea-PRD.md`, `docs/guides/test-plan.md`, `DESIGN.md`, `logo.png`.
 
 ## Product Principles
 
