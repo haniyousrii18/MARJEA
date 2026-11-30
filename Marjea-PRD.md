@@ -1,7 +1,7 @@
 # Marjea | مرجع — Product Requirements Document
 
 **Product:** a patient-owned health history and visit-preparation app.
-**Version:** 2.1 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/requirements/Marjea-Requirements.pdf`.
+**Version:** 2.2 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/requirements/Marjea-Requirements.pdf` (version 1.1; it does not yet cover the 30-day name-change rule).
 **Status legend:** **Done** implemented and covered by tests · **Code** implemented, but needs an external service (AI provider) or clinical review before real use · **Future** not implemented.
 
 ---
@@ -55,9 +55,10 @@ Each requirement lists its acceptance criterion and the evidence (tests in `back
 | FR-12 | Clinician page | read-only; shows only approved content; states for invalid, expired, revoked, offline, rate-limited; documents open only if granted; printable | Done |
 | FR-13 | Revocation and expiry | take effect on the next request; deleting a document removes it from shares at once; the frozen copy is erased a day after the link ends | Done |
 | FR-14 | Access history | each view, document open and denied attempt recorded with time and device class; no addresses or content shown | Done |
-| FR-15 | Account | sign-up with email and password (at least 8 characters, a letter and a number), email confirmation link (24 hours, single use), forgot-password link (1 hour, single use) that signs out other devices, no account enumeration; profile, contact, password change, language and theme, assistant switch | Done (real email needs an SMTP server) |
+| FR-15 | Account | sign-up with email and password (at least 8 characters, a letter and a number), email confirmation link (24 hours, single use), forgot-password link (1 hour, single use) that signs out other devices, no account enumeration; profile, contact, password change, language and theme, assistant switch; a name is kept in Arabic and English letters and can be changed once every 30 days | Done (real email needs an SMTP server) |
 | FR-16 | Notifications and PWA | in-app notifications with typed destinations; installable app; `/api` never cached | Done |
 | FR-17 | Translation of typed text | typed text is shown in the page language by a local glossary and local machine translation (no AI); numbers must survive; the original is always one click away; the clinician page translates only wording inside the share | Done |
+| FR-19 | Record search | Arabic and English, tolerant of spelling variants and small typos, across the signed-in patient's live records only; results show the original text; no AI (`search-api.test.ts`, `search-rank.test.ts`) | Done |
 | FR-18 | Email/push reminders, server-side transcription, FHIR import/export, clinician accounts, external identity provider, account-deletion path | not provided | Future |
 
 ## 6. Non-functional requirements
@@ -72,7 +73,7 @@ Each requirement lists its acceptance criterion and the evidence (tests in `back
 | NFR-07 Portability | provider-agnostic AI behind environment variables; additive reversible migrations | CI database job |
 
 ## 7. Data model (summary)
-`health_entries`, `symptom_reports`, `documents` (+ `document_links`, `document_facts`), `visit_preps`, `record_shares` (+ `share_documents`, `share_access_events`), `ai_interactions`, `patient_profiles.ai_assistant_consent_at`. Also `content_translations`, `auth_tokens`, `users.email_verified_at`. Details: `docs/reference/database-erd.md`.
+`health_entries`, `symptom_reports`, `documents` (+ `document_links`, `document_facts`), `visit_preps`, `record_shares` (+ `share_documents`, `share_access_events`), `ai_interactions`, `patient_profiles.ai_assistant_consent_at`. Also `content_translations`, `auth_tokens`, `users.email_verified_at`, `users.name_changed_at`. Details: `docs/reference/database-erd.md`.
 
 ## 8. AI and safety requirements
 - The assistant is an organizational and informational aid, not a doctor.
@@ -96,3 +97,4 @@ Synthetic data only; prototype hosting; browser dictation depends on the browser
 - **1.x** a multi-tenant clinic platform with doctor, reception, manager, coordinator, admin and caregiver workspaces, cross-center consent and clinician approval workflows. Removed when the concept changed; available in Git history; its tables remain unused in the schema.
 - **2.0** patient-first scope.
 - **2.1** adds email sign-up, confirmation and password reset (migration 007), translation of typed text (migration 006), and the requirements specification PDF.
+- **2.2** adds bilingual record search (FR-19), the name-change rule (migration 008) and the name Marjea | مرجع.

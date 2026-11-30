@@ -7,7 +7,7 @@
 | # | Deliverable | Location |
 |---|---|---|
 | 1 | Source code | `backend/src/`, `frontend/src/` |
-| 2 | Migrations (001-007), rollbacks, seeds | `database/` |
+| 2 | Migrations (001-008), rollbacks, seeds | `database/` |
 | 3 | README and local setup | `README.md`, `docs/guides/team-guide.md` |
 | 4 | Requirements | `Marjea-PRD.md`, `PRODUCT.md`, `docs/requirements/Marjea-Requirements.pdf` (functional and non-functional requirements) |
 | 5 | Design and rules of the patient layer | `docs/features/patient-record.md` |

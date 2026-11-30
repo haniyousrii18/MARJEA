@@ -14,7 +14,9 @@ Base path `/api`. JSON in and out. Success: `{ "success": true, "data": ..., "me
 | POST | `/auth/login` | email + password → token, user; `EMAIL_NOT_VERIFIED` until the address is confirmed |
 | GET | `/auth/me` | current user |
 | GET | `/account` | profile, patient contact details |
-| PATCH | `/account/profile`, `/account/patient-contact` | edit own profile / contact |
+| POST | `/account/name-preview` | `{ name }` → `{ ar, en }`: the name in both scripts, as a change would save it |
+| PATCH | `/account/profile` | `{ fullNameAr?, fullNameEn?, phone? }`; a missing script is written from the other; the name changes once every 30 days (`409 NAME_CHANGE_LOCKED` with `availableAt`) |
+| PATCH | `/account/patient-contact` | edit own contact and emergency contact |
 | POST | `/account/password` | change password |
 | GET/POST | `/notifications`, `/summary`, `/unread-count`, `/:id/read`, `/:id/dismiss`, `/:id/restore`, `/:id/refresh`, `/read-all` | in-app notifications |
 | POST | `/translations` | `{ texts, target }` (1 to 20 strings, `ar` or `en`) → per text `same`, `ok` or `unavailable` with a reason; local engine, no AI |
@@ -29,11 +31,14 @@ Account, email and password rules: [accounts.md](../features/accounts.md). Trans
 | POST | `/entries/:id/restore` | undo |
 | GET/POST | `/symptoms` | `?q=&from=&to=&limit=&offset=`; body: `symptom_description`, `severity` 1-10, `onset_date`, `duration_text`, `frequency`, `better_factors`, `worse_factors`, `notes`, `document_ids`, `captured_via` |
 | PATCH/DELETE, POST `/:id/restore` | `/symptoms/:id` | |
-| GET | `/search?q=&lang=` | plain keyword search of the record (no AI) |
+| GET | `/search?q=&lang=` | search of the record (no AI), same engine as `/api/search` |
 | GET | `/events` | read-only timeline of the patient's record: entries, symptoms, patient visits, document readings and released clinician records, each with origin, certainty, confidence and source. No write verbs exist. |
 | GET | `/home` | counts and ids for the Today screen |
 
 Under `/api/portal` (not `/api/record`): `GET /portal/timeline` (`type`, `organizationId`, `from`, `to`, `before`, `limit`; includes `patient_entry`) and `GET /portal/summary` (clinician-approved summary).
+
+## Search (`/search`)
+`GET /search?q=&types=&limit=&offset=&lang=` → `{ data: hits, meta: { total, limit, offset, hasMore } }`; patient only, `Cache-Control: no-store`. Rules: [bilingual-search.md](../features/bilingual-search.md).
 
 ## Document vault (`/vault`)
 | Method | Path | Notes |
@@ -75,7 +80,7 @@ Public responses: `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-
 The assistant cannot write: a proposed symptom is saved only when the patient posts it to `/record/symptoms`.
 
 ## Documents shared with the older center model
-`/documents` (GET list/one, `/:id/download`, POST upload, `/:id/review`) and `/documents/ai/status`, `/:id/processing`, `/:id/ai-consent`, `/:id/facts` remain for documents tied to a center and for AI processing state.
+`/documents` (GET list/one, `/:id/download`, POST upload, `/:id/review`) and, under `/documents`, `/ai/status`, `/facts`, `/:id/processing`, `/:id/process`, `/:id/ai-consent`, `/:id/facts`, `/:id/facts/:factId/review` remain for documents tied to a center and for AI processing state.
 
 ## Health check
 `GET /health`.

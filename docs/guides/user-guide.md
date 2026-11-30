@@ -29,5 +29,8 @@ Choose an approved summary, the documents, whether to show your name, and the du
 ## 8. For the clinician
 Scan the QR: a read-only page opens with the reason, symptoms, medicines, allergies and any attached documents, each with its source. No account or app is needed. If the link has expired or been revoked, ask the patient for a new one. Print or save as PDF if the connection is poor.
 
-## 9. Arabic and English
+## 9. Search and settings
+The search box in the top bar finds your own records in Arabic or English, even with a different spelling or a small typo. In Settings you can change your name (once every 30 days; check the Arabic and English spelling before saving), your contact details, password, language and theme.
+
+## 10. Arabic and English
 Text you typed is shown in the language of the page. A translation is labelled, numbers are never changed, and "Show original" is always one click away. If no reliable translation exists, you see your original with a short note. This is done on the server without an AI assistant.

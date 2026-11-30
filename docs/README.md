@@ -32,7 +32,8 @@ docs/
 | Document | For |
 |---|---|
 | [patient-record.md](features/patient-record.md) | The patient layer: rules enforced, configuration, limits |
-| [accounts.md](features/accounts.md) | Sign-up, email confirmation, password reset |
+| [accounts.md](features/accounts.md) | Sign-up, email confirmation, password reset, name changes |
+| [bilingual-search.md](features/bilingual-search.md) | Searching the record in Arabic and English |
 | [notifications.md](features/notifications.md) | In-app notifications |
 | [translation.md](features/translation.md) | Arabic / English translation of typed text |
 | [pwa.md](features/pwa.md) | Installing Marjea as an app |
@@ -41,7 +42,7 @@ docs/
 | Document | For |
 |---|---|
 | [Marjea-Requirements.pdf](requirements/Marjea-Requirements.pdf) | Functional and non-functional requirements with acceptance criteria and traceability |
-| [Marjea-PRD.md](../Marjea-PRD.md) | Product requirements (version 2.1) |
+| [Marjea-PRD.md](../Marjea-PRD.md) | Product requirements (version 2.2) |
 
 ## Diagrams
 See [diagrams/README.md](diagrams/README.md): context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and ERD mapping.
