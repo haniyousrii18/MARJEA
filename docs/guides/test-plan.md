@@ -1,4 +1,4 @@
-# Test plan — Naseej | نَسيج
+# Test plan — Marjea | مرجع
 
 ## Automated
 | Suite | Needs | What it proves |

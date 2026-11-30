@@ -2,7 +2,7 @@ import { ENV } from '../../config/env.js';
 import type { Mail } from './mail.js';
 
 /**
- * The emails Marja sends, in Arabic and in English (the language the person was using when they asked). Each has a plain-text
+ * The emails Marjea sends, in Arabic and in English (the language the person was using when they asked). Each has a plain-text
  * and a simple HTML body. Links carry their token in the #fragment, so it never appears in a server log or a Referer header.
  * No health information is ever put in an email.
  */
@@ -48,12 +48,12 @@ export function verifyEmailMail(to: string, lang: MailLang, name: string, token:
     footer: 'إذا لم تنشئ حساباً في مرجع فتجاهل هذه الرسالة، ولن يحدث شيء.',
   };
   const en: Copy = {
-    subject: 'Confirm your email for Marja',
+    subject: 'Confirm your email for Marjea',
     hello: (n) => `Hello ${n},`,
-    lines: ['Thanks for creating your Marja account. Press the button to confirm this is your email address and activate the account.', 'This link expires in 24 hours.'],
+    lines: ['Thanks for creating your Marjea account. Press the button to confirm this is your email address and activate the account.', 'This link expires in 24 hours.'],
     button: 'Confirm my email',
     link: verifyLink(token),
-    footer: 'If you did not create a Marja account, ignore this message and nothing will happen.',
+    footer: 'If you did not create a Marjea account, ignore this message and nothing will happen.',
   };
   return build(to, lang, lang === 'ar' ? ar : en, name);
 }
@@ -68,9 +68,9 @@ export function resetPasswordMail(to: string, lang: MailLang, name: string, toke
     footer: 'إذا لم تطلب ذلك فتجاهل هذه الرسالة، وستبقى كلمة مرورك كما هي.',
   };
   const en: Copy = {
-    subject: 'Reset your Marja password',
+    subject: 'Reset your Marjea password',
     hello: (n) => `Hello ${n},`,
-    lines: ['We received a request to reset the password of your Marja account. Press the button to choose a new password.', 'This link expires in one hour and works once.'],
+    lines: ['We received a request to reset the password of your Marjea account. Press the button to choose a new password.', 'This link expires in one hour and works once.'],
     button: 'Choose a new password',
     link: resetLink(token),
     footer: 'If you did not ask for this, ignore this message and your password stays as it is.',
@@ -89,9 +89,9 @@ export function alreadyRegisteredMail(to: string, lang: MailLang): Mail {
     footer: 'إذا لم تكن أنت فلا حاجة لأي إجراء، فلم يتغير شيء في حسابك.',
   };
   const en: Copy = {
-    subject: 'You already have a Marja account',
+    subject: 'You already have a Marjea account',
     hello: () => 'Hello,',
-    lines: ['Someone tried to create a Marja account with this email address, but you already have one.', 'If that was you and you remember your password, just sign in. If you forgot it, you can reset it with the link.'],
+    lines: ['Someone tried to create a Marjea account with this email address, but you already have one.', 'If that was you and you remember your password, just sign in. If you forgot it, you can reset it with the link.'],
     button: 'Forgot my password',
     link: loginLink(),
     footer: 'If it was not you, no action is needed: nothing changed in your account.',
@@ -109,9 +109,9 @@ export function passwordChangedMail(to: string, lang: MailLang, name: string): M
     footer: 'هذه رسالة تنبيه أمني ولا تتطلب ردّاً إذا كنت أنت من غيّر كلمة المرور.',
   };
   const en: Copy = {
-    subject: 'Your Marja password was changed',
+    subject: 'Your Marjea password was changed',
     hello: (n) => `Hello ${n},`,
-    lines: ['The password of your Marja account was just changed, and every other device was signed out.', 'If this was not you, reset your password right away.'],
+    lines: ['The password of your Marjea account was just changed, and every other device was signed out.', 'If this was not you, reset your password right away.'],
     button: 'Reset my password',
     link: loginLink(),
     footer: 'This is a security notice. If you changed the password yourself, no reply is needed.',

@@ -1,4 +1,4 @@
-# REST API — Naseej | نَسيج
+# REST API — Marjea | مرجع
 
 Base path `/api`. JSON in and out. Success: `{ "success": true, "data": ..., "meta"?: ... }`. Error: `{ "success": false, "error": { "code", "message", "details"? } }`. Authenticated routes need `Authorization: Bearer <JWT>` and, unless noted, a **patient** account; any other account gets `403 PATIENT_PROFILE_REQUIRED`. A row that is not the caller's is reported as `404`, never `403`.
 

@@ -1,6 +1,6 @@
 # Security Policy
 
-Naseej is an academic graduation prototype using synthetic data only. It is not production software and must not be used with real patient data without the deployment work listed in `docs/features/patient-record.md` (encryption at rest, retention and purge jobs, a shared rate-limit store, clinical review of the AI safety wording, a data-processing agreement with any AI provider).
+Marjea is an academic graduation prototype using synthetic data only. It is not production software and must not be used with real patient data without the deployment work listed in `docs/features/patient-record.md` (encryption at rest, retention and purge jobs, a shared rate-limit store, clinical review of the AI safety wording, a data-processing agreement with any AI provider).
 
 ## Reporting a vulnerability
 

@@ -41,12 +41,12 @@ Sign-in is refused (`EMAIL_NOT_VERIFIED`) until the address is confirmed. A rese
 - **off**: no SMTP in production. Sign-up, resend and forgot answer `503 EMAIL_NOT_CONFIGURED`, and the screen says email is not set
   up. The site never claims it mailed something it did not.
 
-To send real email you must supply an SMTP account. Naseej cannot create one for you.
+To send real email you must supply an SMTP account. Marjea cannot create one for you.
 
 ### Using a Gmail address (quickest for trying it)
 
 1. Open your Google Account > **Security**. Turn on **2-Step Verification** if it is off.
-2. In Security, open **App passwords**, create one named "Naseej", and copy the 16 letters Google shows (remove the spaces).
+2. In Security, open **App passwords**, create one named "Marjea", and copy the 16 letters Google shows (remove the spaces).
    Your normal Gmail password will NOT work here.
 3. Put this in `.env` (the file stays on your machine and is never committed):
 
@@ -56,7 +56,7 @@ To send real email you must supply an SMTP account. Naseej cannot create one for
    SMTP_SECURE=true
    SMTP_USER=your.address@gmail.com
    SMTP_PASS=the16letterapppassword
-   MAIL_FROM="Naseej <your.address@gmail.com>"
+   MAIL_FROM="Marjea <your.address@gmail.com>"
    APP_URL=http://localhost:3000
    ```
 

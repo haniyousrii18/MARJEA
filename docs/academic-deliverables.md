@@ -1,7 +1,7 @@
-# Academic deliverables — Naseej | نَسيج
+# Academic deliverables — Marjea | مرجع
 
 ## 1. Project
-**Naseej** — a patient-owned health history and visit-preparation app. Stack: React + Vite + TypeScript, Node.js + Express, PostgreSQL, optional AI provider. Arabic (RTL) first, English supported. Academic prototype, synthetic data only.
+**Marjea** — a patient-owned health history and visit-preparation app. Stack: React + Vite + TypeScript, Node.js + Express, PostgreSQL, optional AI provider. Arabic (RTL) first, English supported. Academic prototype, synthetic data only.
 
 ## 2. Deliverables
 | # | Deliverable | Location |
@@ -9,7 +9,7 @@
 | 1 | Source code | `backend/src/`, `frontend/src/` |
 | 2 | Migrations (001-007), rollbacks, seeds | `database/` |
 | 3 | README and local setup | `README.md`, `docs/guides/team-guide.md` |
-| 4 | Requirements | `Naseej-PRD.md`, `PRODUCT.md`, `docs/requirements/Naseej-Requirements.pdf` (functional and non-functional requirements) |
+| 4 | Requirements | `Marjea-PRD.md`, `PRODUCT.md`, `docs/requirements/Marjea-Requirements.pdf` (functional and non-functional requirements) |
 | 5 | Design and rules of the patient layer | `docs/features/patient-record.md` |
 | 6 | Architecture, API, data model | `docs/reference/architecture.md`, `docs/reference/api-spec.md`, `docs/reference/database-erd.md` |
 | 7 | Test plan and automated tests | `docs/guides/test-plan.md`, `backend/tests/`, `frontend/tests/` |
