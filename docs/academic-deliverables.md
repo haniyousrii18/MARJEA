@@ -18,14 +18,14 @@
 | 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/` |
 
 ## 3. Report outline
-1. Introduction and motivation (scattered personal health information; history recalled from memory in short consultations).
-2. Problem statement and objectives.
-3. Related work (personal health records, FHIR, AI assistants in health and their risks).
-4. Requirements and scope (MVP vs future).
-5. Design: architecture, data model, safety boundaries, sharing model.
-6. Implementation.
-7. Evaluation: automated tests, a usability test with participants (to be run by the team), a safety test set (to be prepared).
-8. Limitations and future work.
+The chapters follow the institute's graduation book template.
+1. Introduction: overview, motivation (scattered personal health information; history recalled from memory in short consultations), objectives, scope.
+2. Background and previous work (personal health records, FHIR, AI assistants in health and their risks).
+3. Planning and analysis: plan, the existing situation, requirements (MVP vs future).
+4. Design: constraints, risks, data model and UML diagrams, safety boundaries, sharing model.
+5. Implementation.
+6. Testing: automated tests, a usability test with participants (to be run by the team), a safety test set (to be prepared).
+7. Conclusion and future work, including limitations.
 
 ## 4. Demo script
 1. Landing page (AR/EN), then sign in as the demo patient.

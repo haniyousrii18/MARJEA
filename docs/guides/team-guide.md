@@ -243,6 +243,7 @@ git merge origin/main
    - Do not allow force pushes
 3. **اجعل الدمج Squash:** Settings ← General ← Pull Requests ← فعّل Allow squash merging وعطّل الباقي لو عايز تاريخ نضيف.
 4. **استخدم Issues:** كل مهمة Issue فيها الوصف ومعايير القبول والمالك والأولوية، والـPR بيشاور عليها (`Closes #12`).
+
 ملفات `.env` و`storage/` و`node_modules` و`.claude/` متجاهَلة في `.gitignore`.
 
 ---

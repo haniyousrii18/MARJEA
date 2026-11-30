@@ -21,4 +21,4 @@ Notifications tell a signed-in patient that something needs their attention and 
 The service still contains events from the removed multi-center platform (appointments, messages, delegations, coordination, demo requests); nothing in the current patient-only API triggers them and they can be deleted. A password **reset** (not a change while signed in) does not create a notification; the owner gets an email instead (see [accounts.md](accounts.md)).
 
 ## API
-`GET /api/notifications`, `/summary`, `/unread-count`; `POST /:id/read`, `/:id/dismiss`, `/:id/restore`, `/read-all`. The client refreshes periodically; there is no real-time channel, email or push.
+`GET /api/notifications`, `/summary`, `/unread-count`; `POST /:id/read`, `/:id/dismiss`, `/:id/restore`, `/:id/refresh`, `/read-all`. The client refreshes periodically; there is no real-time channel, email or push.
