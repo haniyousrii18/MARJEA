@@ -5,16 +5,16 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="c3" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=26;html=1;swimlaneFillColor=#FFFFFF;collapsible=0;marginBottom=0;" value="User" vertex="1">
-          <mxGeometry height="162" width="220" x="40" y="40" as="geometry" />
+          <mxGeometry height="176" width="220" x="40" y="26" as="geometry" />
         </mxCell>
-        <mxCell id="c4" parent="c3" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="- id : UUID&#xa;- email : string&#xa;- passwordHash : string&#xa;- emailVerifiedAt : datetime&#xa;- passwordChangedAt : datetime" vertex="1">
-          <mxGeometry height="88" width="220" y="26" as="geometry" />
+        <mxCell id="c4" parent="c3" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="- id : UUID&#xa;- email : string&#xa;- passwordHash : string&#xa;- emailVerifiedAt : datetime&#xa;- passwordChangedAt : datetime&#xa;- nameChangedAt : datetime" vertex="1">
+          <mxGeometry height="102" width="220" y="26" as="geometry" />
         </mxCell>
         <mxCell id="c5" parent="c3" style="line;strokeWidth=1;align=left;verticalAlign=middle;rotatable=0;" value="" vertex="1">
-          <mxGeometry height="8" width="220" y="114" as="geometry" />
+          <mxGeometry height="8" width="220" y="128" as="geometry" />
         </mxCell>
         <mxCell id="c6" parent="c3" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="+ signIn()&#xa;+ resetPassword()" vertex="1">
-          <mxGeometry height="40" width="220" y="122" as="geometry" />
+          <mxGeometry height="40" width="220" y="136" as="geometry" />
         </mxCell>
         <mxCell id="ca1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=26;html=1;swimlaneFillColor=#FFFFFF;collapsible=0;marginBottom=0;" value="AuthToken" vertex="1">
           <mxGeometry height="130" width="220" x="-320" y="56" as="geometry" />

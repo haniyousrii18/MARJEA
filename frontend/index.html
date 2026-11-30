@@ -17,10 +17,7 @@
       // Keep in sync with src/context/ThemeContext.tsx.
       (function () {
         try {
-          // The signed-in workspace (a signed-in #/ deep link) keeps its own choice; every other page uses the public one.
-          var inApp = /^#\/(?!verify-email|reset-password|forgot-password)/.test(location.hash) && !!localStorage.getItem('naseej_token');
-          var pref = localStorage.getItem(inApp ? 'naseej_ws_theme' : 'naseej_theme');
-          if (inApp && pref !== 'light' && pref !== 'dark') pref = localStorage.getItem('naseej_theme');
+          var pref = localStorage.getItem('naseej_theme');
           var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
           // A QR link carries the theme the patient was in when sharing: the clinician's page opens in the same one.
           var st = /^#\/share\/[A-Za-z0-9_-]+\?(?:[^#]*&)?t=(d|l)(?:&|$)/.exec(location.hash);

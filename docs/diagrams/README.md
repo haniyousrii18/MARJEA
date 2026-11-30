@@ -1,6 +1,6 @@
 # System analysis diagrams — Marjea | مرجع
 
-Diagrams for the patient-first prototype (PRD 2.1). The signed-in user is the patient; a clinician has no account and can only read what the patient shares through a temporary link or QR code; AI is optional and cannot write to the health record.
+Diagrams for the patient-first prototype (PRD 2.2). The signed-in user is the patient; a clinician has no account and can only read what the patient shares through a temporary link or QR code; AI is optional and cannot write to the health record.
 
 - `exports/` holds the final images and the ERD mapping document used in the report.
 - [exports/all-diagrams.pdf](exports/all-diagrams.pdf) combines diagrams 1 to 12, each under its title, with the ERD mapping right after the ERD. It is built from the files in `exports/`; regenerate it when any of them changes.
@@ -26,5 +26,5 @@ Diagrams for the patient-first prototype (PRD 2.1). The signed-in user is the pa
 
 - Diagram 1 is the context diagram. Diagrams 8 to 11 are the DFD levels and decompose each other: level 0 into level 1 (processes 4.0 and 5.0), and level 1 into level 2 (process 4.2).
 - Repeated data stores and the repeated AI provider in diagram 8 keep the same ID; they are repeated only to avoid crossing arrows.
-- Diagram 12 and the ERD mapping follow the schema of migrations 001 to 007, including `auth_tokens` and `users.password_changed_at` (migration 007) and the two provenance foreign keys of `health_entries`. The class diagram (7) and DFD level 0 (8) show the same account tokens. The full schema, including the legacy multi-center tables that remain unused, is described in [../reference/database-erd.md](../reference/database-erd.md). Diagram 12 shows only the active patient-owned model. Migration 008 (`users.name_changed_at`) is newer than diagrams 7 and 12 and the ERD mapping, and is not drawn in them.
+- Diagram 12 and the ERD mapping follow the schema of migrations 001 to 008, including `auth_tokens` and `users.password_changed_at` (migration 007), `users.name_changed_at` (migration 008) and the two provenance foreign keys of `health_entries`. The class diagram (7) and DFD level 0 (8) show the same account tokens. The full schema, including the legacy multi-center tables that remain unused, is described in [../reference/database-erd.md](../reference/database-erd.md). Diagram 12 shows only the active patient-owned model.
 - When a diagram changes, replace its file in `exports/` under the same name and update the matching file in `source/`.
