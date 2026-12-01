@@ -6,7 +6,7 @@
 ### A patient-owned health history and visit-preparation app
 **سجلك الصحي منظَّم، وزيارتك جاهزة**
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-336791.svg)](https://www.postgresql.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
@@ -36,7 +36,10 @@ Principles: the patient decides; nothing is saved or shared without their confir
 | Area | Status |
 |---|---|
 | Public landing, workflow page and login (patient-first copy, AR/EN) | Implemented |
+| Accounts: sign-up, email confirmation, password reset | Implemented; real email needs an SMTP server |
+| Arabic / English translation of typed text (local glossary and local models, no AI) | Implemented; machine translation needs the models installed once |
 | Today screen, health profile (6 entry kinds), symptoms with edit/delete/undo, timeline | Implemented |
+| Record search in Arabic and English, tolerant of spelling variants and small typos (no AI) | Implemented |
 | Document vault: upload or photo capture, type/date/provider, search and filter, links to symptoms/entries, original always downloadable, trash and restore | Implemented |
 | AI reading of a document into *suggestions* the patient confirms or dismisses | Code complete, **off until a provider key is set**; never run against a live provider |
 | Visit summary: built from the record by code, every item has a source, editable, approvable | Implemented |
@@ -44,8 +47,8 @@ Principles: the patient decides; nothing is saved or shared without their confir
 | Assistant (chat, citations, drafted symptom the patient reviews, navigation) with server-side safety rules | Code complete, **needs a provider key**; record search, guided symptom capture and the emergency check work without one |
 | Voice input (browser speech recognition, editable transcript, check of numbers/dates) | Implemented where the browser supports it |
 | QR sharing: opaque hashed token, expiry, instant revoke, access history, frozen snapshot, print/PDF | Implemented |
-| Settings (profile, contact, privacy and assistant switch, password, language/theme), in-app notifications, installable PWA | Implemented |
-| Email/push, server-side transcription, clinical review of safety wording, external identity provider | **Not implemented** |
+| Settings (profile with a name change once every 30 days, contact, privacy and assistant switch, password, language/theme), in-app notifications, installable PWA | Implemented |
+| Push notifications, email or push reminders, server-side transcription, clinical review of safety wording, external identity provider | **Not implemented** |
 
 The earlier multi-center clinic platform (doctor, reception, manager, coordinator, admin and caregiver workspaces) was removed. Its tables from migrations 001-004 remain in the schema but are unused. Design and rules of the new layer: [docs/features/patient-record.md](docs/features/patient-record.md).
 
@@ -53,9 +56,11 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 
 ## 2. Technology
 
-- **Frontend:** React 19, Vite 8, TypeScript, plain CSS with design tokens ([DESIGN.md](DESIGN.md)), `qrcode` for the QR image.
+- **Frontend:** React 19, Vite 8, TypeScript, plain CSS with design tokens ([DESIGN.md](DESIGN.md)), installable PWA (`vite-plugin-pwa`), `qrcode` for the QR image.
 - **Backend:** Node.js, Express 5, TypeScript, `pg`. Email and password with a JWT behind a replaceable `IAuthProvider`.
-- **Database:** PostgreSQL 16+, plain SQL migrations `database/migrations/001-007` with rollbacks.
+- **Database:** PostgreSQL 16+, plain SQL migrations `database/migrations/001-008` (rollbacks for 002-008).
+- **Email:** SMTP through `nodemailer`; optional, development prints the links ([accounts](docs/features/accounts.md)).
+- **Translation:** local glossary and local machine-translation models, no AI service ([translation](docs/features/translation.md)).
 - **AI:** provider-agnostic boundary (`backend/src/services/ai`): Google Gemini (HTTPS) or Anthropic (`@anthropic-ai/sdk`). Off by default.
 - **Files:** protected local storage outside the web root (`storage/protected/`), served only through authorized routes.
 - **Tests:** Vitest and Supertest (against a real PostgreSQL), Vitest for the frontend.
@@ -63,7 +68,7 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 ```text
 backend/    Express API, services, migrations runner, seeds script, tests
 frontend/   React app (public site in src/pages, signed-in app in src/app, health screens in src/app/health)
-database/   migrations/ (001-007, rollbacks in migrations/rollback/), seeds/
+database/   migrations/ (001-008, rollbacks in migrations/rollback/), seeds/
 docs/       guides/ (user, team, test plan), reference/ (architecture, API, ERD), features/, diagrams/, requirements/
 ```
 
@@ -79,12 +84,14 @@ cd NASEEJ
 npm install
 cp .env.example .env             # set DB_PASSWORD (and DB_* if different)
 # once, in psql:  CREATE DATABASE naseej_dev;
-npm --prefix backend run migrate # tables (001-007)
+npm --prefix backend run migrate # tables (001-008)
 npm --prefix backend run seed    # small synthetic demo (empties every table first)
 npm run dev                      # API on :5000, app on :3000
 ```
 
 Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@naseej.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
+
+The repository name, the database, package names and the demo email keep the project's earlier name (Naseej) on purpose; see [PRODUCT.md](PRODUCT.md).
 
 ---
 
@@ -100,7 +107,7 @@ AI_CHAT_TIMEOUT_MS=25000
 ASSISTANT_MAX_PER_HOUR=40
 ```
 
-Before enabling: record text and files go to the provider's API, so use **synthetic data only** unless your data-protection policy allows an external processor (Google's free tier may use content to improve its products). The patient must also switch the assistant on in Settings, and confirm each file before it is read. Document readings stay unconfirmed suggestions until the patient confirms them. The emergency and refusal wording in `backend/src/services/health/safety.ts` is **not clinically reviewed**. Other settings: `SHARE_MAX_HOURS`, `TRUST_PROXY`, `AI_TIMEOUT_MS` (document reading), `DB_SSL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `JWT_REMEMBER_EXPIRES_IN`, `STORAGE_DIR` (see `.env.example`; set a long random `JWT_SECRET` outside local use).
+Before enabling: record text and files go to the provider's API, so use **synthetic data only** unless your data-protection policy allows an external processor (Google's free tier may use content to improve its products). The patient must also switch the assistant on in Settings, and confirm each file before it is read. Document readings stay unconfirmed suggestions until the patient confirms them. The emergency and refusal wording in `backend/src/services/health/safety.ts` is **not clinically reviewed**. Other settings: `SHARE_MAX_HOURS`, `TRUST_PROXY`, `AI_TIMEOUT_MS` (document reading), `DB_SSL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `JWT_REMEMBER_EXPIRES_IN`, `STORAGE_DIR` (see `.env.example`; set a long random `JWT_SECRET` outside local use). Account email uses `SMTP_*`, `MAIL_FROM` and `APP_URL`; translation uses `TRANSLATION_PROVIDER=local` and, once, `npm --prefix backend run translate:models`.
 
 ---
 
@@ -145,6 +152,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/diagrams/](docs/diagrams/README.md): system analysis diagrams (context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and mapping).
 - [docs/guides/test-plan.md](docs/guides/test-plan.md), [docs/guides/user-guide.md](docs/guides/user-guide.md), [docs/guides/team-guide.md](docs/guides/team-guide.md).
 - [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [Marjea-PRD.md](Marjea-PRD.md).
+- [docs/features/accounts.md](docs/features/accounts.md), [docs/features/bilingual-search.md](docs/features/bilingual-search.md), [docs/features/translation.md](docs/features/translation.md).
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
 - [docs/academic-deliverables.md](docs/academic-deliverables.md): capstone deliverables.
 

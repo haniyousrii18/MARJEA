@@ -31,6 +31,12 @@ Sign-in is refused (`EMAIL_NOT_VERIFIED`) until the address is confirmed. A rese
   are now optional, and screens show "not recorded" or leave the row out.
 - All screens and error messages are in Arabic and English. The server's English `message` is never shown, only its `code`.
 
+## Names
+
+- A name typed in Arabic or Latin letters at sign-up is also written in the other script (`services/names/transliterate.ts`, no AI, no network). At startup the API fills a missing script for existing accounts.
+- The patient can change their name in Settings once every 30 days. `POST /api/account/name-preview` shows both scripts before saving, and either one can be corrected. A change during the wait answers `409 NAME_CHANGE_LOCKED`; saving the current name again does not start the wait.
+- The patient profile follows the account name. The audit log records which fields changed, never the values.
+
 ## Email
 
 `backend/src/services/mail/mail.ts` decides, by configuration only:
@@ -87,3 +93,5 @@ account-deletion path and a review of what is logged are needed first.
 `007_account_access.sql` adds `users.email_verified_at` (default `NOW()`, so every existing and administrator-made account counts as
 confirmed), `users.password_changed_at`, `auth_tokens`, and makes `patient_profiles.national_id`, `date_of_birth`, `gender` and `phone`
 optional. Its rollback removes email-registered accounts (they cannot exist under the older schema) before restoring those constraints.
+
+`008_name_changes.sql` adds `users.name_changed_at`, empty until the first change made in Settings.

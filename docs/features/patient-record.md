@@ -12,7 +12,7 @@ Migration `005_patient_owned_record.sql` (rollback `rollback/005_down.sql`) adds
 | Document vault | `documents` (center now optional, `doc_type`, `provider_name`, soft delete), `document_links`, `document_facts.patient_decision` | `/api/vault/documents` (list/filter, upload, PATCH, DELETE, restore, `/analyze`, `/suggestions`, confirm/dismiss); original file: `/api/documents/:id/download` |
 | Visit summary | `visit_preps` | `/api/prep` (create from the record or from chosen timeline events with `refs`, PUT edit, `/approve`, DELETE). Items taken from the record keep their text on save; the patient can remove them, not rewrite them. |
 | QR sharing | `record_shares`, `share_documents`, `share_access_events` | patient: `/api/shares` (create, list, `/:id/revoke`, `/:id/events`); clinician, **no account**: `POST /api/share-view/view`, `POST /api/share-view/document` |
-| Assistant | `ai_interactions` (metadata only), `patient_profiles.ai_assistant_consent_at` | `/api/assistant/status`, `/consent`, `/chat`, `/overview`, `/safety`; plain search: `/api/record/search` |
+| Assistant | `ai_interactions` (metadata only), `patient_profiles.ai_assistant_consent_at` | `/api/assistant/status`, `/consent`, `/chat`, `/overview`, `/safety`; record search: `/api/search` and `/api/record/search` ([bilingual-search.md](bilingual-search.md)) |
 
 Frontend: `frontend/src/app/health/*` (Today, Profile, Symptoms, Vault, Visits, PrepEditor, Assistant, Sharing, Privacy), strings in `app/i18n/health.ts`, styles `styles/health.css` (`hp-` prefix) and `styles/share.css`, the clinician page `pages/ShareView.tsx` at `/#/share/<token>`.
 
@@ -40,5 +40,5 @@ Frontend: `frontend/src/app/health/*` (Today, Profile, Symptoms, Vault, Visits, 
 - Voice uses the browser's speech recognition (Chrome/Edge send audio to the vendor); no server transcription. Unsupported browsers fall back to typing.
 - Files are stored unencrypted on local disk under `STORAGE_DIR`; trashed documents are not purged automatically. Uploads are base64 JSON (4 MB), phone photos are downscaled in the browser.
 - The share QR cannot be shown again after creation (only the hash is stored): revoke and create a new one.
-- Auth token and user profile still persist in `localStorage` (existing design); the new screens keep no health data in browser storage.
+- The auth token and user profile are kept in `localStorage` when "keep me signed in" is ticked and in `sessionStorage` otherwise; the patient screens keep no health data in browser storage.
 - No compliance with any healthcare regulation is claimed. Production needs: clinical review of safety text, a data-processing agreement with the AI provider, encryption at rest, backups, retention/purge jobs, monitoring.

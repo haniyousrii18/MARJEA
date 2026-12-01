@@ -77,8 +77,8 @@ npm run dev
 
 | المحور | يشمل | الملفات الغالبة |
 |---|---|---|
-| الواجهة | الموقع العام، مساحات الأدوار، RTL/LTR | `frontend/src` |
-| الباك إند وقاعدة البيانات | الـAPI، الصلاحيات، عزل المراكز، الـmigrations | `backend/src`, `database/` |
+| الواجهة | الموقع العام، تطبيق المريض، RTL/LTR | `frontend/src` |
+| الباك إند وقاعدة البيانات | الـAPI، الصلاحيات، ملكية بيانات المريض، الـmigrations | `backend/src`, `database/` |
 | الذكاء الاصطناعي | قراءة المستندات، المراجعة | `backend/src/services/ai` |
 | الجميع | الاختبارات، التوثيق، المراجعة | `backend/tests`, `docs/` |
 
@@ -166,9 +166,9 @@ git push -u origin feature/symptom-form
 
 ## 5. قاعدة البيانات (انتبه هنا)
 
-- ملفات التغيير في `database/migrations/` بأرقام متسلسلة: `008_اسم.sql` وهكذا (الأرقام من 001 إلى 007 مستخدمة بالفعل، منها 004 للإشعارات و006 للترجمة و007 لتسجيل الحساب).
+- ملفات التغيير في `database/migrations/` بأرقام متسلسلة: `009_اسم.sql` وهكذا (الأرقام من 001 إلى 008 مستخدمة بالفعل، منها 004 للإشعارات و006 للترجمة و007 لتسجيل الحساب و008 لتغيير الاسم).
 - **ما تعدّلش migration اتدمجت خلاص.** لو محتاج تغيير، اعمل migration جديدة.
-- لو اتنين فتحوا `004` في نفس الوقت، هيحصل تعارض في الرقم. **اتفقوا في الـIssue** مين ياخد الرقم، ولو اتأخرت غيّر رقمك قبل الدمج.
+- لو اتنين فتحوا `009` في نفس الوقت، هيحصل تعارض في الرقم. **اتفقوا في الـIssue** مين ياخد الرقم، ولو اتأخرت غيّر رقمك قبل الدمج.
 - كل migration تبقى إضافية وآمنة (`IF NOT EXISTS`) ومعاها ملف تراجع في `database/migrations/rollback/`.
 - بعد ما تعمل `git pull` وتلاقي migration جديدة: `npm --prefix backend run migrate`.
 - بيانات التجربة في `database/seeds/` تجريبية بس.
@@ -243,15 +243,8 @@ git merge origin/main
    - Do not allow force pushes
 3. **اجعل الدمج Squash:** Settings ← General ← Pull Requests ← فعّل Allow squash merging وعطّل الباقي لو عايز تاريخ نضيف.
 4. **استخدم Issues:** كل مهمة Issue فيها الوصف ومعايير القبول والمالك والأولوية، والـPR بيشاور عليها (`Closes #12`).
-5. **أول رفع للشغل الحالي** (فيه تغييرات كتير غير مرفوعة):
-   ```bash
-   git status                                  # راجع القائمة، لازم ما يظهرش .env
-   git switch -c chore/docs-update
-   git add -A
-   git commit -m "docs: patient-first documentation"
-   git push -u origin chore/docs-update
-   ```
-   وافتح PR وادمجه. ملفات `.env` و`storage/` و`node_modules` و`.claude/` متجاهَلة في `.gitignore`.
+
+ملفات `.env` و`storage/` و`node_modules` و`.claude/` متجاهَلة في `.gitignore`.
 
 ---
 

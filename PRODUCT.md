@@ -12,7 +12,7 @@ web
 
 - Frontend: React 19, Vite 8, TypeScript, plain CSS design tokens (responsive, bilingual Arabic RTL / English LTR), installable PWA
 - Backend: Node.js, Express 5, TypeScript / ES modules, pg (PostgreSQL driver)
-- Database: PostgreSQL (SQL migrations 001-007 with rollbacks)
+- Database: PostgreSQL (SQL migrations 001-008; rollbacks for 002-008)
 - Testing: Vitest and Supertest (API, ownership and share tests against a real database), Vitest unit tests
 - Email: SMTP through nodemailer (optional; development prints links)
 - Translation of typed text: local glossary and local machine translation, no AI
@@ -48,10 +48,11 @@ Unlike clinic EHRs that keep a patient's information inside one provider, Marjea
 - **Visit summary:** built from the record by code, every item sourced, editable, approved by the patient before it can be shared.
 - **Assistant (optional):** answers from the patient's own record with validated citations, drafts symptoms for the patient to review, navigates the app. No write tools, no diagnosis, no treatment or dose advice; emergency wording and advice requests get fixed answers before any model is called. Needs a provider key and the patient's own switch.
 - **Voice:** browser speech recognition into an editable field, with a check of numbers and dates before saving.
+- **Record search:** Arabic and English, tolerant of spelling variants and small typos, no AI (`docs/features/bilingual-search.md`).
 - **QR sharing:** hashed 256-bit token shown once, frozen snapshot, expiry, instant revoke, access history, read-only no-account page, printable.
 - **Audit and privacy:** ids and kinds only in the audit log; assistant conversation text is not stored; expired shares are scrubbed after a day.
 - **Account settings, in-app notifications, installable PWA** (`docs/features/notifications.md`, `docs/features/pwa.md`).
-- **Accounts:** sign-up with an email and a password, a confirmation link, "forgot password" with a one-hour reset link, and sign-out of other devices after a reset (`docs/features/accounts.md`). It needs an SMTP server to send real email; without one, development prints the links in the API console and production says email is not configured.
+- **Accounts:** sign-up with an email and a password, a confirmation link, "forgot password" with a one-hour reset link, sign-out of other devices after a reset, and a name change once every 30 days (`docs/features/accounts.md`). It needs an SMTP server to send real email; without one, development prints the links in the API console and production says email is not configured.
 - **Not implemented:** push notifications, email for anything but account access, server-side transcription, clinician accounts, FHIR import/export, external identity provider, clinical review of the safety wording, regulatory compliance claims.
 - **Synthetic data only:** real patient data is forbidden. Email sign-up stores real email addresses and names, which are personal data: before real people use it, the project needs a privacy notice, a deletion path and a review of what the server logs.
 
@@ -61,12 +62,12 @@ Design and rules: `docs/features/patient-record.md`.
 
 - Name: **Marjea | مرجع** (reference). Renamed from Naseej | نَسيج in Nov 2026; internal identifiers (package names, storage keys, database, demo emails) keep the old name.
 - Tagline: «تاريخك الطبي كله في مرجع واحد».
-- Logo: the glass orbit mark, `frontend/public/logo-mark.svg` (a medical file tile at the centre, heartbeat, stethoscope, drop, capsule and document orbiting it), sky `#38CFE0` to deep `#0F7E96`. The wordmark is Cairo Black. Favicons and app icons in `frontend/public/icons/` are rendered from the SVG.
+- Logo: the glass orbit mark, `frontend/public/logo-mark.svg` (a medical file tile at the centre, heartbeat, stethoscope, drop, capsule and document orbiting it), sky `#38CFE0` to deep `#0F7E96`. The wordmark is set in El Messiri. Favicons and app icons in `frontend/public/icons/` are rendered from the SVG.
 - Visual language: calm clinical teal. A pale mist canvas (light) and deep slate (dark) with one teal brand and action color, defined in `DESIGN.md`.
 
 ## Evidence on Hand
 
-- `docs/features/patient-record.md`, `Marjea-PRD.md`, `docs/guides/test-plan.md`, `DESIGN.md`, `logo.png`.
+- `docs/features/patient-record.md`, `Marjea-PRD.md`, `docs/guides/test-plan.md`, `DESIGN.md`, `frontend/public/logo.png`.
 
 ## Product Principles
 

@@ -1,10 +1,10 @@
 # Database Design & Entity Relationship — Marjea | مرجع
 
-> **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/12-erd.png) (editable source `diagrams/source/erd-diagram.drawio`, mapped to relational form in `diagrams/exports/13-erd-mapping.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables.
+> **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/12-erd.png) (editable source `diagrams/source/erd-diagram.drawio`, mapped to relational form in `diagrams/exports/13-erd-mapping.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables and account access; 008 adds one column for name changes.
 
 ## Active data model (patient-owned record)
 
-Migrations `001` to `007`, each with a rollback in `database/migrations/rollback/` (except `001`). Every private table is reached through `patient_profiles`, and the server filters each query by the session's patient profile.
+Migrations `001` to `008`, each with a rollback in `database/migrations/rollback/` (except `001`). Every private table is reached through `patient_profiles`, and the server filters each query by the session's patient profile.
 
 ```mermaid
 erDiagram
@@ -36,6 +36,7 @@ erDiagram
 | 005 | Patient-owned record: health entries, document links, visit preparations, QR shares, access events, AI interaction log (section 5) |
 | 006 | `content_translations` (section 6) |
 | 007 | Account access: email confirmation, password reset, optional profile fields (section 7) |
+| 008 | `users.name_changed_at`: a name can be changed once every 30 days (section 8) |
 
 ## 1. Legacy multi-center overview (migration 001, unused)
 
@@ -392,3 +393,7 @@ Additive and reversible (`rollback/007_down.sql`; it removes email-registered ac
 - `users.email_verified_at` (default `NOW()`, so every earlier and administrator-made account counts as confirmed) and `users.password_changed_at` (a reset signs out older sessions).
 - `auth_tokens`: `id`, `user_id` (FK users, cascade), `purpose` (`verify_email` or `reset_password`), `token_hash` CHAR(64) unique (SHA-256 of a 256-bit token), `expires_at`, `used_at`, `created_at`. Tokens are single-use and never stored in clear.
 - `patient_profiles.national_id`, `date_of_birth`, `gender` and `phone` become optional, because a self-registered patient does not have them. Design: [accounts.md](../features/accounts.md).
+
+## 8. Migration 008: name changes
+
+Additive and reversible (`rollback/008_down.sql`). Adds `users.name_changed_at` (NULL until the first change made in Settings); the server allows the next change 30 days later.
