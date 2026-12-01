@@ -2,7 +2,7 @@
 
 الدليل ده للي هيشتغلوا على المشروع مع بعض. الأوامر مكتوبة بالإنجليزي زي ما هي، والشرح بالعربي. لو عالق في خطوة، شوف جدول المشاكل في آخر الملف.
 
-المستودع: <https://github.com/haniyousrii18/NASEEJ>
+المستودع: <https://github.com/haniyousrii18/MARJEA>
 
 ---
 
@@ -31,8 +31,8 @@
 ### الخطوات
 ```bash
 # 1) نزّل المشروع
-git clone https://github.com/haniyousrii18/NASEEJ.git
-cd NASEEJ
+git clone https://github.com/haniyousrii18/MARJEA.git
+cd MARJEA
 
 # 2) نزّل المكتبات (مرة واحدة من الجذر، بتثبّت الباك والفرونت)
 npm install

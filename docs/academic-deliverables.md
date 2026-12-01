@@ -15,14 +15,16 @@
 | 7 | Test plan and automated tests | `docs/guides/test-plan.md`, `backend/tests/`, `frontend/tests/` |
 | 8 | User guide and demo script | `docs/guides/user-guide.md`, section 4 below |
 | 9 | Design system | `DESIGN.md` |
-| 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/` |
+| 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/`; the sources used in the book are in `docs/book/figures/` |
+| 11 | Graduation book, chapters 1-4 (Word and PDF) | `docs/book/` |
+| 12 | Project plan and the web screens (24 screens, Arabic and English, light and dark) | `docs/Marjea-Plan-and-Screens.pdf`, `Screens/` |
 
 ## 3. Report outline
-The chapters follow the institute's graduation book template.
+The chapters follow the institute's graduation book template. Chapters 1 to 4 are written (`docs/book/`); chapters 5 to 7 come next. The book already has Appendix A and the Arabic summary.
 1. Introduction: overview, motivation (scattered personal health information; history recalled from memory in short consultations), objectives, scope.
 2. Background and previous work (personal health records, FHIR, AI assistants in health and their risks).
 3. Planning and analysis: plan, the existing situation, requirements (MVP vs future).
-4. Design: constraints, risks, data model and UML diagrams, safety boundaries, sharing model.
+4. Design and UI/UX: constraints, risks, data model and UML diagrams, safety boundaries, sharing model, and the user interface screens (section 4.2).
 5. Implementation.
 6. Testing: automated tests, a usability test with participants (to be run by the team), a safety test set (to be prepared).
 7. Conclusion and future work, including limitations.

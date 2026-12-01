@@ -91,7 +91,7 @@ npm run dev                      # API on :5000, app on :3000
 
 Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@naseej.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
 
-The repository name, the database, package names and the demo email keep the project's earlier name (Naseej) on purpose; see [PRODUCT.md](PRODUCT.md).
+The project was called Naseej before it was renamed Marjea. Only internal identifiers still carry the old name: the database name `naseej_dev`, the demo email, package names and browser storage keys. They are not shown to users; see [PRODUCT.md](PRODUCT.md).
 
 ---
 
@@ -136,8 +136,8 @@ Set `AI_PROVIDER=` (empty) when testing so no real provider is called. Coverage:
 Scope: the PostgreSQL database and `storage/protected/`.
 
 ```bash
-pg_dump -U postgres -h 127.0.0.1 -p 5432 -d naseej_dev -F c -b -v -f ./backups/naseej_backup.dump
-tar -czvf ./backups/naseej_storage.tar.gz storage/protected/
+pg_dump -U postgres -h 127.0.0.1 -p 5432 -d naseej_dev -F c -b -v -f ./backups/marjea_backup.dump
+tar -czvf ./backups/marjea_storage.tar.gz storage/protected/
 ```
 
 Restore into a fresh database with `pg_restore` and unpack the archive, then check that records and files open. A backup file is not proof of recovery.
