@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/public/logo.png" alt="Marjea Logo" width="96" height="96" />
+<img src="frontend/public/logo-mark.svg" alt="Marjea Logo" width="96" height="96" />
 
 # Marjea | مرجع
 ### A patient-owned health history and visit-preparation app
@@ -155,6 +155,9 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/features/accounts.md](docs/features/accounts.md), [docs/features/bilingual-search.md](docs/features/bilingual-search.md), [docs/features/translation.md](docs/features/translation.md).
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
 - [docs/academic-deliverables.md](docs/academic-deliverables.md): capstone deliverables.
+- [docs/Marjea-Plan-and-Screens.pdf](docs/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
+- [Screens/](Screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
+- [docs/Marjea_Graduation_Book_Ch1-4.pdf](docs/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/Marjea_Graduation_Book_Ch1-4.docx)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---
 

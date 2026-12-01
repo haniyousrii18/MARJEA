@@ -5,6 +5,8 @@ Start with the repository [README](../README.md) for setup and an overview. This
 ```text
 docs/
 ├── academic-deliverables.md   capstone deliverables, report outline, demo script
+├── Marjea-Plan-and-Screens.pdf   project plan and web screens
+├── Marjea_Graduation_Book_Ch1-4.*   graduation book, chapters 1-4 (Word and PDF)
 ├── guides/                    how to use, build and test the project
 ├── reference/                 architecture, API and data model
 ├── features/                  design and rules of each feature
@@ -49,3 +51,10 @@ See [diagrams/README.md](diagrams/README.md): context, DFD levels 0-2, activity,
 
 ## Elsewhere in the repository
 [Marjea-PRD.md](../Marjea-PRD.md) (requirements), [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md) (design system), [SECURITY.md](../SECURITY.md).
+
+## Plan, screens and book
+| Document | For |
+|---|---|
+| [Marjea-Plan-and-Screens.pdf](Marjea-Plan-and-Screens.pdf) | Project plan and the web screens |
+| [Marjea_Graduation_Book_Ch1-4.pdf](Marjea_Graduation_Book_Ch1-4.pdf) / [.docx](Marjea_Graduation_Book_Ch1-4.docx) | Graduation book, chapters 1 to 4 |
+| [../Screens/](../Screens/) | The 24 screens as PNG, Arabic and English, light and dark |
