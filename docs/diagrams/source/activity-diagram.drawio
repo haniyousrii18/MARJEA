@@ -7,7 +7,7 @@
         <mxCell id="n3" parent="1" style="swimlane;horizontal=1;startSize=30;swimlaneFillColor=#FFFFFF;fontStyle=1;fontSize=14;collapsible=0;" value="Patient" vertex="1">
           <mxGeometry height="1980" width="460" x="40" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="n4" parent="1" style="swimlane;horizontal=1;startSize=30;swimlaneFillColor=#FFFFFF;fontStyle=1;fontSize=14;collapsible=0;" value="Naseej System" vertex="1">
+        <mxCell id="n4" parent="1" style="swimlane;horizontal=1;startSize=30;swimlaneFillColor=#FFFFFF;fontStyle=1;fontSize=14;collapsible=0;" value="Marjea System" vertex="1">
           <mxGeometry height="1980" width="460" x="500" y="20" as="geometry" />
         </mxCell>
         <mxCell id="n5" parent="1" style="swimlane;horizontal=1;startSize=30;swimlaneFillColor=#FFFFFF;fontStyle=1;fontSize=14;collapsible=0;" value="Clinician" vertex="1">

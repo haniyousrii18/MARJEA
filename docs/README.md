@@ -1,4 +1,4 @@
-# Documentation — Naseej | نَسيج
+# Documentation — Marjea | مرجع
 
 Start with the repository [README](../README.md) for setup and an overview. This folder holds everything else.
 
@@ -35,16 +35,16 @@ docs/
 | [accounts.md](features/accounts.md) | Sign-up, email confirmation, password reset |
 | [notifications.md](features/notifications.md) | In-app notifications |
 | [translation.md](features/translation.md) | Arabic / English translation of typed text |
-| [pwa.md](features/pwa.md) | Installing Naseej as an app |
+| [pwa.md](features/pwa.md) | Installing Marjea as an app |
 
 ## Requirements
 | Document | For |
 |---|---|
-| [Naseej-Requirements.pdf](requirements/Naseej-Requirements.pdf) | Functional and non-functional requirements with acceptance criteria and traceability |
-| [Naseej-PRD.md](../Naseej-PRD.md) | Product requirements (version 2.1) |
+| [Marjea-Requirements.pdf](requirements/Marjea-Requirements.pdf) | Functional and non-functional requirements with acceptance criteria and traceability |
+| [Marjea-PRD.md](../Marjea-PRD.md) | Product requirements (version 2.1) |
 
 ## Diagrams
 See [diagrams/README.md](diagrams/README.md): context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and ERD mapping.
 
 ## Elsewhere in the repository
-[Naseej-PRD.md](../Naseej-PRD.md) (requirements), [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md) (design system), [SECURITY.md](../SECURITY.md).
+[Marjea-PRD.md](../Marjea-PRD.md) (requirements), [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md) (design system), [SECURITY.md](../SECURITY.md).

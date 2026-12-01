@@ -1,4 +1,4 @@
-# Architecture — Naseej | نَسيج
+# Architecture — Marjea | مرجع
 
 ## 1. Overview
 A patient-owned record with a thin, strict server around it.

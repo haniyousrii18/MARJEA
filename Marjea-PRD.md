@@ -1,13 +1,13 @@
-# Naseej | نَسيج — Product Requirements Document
+# Marjea | مرجع — Product Requirements Document
 
 **Product:** a patient-owned health history and visit-preparation app.
-**Version:** 2.1 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/requirements/Naseej-Requirements.pdf`.
+**Version:** 2.1 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/requirements/Marjea-Requirements.pdf`.
 **Status legend:** **Done** implemented and covered by tests · **Code** implemented, but needs an external service (AI provider) or clinical review before real use · **Future** not implemented.
 
 ---
 
 ## 1. Purpose and vision
-Help a patient organize their medical journey, explain their symptoms clearly in a consultation, and securely share selected information with any doctor, clinic or hospital. Naseej organizes and informs; it is not a doctor and never diagnoses, prescribes treatment, or changes a dose.
+Help a patient organize their medical journey, explain their symptoms clearly in a consultation, and securely share selected information with any doctor, clinic or hospital. Marjea organizes and informs; it is not a doctor and never diagnoses, prescribes treatment, or changes a dose.
 
 Core loop: **record → organize (timeline) → prepare (assistant, summary) → review and approve → share by temporary QR → clinician reads read-only.**
 
