@@ -2813,7 +2813,6 @@
 .hp-vx-tile small {
   font-size: 12px;
   font-weight: 600;
-  opacity: 0.9;
 }
 
 .hp-vx-tile[data-muted],
