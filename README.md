@@ -7,7 +7,7 @@
 **سجلك الصحي منظَّم، وزيارتك جاهزة**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-green.svg)](https://nodejs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-336791.svg)](https://www.postgresql.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
 
@@ -76,7 +76,7 @@ docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requiremen
 
 ## 3. Quick start
 
-Full guide with Git rules: **[docs/guides/team-guide.md](docs/guides/team-guide.md)**. Requirements: Node.js 20+, npm 10+, PostgreSQL 16+, Git.
+Full guide with Git rules: **[docs/guides/team-guide.md](docs/guides/team-guide.md)**. Requirements: Node.js 22.12+, npm 10+, PostgreSQL 16+, Git.
 
 ```bash
 git clone https://github.com/haniyousrii18/MARJEA.git

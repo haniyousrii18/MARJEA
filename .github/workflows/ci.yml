@@ -1,7 +1,9 @@
 name: CI
 
 # Runs on every pull request and on pushes to main. Everything uses a throwaway PostgreSQL service and synthetic data.
-# Two jobs only, to keep Actions usage low: "Code checks" (no database) and "Database and API" (PostgreSQL).
+# Two working jobs, to keep Actions usage low: "Code checks" (no database) and "Database and API" (PostgreSQL),
+# plus "CI passed", the single check the branch rule requires. Do not rename it or filter this workflow by path:
+# a required check that never reports blocks every pull request.
 on:
   pull_request:
   push:
@@ -15,7 +17,8 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: 20
+  # vitest and concurrently need Node 22.12 or newer.
+  NODE_VERSION: 22
   # onnxruntime-node (the local translation engine) would download optional GPU binaries at install time. Marjea runs it on the
   # CPU only, so skip that download: `npm ci` then needs no access to the NuGet feed (it timed out here and failed the audit job).
   ONNXRUNTIME_NODE_INSTALL: skip
@@ -27,6 +30,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -80,12 +85,16 @@ jobs:
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_SSL: "false"
+      # Fail loudly if the test fixtures cannot be written, instead of skipping them.
+      TEST_REQUIRE_DB: "true"
       JWT_SECRET: ci-only-secret-not-used-anywhere-else
       STORAGE_DIR: ./storage/protected
       # AI stays off in CI: no provider, no key, no outbound calls.
       AI_PROVIDER: ""
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -115,3 +124,24 @@ jobs:
       - name: Re-check the schema
         if: ${{ !cancelled() }}
         run: npm --prefix backend run db:check
+
+  ci-passed:
+    name: CI passed
+    # always(): a skipped required check counts as passed, so this job must run even when another job failed.
+    if: always()
+    needs: [checks, database-api]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job must have succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then
+              echo "One or more required jobs did not succeed."
+              exit 1
+            fi
+          done
