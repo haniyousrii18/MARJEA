@@ -157,6 +157,8 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/academic/deliverables.md](docs/academic/deliverables.md): capstone deliverables.
 - [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
 - [docs/design/screens/](docs/design/screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
+- [docs/design/wireframes-mockups/](docs/design/wireframes-mockups/): wireframes and hi-fi mockups of the 10 main screens, Arabic and English (PPTX and PDF); [docs/design/README.md](docs/design/README.md) indexes all design material.
+- [docs/academic/presentation/](docs/academic/presentation/): graduation presentation, Arabic and English.
 - [docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/academic/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/academic/book/figures/](docs/academic/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---

@@ -18,6 +18,8 @@
 | 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/`; the sources used in the book are in `docs/academic/book/figures/` |
 | 11 | Graduation book, chapters 1-4 (Word and PDF) | `docs/academic/book/` |
 | 12 | Project plan and the web screens (24 screens, Arabic and English, light and dark) | `docs/design/Marjea-Plan-and-Screens.pdf`, `docs/design/screens/` |
+| 13 | Wireframes and hi-fi mockups of the 10 main screens (Arabic and English, PPTX and PDF); the 10 screens printed in the book | `docs/design/wireframes-mockups/`, `docs/design/book-screens/` |
+| 14 | Graduation presentation (Arabic and English, PPTX and PDF) | `docs/academic/presentation/` |
 
 ## 3. Report outline
 The chapters follow the institute's graduation book template. Chapters 1 to 4 are written (`docs/academic/book/`); chapters 5 to 7 come next. The book already has Appendix A and the Arabic summary.

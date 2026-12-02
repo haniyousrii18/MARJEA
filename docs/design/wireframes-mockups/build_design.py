@@ -296,7 +296,7 @@ def s_symptom(F, t):
     F.mark(1, 322, 232); F.mark(2, 1030, 268); F.mark(3, 322, 586); F.mark(4, 322, 720)
     return [(1, 'Free-text description first; short labelled fields below', 'وصف حر أولًا، وحقول قصيرة معنونة تحته'),
             (2, 'Voice dictation fills an editable field; typing is always a full alternative', 'الإملاء يملأ حقلًا قابلًا للتعديل؛ والكتابة بديل كامل دائمًا'),
-            (3, 'Segmented controls for frequency and severity (1 to 10)', 'أزرار مقسّمة للتكرار والشدة (١ إلى ١٠)'),
+            (3, 'Segmented controls for frequency and severity (1 to 10)', 'أزرار مقسّمة للتكرار وللشدة من ١ إلى ١٠'),
             (4, 'One primary action; nothing is saved until the patient saves', 'إجراء رئيسي واحد؛ ولا شيء يُحفظ حتى يحفظ المريض')]
 
 
