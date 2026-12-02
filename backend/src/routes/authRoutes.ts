@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from '../services/rateLimit.js';
 import { query } from '../config/db.js';
 import { ENV } from '../config/env.js';
 import { authProvider } from '../auth/authProvider.js';
@@ -8,19 +8,17 @@ import { logAuditEvent } from '../services/auditService.js';
 
 export const authRouter = Router();
 
-const loginRateLimiter = rateLimit({
-  windowMs: 10 * 60 * 1000, // 10 minutes
-  max: 10, // limit each IP to 10 login attempts per window
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    error: { code: 'TOO_MANY_REQUESTS', message: 'Too many login attempts. Please try again later.' },
-  },
+const loginPerIp = rateLimit({ windowMs: 15 * 60_000, max: 200, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' });
+const loginPerEmail = rateLimit({
+  windowMs: 15 * 60_000,
+  max: 30,
+  key: (req) => `login:${typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : 'unknown'}`,
+  code: 'RATE_LIMITED',
+  message: 'Too many attempts for this address. Please wait a while and try again.',
 });
 
 // POST /api/auth/login
-authRouter.post('/login', loginRateLimiter, async (req: Request, res: Response): Promise<void> => {
+authRouter.post('/login', loginPerIp, loginPerEmail, async (req: Request, res: Response): Promise<void> => {
   const { email, password, remember } = req.body;
   if (!email || !password) {
     res.status(400).json({
