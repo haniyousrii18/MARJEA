@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
-import { rateLimit } from '../services/rateLimit.js';
+import { rateLimit } from 'express-rate-limit';
+import { apiError } from '../services/validation.js';
 import { apiLimiter } from '../services/apiLimit.js';
 import { query } from '../config/db.js';
 import { ENV } from '../config/env.js';
@@ -9,13 +10,19 @@ import { logAuditEvent } from '../services/auditService.js';
 
 export const authRouter = Router();
 
-const loginPerIp = rateLimit({ windowMs: 15 * 60_000, max: 200, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' });
+const tooMany = (_req: Request, res: Response) => {
+  res.status(429).json(apiError('RATE_LIMITED', 'Too many attempts. Please wait a while and try again.'));
+};
+// Plain express-rate-limit (not ../services/rateLimit) so CodeQL recognises it. Per process, in memory, like the other limiters.
+const loginPerIp = rateLimit({ windowMs: 15 * 60_000, limit: 200, standardHeaders: 'draft-7', legacyHeaders: false, handler: tooMany });
 const loginPerEmail = rateLimit({
   windowMs: 15 * 60_000,
-  max: 30,
-  key: (req) => `login:${typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : 'unknown'}`,
-  code: 'RATE_LIMITED',
-  message: 'Too many attempts for this address. Please wait a while and try again.',
+  limit: 30,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  keyGenerator: (req) => `login:${typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : 'unknown'}`,
+  validate: { keyGeneratorIpFallback: false },
+  handler: tooMany,
 });
 
 // POST /api/auth/login
