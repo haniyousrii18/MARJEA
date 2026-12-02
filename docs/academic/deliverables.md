@@ -9,18 +9,18 @@
 | 1 | Source code | `backend/src/`, `frontend/src/` |
 | 2 | Migrations (001-008), rollbacks, seeds | `database/` |
 | 3 | README and local setup | `README.md`, `docs/guides/team-guide.md` |
-| 4 | Requirements | `Marjea-PRD.md`, `PRODUCT.md`, `docs/requirements/Marjea-Requirements.pdf` (functional and non-functional requirements) |
+| 4 | Requirements | `docs/product/Marjea-PRD.md`, `PRODUCT.md`, `docs/product/Marjea-Requirements.pdf` (functional and non-functional requirements) |
 | 5 | Design and rules of the patient layer | `docs/features/patient-record.md` |
 | 6 | Architecture, API, data model | `docs/reference/architecture.md`, `docs/reference/api-spec.md`, `docs/reference/database-erd.md` |
 | 7 | Test plan and automated tests | `docs/guides/test-plan.md`, `backend/tests/`, `frontend/tests/` |
 | 8 | User guide and demo script | `docs/guides/user-guide.md`, section 4 below |
 | 9 | Design system | `DESIGN.md` |
-| 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/`; the sources used in the book are in `docs/book/figures/` |
-| 11 | Graduation book, chapters 1-4 (Word and PDF) | `docs/book/` |
-| 12 | Project plan and the web screens (24 screens, Arabic and English, light and dark) | `docs/Marjea-Plan-and-Screens.pdf`, `Screens/` |
+| 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/`; the sources used in the book are in `docs/academic/book/figures/` |
+| 11 | Graduation book, chapters 1-4 (Word and PDF) | `docs/academic/book/` |
+| 12 | Project plan and the web screens (24 screens, Arabic and English, light and dark) | `docs/design/Marjea-Plan-and-Screens.pdf`, `docs/design/screens/` |
 
 ## 3. Report outline
-The chapters follow the institute's graduation book template. Chapters 1 to 4 are written (`docs/book/`); chapters 5 to 7 come next. The book already has Appendix A and the Arabic summary.
+The chapters follow the institute's graduation book template. Chapters 1 to 4 are written (`docs/academic/book/`); chapters 5 to 7 come next. The book already has Appendix A and the Arabic summary.
 1. Introduction: overview, motivation (scattered personal health information; history recalled from memory in short consultations), objectives, scope.
 2. Background and previous work (personal health records, FHIR, AI assistants in health and their risks).
 3. Planning and analysis: plan, the existing situation, requirements (MVP vs future).

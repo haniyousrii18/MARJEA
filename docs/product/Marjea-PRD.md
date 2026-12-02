@@ -1,7 +1,7 @@
 # Marjea | مرجع — Product Requirements Document
 
 **Product:** a patient-owned health history and visit-preparation app.
-**Version:** 2.2 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/requirements/Marjea-Requirements.pdf` (version 1.2).
+**Version:** 2.2 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/product/Marjea-Requirements.pdf` (version 1.2).
 **Status legend:** **Done** implemented and covered by tests · **Code** implemented, but needs an external service (AI provider) or clinical review before real use · **Future** not implemented.
 
 ---
