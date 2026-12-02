@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { rateLimit } from '../services/rateLimit.js';
+import { apiLimiter } from '../services/apiLimit.js';
 import { query } from '../config/db.js';
 import { ENV } from '../config/env.js';
 import { authProvider } from '../auth/authProvider.js';
@@ -147,7 +148,7 @@ authRouter.post('/login', loginPerIp, loginPerEmail, async (req: Request, res: R
 });
 
 // GET /api/auth/me
-authRouter.get('/me', authenticate, async (req: Request, res: Response): Promise<void> => {
+authRouter.get('/me', apiLimiter, authenticate, async (req: Request, res: Response): Promise<void> => {
   res.json({
     success: true,
     data: {
