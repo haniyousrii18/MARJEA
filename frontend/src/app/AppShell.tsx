@@ -23,8 +23,8 @@ import { lockScroll, trapTab, useMediaQuery } from '../lib/overlay.js';
 const PEEK_OPEN_DELAY = 80; // ms of hover before a collapsed sidebar opens, so a pointer passing by does not trigger it
 const PEEK_CLOSE_DELAY = 220; // ms of grace after leaving, so crossing gaps between items does not flicker
 
-const COLLAPSE_KEY = 'naseej_app_sidebar'; // a single UI preference: no identifiers, no clinical data
-const LOCK_KEY = 'naseej_app_sidebar_lock'; // collapsed rail stays icons-only on hover (UI preference only)
+const COLLAPSE_KEY = 'marjea_app_sidebar'; // a single UI preference: no identifiers, no clinical data
+const LOCK_KEY = 'marjea_app_sidebar_lock'; // collapsed rail stays icons-only on hover (UI preference only)
 
 const readFlag = (key: string) => {
   try {

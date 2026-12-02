@@ -1,5 +1,5 @@
 -- =============================================================================
--- Naseej | نَسيج — Migration 003: caregiver delegation, operational messaging, AI document review
+-- Marjea | مرجع — Migration 003: caregiver delegation, operational messaging, AI document review
 -- =============================================================================
 -- Additive and re-runnable: every statement uses IF NOT EXISTS / guarded DO blocks. Nothing is dropped and no
 -- existing row is rewritten. Rollback: database/migrations/rollback/003_down.sql.

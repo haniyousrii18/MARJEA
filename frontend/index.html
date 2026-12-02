@@ -17,7 +17,7 @@
       // Keep in sync with src/context/ThemeContext.tsx.
       (function () {
         try {
-          var pref = localStorage.getItem('naseej_theme');
+          var pref = localStorage.getItem('marjea_theme') || localStorage.getItem('naseej_theme'); // the old key, until legacyStorage.ts copies it
           var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
           // A QR link carries the theme the patient was in when sharing: the clinician's page opens in the same one.
           var st = /^#\/share\/[A-Za-z0-9_-]+\?(?:[^#]*&)?t=(d|l)(?:&|$)/.exec(location.hash);

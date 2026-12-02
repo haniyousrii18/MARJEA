@@ -50,7 +50,7 @@ DB_PASSWORD=كلمة_سر_postgres_بتاعتك
 
 ```bash
 # 4) اعمل قاعدة البيانات مرة واحدة
-psql -U postgres -c "CREATE DATABASE naseej_dev;"
+psql -U postgres -c "CREATE DATABASE marjea_dev;"
 
 # 5) أنشئ الجداول وحمّل البيانات التجريبية
 npm --prefix backend run migrate
@@ -64,7 +64,7 @@ npm run dev
 ### حسابات تجريبية (كلمة السر لكلها `Password123!`)
 | الدور | الإيميل |
 |---|---|
-| مريض (الحساب الوحيد الذي يسجّل الدخول) | `patient@naseej.health` |
+| مريض (الحساب الوحيد الذي يسجّل الدخول) | `patient@marjea.health` |
 
 ### ميزة الذكاء الاصطناعي (اختيارية)
 مقفولة افتراضيًا (المساعد وقراءة المستندات)، ومش محتاجها للشغل العادي. لو هتجرّبها: حط في `.env` بتاعك **أنت فقط** إما `AI_PROVIDER=gemini` مع `GEMINI_API_KEY` (مفتاح مجاني من aistudio.google.com)، أو `AI_PROVIDER=anthropic` مع `ANTHROPIC_API_KEY`. الطبقة المجانية من Google ممكن تستخدم الملفات لتحسين منتجاتها، فاستخدم ملفات وهمية بس. المفتاح ما يتبعتش في شات ولا يتكتب في كود. استخدم ملفات تجريبية بس.
@@ -223,7 +223,7 @@ git merge origin/main
 | المشكلة | السبب والحل |
 |---|---|
 | `password authentication failed` وقت `migrate` | كلمة سر `DB_PASSWORD` في `.env` غلط |
-| `database "naseej_dev" does not exist` | ما عملتش `CREATE DATABASE naseej_dev;` |
+| `database "marjea_dev" does not exist` | ما عملتش `CREATE DATABASE marjea_dev;` |
 | `psql` مش معروف | مجلد `bin` بتاع PostgreSQL مش في الـPATH |
 | البورت 3000 أو 5000 مشغول | اقفل البرنامج اللي ماسكه، أو غيّر `PORT` في `.env` للباك |
 | الواجهة بتفتح بس كل الطلبات بتفشل | الباك مش شغّال، شغّل `npm run dev` من الجذر |

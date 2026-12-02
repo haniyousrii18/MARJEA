@@ -1,12 +1,12 @@
 -- =============================================================================
--- Naseej | نَسيج — Synthetic demo data (100% synthetic, small on purpose)
+-- Marjea | مرجع — Synthetic demo data (100% synthetic, small on purpose)
 -- =============================================================================
 -- Applied by `npm --prefix backend run seed`, which first empties every table (see backend/scripts/seed.ts), then runs
 -- this file, writes the demo PDFs and creates the visit summaries and a share. Two or three examples per page.
 -- Nothing here belongs to a clinic: the center, staff accounts and center-recorded visits that the API tests need are
 -- created by backend/tests/setup.ts, not by the demo.
 --
--- Sign in (local use only):  patient@naseej.health  /  Password123!
+-- Sign in (local use only):  patient@marjea.health  /  Password123!
 --
 -- Fixed ids (the tests rely on them):
 --   Patient user          eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee
@@ -17,14 +17,14 @@
 -- 1. The patient's account
 -- -----------------------------------------------------------------------------
 INSERT INTO users (id, auth_provider_id, email, password_hash, full_name_ar, full_name_en, phone, national_id, system_role, is_active)
-VALUES ('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 'local_auth_patient', 'patient@naseej.health', '$2a$10$Zc40Het2zBASAFwtnukmIu5h/B05aJ6C/q9MWANvNV8CoWU8lEBNq', 'محمد المنصور', 'Mohammed Al-Mansoor', '+966 50 555 6677', '1055555555', 'user', true);
+VALUES ('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 'local_auth_patient', 'patient@marjea.health', '$2a$10$Zc40Het2zBASAFwtnukmIu5h/B05aJ6C/q9MWANvNV8CoWU8lEBNq', 'محمد المنصور', 'Mohammed Al-Mansoor', '+966 50 555 6677', '1055555555', 'user', true);
 
 -- -----------------------------------------------------------------------------
 -- 2. The patient: Mohammed Al-Mansoor
 -- -----------------------------------------------------------------------------
 INSERT INTO patient_profiles (id, user_id, national_id, full_name_ar, full_name_en, date_of_birth, gender, blood_type, phone, email, emergency_contact_name, emergency_contact_phone)
 VALUES ('10000000-0000-0000-0000-000000000001', 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', '1055555555', 'محمد المنصور', 'Mohammed Al-Mansoor', '1988-06-14', 'male', 'O+',
-        '+966 50 555 6677', 'patient@naseej.health', 'عبدالله المنصور (أخ)', '+966 50 999 8877');
+        '+966 50 555 6677', 'patient@marjea.health', 'عبدالله المنصور (أخ)', '+966 50 999 8877');
 
 -- -----------------------------------------------------------------------------
 -- 3. Health profile: what the patient keeps (health_entries)

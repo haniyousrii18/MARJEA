@@ -21,7 +21,7 @@ export type AsyncState<T> =
   | { status: 'ready'; data: T; meta?: any }
   | { status: 'error'; error: ApiFailure };
 
-export const UNAUTHORIZED_EVENT = 'naseej:unauthorized';
+export const UNAUTHORIZED_EVENT = 'marjea:unauthorized';
 
 export function useRequest() {
   const { token, currentOrgId } = useAuth();

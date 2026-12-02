@@ -4,7 +4,7 @@ import { useLang } from '../context/LangContext.js';
 import { useInstall, type ManualRoute } from './InstallContext.js';
 
 // Key used to carry the current view across an update reload (view name only, no user data).
-export const PWA_RESTORE_KEY = 'naseej_pwa_restore_view';
+export const PWA_RESTORE_KEY = 'marjea_pwa_restore_view';
 
 const UPDATE_CHECK_MS = 60 * 60 * 1000; // look for a new version hourly while the app stays open
 const UPDATE_REMIND_MS = 30 * 60 * 1000; // a deferred update banner returns after 30 minutes

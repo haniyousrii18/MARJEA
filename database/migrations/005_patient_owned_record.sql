@@ -1,5 +1,5 @@
 -- =============================================================================
--- Naseej | نَسيج — Migration 005: patient-owned health record, document vault, visit preparation,
+-- Marjea | مرجع — Migration 005: patient-owned health record, document vault, visit preparation,
 --                                  temporary QR sharing and AI interaction log
 -- =============================================================================
 -- Additive and re-runnable (IF NOT EXISTS / guarded DO blocks). Nothing is dropped and no existing row is rewritten.

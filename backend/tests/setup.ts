@@ -20,9 +20,9 @@ export async function ensureFixtures(): Promise<void> {
   );
   await pool.query(
     `INSERT INTO users (id, auth_provider_id, email, password_hash, full_name_ar, full_name_en, national_id, system_role, is_active) VALUES
-       ($1, 'local_auth_admin', 'admin@naseej.health', $4, 'سارة العتيبي', 'Sarah Al-Otaibi', '1011111111', 'platform_admin', true),
-       ($2, 'local_auth_doc_noor', 'doctor.noor@naseej.health', $4, 'د. فيصل الشمري', 'Dr. Faisal Al-Shammari', '1033333333', 'user', true),
-       ($3, 'local_auth_rec_noor', 'reception.noor@naseej.health', $4, 'نورة القحطاني', 'Noura Al-Qahtani', '1044444444', 'user', true)
+       ($1, 'local_auth_admin', 'admin@marjea.health', $4, 'سارة العتيبي', 'Sarah Al-Otaibi', '1011111111', 'platform_admin', true),
+       ($2, 'local_auth_doc_noor', 'doctor.noor@marjea.health', $4, 'د. فيصل الشمري', 'Dr. Faisal Al-Shammari', '1033333333', 'user', true),
+       ($3, 'local_auth_rec_noor', 'reception.noor@marjea.health', $4, 'نورة القحطاني', 'Noura Al-Qahtani', '1044444444', 'user', true)
      ON CONFLICT (id) DO NOTHING`,
     [ADMIN, DOCTOR, RECEPTION, HASH]
   );

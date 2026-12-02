@@ -12,11 +12,11 @@ export const ENV = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   DB_HOST: process.env.DB_HOST || '127.0.0.1',
   DB_PORT: parseInt(process.env.DB_PORT || '5432', 10),
-  DB_NAME: process.env.DB_NAME || 'naseej_dev',
+  DB_NAME: process.env.DB_NAME || 'marjea_dev',
   DB_USER: process.env.DB_USER || 'postgres',
   DB_PASSWORD: process.env.DB_PASSWORD || '',
   DB_SSL: process.env.DB_SSL === 'true',
-  JWT_SECRET: process.env.JWT_SECRET || 'naseej_academic_prototype_jwt_secret_key_2026_secure',
+  JWT_SECRET: process.env.JWT_SECRET || 'marjea_academic_prototype_jwt_secret_key_2026_secure',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '24h',
   /** Lifetime of a sign-in the person asked to keep on this device ("keep me signed in"). */
   JWT_REMEMBER_EXPIRES_IN: process.env.JWT_REMEMBER_EXPIRES_IN || '30d',
@@ -45,7 +45,7 @@ export const ENV = {
   SMTP_SECURE: process.env.SMTP_SECURE === 'true', // true = TLS from the start (port 465); false = STARTTLS (port 587)
   SMTP_USER: process.env.SMTP_USER || '',
   SMTP_PASS: process.env.SMTP_PASS || '',
-  MAIL_FROM: process.env.MAIL_FROM || 'Marjea <no-reply@naseej.local>',
+  MAIL_FROM: process.env.MAIL_FROM || 'Marjea <no-reply@marjea.local>',
   // The address of the website, used to build the links in those emails (the token travels in the #fragment, never in a path).
   APP_URL: (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, ''),
   // Patient-only portal: on unless PATIENT_ONLY_MODE=false (the API tests turn it off to log in as staff).

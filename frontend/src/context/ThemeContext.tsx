@@ -5,7 +5,7 @@ export type ResolvedTheme = 'light' | 'dark';
 
 // Only the preference word is stored (never user data). The inline script in index.html reads
 // the same key before first paint so the right theme is applied without a flash.
-export const THEME_STORAGE_KEY = 'naseej_theme';
+export const THEME_STORAGE_KEY = 'marjea_theme';
 // One theme everywhere: signing in or out never changes it. An older build kept a separate workspace choice
 // under this key; it is ignored now and cleaned up on load.
 const LEGACY_WORKSPACE_THEME_KEY = 'naseej_ws_theme';

@@ -8,7 +8,7 @@ describe('Patient Portal Privacy & Draft Concealment (AC-03 & AC-07)', () => {
   beforeAll(async () => {
     const loginRes = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'patient@naseej.health', password: 'Password123!' });
+      .send({ email: 'patient@marjea.health', password: 'Password123!' });
     patientToken = loginRes.body.data.token;
   });
 

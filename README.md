@@ -83,15 +83,15 @@ git clone https://github.com/haniyousrii18/MARJEA.git
 cd MARJEA
 npm install
 cp .env.example .env             # set DB_PASSWORD (and DB_* if different)
-# once, in psql:  CREATE DATABASE naseej_dev;
+# once, in psql:  CREATE DATABASE marjea_dev;
 npm --prefix backend run migrate # tables (001-008)
 npm --prefix backend run seed    # small synthetic demo (empties every table first)
 npm run dev                      # API on :5000, app on :3000
 ```
 
-Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@naseej.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
+Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@marjea.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
 
-The project was called Naseej before it was renamed Marjea. Only internal identifiers still carry the old name: the database name `naseej_dev`, the demo email, package names and browser storage keys. They are not shown to users; see [PRODUCT.md](PRODUCT.md).
+The project was called Naseej before it was renamed Marjea. If your local `.env` still says `DB_NAME=naseej_dev`, it keeps working; new setups use `marjea_dev` and the demo email `patient@marjea.health`. Details: [PRODUCT.md](PRODUCT.md).
 
 ---
 
@@ -136,7 +136,7 @@ Set `AI_PROVIDER=` (empty) when testing so no real provider is called. Coverage:
 Scope: the PostgreSQL database and `storage/protected/`.
 
 ```bash
-pg_dump -U postgres -h 127.0.0.1 -p 5432 -d naseej_dev -F c -b -v -f ./backups/marjea_backup.dump
+pg_dump -U postgres -h 127.0.0.1 -p 5432 -d marjea_dev -F c -b -v -f ./backups/marjea_backup.dump
 tar -czvf ./backups/marjea_storage.tar.gz storage/protected/
 ```
 

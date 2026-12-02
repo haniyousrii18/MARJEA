@@ -33,7 +33,7 @@ export const isStandalone = () =>
     (m) => window.matchMedia(`(display-mode: ${m})`).matches,
   ) || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-const DISMISS_KEY = 'naseej_pwa_install_dismissed_at';
+const DISMISS_KEY = 'marjea_pwa_install_dismissed_at';
 const DISMISS_MS = 30 * 24 * 60 * 60 * 1000; // do not nag again for 30 days
 
 const readDismissed = (): boolean => {

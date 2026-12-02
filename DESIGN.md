@@ -45,7 +45,7 @@ Shared by both: the color tokens below, the type in section 4, Arabic RTL as the
 
 Status tokens (`--warning-*`, `--success-*`, `--danger-*`, `--info-*`, `--neutral-*`, each with `-bg`, `-text`, `-border`; the older `--color-status-{draft,approved,info,danger,lilac}-*` alias them: draft is amber, approved green, info teal, danger red, lilac neutral) are **always paired with a word or glyph**; state is never carried by color alone. Red, amber and green exist only as status tints. `--chart-1..4`, `--chart-grid` and `--chart-axis` are for data marks.
 
-**Theme choice.** Light or dark, stored as `naseej_theme`; until a choice is saved the device preference is used. It is applied before first paint by the inline script in `index.html` and kept by `ThemeContext`. The site-bar and top-bar buttons switch between the two, Settings offers both, and a QR link opens the clinician page in the theme the patient was using.
+**Theme choice.** Light or dark, stored as `marjea_theme`; until a choice is saved the device preference is used. It is applied before first paint by the inline script in `index.html` and kept by `ThemeContext`. The site-bar and top-bar buttons switch between the two, Settings offers both, and a QR link opens the clinician page in the theme the patient was using.
 
 ## 4. Type
 - Arabic `IBM Plex Sans Arabic` (Cairo fallback and headings), English `Plus Jakarta Sans` with `Sora` headings, wordmark `El Messiri` (all loaded in `index.html`).
