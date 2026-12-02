@@ -47,22 +47,22 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
  * sessionStorage ends with the tab. The session is read from whichever holds it.
  */
 const readSaved = (key: string) => localStorage.getItem(key) ?? sessionStorage.getItem(key);
-const savedStore = (): Storage => (localStorage.getItem('naseej_token') ? localStorage : sessionStorage);
-const SESSION_KEYS = ['naseej_token', 'naseej_user', 'naseej_org_id'];
+const savedStore = (): Storage => (localStorage.getItem('marjea_token') ? localStorage : sessionStorage);
+const SESSION_KEYS = ['marjea_token', 'marjea_user', 'marjea_org_id'];
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [token, setToken] = useState<string | null>(() => readSaved('naseej_token'));
+  const [token, setToken] = useState<string | null>(() => readSaved('marjea_token'));
   const [user, setUser] = useState<UserProfile | null>(() => {
-    const saved = readSaved('naseej_user');
+    const saved = readSaved('marjea_user');
     return saved ? JSON.parse(saved) : null;
   });
   const [currentOrgId, setCurrentOrgIdState] = useState<string | null>(() => {
-    return readSaved('naseej_org_id');
+    return readSaved('marjea_org_id');
   });
 
   const setCurrentOrgId = (orgId: string) => {
     setCurrentOrgIdState(orgId);
-    savedStore().setItem('naseej_org_id', orgId);
+    savedStore().setItem('marjea_org_id', orgId);
   };
 
   const login = (newToken: string, newUser: UserProfile, remember = false) => {
@@ -71,8 +71,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // one place at a time: clear the other store so an old session cannot outlive this choice
     const keep = remember ? localStorage : sessionStorage;
     SESSION_KEYS.forEach((k) => (remember ? sessionStorage : localStorage).removeItem(k));
-    keep.setItem('naseej_token', newToken);
-    keep.setItem('naseej_user', JSON.stringify(newUser));
+    keep.setItem('marjea_token', newToken);
+    keep.setItem('marjea_user', JSON.stringify(newUser));
 
     // Default active center if user has memberships
     if (newUser.memberships && newUser.memberships.length > 0) {
@@ -87,7 +87,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser((prev) => {
       if (!prev) return prev;
       const next = { ...prev, ...patch };
-      savedStore().setItem('naseej_user', JSON.stringify(next));
+      savedStore().setItem('marjea_user', JSON.stringify(next));
       return next;
     });
   };

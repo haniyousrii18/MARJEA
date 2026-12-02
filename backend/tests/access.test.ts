@@ -245,6 +245,6 @@ describe('when email is not configured', () => {
 
 describe('existing accounts are untouched', () => {
   it('the seeded demo patient still signs in without confirming anything', async () => {
-    expect((await api('/login').send({ email: 'patient@naseej.health', password: 'Password123!' })).status).toBe(200);
+    expect((await api('/login').send({ email: 'patient@marjea.health', password: 'Password123!' })).status).toBe(200);
   });
 });

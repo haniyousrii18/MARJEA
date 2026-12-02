@@ -34,7 +34,7 @@ const settle = (t: Translator, pairs: Array<[string, 'ar' | 'en']>) => {
   return new Promise((r) => setTimeout(r, 5));
 };
 const render = (lang: 'ar' | 'en', t: Translator | null, node: React.ReactNode) => {
-  store.set('naseej_lang', lang);
+  store.set('marjea_lang', lang);
   return renderToStaticMarkup(React.createElement(LangProvider, null, t ? React.createElement(TranslationProvider, { translator: t }, node) : node));
 };
 const text = (props: Record<string, unknown>) => React.createElement(UserText, props as never);

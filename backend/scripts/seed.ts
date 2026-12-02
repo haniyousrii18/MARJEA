@@ -101,7 +101,7 @@ async function runSeed() {
     }
 
     await seedPrepsAndShare();
-    console.log('[Seed] Done. Sign in as patient@naseej.health / Password123!');
+    console.log('[Seed] Done. Sign in as patient@marjea.health / Password123!');
     await pool.end();
   } catch (err) {
     console.error('[Seed Error] Failed to run seed:', err);

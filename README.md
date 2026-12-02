@@ -79,19 +79,19 @@ docs/       guides/ (user, team, test plan), reference/ (architecture, API, ERD)
 Full guide with Git rules: **[docs/guides/team-guide.md](docs/guides/team-guide.md)**. Requirements: Node.js 20+, npm 10+, PostgreSQL 16+, Git.
 
 ```bash
-git clone https://github.com/haniyousrii18/NASEEJ.git
-cd NASEEJ
+git clone https://github.com/haniyousrii18/MARJEA.git
+cd MARJEA
 npm install
 cp .env.example .env             # set DB_PASSWORD (and DB_* if different)
-# once, in psql:  CREATE DATABASE naseej_dev;
+# once, in psql:  CREATE DATABASE marjea_dev;
 npm --prefix backend run migrate # tables (001-008)
 npm --prefix backend run seed    # small synthetic demo (empties every table first)
 npm run dev                      # API on :5000, app on :3000
 ```
 
-Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@naseej.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
+Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@marjea.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
 
-The repository name, the database, package names and the demo email keep the project's earlier name (Naseej) on purpose; see [PRODUCT.md](PRODUCT.md).
+The project was called Naseej before it was renamed Marjea. If your local `.env` still says `DB_NAME=naseej_dev`, it keeps working; new setups use `marjea_dev` and the demo email `patient@marjea.health`. Details: [PRODUCT.md](PRODUCT.md).
 
 ---
 
@@ -136,8 +136,8 @@ Set `AI_PROVIDER=` (empty) when testing so no real provider is called. Coverage:
 Scope: the PostgreSQL database and `storage/protected/`.
 
 ```bash
-pg_dump -U postgres -h 127.0.0.1 -p 5432 -d naseej_dev -F c -b -v -f ./backups/naseej_backup.dump
-tar -czvf ./backups/naseej_storage.tar.gz storage/protected/
+pg_dump -U postgres -h 127.0.0.1 -p 5432 -d marjea_dev -F c -b -v -f ./backups/marjea_backup.dump
+tar -czvf ./backups/marjea_storage.tar.gz storage/protected/
 ```
 
 Restore into a fresh database with `pg_restore` and unpack the archive, then check that records and files open. A backup file is not proof of recovery.
@@ -157,7 +157,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/academic-deliverables.md](docs/academic-deliverables.md): capstone deliverables.
 - [docs/Marjea-Plan-and-Screens.pdf](docs/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
 - [Screens/](Screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
-- [docs/Marjea_Graduation_Book_Ch1-4.pdf](docs/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/Marjea_Graduation_Book_Ch1-4.docx)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
+- [docs/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/book/figures/](docs/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---
 

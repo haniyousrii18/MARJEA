@@ -583,7 +583,7 @@ type Sort = 'date_desc' | 'date_asc' | 'name' | 'type' | 'size';
 const SORTS: Sort[] = ['date_desc', 'date_asc', 'name', 'type', 'size'];
 type View = 'list' | 'grid';
 
-const VIEW_KEY = 'naseej_docs_view';
+const VIEW_KEY = 'marjea_docs_view';
 const readView = (): View => {
   try {
     return localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'list';

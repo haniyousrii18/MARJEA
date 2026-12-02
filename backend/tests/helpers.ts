@@ -21,10 +21,10 @@ export async function tokenFor(email: string, password = PASSWORD): Promise<stri
 }
 
 export const as = {
-  admin: () => tokenFor('admin@naseej.health'),
-  doctorNoor: () => tokenFor('doctor.noor@naseej.health'),
-  receptionNoor: () => tokenFor('reception.noor@naseej.health'),
-  patient: () => tokenFor('patient@naseej.health'),
+  admin: () => tokenFor('admin@marjea.health'),
+  doctorNoor: () => tokenFor('doctor.noor@marjea.health'),
+  receptionNoor: () => tokenFor('reception.noor@marjea.health'),
+  patient: () => tokenFor('patient@marjea.health'),
 };
 
 type Method = 'get' | 'post' | 'patch' | 'put' | 'delete';

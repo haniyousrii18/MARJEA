@@ -1,5 +1,5 @@
 -- =============================================================================
--- Naseej | نَسيج — Migration 002: Longitudinal record provenance, consent integrity,
+-- Marjea | مرجع — Migration 002: Longitudinal record provenance, consent integrity,
 --                                  care coordination, and append-only audit guards
 -- =============================================================================
 -- Additive and re-runnable: every statement uses IF NOT EXISTS / guarded DO blocks, nothing is dropped,

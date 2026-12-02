@@ -21,7 +21,7 @@ interface LoginPageProps {
 
 /** The one shared password of the synthetic demo accounts (shown on the page and in the seed). */
 const DEMO_PASSWORD = 'Password123!';
-const DEMO_EMAIL = 'patient@naseej.health';
+const DEMO_EMAIL = 'patient@marjea.health';
 
 export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMode = 'login', token = '', onLeaveLink }) => {
   const { t, isRtl, lang } = useLang();

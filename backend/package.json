@@ -1,5 +1,5 @@
 {
-  "name": "naseej-backend",
+  "name": "marjea-backend",
   "version": "1.0.0",
   "description": "Marjea Multi-Tenant Healthcare API Service",
   "main": "dist/index.js",

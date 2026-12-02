@@ -1,5 +1,5 @@
 -- =============================================================================
--- Naseej | نَسيج — Migration 001: Initial Relational Multi-Tenant Schema
+-- Marjea | مرجع — Migration 001: Initial Relational Multi-Tenant Schema
 -- =============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";

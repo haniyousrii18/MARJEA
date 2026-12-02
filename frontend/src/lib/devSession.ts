@@ -6,8 +6,8 @@
  * The id is remembered next to the session; when it differs, the saved session is cleared before the app renders.
  * Production builds leave the id empty, so this never signs anyone out there.
  */
-const BOOT_KEY = 'naseej_dev_boot';
-const SESSION_KEYS = ['naseej_token', 'naseej_user', 'naseej_org_id'];
+const BOOT_KEY = 'marjea_dev_boot';
+const SESSION_KEYS = ['marjea_token', 'marjea_user', 'marjea_org_id'];
 // Links that must keep working without a session: a shared record and the emailed account links.
 const PUBLIC_HASH = /^#\/(share\/|verify-email\/|reset-password\/|forgot-password)/;
 

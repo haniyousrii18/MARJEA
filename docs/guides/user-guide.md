@@ -1,6 +1,6 @@
 # User guide — Marjea | مرجع
 
-Demo patient: `patient@naseej.health` / `Password123!` (synthetic). Language and theme switch from the top bar.
+Demo patient: `patient@marjea.health` / `Password123!` (synthetic). Language and theme switch from the top bar.
 
 ## 0. Creating an account
 Choose "Create an account", enter your email, name and a password (at least 8 characters, with a letter and a number). Open the confirmation link in your email (valid 24 hours, one use), then sign in. If you forget the password, choose "Forgot password?": the link is valid for 1 hour, and after you choose a new password every other device is signed out. If the site says email is not set up, no message was sent (see [accounts.md](../features/accounts.md)).

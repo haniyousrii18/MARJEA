@@ -16,7 +16,7 @@ const LangContext = createContext<LangContextType | undefined>(undefined);
 
 export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
-    return (localStorage.getItem('naseej_lang') as Language) || 'ar';
+    return (localStorage.getItem('marjea_lang') as Language) || 'ar';
   });
 
   /**
@@ -38,7 +38,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('naseej_lang', lang);
+    localStorage.setItem('marjea_lang', lang);
     const html = document.documentElement;
     html.lang = lang;
     html.dir = directionOf(lang);

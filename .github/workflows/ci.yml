@@ -63,7 +63,7 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: naseej_dev
+          POSTGRES_DB: marjea_dev
         ports:
           - 5432:5432
         options: >-
@@ -76,7 +76,7 @@ jobs:
       PORT: 5000
       DB_HOST: 127.0.0.1
       DB_PORT: 5432
-      DB_NAME: naseej_dev
+      DB_NAME: marjea_dev
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_SSL: "false"
