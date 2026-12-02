@@ -293,7 +293,7 @@ def s_symptom(F, t):
     F.rect(1112, 214, 284, 230, 'tint', r=24)
     F.txt(1134, 234, 240, 30, t('Before you save', 'قبل الحفظ'), 16, True, 'primary')
     F.txt(1134, 276, 244, 150, t('Dictation fills the field. Check numbers, dates and doses before saving.', 'الإملاء الصوتي يملأ الحقل. راجع الأرقام والتواريخ والجرعات قبل الحفظ.'), 13.5, False, 'ink')
-    F.mark(1, 340, 232); F.mark(2, 1030, 268); F.mark(3, 340, 586); F.mark(4, 340, 720)
+    F.mark(1, 322, 232); F.mark(2, 1030, 268); F.mark(3, 322, 586); F.mark(4, 322, 720)
     return [(1, 'Free-text description first; short labelled fields below', 'وصف حر أولًا، وحقول قصيرة معنونة تحته'),
             (2, 'Voice dictation fills an editable field; typing is always a full alternative', 'الإملاء يملأ حقلًا قابلًا للتعديل؛ والكتابة بديل كامل دائمًا'),
             (3, 'Segmented controls for frequency and severity (1 to 10)', 'أزرار مقسّمة للتكرار والشدة (١ إلى ١٠)'),
@@ -364,7 +364,7 @@ def s_review(F, t):
     F.txt(414, 156, 560, 24, t('Blood lab test report', 'تقرير تحليل دم'), 14.5, False, 'sub')
     F.rect(414, 200, 612, 86, 'warn', r=16)
     F.txt(434, 212, 572, 64, t('A machine reading can be wrong. None of it is in your record unless you confirm it, and the original stays exactly as it is.',
-                               'القراءة الآلية قد تخطئ. لا يدخل سجلك منها شيء إلا إذا أكدته، ويبقى المستند الأصلي كما هو.'), 13.5, False, 'warn')
+                               'القراءة الآلية قد تخطئ. لا يدخل سجلك منها شيء إلا إذا أكدته، ويبقى المستند الأصلي كما هو.'), 13.5, False, 'warn', anchor='middle')
     cards = [(t('LDL cholesterol', 'الكوليسترول الضار'), '162 mg/dL'), (t('Vitamin D', 'فيتامين د'), '18 ng/mL')]
     for i, (a, b) in enumerate(cards):
         y = 312 + i * 250
@@ -574,8 +574,8 @@ def build(lang):
     D.text(s, 0.9, 3.8, 10.5, 1.0, t('Marjea: screen design for the patient app and the clinician page', 'مرجع: تصميم شاشات تطبيق المريض وصفحة الطبيب'), 24, False, 'C9E8E2')
     D.text(s, 0.9, 5.2, 10.5, 1.6, [
         (t('Ten main screens · Arabic (RTL) and English (LTR) · light and dark themes', 'عشر شاشات رئيسية · عربي (RTL) وإنجليزي (LTR) · سمة فاتحة وداكنة'), dict(size=16, color='FFFFFF', bold=True, space=8)),
-        (t('Prepared on 2 Dec 2026 from the documented design system (DESIGN.md, theme.css). Synthetic demonstration data only.',
-           'أُعدّت في ٢ ديسمبر ٢٠٢٦ على أساس نظام التصميم الموثّق (DESIGN.md و theme.css). بيانات تجريبية فقط.'), dict(size=14, color='C9E8E2'))])
+        (t('Based on the documented design system (DESIGN.md, theme.css). Synthetic demonstration data only.',
+           'مبنية على نظام التصميم الموثّق (DESIGN.md و theme.css). بيانات تجريبية فقط.'), dict(size=14, color='C9E8E2'))])
 
     # 2 user flow
     s = D.slide('F7FAF9', notes=t('The patient journey and how the screens connect. The clinician page is reached only through the QR link.',
