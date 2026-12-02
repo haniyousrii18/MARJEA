@@ -31,6 +31,7 @@ Repository root: [README](../README.md), [PRODUCT.md](../PRODUCT.md) (product co
 | [architecture.md](reference/architecture.md) | Components, data flow and known limits |
 | [api-spec.md](reference/api-spec.md) | HTTP endpoints |
 | [database-erd.md](reference/database-erd.md) | Schema, relationships and migrations |
+| [accessibility-scan.md](reference/accessibility-scan.md) | Automated axe-core scan: scope, result, limits |
 
 ## Features
 | Document | For |
@@ -49,7 +50,7 @@ Repository root: [README](../README.md), [PRODUCT.md](../PRODUCT.md) (product co
 | [Marjea-Requirements.pdf](product/Marjea-Requirements.pdf) | Functional and non-functional requirements with acceptance criteria and traceability |
 
 ## Design
-See [design/README.md](design/README.md): the 24 screens, the 10 book screens, wireframes and mockups, the project plan.
+See [design/README.md](design/README.md): the 24 screens, the 10 book screens, wireframes and mockups, the clickable prototype, the project plan.
 
 ## Diagrams
 See [diagrams/README.md](diagrams/README.md): context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and ERD mapping.
