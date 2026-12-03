@@ -2,6 +2,8 @@
 
 The 24 web screens of Marjea, captured at 1440 × 900 from the running prototype with **synthetic data only**. Each screen is shown in English (LTR) and Arabic (RTL). Click a screen to open it at full size.
 
+The same screens on one board in Figma: [Marjea — UI/UX Screens](https://www.figma.com/design/GRzmE2jl2tcJe0TSHJcFGJ).
+
 Also available: the [wireframes and hi-fi mockups](../wireframes-mockups/), the [clickable prototype](../prototype/) and the design system in [DESIGN.md](../../../DESIGN.md).
 
 | # | Screen | # | Screen |
