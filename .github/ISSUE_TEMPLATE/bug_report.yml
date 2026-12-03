@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in Marjea does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic data only. Never paste real patient data, passwords or keys."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Sign in as the demo patient\n2. Open …\n3. …"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Arabic (RTL), English (LTR), Both]
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options: [Light, Dark, Both]
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Windows 11, Safari on iPhone 15 …
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs

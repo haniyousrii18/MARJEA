@@ -6,6 +6,10 @@
 ### A patient-owned health history and visit-preparation app
 **سجلك الصحي منظَّم، وزيارتك جاهزة**
 
+[![CI](https://github.com/haniyousrii18/MARJEA/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/haniyousrii18/MARJEA/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/haniyousrii18/MARJEA/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/haniyousrii18/MARJEA/actions/workflows/codeql.yml)
+[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey.svg)](LICENSE)
+<br />
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-green.svg)](https://nodejs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-336791.svg)](https://www.postgresql.org/)
@@ -13,7 +17,20 @@
 
 *Academic graduation prototype. 100% synthetic demo data. Arabic (RTL) first, English (LTR) fully supported.*
 
+[Quick start](#3-quick-start) · [Documentation](docs/README.md) · [Screens](docs/design/screens/) · [Security](SECURITY.md)
+
 </div>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/design/screens/English/06%20Home%20-%20EN%20(light).png" alt="Patient home screen" /><br /><sub>Patient home</sub></td>
+    <td width="50%" align="center"><img src="docs/design/screens/Arabic/15%20Visit%20preparation%20-%20AR%20(light).png" alt="Visit preparation screen in Arabic" /><br /><sub>Visit preparation (Arabic, RTL)</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/design/screens/English/19%20Share%20QR%20-%20EN%20(light).png" alt="Temporary QR share link" /><br /><sub>Temporary, revocable QR link</sub></td>
+    <td width="50%" align="center"><img src="docs/design/screens/English/23%20Clinician%20view%20-%20EN%20(light).png" alt="Read-only clinician view" /><br /><sub>Read-only clinician view</sub></td>
+  </tr>
+</table>
 
 ---
 
@@ -166,3 +183,9 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 ## 8. Limits and disclaimer
 
 Marjea is a graduation prototype. It is not certified, not clinically validated and not production-ready, and it claims no compliance with any healthcare regulation. All names and data are synthetic. The software does not diagnose, prescribe or give treatment advice, and AI output never replaces a clinician's judgment. Deployment requirements (encryption at rest, retention jobs, shared rate-limit store, clinical review, a data-processing agreement with any AI provider) are listed in [docs/features/patient-record.md](docs/features/patient-record.md).
+
+---
+
+## 9. License
+
+All rights reserved. The code is public for academic review only; see [LICENSE](LICENSE). Bug reports and suggestions: [issues](https://github.com/haniyousrii18/MARJEA/issues/new/choose) and [CONTRIBUTING.md](CONTRIBUTING.md).
