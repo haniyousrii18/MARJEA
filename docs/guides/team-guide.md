@@ -22,7 +22,7 @@
 | البرنامج | النسخة | للتأكد |
 |---|---|---|
 | Git | أي حديثة | `git --version` |
-| Node.js | 20 أو أحدث | `node -v` |
+| Node.js | 22.12 أو أحدث | `node -v` |
 | npm | 10 أو أحدث | `npm -v` |
 | PostgreSQL | 16 أو أحدث | `psql --version` |
 
