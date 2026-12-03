@@ -2,8 +2,8 @@
 
 Diagrams for the patient-first prototype (PRD 2.2). The signed-in user is the patient; a clinician has no account and can only read what the patient shares through a temporary link or QR code; AI is optional and cannot write to the health record.
 
-- `exports/` holds the final images and the ERD mapping document used in the report.
-- [exports/all-diagrams.pdf](exports/all-diagrams.pdf) combines diagrams 1 to 12, each under its title, with the ERD mapping right after the ERD. It is built from the files in `exports/`; regenerate it when any of them changes.
+- `exports/` holds the final images and the ERD mapping drawings used in the report.
+- [exports/all-diagrams.pdf](exports/all-diagrams.pdf) combines diagrams 1 to 12, each under its title, with the ERD mapping (13) right after the ERD. The ERD mapping pages are rebuilt by `python docs/diagrams/source/build_erd_chen_mapping.py`, which keeps pages 1 to 12 as they are.
 - `source/` holds the editable files (open `.drawio` in [diagrams.net](https://app.diagrams.net), render `.mmd` in [mermaid.live](https://mermaid.live)).
 
 | # | Diagram | Export | Source | Shows |
@@ -20,9 +20,9 @@ Diagrams for the patient-first prototype (PRD 2.2). The signed-in user is the pa
 | 10 | DFD level 1 — share record (4.0) | [10-dfd-level-1-share.png](exports/10-dfd-level-1-share.png) | [dfd-level-1-share.drawio](source/dfd-level-1-share.drawio) | Validate, generate, store, revoke and review access history |
 | 11 | DFD level 2 — token and snapshot (4.2) | [11-dfd-level-2.png](exports/11-dfd-level-2.png) | [dfd-level-2.drawio](source/dfd-level-2.drawio) | Token generation, hashing, frozen snapshot and share package |
 | 12 | ERD | [12-erd.png](exports/12-erd.png) | [erd-diagram.drawio](source/erd-diagram.drawio) | Active patient-owned record and sharing model |
-| 13 | ERD mapping | [13-erd-mapping.pdf](exports/13-erd-mapping.pdf) | — | Relational schema derived from the ERD |
-| 12 | ERD, Chen notation | [12-erd-chen.png](exports/12-erd-chen.png) ([PDF](exports/12-erd-chen.pdf)) | [build_erd_chen_mapping.py](source/build_erd_chen_mapping.py) | The same model as entities, attribute ovals and relationship diamonds; weak entities and identifying relationships drawn double |
-| 13 | ERD mapping, schema diagram | [13-erd-mapping-schema.png](exports/13-erd-mapping-schema.png) ([PDF](exports/13-erd-mapping-schema.pdf)) | [build_erd_chen_mapping.py](source/build_erd_chen_mapping.py) | The 14 tables with primary keys underlined and an arrow from each foreign key to the key it references |
+| 13 | ERD mapping | [13-erd-mapping.pdf](exports/13-erd-mapping.pdf) | [build_erd_chen_mapping.py](source/build_erd_chen_mapping.py) | The two drawings below, one page each |
+| 13a | ERD mapping: ERD in Chen notation | [12-erd-chen.png](exports/12-erd-chen.png) ([PDF](exports/12-erd-chen.pdf)) | [build_erd_chen_mapping.py](source/build_erd_chen_mapping.py) | The ERD as entities, attribute ovals and relationship diamonds; weak entities and identifying relationships drawn double |
+| 13b | ERD mapping: relational schema | [13-erd-mapping-schema.png](exports/13-erd-mapping-schema.png) ([PDF](exports/13-erd-mapping-schema.pdf)) | [build_erd_chen_mapping.py](source/build_erd_chen_mapping.py) | The 14 tables with primary keys underlined and an arrow from each foreign key to the key it references |
 
 ## Notes
 
