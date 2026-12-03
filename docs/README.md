@@ -8,9 +8,9 @@ docs/
 ├── reference/     architecture, API and data model
 ├── features/      design and rules of each feature
 ├── product/       product requirements (PRD) and the requirements specification
-├── design/        screens, wireframes, mockups, project plan
+├── design/        book screens, project plan
 ├── diagrams/      system analysis diagrams (exports and editable sources)
-├── academic/      graduation book, presentation, capstone deliverables
+├── academic/      graduation book, capstone deliverables
 ├── samples/       synthetic sample files for trying the app
 └── archive/       superseded design notes kept for reference
 ```
@@ -50,10 +50,10 @@ Repository root: [README](../README.md), [PRODUCT.md](../PRODUCT.md) (product co
 | [Marjea-Requirements.pdf](product/Marjea-Requirements.pdf) | Functional and non-functional requirements with acceptance criteria and traceability |
 
 ## Design
-See [design/README.md](design/README.md): the 24 screens, the 10 book screens, wireframes and mockups, the clickable prototype, the project plan.
+See [design/README.md](design/README.md): the 10 book screens, the project plan, the Penpot file.
 
 ## Diagrams
 See [diagrams/README.md](diagrams/README.md): context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and ERD mapping.
 
 ## Academic
-See [academic/README.md](academic/README.md): graduation book, presentation (EN and AR), capstone deliverables.
+See [academic/README.md](academic/README.md): graduation book, capstone deliverables.

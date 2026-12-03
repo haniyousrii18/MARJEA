@@ -17,18 +17,18 @@
 
 *Academic graduation prototype. 100% synthetic demo data. Arabic (RTL) first, English (LTR) fully supported.*
 
-[Quick start](#3-quick-start) · [Documentation](docs/README.md) · [Screens](docs/design/screens/) · [Security](SECURITY.md)
+[Quick start](#3-quick-start) · [Documentation](docs/README.md) · [Screens](docs/design/book-screens/) · [Security](SECURITY.md)
 
 </div>
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/design/screens/English/06%20Home%20-%20EN%20(light).png" alt="Patient home screen" /><br /><sub>Patient home</sub></td>
-    <td width="50%" align="center"><img src="docs/design/screens/Arabic/15%20Visit%20preparation%20-%20AR%20(light).png" alt="Visit preparation screen in Arabic" /><br /><sub>Visit preparation (Arabic, RTL)</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/English/06%20Home%20-%20EN%20(light).png" alt="Patient home screen" /><br /><sub>Patient home</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/Arabic/15%20Visit%20preparation%20-%20AR%20(light).png" alt="Visit preparation screen in Arabic" /><br /><sub>Visit preparation (Arabic, RTL)</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/design/screens/English/19%20Share%20QR%20-%20EN%20(light).png" alt="Temporary QR share link" /><br /><sub>Temporary, revocable QR link</sub></td>
-    <td width="50%" align="center"><img src="docs/design/screens/English/23%20Clinician%20view%20-%20EN%20(light).png" alt="Read-only clinician view" /><br /><sub>Read-only clinician view</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/English/19%20Share%20QR%20-%20EN%20(light).png" alt="Temporary QR share link" /><br /><sub>Temporary, revocable QR link</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/English/23%20Clinician%20view%20-%20EN%20(light).png" alt="Read-only clinician view" /><br /><sub>Read-only clinician view</sub></td>
   </tr>
 </table>
 
@@ -86,7 +86,7 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 backend/    Express API, services, migrations runner, seeds script, tests
 frontend/   React app (public site in src/pages, signed-in app in src/app, health screens in src/app/health)
 database/   migrations/ (001-008, rollbacks in migrations/rollback/), seeds/
-docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requirements), design/ (screens, wireframes, mockups), academic/ (book, presentation)
+docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requirements), design/ (screens, project plan), academic/ (book)
 ```
 
 ---
@@ -172,10 +172,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/features/accounts.md](docs/features/accounts.md), [docs/features/bilingual-search.md](docs/features/bilingual-search.md), [docs/features/translation.md](docs/features/translation.md).
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
 - [docs/academic/deliverables.md](docs/academic/deliverables.md): capstone deliverables.
-- [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
-- [docs/design/screens/](docs/design/screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
-- [docs/design/wireframes-mockups/](docs/design/wireframes-mockups/): wireframes and hi-fi mockups of the 10 main screens, Arabic and English (PPTX and PDF); [docs/design/README.md](docs/design/README.md) indexes all design material.
-- [docs/academic/presentation/](docs/academic/presentation/): graduation presentation, Arabic and English.
+- [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens; [docs/design/README.md](docs/design/README.md) indexes all design material.
 - [docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/academic/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/academic/book/figures/](docs/academic/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---
