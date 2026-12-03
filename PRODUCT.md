@@ -67,7 +67,7 @@ Design and rules: `docs/features/patient-record.md`.
 
 ## Evidence on Hand
 
-- `docs/features/patient-record.md`, `Marjea-PRD.md`, `docs/guides/test-plan.md`, `DESIGN.md`, `frontend/public/logo-mark.svg`.
+- `docs/features/patient-record.md`, `docs/product/Marjea-PRD.md`, `docs/guides/test-plan.md`, `DESIGN.md`, `frontend/public/logo-mark.svg`.
 
 ## Product Principles
 

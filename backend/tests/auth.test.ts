@@ -49,6 +49,16 @@ describe('Authentication & Identity Mapping', () => {
     expect(res.body.error.code).toBe('AUTH_FAILED');
   });
 
+  it('stops password guessing: one email is blocked after 30 attempts, others still work', async () => {
+    const attempt = (email: string) => request(app).post('/api/auth/login').send({ email, password: 'WrongPassword!' });
+    for (let i = 0; i < 30; i++) expect((await attempt('guess.target@marjea.health')).status).toBe(401);
+
+    const blocked = await attempt(' Guess.Target@marjea.health ');
+    expect(blocked.status).toBe(429);
+    expect(blocked.body.error.code).toBe('RATE_LIMITED');
+    expect((await attempt('someone.else@marjea.health')).status).toBe(401);
+  });
+
   it('should return authenticated user profile on /api/auth/me', async () => {
     const loginRes = await request(app)
       .post('/api/auth/login')

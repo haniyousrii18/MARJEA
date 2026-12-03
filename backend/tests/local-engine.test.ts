@@ -82,14 +82,15 @@ describe('through the stored-translation service', () => {
   afterEach(async () => {
     ENV.TRANSLATION_PROVIDER = original;
     unregisterTranslationProvider('local');
-    await pool.query('DELETE FROM content_translations WHERE patient_id = $1', [patientId]);
+    // Leave the seeded translations alone: whether they exist must not depend on which test file ran first.
+    await pool.query("DELETE FROM content_translations WHERE patient_id = $1 AND provider <> 'seed'", [patientId]);
   });
   it('stores the engine that made each translation and returns it', async () => {
     registerTranslationProvider(localProvider);
     ENV.TRANSLATION_PROVIDER = 'local';
     const first = await translateForPatient(patientId, ['زيارة متابعة القلب'], 'en');
     expect(first[0]).toEqual({ status: 'ok', text: 'Heart follow-up visit', from: 'ar', provider: 'glossary' });
-    const stored = await pool.query('SELECT provider, translated_text FROM content_translations WHERE patient_id = $1', [patientId]);
+    const stored = await pool.query("SELECT provider, translated_text FROM content_translations WHERE patient_id = $1 AND provider <> 'seed'", [patientId]);
     expect(stored.rows).toEqual([{ provider: 'glossary', translated_text: 'Heart follow-up visit' }]);
     expect((await translateForPatient(patientId, ['زيارة متابعة القلب'], 'en'))[0]).toMatchObject({ provider: 'glossary' });
   });

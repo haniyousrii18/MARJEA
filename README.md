@@ -7,7 +7,7 @@
 **سجلك الصحي منظَّم، وزيارتك جاهزة**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-green.svg)](https://nodejs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-336791.svg)](https://www.postgresql.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
 
@@ -69,14 +69,14 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 backend/    Express API, services, migrations runner, seeds script, tests
 frontend/   React app (public site in src/pages, signed-in app in src/app, health screens in src/app/health)
 database/   migrations/ (001-008, rollbacks in migrations/rollback/), seeds/
-docs/       guides/ (user, team, test plan), reference/ (architecture, API, ERD), features/, diagrams/, requirements/
+docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requirements), design/ (screens, wireframes, mockups), academic/ (book, presentation)
 ```
 
 ---
 
 ## 3. Quick start
 
-Full guide with Git rules: **[docs/guides/team-guide.md](docs/guides/team-guide.md)**. Requirements: Node.js 20+, npm 10+, PostgreSQL 16+, Git.
+Full guide with Git rules: **[docs/guides/team-guide.md](docs/guides/team-guide.md)**. Requirements: Node.js 22.12+, npm 10+, PostgreSQL 16+, Git.
 
 ```bash
 git clone https://github.com/haniyousrii18/MARJEA.git
@@ -151,13 +151,15 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/README.md](docs/README.md): index of the whole documentation folder.
 - [docs/diagrams/](docs/diagrams/README.md): system analysis diagrams (context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and mapping).
 - [docs/guides/test-plan.md](docs/guides/test-plan.md), [docs/guides/user-guide.md](docs/guides/user-guide.md), [docs/guides/team-guide.md](docs/guides/team-guide.md).
-- [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [Marjea-PRD.md](Marjea-PRD.md).
+- [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [Marjea-PRD.md](docs/product/Marjea-PRD.md).
 - [docs/features/accounts.md](docs/features/accounts.md), [docs/features/bilingual-search.md](docs/features/bilingual-search.md), [docs/features/translation.md](docs/features/translation.md).
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
-- [docs/academic-deliverables.md](docs/academic-deliverables.md): capstone deliverables.
-- [docs/Marjea-Plan-and-Screens.pdf](docs/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
-- [Screens/](Screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
-- [docs/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/book/figures/](docs/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
+- [docs/academic/deliverables.md](docs/academic/deliverables.md): capstone deliverables.
+- [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
+- [docs/design/screens/](docs/design/screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
+- [docs/design/wireframes-mockups/](docs/design/wireframes-mockups/): wireframes and hi-fi mockups of the 10 main screens, Arabic and English (PPTX and PDF); [docs/design/README.md](docs/design/README.md) indexes all design material.
+- [docs/academic/presentation/](docs/academic/presentation/): graduation presentation, Arabic and English.
+- [docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/academic/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/academic/book/figures/](docs/academic/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---
 

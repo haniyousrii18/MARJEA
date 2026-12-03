@@ -13,8 +13,8 @@ from lxml import etree
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCREENS = os.path.join(HERE, '..', '..', 'Screens')
-LOGO = os.path.join(HERE, '..', '..', 'frontend', 'public', 'logo-mark.png')
+SCREENS = os.path.join(HERE, '..', '..', 'design', 'screens')
+LOGO = os.path.join(HERE, '..', '..', '..', 'frontend', 'public', 'logo-mark.png')
 ASSETS = os.path.join(HERE, 'assets')
 os.makedirs(ASSETS, exist_ok=True)
 
