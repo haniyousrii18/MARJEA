@@ -16,11 +16,11 @@ web
 - Testing: Vitest and Supertest (API, ownership and share tests against a real database), Vitest unit tests
 - Email: SMTP through nodemailer (optional; development prints links)
 - Translation of typed text: local glossary and local machine translation, no AI
-- Optional AI: provider-agnostic boundary in the API (Google Gemini over HTTPS, Anthropic SDK), off unless configured
+- AI: provider-agnostic boundary in the API (Google Gemini over HTTPS, Anthropic SDK); off until a provider is configured, not yet run live
 
 ## Users
 
-**The patient** is the only signed-in user. They keep their own health record (profile, symptoms, documents), prepare for visits, optionally use the assistant, and share a chosen summary with any clinician through a temporary QR link.
+**The patient** is the only signed-in user. They keep their own health record (profile, symptoms, documents), prepare for visits, use the assistant if they switch it on, and share a chosen summary with any clinician through a temporary QR link.
 
 **The clinician** has no account. They open the patient's link read-only on a phone and see only what the patient approved.
 
@@ -44,9 +44,10 @@ Unlike clinic EHRs that keep a patient's information inside one provider, Marjea
 
 - **Patient-owned record:** conditions, medications, allergies, procedures, measurements, visits, symptoms, documents; each fact keeps date, source and review state.
 - **Document vault:** PDF/image upload or capture, search, links, original always available, trash with restore.
-- **AI document reading (optional):** results are unconfirmed suggestions with page and passage; only the patient's confirmation makes one a record entry. Off until a provider key is set; never run against a live provider yet.
+- **AI document reading (OCR and extraction):** results are unconfirmed suggestions with page and passage; only the patient's confirmation makes one a record entry. Off until a provider key is set; never run against a live provider yet.
 - **Visit summary:** built from the record by code, every item sourced, editable, approved by the patient before it can be shared.
-- **Assistant (optional):** answers from the patient's own record with validated citations, drafts symptoms for the patient to review, navigates the app. No write tools, no diagnosis, no treatment or dose advice; emergency wording and advice requests get fixed answers before any model is called. Needs a provider key and the patient's own switch.
+- **Assistant (chatbot):** answers from the patient's own record with validated citations, drafts symptoms for the patient to review, navigates the app. No write tools, no diagnosis, no treatment or dose advice; emergency wording and advice requests get fixed answers before any model is called. Needs a provider key and the patient's own switch; not yet run against a live provider.
+- **Planned AI extension:** answers from a reviewed medical source library (RAG) and site tasks prepared by text or voice that run only after the patient confirms them. Not implemented.
 - **Voice:** browser speech recognition into an editable field, with a check of numbers and dates before saving.
 - **Record search:** Arabic and English, tolerant of spelling variants and small typos, no AI (`docs/features/bilingual-search.md`).
 - **QR sharing:** hashed 256-bit token shown once, frozen snapshot, expiry, instant revoke, access history, read-only no-account page, printable.

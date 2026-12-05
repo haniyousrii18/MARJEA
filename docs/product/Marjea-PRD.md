@@ -31,7 +31,7 @@ Patients are assumed to have varying digital and health literacy, so the interfa
 
 ## 4. Main user journeys
 1. **Record a symptom** (form, dictation, or the assistant's one-question-at-a-time flow) → review → save → appears on the timeline; correct or delete with undo.
-2. **Add a document** (PDF/photo) → title, type, date, provider → optional AI reading → confirm or dismiss each suggestion → confirmed items join the profile with source "document".
+2. **Add a document** (PDF/photo) → title, type, date, provider → AI reading (if connected and allowed for that file) → confirm or dismiss each suggestion → confirmed items join the profile with source "document".
 3. **Prepare for a visit** → choose date or none → draft built from the record → edit, remove, add questions, pick documents → preview → approve.
 4. **Share** → choose approved summary and documents → duration, identity on/off → preview → confirm → QR shown once → clinician scans and reads → patient revokes or it expires → access history.
 5. **Ask the assistant** → question about the record → answer with sources or "not recorded"; symptom drafts and navigation requests require the patient's own confirmation.
@@ -47,7 +47,7 @@ Each requirement lists its acceptance criterion and the evidence (tests in `back
 | FR-04 | Document vault | upload PDF/PNG/JPEG up to 4 MB (type checked from the bytes), photo capture with downscaling, type/date/provider, search and filters, links, original always retrievable, trash and restore, visible processing / failed / retry states; vault documents invisible to any center | Done |
 | FR-05 | AI-read suggestions | readings appear as unconfirmed suggestions with page and passage; an entry is created only on the patient's confirm; each can be confirmed or dismissed once; reading starts only after per-file confirmation | Code |
 | FR-06 | Visit summary | draft built by code from the record, every item carries a source reference verified as the patient's; editable; sections removable; documents selectable; approval requires explicit confirmation; editing an approved summary returns it to draft | Done |
-| FR-07 | Optional overview wording | a model may propose an overview that restates only listed items; shown for accept/discard; rejected if it cites nothing or is unsafe | Code |
+| FR-07 | Overview wording | a model may propose an overview that restates only listed items; shown for accept/discard; rejected if it cites nothing or is unsafe | Code |
 | FR-08 | Assistant | answers about the record cite valid sources or say it is not recorded; a made-up source cannot reach the patient; drafts one symptom question at a time; navigates the app; never writes to the record | Code |
 | FR-09 | Voice | dictation fills an editable field; numbers/dates/doses are shown for the patient to check before saving; typing is always a full alternative | Done (browser support) |
 | FR-10 | Safety flow | emergency wording and requests for diagnosis/treatment/dose changes get fixed answers before any model call; replies that advise or diagnose are replaced by a fixed refusal; the check also runs on symptom form text | Done (wording needs clinical review) |
@@ -91,7 +91,7 @@ Each requirement lists its acceptance criterion and the evidence (tests in `back
 Task success and time for the five journeys in a usability test (e.g. SUS questionnaire); share of assistant answers with a valid source on a prepared question set; zero unsafe replies on a prepared safety set (diagnosis, treatment, dose, emergency); all automated tests green in CI. Thresholds are [To be agreed with the supervisor].
 
 ## 11. Assumptions and constraints
-Synthetic data only; prototype hosting; browser dictation depends on the browser; AI is optional and may be unavailable; the app makes no regulatory compliance claim.
+Synthetic data only; prototype hosting; browser dictation depends on the browser; AI is not yet in operation, and the other functions work without it; the app makes no regulatory compliance claim.
 
 ## 12. Change history
 - **1.x** a multi-tenant clinic platform with doctor, reception, manager, coordinator, admin and caregiver workspaces, cross-center consent and clinician approval workflows. Removed when the concept changed; available in Git history; its tables remain unused in the schema.

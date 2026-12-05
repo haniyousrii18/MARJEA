@@ -100,7 +100,7 @@ assistantRouter.post('/chat', burst, async (req: Request, res: Response): Promis
   }
 });
 
-// POST /api/assistant/overview  { prep_id }   optional wording for the summary overview; returns text, saves nothing
+// POST /api/assistant/overview  { prep_id }   AI wording for the summary overview; returns text, saves nothing
 assistantRouter.post('/overview', burst, async (req: Request, res: Response): Promise<void> => {
   if (!isUuid(req.body?.prep_id)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'prep_id is required.'));
   try {

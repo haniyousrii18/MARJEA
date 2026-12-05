@@ -17,18 +17,18 @@
 
 *Academic graduation prototype. 100% synthetic demo data. Arabic (RTL) first, English (LTR) fully supported.*
 
-[Quick start](#3-quick-start) · [Documentation](docs/README.md) · [Screens](docs/design/screens/) · [Security](SECURITY.md)
+[Quick start](#3-quick-start) · [Documentation](docs/README.md) · [Screens](docs/design/book-screens/) · [Security](SECURITY.md)
 
 </div>
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/design/screens/English/06%20Home%20-%20EN%20(light).png" alt="Patient home screen" /><br /><sub>Patient home</sub></td>
-    <td width="50%" align="center"><img src="docs/design/screens/Arabic/15%20Visit%20preparation%20-%20AR%20(light).png" alt="Visit preparation screen in Arabic" /><br /><sub>Visit preparation (Arabic, RTL)</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/English/06%20Home%20-%20EN%20(light).png" alt="Patient home screen" /><br /><sub>Patient home</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/Arabic/15%20Visit%20preparation%20-%20AR%20(light).png" alt="Visit preparation screen in Arabic" /><br /><sub>Visit preparation (Arabic, RTL)</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/design/screens/English/19%20Share%20QR%20-%20EN%20(light).png" alt="Temporary QR share link" /><br /><sub>Temporary, revocable QR link</sub></td>
-    <td width="50%" align="center"><img src="docs/design/screens/English/23%20Clinician%20view%20-%20EN%20(light).png" alt="Read-only clinician view" /><br /><sub>Read-only clinician view</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/English/19%20Share%20QR%20-%20EN%20(light).png" alt="Temporary QR share link" /><br /><sub>Temporary, revocable QR link</sub></td>
+    <td width="50%" align="center"><img src="docs/design/book-screens/English/23%20Clinician%20view%20-%20EN%20(light).png" alt="Read-only clinician view" /><br /><sub>Read-only clinician view</sub></td>
   </tr>
 </table>
 
@@ -42,7 +42,7 @@ The core loop:
 
 1. The patient records conditions, medications, allergies, procedures, measurements, visits, symptoms and medical documents.
 2. Everything appears on one chronological timeline, each item with its date, source and review state.
-3. An optional text-and-voice **assistant** searches the patient's own record, drafts symptom entries and helps prepare a visit summary. It is not a doctor and never diagnoses, prescribes or changes a dose.
+3. A text-and-voice AI **assistant** searches the patient's own record, drafts symptom entries and helps prepare a visit summary. It is not a doctor and never diagnoses, prescribes or changes a dose.
 4. The patient edits and **approves** a visit summary.
 5. The patient creates a **temporary, revocable QR link**. The clinician opens a mobile-friendly, read-only page showing only what was approved, with no account and no app.
 
@@ -60,7 +60,7 @@ Principles: the patient decides; nothing is saved or shared without their confir
 | Document vault: upload or photo capture, type/date/provider, search and filter, links to symptoms/entries, original always downloadable, trash and restore | Implemented |
 | AI reading of a document into *suggestions* the patient confirms or dismisses | Code complete, **off until a provider key is set**; never run against a live provider |
 | Visit summary: built from the record by code, every item has a source, editable, approvable | Implemented |
-| Optional AI wording for the summary overview | Code complete, needs a provider |
+| AI wording for the summary overview | Code complete, needs a provider |
 | Assistant (chat, citations, drafted symptom the patient reviews, navigation) with server-side safety rules | Code complete, **needs a provider key**; record search, guided symptom capture and the emergency check work without one |
 | Voice input (browser speech recognition, editable transcript, check of numbers/dates) | Implemented where the browser supports it |
 | QR sharing: opaque hashed token, expiry, instant revoke, access history, frozen snapshot, print/PDF | Implemented |
@@ -86,7 +86,7 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 backend/    Express API, services, migrations runner, seeds script, tests
 frontend/   React app (public site in src/pages, signed-in app in src/app, health screens in src/app/health)
 database/   migrations/ (001-008, rollbacks in migrations/rollback/), seeds/
-docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requirements), design/ (screens, wireframes, mockups), academic/ (book, presentation)
+docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requirements), design/ (screens, project plan), academic/ (book)
 ```
 
 ---
@@ -112,9 +112,9 @@ The project was called Naseej before it was renamed Marjea. If your local `.env`
 
 ---
 
-## 4. Optional: AI (assistant and document reading)
+## 4. AI (assistant and document reading)
 
-Off by default; the app says so instead of simulating answers. To enable, set in `.env` (never commit a key):
+AI is part of Marjea, but it is not in operation yet: the code for document reading and the record assistant is written and has never been run against a live provider. Retrieval over a reviewed medical source library and site tasks prepared by chat are planned. Until a provider key is set the app says the AI is not connected instead of simulating answers, and the rest of the app works without it. To connect it, set in `.env` (never commit a key):
 
 ```ini
 AI_PROVIDER=gemini          # or anthropic
@@ -172,10 +172,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/features/accounts.md](docs/features/accounts.md), [docs/features/bilingual-search.md](docs/features/bilingual-search.md), [docs/features/translation.md](docs/features/translation.md).
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
 - [docs/academic/deliverables.md](docs/academic/deliverables.md): capstone deliverables.
-- [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens.
-- [docs/design/screens/](docs/design/screens/): the 24 web screens exported from Penpot, in Arabic and English, light and dark (48 PNG files).
-- [docs/design/wireframes-mockups/](docs/design/wireframes-mockups/): wireframes and hi-fi mockups of the 10 main screens, Arabic and English (PPTX and PDF); [docs/design/README.md](docs/design/README.md) indexes all design material.
-- [docs/academic/presentation/](docs/academic/presentation/): graduation presentation, Arabic and English.
+- [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens; [docs/design/README.md](docs/design/README.md) indexes all design material.
 - [docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/academic/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/academic/book/figures/](docs/academic/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---

@@ -13,7 +13,7 @@
         <mxCell id="n5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;" value="Clinician" vertex="1">
           <mxGeometry height="100" width="200" x="1260" y="290" as="geometry" />
         </mxCell>
-        <mxCell id="n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;" value="Optional AI Provider" vertex="1">
+        <mxCell id="n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;" value="AI Services" vertex="1">
           <mxGeometry height="80" width="240" x="630" y="20" as="geometry" />
         </mxCell>
         <mxCell id="n8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;" value="Email Service" vertex="1">
@@ -39,12 +39,12 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n13" edge="1" parent="1" source="n6" style="endArrow=block;endFill=1;html=1;rounded=0;labelBackgroundColor=#FFFFFF;fontSize=11;strokeWidth=1.5;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.2887;entryY=0.0468;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;" target="n3" value="Suggestions with source references&lt;br&gt;(only with consent)">
+        <mxCell id="n13" edge="1" parent="1" source="n6" style="endArrow=block;endFill=1;html=1;rounded=0;labelBackgroundColor=#FFFFFF;fontSize=11;strokeWidth=1.5;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.2887;entryY=0.0468;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;" target="n3" value="Extracted suggestions and answers&lt;br&gt;(only with consent)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="-120" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="n14" edge="1" parent="1" source="n3" style="endArrow=block;endFill=1;html=1;rounded=0;labelBackgroundColor=#FFFFFF;fontSize=11;strokeWidth=1.5;exitX=0.7113;exitY=0.0468;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;" target="n6" value="Minimized record context + question&lt;br&gt;(only with consent)">
+        <mxCell id="n14" edge="1" parent="1" source="n3" style="endArrow=block;endFill=1;html=1;rounded=0;labelBackgroundColor=#FFFFFF;fontSize=11;strokeWidth=1.5;exitX=0.7113;exitY=0.0468;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;" target="n6" value="Document to read, or minimized&lt;br&gt;record context and question&lt;br&gt;(only with consent)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="120" as="offset" />
           </mxGeometry>
