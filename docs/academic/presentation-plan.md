@@ -140,7 +140,7 @@ Totals: TM1 6.0, TM2 5.4, TM3 4.9, TM4 5.2 (about 21.5 minutes of talk). For a 1
 **1. Marjea**
 An AI-Powered Personal Health Record and Visit Preparation Platform
 Graduation Project · proposal: planning and design
-**Submitted by:** Hani Yousri Mahmoud Mokhtar (235191) · Mahmoud Ahmed Ramadan (234243) · Rodina Ramadan Bakry Sayed (230875) · Mostafa Abdelhakim Mostafa (232140) · Mohannad Mohamed Mohamed Tawfiq (231001) · Marwan Hasan Abdelmoneim Lotfy (231810) · Abdelrahman Adel Abdo Hassan (230182)
+**Submitted by:** Hani Yousri Mahmoud Mokhtar (235191) · Mahmoud Ahmed Ramadan (234243) · Rodina Ramadan Bakry Sayed (230875) · Mustafa Abd Elhakeem Mostafa (232140) · Mohannad Mohamed Mohamed Tawfiq (231001) · Marwan Hasan Abdelmoneim Lotfy (231810) · Abdelrahman Adel Abdo Hassan (230182)
 **Supervised by:** Dr. Farag Mahmoud · **Assistant:** Eng. Mohamed Yasser
 
 **2. Roadmap**
