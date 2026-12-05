@@ -43,7 +43,7 @@ const TOOL = {
 };
 
 /**
- * The SDK is loaded only when a document is actually analyzed. AI is optional and off by default, so a machine that
+ * The SDK is loaded only when a document is actually analyzed. AI is off until configured, so a machine that
  * has not run `npm install` since the SDK was added must still be able to start the API.
  */
 async function loadSdk(): Promise<typeof Anthropic> {

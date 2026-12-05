@@ -9,7 +9,7 @@ Patient browser (React + TypeScript, RTL/LTR)        Clinician browser (read-onl
         v                                                     v
 Express API  ── auth (JWT, IAuthProvider) ── ownership check per query (session patient id)
    ├─ record / vault / prep / shares routers      ├─ safety rules (before and after any model call)
-   ├─ assistant service ── ChatProvider ──► optional external AI provider (Anthropic | Gemini)
+   ├─ assistant service ── ChatProvider ──► external AI provider (Anthropic | Gemini)
    ├─ document analysis service ── DocumentAnalysisProvider ──► same providers
    ├─ translation service ── local glossary + local machine translation (no AI, no network)
    ├─ account access (sign-up, email confirmation, password reset) ──► mail service (SMTP)
@@ -26,7 +26,7 @@ PostgreSQL (migrations 001-008)         Protected file store (outside the web ro
 
 ## 2. Key decisions
 1. **The patient owns the record, not a center.** Vault documents and entries have no center; a clinician sees them only through a share the patient creates.
-2. **Code builds the summary, the model only offers wording.** Every item in a visit summary comes from a record row and carries its source; an optional AI overview is shown to the patient to accept or discard.
+2. **Code builds the summary, the model only offers wording.** Every item in a visit summary comes from a record row and carries its source; an AI overview is shown to the patient to accept or discard.
 3. **The assistant has no tools.** It returns one structured object; the server validates it (aliased citations, symptom fields through the same validator as the save endpoint, navigation whitelist) and replaces unsafe output with a fixed refusal. Urgent wording and diagnosis/treatment requests are answered without calling a model.
 4. **Shares are frozen snapshots with hashed tokens.** What the patient approved is copied at creation; later edits never leak; expiry and revoke are checked on every request; the copy is erased a day after the link ends.
 5. **Provider-agnostic AI.** `ChatProvider` / `DocumentAnalysisProvider` behind environment configuration; off by default and honest when off.

@@ -42,7 +42,7 @@ The core loop:
 
 1. The patient records conditions, medications, allergies, procedures, measurements, visits, symptoms and medical documents.
 2. Everything appears on one chronological timeline, each item with its date, source and review state.
-3. An optional text-and-voice **assistant** searches the patient's own record, drafts symptom entries and helps prepare a visit summary. It is not a doctor and never diagnoses, prescribes or changes a dose.
+3. A text-and-voice AI **assistant** searches the patient's own record, drafts symptom entries and helps prepare a visit summary. It is not a doctor and never diagnoses, prescribes or changes a dose.
 4. The patient edits and **approves** a visit summary.
 5. The patient creates a **temporary, revocable QR link**. The clinician opens a mobile-friendly, read-only page showing only what was approved, with no account and no app.
 
@@ -60,7 +60,7 @@ Principles: the patient decides; nothing is saved or shared without their confir
 | Document vault: upload or photo capture, type/date/provider, search and filter, links to symptoms/entries, original always downloadable, trash and restore | Implemented |
 | AI reading of a document into *suggestions* the patient confirms or dismisses | Code complete, **off until a provider key is set**; never run against a live provider |
 | Visit summary: built from the record by code, every item has a source, editable, approvable | Implemented |
-| Optional AI wording for the summary overview | Code complete, needs a provider |
+| AI wording for the summary overview | Code complete, needs a provider |
 | Assistant (chat, citations, drafted symptom the patient reviews, navigation) with server-side safety rules | Code complete, **needs a provider key**; record search, guided symptom capture and the emergency check work without one |
 | Voice input (browser speech recognition, editable transcript, check of numbers/dates) | Implemented where the browser supports it |
 | QR sharing: opaque hashed token, expiry, instant revoke, access history, frozen snapshot, print/PDF | Implemented |
@@ -112,9 +112,9 @@ The project was called Naseej before it was renamed Marjea. If your local `.env`
 
 ---
 
-## 4. Optional: AI (assistant and document reading)
+## 4. AI (assistant and document reading)
 
-Off by default; the app says so instead of simulating answers. To enable, set in `.env` (never commit a key):
+AI is part of Marjea, but it is not in operation yet: the code for document reading and the record assistant is written and has never been run against a live provider. Retrieval over a reviewed medical source library and site tasks prepared by chat are planned. Until a provider key is set the app says the AI is not connected instead of simulating answers, and the rest of the app works without it. To connect it, set in `.env` (never commit a key):
 
 ```ini
 AI_PROVIDER=gemini          # or anthropic

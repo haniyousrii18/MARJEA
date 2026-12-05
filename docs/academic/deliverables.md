@@ -1,7 +1,7 @@
 # Academic deliverables — Marjea | مرجع
 
 ## 1. Project
-**Marjea** — a patient-owned health history and visit-preparation app. Stack: React + Vite + TypeScript, Node.js + Express, PostgreSQL, optional AI provider. Arabic (RTL) first, English supported. Academic prototype, synthetic data only.
+**Marjea** — a patient-owned health history and visit-preparation app. Stack: React + Vite + TypeScript, Node.js + Express, PostgreSQL, AI services (OCR and a chatbot; not yet in operation). Arabic (RTL) first, English supported. Academic prototype, synthetic data only.
 
 ## 2. Deliverables
 | # | Deliverable | Location |
@@ -20,6 +20,8 @@
 | 12 | Project plan and the web screens | `docs/design/Marjea-Plan-and-Screens.pdf` |
 | 13 | The 10 screens printed in the book | `docs/design/book-screens/` |
 | 14 | Automated accessibility scan | `docs/reference/accessibility-scan.md` |
+| 15 | Proposed UI/UX design (plan, Figma exports) | `docs/design/ui-ux-plan.md`, `docs/design/UI Ux Screens/` |
+| 16 | Project presentation | `docs/academic/presentation/` |
 
 ## 3. Report outline
 The chapters follow the institute's graduation book template. Chapters 1 to 4 are written (`docs/academic/book/`); chapters 5 to 7 come next. The book already has Appendix A and the Arabic summary.

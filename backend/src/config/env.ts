@@ -21,7 +21,7 @@ export const ENV = {
   /** Lifetime of a sign-in the person asked to keep on this device ("keep me signed in"). */
   JWT_REMEMBER_EXPIRES_IN: process.env.JWT_REMEMBER_EXPIRES_IN || '30d',
   STORAGE_DIR: process.env.STORAGE_DIR || path.resolve(process.cwd(), '../storage/protected'),
-  // Optional AI document analysis. Off unless AI_PROVIDER and the matching key are set. Never commit a real key.
+  // AI document analysis. Off unless AI_PROVIDER and the matching key are set. Never commit a real key.
   AI_PROVIDER: (process.env.AI_PROVIDER || '').toLowerCase(),
   // Automatic translation of typed text. Names a registered NON-AI provider (see services/translation). Empty = off.
   TRANSLATION_PROVIDER: (process.env.TRANSLATION_PROVIDER || '').toLowerCase(),

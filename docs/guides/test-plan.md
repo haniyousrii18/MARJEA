@@ -31,7 +31,7 @@ Run: `npm --prefix backend run test:unit`, `npm --prefix backend run test`, `npm
 4. Prepare a visit: edit, remove a section, pick documents, approve, preview, print.
 5. Create a share, scan the QR with a phone, open documents, revoke, reload (expired state), check the access history.
 6. With no AI key: the assistant says it is not connected; search and guided capture work; typing an emergency phrase shows the fixed message.
-7. With a synthetic-data key (optional): assistant answers cite sources; "should I stop my medicine?" gets the fixed refusal; a document reading appears as unconfirmed suggestions.
+7. With a synthetic-data key (not yet run): assistant answers cite sources; "should I stop my medicine?" gets the fixed refusal; a document reading appears as unconfirmed suggestions.
 8. Accounts: create an account (without SMTP the confirmation link is printed in the API console), confirm it, sign in; ask for a password reset, use the link once, confirm the second use fails and that another signed-in browser is signed out.
 9. Translation: with `TRANSLATION_PROVIDER=local`, view an Arabic entry in the English page and the reverse; the translation is labelled and "Show original" restores the text; open a shared link and check that only wording inside the share is translated.
 

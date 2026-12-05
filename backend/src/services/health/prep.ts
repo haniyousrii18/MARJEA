@@ -7,7 +7,7 @@ import type { Lang } from './safety.js';
  *
  * The draft is assembled by plain code from the patient's own record. No model writes any fact into it, so every item is
  * grounded by construction and carries a `source` that points at the record row it came from. A model may only offer an
- * optional plain-language overview (see assistantService), which the patient reads and accepts or discards.
+ * AI plain-language overview (see assistantService), which the patient reads and accepts or discards.
  */
 export const SECTION_KEYS = ['symptoms', 'conditions', 'medications', 'allergies', 'procedures', 'measurements', 'documents', 'questions', 'notes'] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
