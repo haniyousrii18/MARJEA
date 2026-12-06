@@ -21,6 +21,10 @@ Presenter names are not printed on the slides; the team will assign speakers ora
 | 5 | Backend | 19–21 (divider, architecture, ERD and backend) | Mahmoud Ahmed Ramadan |
 | – | Questions | 22 | **[Team to confirm]**, not the Introduction presenter |
 
+**Files** (all in `presentation/`): `Marjea-Presentation.pptx` (Nyoetes font, install `Nyoetes.ttf` first), `Marjea-Presentation-GoogleSlides.pptx` (same content in Patrick Hand, for Google Slides), `Marjea-Presentation.pdf` (read-only, GIFs show their first frame).
+
+**Before the day:** each person reads their part of the guide and rehearses with a timer; the team names who answers questions (slide 22); the team confirms the "prototype" wording (section 4); one full run on the presenting computer with the font installed.
+
 ## 2. Slide-by-slide outline and timing
 
 Target: 10 to 15 minutes of speaking, plus questions.
@@ -55,7 +59,7 @@ Every slide has speaker notes in the first person plural, in proposal tense. Spo
 ## 3. Where the content comes from
 
 - Diagrams: use case (drawn natively from the earlier deck's use-case slide), flowchart (drawn from `docs/diagrams/source/flowchart.mmd`), ERD (`erd.png`, the 14-table model from `docs/diagrams/source/erd-diagram.drawio`).
-- Recordings: twelve short animated GIFs (about 4 to 10 seconds each) recorded from the prototype running locally with the synthetic demo account, in English and the light theme, from sign in to revoking a share. The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The twelve clips (the landing-page clips are Light English and Dark Arabic) are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). They are embedded as images, so they animate in PowerPoint slideshow, Google Slides and most viewers, with no media files to carry. In the PDF each shows its first frame.
+- Recordings: twelve short animated GIFs (about 4 to 10 seconds each) recorded from the prototype running locally with the synthetic demo account, in English and the light theme, from sign in to revoking a share. The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The twelve clips (the landing-page clips are Light English and Dark Arabic) are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). They are embedded as images, so they animate in PowerPoint slideshow, Google Slides and most viewers, with no media files to carry. In the PDF each shows its first frame.
 - Figma exports in `docs/design/UI Ux Screens/` are used on the visual-direction, OCR and chatbot slides (web, light, English; the mobile export for the phone frame).
 - Backend tools: TypeScript, Node.js, Express and PostgreSQL, from `docs/reference/architecture.md` and `backend/package.json`.
 
