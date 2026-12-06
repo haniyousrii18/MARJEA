@@ -92,7 +92,7 @@ Note: `DESIGN.md` is the project's design file and says it describes what the co
 | 1 | Opening | 1–2 | Hani | 0.9 |
 | 2 | Problem and solution | 3–5 | Mohannad | 1.4 |
 | 3 | Scope and use cases | 6–7 | Hani | 1.4 |
-| 4 | Experience | 8–11 | Marwan | 1.1 |
+| 4 | Experience | 8–11 | Marwan | 1.9 |
 | 5 | Screens and responsive design | 12–17 | Abdelrahman | 1.3 |
 | 6 | Visual direction, usability, AI documents | 18–22 | Mustafa | 3.3 |
 | 7 | AI: chatbot | 23–24 | Rodina | 2.1 |
@@ -104,13 +104,13 @@ Note: `DESIGN.md` is the project's design file and says it describes what the co
 |---|---|---|
 | Hani | 1–2, 6–7, 32–33 | 3.0 |
 | Mohannad | 3–5 | 1.4 |
-| Marwan | 8–11 | 1.1 |
+| Marwan | 8–11 | 1.9 |
 | Abdelrahman | 12–17 | 1.3 |
 | Mustafa | 18–22 | 3.3 |
 | Rodina | 23–24, 31 | 2.9 |
 | Mahmoud | 25–30 | 3.5 |
 
-About 16 minutes of talk, plus questions. Hani also receives the questions and passes each to the owner in section 9. For a shorter slot, shorten slides 15, 16 and 29.
+About 17 minutes of talk, plus questions. Hani also receives the questions and passes each to the owner in section 9. For a shorter slot, shorten slides 15, 16 and 29.
 
 ---
 
@@ -126,9 +126,9 @@ About 16 minutes of talk, plus questions. Hani also receives the questions and p
 | 6 | Stage and Scope | Clear limits | In and out of scope | Hani | 37 |
 | 7 | Actors and Use Cases | The patient drives the system | Use case diagram | Hani | 48 |
 | 8 | Experience | Section divider | — | Marwan | 8 |
-| 9 | Planned Screens | Screens grouped by goal | Screen groups | Marwan | 22 |
-| 10 | Main Journey | Record to share in clear steps | Nine numbered screens | Marwan | 25 |
-| 11 | Home | The next visit first | Home screen | Marwan | 10 |
+| 9 | Planned Screens | Screens grouped by goal | Screen groups | Marwan | 44 |
+| 10 | Main Journey | Record to share in clear steps | Nine numbered screens | Marwan | 39 |
+| 11 | Home | The next visit first | Home screen | Marwan | 24 |
 | 12 | Visit Summary | The patient approves | Summary screen | Abdelrahman | 12 |
 | 13 | Share with a Doctor | Sharing is temporary | QR screen | Abdelrahman | 12 |
 | 14 | Clinician View | Read only, no account | Clinician screen | Abdelrahman | 12 |
@@ -255,7 +255,6 @@ English reference for what each slide should convey. The team speaks mainly in A
 *Next:* "My colleague Hani will conclude."
 
 **32. Conclusion and Next Steps (Hani).** "Our proposal keeps control with the patient: record, review, approve and share for a limited time. Next, we will settle the open decisions, test the designs with users, evaluate the AI on synthetic data and agree success targets."
-*Next:* "We welcome your questions."
 
 **33. Questions? (Hani).** "Thank you. We are happy to take your questions."
 
