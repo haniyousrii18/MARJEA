@@ -89,27 +89,28 @@ Note: `DESIGN.md` is the project's design file and says it describes what the co
 
 | Order | Part | Slides | Presenter | Minutes |
 |---|---|---|---|---|
-| 1 | Opening | 1–2 | Hani | 0.7 |
+| 1 | Opening | 1–2 | Hani | 0.9 |
 | 2 | Problem and solution | 3–5 | Mohannad | 1.4 |
-| 3 | Scope and experience | 6–10 | Marwan | 2.0 |
-| 4 | Screens and responsive design | 11–17 | Abdelrahman | 1.5 |
-| 5 | Visual direction, usability, AI documents | 18–22 | Mustafa | 3.0 |
-| 6 | AI: chatbot | 23–24 | Rodina | 1.8 |
-| 7 | System design | 25–30 | Mahmoud | 3.1 |
-| 8 | Open decisions and conclusion | 31–32 | Rodina | 0.9 |
-| 9 | Questions | 33 | Hani | 0.1 |
+| 3 | Scope and use cases | 6–7 | Hani | 1.4 |
+| 4 | Experience | 8–11 | Marwan | 1.1 |
+| 5 | Screens and responsive design | 12–17 | Abdelrahman | 1.3 |
+| 6 | Visual direction, usability, AI documents | 18–22 | Mustafa | 3.3 |
+| 7 | AI: chatbot | 23–24 | Rodina | 2.1 |
+| 8 | System design | 25–30 | Mahmoud | 3.5 |
+| 9 | Open decisions | 31 | Rodina | 0.8 |
+| 10 | Conclusion and questions | 32–33 | Hani | 0.7 |
 
 | Presenter | Slides | Minutes |
 |---|---|---|
-| Hani | 1–2, 33 | 0.8 |
+| Hani | 1–2, 6–7, 32–33 | 3.0 |
 | Mohannad | 3–5 | 1.4 |
-| Marwan | 6–10 | 2.0 |
-| Abdelrahman | 11–17 | 1.5 |
-| Mustafa | 18–22 | 3.0 |
-| Rodina | 23–24, 31–32 | 2.7 |
-| Mahmoud | 25–30 | 3.1 |
+| Marwan | 8–11 | 1.1 |
+| Abdelrahman | 12–17 | 1.3 |
+| Mustafa | 18–22 | 3.3 |
+| Rodina | 23–24, 31 | 2.9 |
+| Mahmoud | 25–30 | 3.5 |
 
-About 14 minutes of talk, plus questions. Hani also receives the questions and passes each to the owner in section 9. For a shorter slot, shorten slides 15, 16 and 29.
+About 16 minutes of talk, plus questions. Hani also receives the questions and passes each to the owner in section 9. For a shorter slot, shorten slides 15, 16 and 29.
 
 ---
 
@@ -117,38 +118,38 @@ About 14 minutes of talk, plus questions. Hani also receives the questions and p
 
 | # | Title | Main takeaway | Visual | Presenter | Seconds |
 |---|---|---|---|---|---|
-| 1 | Marjea | A patient-owned health record | Logo, team and supervisors | Hani | 23 |
-| 2 | Roadmap | Four parts, then open decisions and questions | Roadmap steps | Hani | 17 |
+| 1 | Marjea | A patient-owned health record | Logo, team and supervisors | Hani | 32 |
+| 2 | Roadmap | Four parts, then open decisions and questions | Roadmap steps | Hani | 24 |
 | 3 | The Problem | Health information is scattered | Three problem cards | Mohannad | 26 |
 | 4 | Who It Is For | The patient controls, the clinician reads | Two user cards | Mohannad | 27 |
 | 5 | Our Proposed Solution | One record, shared by choice | Core loop | Mohannad | 30 |
-| 6 | Stage and Scope | Clear limits | In and out of scope | Marwan | 25 |
-| 7 | Actors and Use Cases | The patient drives the system | Use case diagram | Marwan | 39 |
+| 6 | Stage and Scope | Clear limits | In and out of scope | Hani | 37 |
+| 7 | Actors and Use Cases | The patient drives the system | Use case diagram | Hani | 48 |
 | 8 | Experience | Section divider | — | Marwan | 8 |
 | 9 | Planned Screens | Screens grouped by goal | Screen groups | Marwan | 22 |
 | 10 | Main Journey | Record to share in clear steps | Nine numbered screens | Marwan | 25 |
-| 11 | Home | The next visit first | Home screen | Abdelrahman | 10 |
+| 11 | Home | The next visit first | Home screen | Marwan | 10 |
 | 12 | Visit Summary | The patient approves | Summary screen | Abdelrahman | 12 |
 | 13 | Share with a Doctor | Sharing is temporary | QR screen | Abdelrahman | 12 |
 | 14 | Clinician View | Read only, no account | Clinician screen | Abdelrahman | 12 |
 | 15 | More Screens: Capture | Capturing information | Symptom and documents screens | Abdelrahman | 12 |
 | 16 | More Screens: Explore | Order over time | Timeline and public page | Abdelrahman | 13 |
 | 17 | Responsive Design | One product, three layouts | Phone, tablet, desktop | Abdelrahman | 18 |
-| 18 | Visual Direction: Calm Clinical Teal | One identity | Colors and type | Mustafa | 31 |
+| 18 | Visual Direction: Calm Clinical Teal | One identity | Colors and type | Mustafa | 37 |
 | 19 | Usability and Accessibility | Designed for varied literacy | Principles | Mustafa | 37 |
 | 20 | AI Features | AI is core and not yet in operation | Two features | Mustafa | 21 |
-| 21 | Medical Documents: OCR and Extraction | Reading is not confirming | OCR steps | Mustafa | 41 |
+| 21 | Medical Documents: OCR and Extraction | Reading is not confirming | OCR steps | Mustafa | 50 |
 | 22 | Document Flowchart | The whole document path | Flowchart on one page | Mustafa | 51 |
-| 23 | Chatbot: Trusted Answers with RAG | Retrieve, answer, cite | RAG flow and fictional chat | Rodina | 61 |
-| 24 | Chatbot Actions on the Site (Proposed) | The patient confirms every action | Request-to-saved flow | Rodina | 45 |
+| 23 | Chatbot: Trusted Answers with RAG | Retrieve, answer, cite | RAG flow and fictional chat | Rodina | 71 |
+| 24 | Chatbot Actions on the Site (Proposed) | The patient confirms every action | Request-to-saved flow | Rodina | 55 |
 | 25 | System Design | Section divider | — | Mahmoud | 9 |
-| 26 | Backend and Planned Stack | A strict server in the middle | Responsibilities and stack | Mahmoud | 39 |
+| 26 | Backend and Planned Stack | A strict server in the middle | Responsibilities and stack | Mahmoud | 47 |
 | 27 | Context Diagram | Who the system talks to | Context diagram | Mahmoud | 38 |
-| 28 | Data Model | The patient owns every record | Simplified ERD | Mahmoud | 37 |
-| 29 | Entity Relationship Diagram | The full model | ERD, 14 tables | Mahmoud | 31 |
-| 30 | The Role of the API | Grouped by patient task | Six API groups | Mahmoud | 29 |
-| 31 | Open Decisions and Risks | We know what is unsettled | Decision table | Rodina | 35 |
-| 32 | Conclusion and Next Steps | Patient control first | Summary and next steps | Rodina | 20 |
+| 28 | Data Model | The patient owns every record | Simplified ERD | Mahmoud | 47 |
+| 29 | Entity Relationship Diagram | The full model | ERD, 14 tables | Mahmoud | 33 |
+| 30 | The Role of the API | Grouped by patient task | Six API groups | Mahmoud | 38 |
+| 31 | Open Decisions and Risks | We know what is unsettled | Decision table | Rodina | 47 |
+| 32 | Conclusion and Next Steps | Patient control first | Summary and next steps | Hani | 30 |
 | 33 | Questions? | Discussion | — | Hani | 9 |
 
 ---
@@ -176,13 +177,13 @@ English reference for what each slide should convey. The team speaks mainly in A
 *Next:* "This leads to our proposed solution."
 
 **5. Our Proposed Solution (Mohannad).** "The patient records and organizes information, prepares a summary, approves it and shares it by QR code. Marjea organizes information. It is not a doctor."
-*Next:* "My colleague Marwan will set our boundaries."
+*Next:* "My colleague Hani will set our boundaries."
 
-**6. Stage and Scope (Marwan).** "Today we present the plan and design. In scope are the health record, documents, the visit summary, temporary sharing and AI support. We deliberately exclude diagnosis and treatment advice, clinic portals and clinician accounts. All sample data is synthetic, and we claim no regulatory compliance."
+**6. Stage and Scope (Hani).** "Today we present the plan and design. In scope are the health record, documents, the visit summary, temporary sharing and AI support. We deliberately exclude diagnosis and treatment advice, clinic portals and clinician accounts. All sample data is synthetic, and we claim no regulatory compliance."
 *Next:* "This diagram shows who does what."
 
-**7. Actors and Use Cases (Marwan).** "The patient drives almost every use case, including asking the chatbot a question or asking it to do a task in the site. The clinician has two: read the summary and open a permitted document. The AI services take part only with patient consent."
-*Next:* "Now the experience."
+**7. Actors and Use Cases (Hani).** "The patient drives almost every use case, including asking the chatbot a question or asking it to do a task in the site. The clinician has two: read the summary and open a permitted document. The AI services take part only with patient consent."
+*Next:* "My colleague Marwan will take us through the experience."
 
 **8. Experience (Marwan).** "Here is what the patient and the clinician will see."
 
@@ -190,10 +191,10 @@ English reference for what each slide should convey. The team speaks mainly in A
 *Next:* "Here is how a user moves between them."
 
 **10. Main Journey (Marwan).** "These nine screens follow the main journey. The patient signs in, records a symptom, sees it on the timeline, prepares a visit, approves the summary and creates a QR code. The clinician reads it, and the patient can revoke it or let it expire."
-*Next:* "My colleague Abdelrahman will show the screens closer."
+*Next:* "Here are the screens closer."
 
-**11. Home (Abdelrahman).** "Home puts the next visit first, with the common tasks below it."
-*Next:* "Next, preparing the summary."
+**11. Home (Marwan).** "Home puts the next visit first, with the common tasks below it."
+*Next:* "My colleague Abdelrahman will continue with preparing the summary."
 
 **12. Visit Summary (Abdelrahman).** "The summary is built from the record. The patient edits it, and approves it before sharing."
 *Next:* "Next, sharing it."
@@ -251,10 +252,10 @@ English reference for what each slide should convey. The team speaks mainly in A
 *Next:* "My colleague Rodina will cover what is still open."
 
 **31. Open Decisions and Risks (Rodina).** "These decisions affect safety and privacy, so we would value your advice, especially on which medical sources to trust, which actions the chatbot may perform, and how to measure accuracy."
-*Next:* "Finally, our conclusion."
+*Next:* "My colleague Hani will conclude."
 
-**32. Conclusion and Next Steps (Rodina).** "Our proposal keeps control with the patient: record, review, approve and share for a limited time. Next, we will settle the open decisions, test the designs with users, evaluate the AI on synthetic data and agree success targets."
-*Next:* "My colleague Hani will take your questions."
+**32. Conclusion and Next Steps (Hani).** "Our proposal keeps control with the patient: record, review, approve and share for a limited time. Next, we will settle the open decisions, test the designs with users, evaluate the AI on synthetic data and agree success targets."
+*Next:* "We welcome your questions."
 
 **33. Questions? (Hani).** "Thank you. We are happy to take your questions."
 
@@ -323,8 +324,8 @@ Slide 18 describes the identity of the product (Calm Clinical Teal), which is se
 | # | Question | Suggested answer | Confirm? | Answers |
 |---|---|---|---|---|
 | 1 | Have you started building? | "[Say the true status.] Our repository documents an implemented prototype with AI features not yet run against a live provider. This talk focuses on the design." | **Yes, essential** | Hani |
-| 2 | How is this different from a clinic record system? | The patient owns the record and shares chosen content for a limited time, with any provider. | No | Marwan |
-| 3 | Does it diagnose? | No. Diagnosis, treatment advice and dose changes are non-goals. | No | Marwan |
+| 2 | How is this different from a clinic record system? | The patient owns the record and shares chosen content for a limited time, with any provider. | No | Hani |
+| 3 | Does it diagnose? | No. Diagnosis, treatment advice and dose changes are non-goals. | No | Hani |
 | 4 | What if document reading is wrong? | It remains an unconfirmed suggestion with page and passage until the patient confirms it. A patient could still confirm a mistake. | No | Mustafa |
 | 5 | Is your chatbot really RAG? | That is the plan: retrieve passages from a reviewed medical library and the patient's record, then answer from them with citations. The retrieval method is still to be decided. | Yes (D1) | Rodina |
 | 6 | Can it invent information? | A model can. Unknown citations are removed and uncited answers become "not recorded", but a cited sentence can still be wrong. | No | Rodina |
