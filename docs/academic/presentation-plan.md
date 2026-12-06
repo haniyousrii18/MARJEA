@@ -1,67 +1,72 @@
-﻿# Marjea: Presentation Plan (14 slides, five sections)
+# Marjea: Presentation Plan (22 slides, five sections)
 
-Plan for `Marjea-Presentation-14.pptx` / `.pdf`. This file is separate from the deck and is not embedded in it.
-It replaces the earlier 33-slide plan (`docs/academic/presentation-plan.md` in the repository, left unchanged).
+Plan for `Marjea-Presentation.pptx` / `.pdf`. This file is separate from the deck and is not embedded in it.
 
-**Status of the project in this talk:** a proposal for planning and design. Nothing is presented as implemented. Figma screens are designs, AI features are planned, the backend is a planned architecture. All example data is synthetic.
+**Status of the project in this talk:** a graduation prototype. The UI/UX section shows short recordings of the running prototype (synthetic data only); the visual-direction slide and the OCR and chatbot slides use Figma exports; the AI features are not yet validated and no accuracy is claimed.
+
+**Changes after supervisor feedback:** a divider slide between sections; more screens, two per slide, now as short animated recordings (GIF) of the prototype that play and loop by themselves; diagram slides show only the title and the diagram; less text on the other slides; new fonts (Nyoetes, a handwriting-style font, for all text); soft fade transitions on every slide, a slide-in on the section dividers, and gentle fade-in animations that run on their own, so nobody has to click; the PDF is exported from the same file and contains the images.
 
 ## 1. Section order and presenters
 
-| # | Section | Slides | Presenter | Source of the assignment |
-|---|---|---|---|---|
-| 1 | Introduction | 1–3 | Hani Yousri Mahmoud Mokhtar (does not present again) | Brief and earlier plan: Hani opens |
-| 2 | Analysis | 4–6 | Mohannad Mohamed Mohamed Tawfiq | Earlier plan gave Mohannad the diagram-type slides |
-| 3 | UI/UX | 7–8 | Abdelrahman Adel Abdo Hassan | Earlier plan gave Abdelrahman the screen slides |
-| 3 | UI/UX | 9 | Marwan Hasan Abdelmoneim Lotfy | Earlier plan gave Marwan the design slides |
-| 4 | AI Features, OCR | 10 | Mustafa Abd Elhakeem Mustafa | Earlier plan gave Mustafa the OCR slides |
-| 4 | AI Features, RAG chatbot | 11 | Rodina Ramadan Bakry Sayed | Earlier plan gave Rodina the chatbot slides |
-| 5 | Backend | 12–13 | Mahmoud Ahmed Ramadan | Earlier plan gave Mahmoud the system-design slides |
-| – | Questions | 14 | **[Team to confirm]** | Not the Introduction presenter |
-
 Presenter names are not printed on the slides; the team will assign speakers orally. This table is the working allocation.
+
+| # | Section | Slides | Presenter |
+|---|---|---|---|
+| 1 | Introduction | 1–3 | Hani Yousri Mahmoud Mokhtar (does not present again) |
+| 2 | Analysis | 4–7 (divider, use case, flowchart, ERD) | Mohannad Mohamed Mohamed Tawfiq |
+| 3 | UI/UX | 8–12 (divider, landing page, sign in and home, symptom and timeline, prepare and approve) | Abdelrahman Adel Abdo Hassan |
+| 3 | UI/UX | 13–15 (create share and QR, clinician and revoke, visual direction) | Marwan Hasan Abdelmoneim Lotfy |
+| 4 | AI Features | 16–17 (divider, OCR) | Mustafa Abd Elhakeem Mustafa |
+| 4 | AI Features | 18 (RAG chatbot) | Rodina Ramadan Bakry Sayed |
+| 5 | Backend | 19–21 (divider, architecture, ERD and backend) | Mahmoud Ahmed Ramadan |
+| – | Questions | 22 | **[Team to confirm]**, not the Introduction presenter |
 
 ## 2. Slide-by-slide outline and timing
 
-Target: about 13 minutes of speaking, plus questions.
+Target: 10 to 15 minutes of speaking, plus questions.
 
-| Slide | Section | Title | What it shows | Time |
-|---|---|---|---|---|
-| 1 | Intro | Marjea (cover) | Name, subtitle, project no., team and IDs, supervisors, the five sections | 0:45 |
-| 2 | Intro | The Problem and Who Experiences It | Three problems; patient and clinician; Arabic first | 1:00 |
-| 3 | Intro | The Proposed Solution | Six-step loop, three guarantees, proposal and scope note | 1:00 |
-| 4 | Analysis | Use Case Diagram: Who Does What | Patient, AI services, clinician and their use cases | 0:50 |
-| 5 | Analysis | Flowchart: How a Document Becomes a Record | One document from upload to confirmed entry | 1:15 |
-| 6 | Analysis | ERD: The Data Behind the Record | The 14-table model with keys | 0:50 |
-| 7 | UI/UX | UI/UX: The Planned User Journey | Nine Figma screens in order | 0:50 |
-| 8 | UI/UX | Key Screens: Prepare, Share, Read | Three Figma screens, one line each | 0:50 |
-| 9 | UI/UX | Visual Direction and Responsive Layout | Palette, fonts, two rules, phone/tablet/desktop | 0:50 |
-| 10 | AI Features | OCR: Reading a Medical Document | Five-step planned flow, Figma review screen | 1:00 |
-| 11 | AI Features | RAG Chatbot: Answers from Sources | Six-step planned flow, fictional example with sources and a refusal | 1:00 |
-| 12 | Backend | Backend: Planned Architecture and Responsibilities | Language and tools named in project documents, five responsibilities | 1:00 |
-| 13 | Backend | How the ERD Supports the Backend | Five table groups mapped to backend jobs; refers back to slide 6 | 1:00 |
-| 14 | – | Questions | Thank you, closing line, project no. | 0:30 |
+| Slide | Section | Title | What it shows |
+|---|---|---|---|
+| 1 | Intro | Marjea (cover) | Name, subtitle, project no., team and IDs, supervisors, the five sections |
+| 2 | Intro | The Problem and Who Experiences It | Three problems; patient and clinician |
+| 3 | Intro | The Proposed Solution | Six-step loop, three guarantees, proposal note |
+| 4 | Divider | Analysis | Section divider |
+| 5 | Analysis | Use Case Diagram: Who Does What | Title and diagram only |
+| 6 | Analysis | Flowchart: How a Document Becomes a Record | Title and diagram only |
+| 7 | Analysis | ERD: The Data Behind the Record | Title and diagram only (14 tables) |
+| 8 | Divider | UI/UX | Section divider |
+| 9 | UI/UX | The Landing Page | Two short recordings of the landing page, English in the light theme and Arabic (right to left) in the dark theme |
+| 10 | UI/UX | Sign In and Home | Two short animated recordings of the prototype (GIF, loop), with a Light/Dark and EN/AR tag on each |
+| 11 | UI/UX | Record a Symptom and See the Timeline | Two short animated recordings of the prototype (GIF, loop), with a Light/Dark and EN/AR tag on each |
+| 12 | UI/UX | Prepare a Visit and Approve the Summary | Two short animated recordings of the prototype (GIF, loop), with a Light/Dark and EN/AR tag on each |
+| 13 | UI/UX | Create a Share and the QR Code | Two short animated recordings of the prototype (GIF, loop), with a Light/Dark and EN/AR tag on each |
+| 14 | UI/UX | Clinician View and Revoking Access | Two short animated recordings of the prototype (GIF, loop), with a Light/Dark and EN/AR tag on each |
+| 15 | UI/UX | Visual Direction and Responsive Layout | Palette, font pairing, phone, tablet and desktop |
+| 16 | Divider | AI Features | Section divider |
+| 17 | AI Features | OCR: Reading a Medical Document | Five-step flow, two Figma screens |
+| 18 | AI Features | RAG Chatbot: Answers from Sources | Six-step flow, fictional example, Figma assistant screen |
+| 19 | Divider | Backend | Section divider |
+| 20 | Backend | Backend: Planned Architecture and Responsibilities | Tools named in project documents, five responsibilities |
+| 21 | Backend | How the ERD Supports the Backend | Five table groups mapped to backend jobs; refers back to slide 7 |
+| 22 | – | Questions | Thank you, closing line, project no. |
 
-Total about 12 min 50 s. Every slide has speaker notes in the first person plural, in proposal tense, with a handoff line where the presenter changes.
+Every slide has speaker notes in the first person plural, in proposal tense. Spoken length is about 10 minutes from word counts, so rehearse once with real pauses.
 
-## 3. Handoffs
+## 3. Where the content comes from
 
-1→2 Hani hands to Mohannad (after slide 3). 2→3 Mohannad hands to Abdelrahman (after slide 6). 3: Abdelrahman hands to Marwan (after slide 8). Marwan hands to Mustafa (after slide 9). Mustafa hands to Rodina (after slide 10). Rodina hands to Mahmoud (after slide 11). Mahmoud opens the floor after slide 13.
-
-## 4. Where the content comes from
-
-- Diagrams: use case (drawn from the earlier deck's use-case slide), flowchart (drawn from `docs/diagrams/source/flowchart.mmd`), ERD (`erd.png`, the 14-table model from `docs/diagrams/source/erd-diagram.drawio`).
-- Screens: the Figma exports in `docs/design/UI Ux Screens/` (web and tablet, light, English, and the mobile export for the phone frame). The Figma web file (`UigQO8bNSpFT6tzbWkzfkc`) was reachable and has the pages 02 Wireframes, 03 Mockups – Light, 04 Mockups – Dark.
+- Diagrams: use case (drawn natively from the earlier deck's use-case slide), flowchart (drawn from `docs/diagrams/source/flowchart.mmd`), ERD (`erd.png`, the 14-table model from `docs/diagrams/source/erd-diagram.drawio`).
+- Recordings: twelve short animated GIFs (about 4 to 10 seconds each) recorded from the prototype running locally with the synthetic demo account, in English and the light theme, from sign in to revoking a share. The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The ten clips are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). The twelve clips (the landing-page clips are Light English and Dark Arabic) are spread over the four modes: Light English, Light Arabic, Dark English and Dark Arabic (the clinician page has its own language switch and no dark mode). They are embedded as images, so they animate in PowerPoint slideshow, Google Slides and most viewers, with no media files to carry. In the PDF each shows its first frame.
+- Figma exports in `docs/design/UI Ux Screens/` are used on the visual-direction, OCR and chatbot slides (web, light, English; the mobile export for the phone frame).
 - Backend tools: TypeScript, Node.js, Express and PostgreSQL, from `docs/reference/architecture.md` and `backend/package.json`.
 
-## 5. Unresolved questions and assumptions for the team
+## 4. Unresolved questions and assumptions for the team
 
-1. **Who takes questions.** The prompt says the Introduction presenter does not present again, so slide 14 shows a placeholder.
-2. **The presenter allocation is inferred** from the earlier 33-slide plan, not newly decided. Mohannad has three diagram slides, Marwan one, Mustafa and Rodina one each. Rebalance if wanted.
-3. **Section dividers were not used.** To stay near 14 slides, each section is marked on every slide by a large section label and a five-step progress bar instead of its own divider slide.
-4. **Order of the Analysis diagrams** is use case, flowchart, ERD (the prompt lists ERD, use case, flowchart). The ERD comes last so it sits next to the Backend section.
-5. **Backend tools.** The repository contains backend code, but the prompt says the product is not implemented. The slides name the tools as planned and say no working backend is presented. Confirm this wording.
-6. **Figma screens** are shown as exported images from the Figma file, not as a live Figma embed. They are Arabic and English frames; the deck uses the English frames.
-7. **The ERD** is small on the slide (14 tables). It is readable in the PDF when zoomed; a second, zoomed copy was not added, to respect the "no second copy" rule.
-8. **Time limit.** The 10–15 minute target is met on paper (about 13 minutes). It should be rehearsed once with the real handoffs.
+1. **Who takes questions.** The Introduction presenter does not present again, so slide 22 names nobody.
+2. **The presenter allocation is inferred** from the earlier plans, and the UI/UX section is split between Abdelrahman and Marwan to balance the load. Rebalance if wanted.
+3. **Diagram slides show no explanation text,** as requested. The "AI steps are planned" note and the legend were removed from the flowchart slide, so say it aloud.
+4. **Prototype wording.** Earlier versions called the product a proposal that was not implemented. The recordings show it running, so the slides now say "prototype" and the AI slides say "not yet validated". Confirm this wording with the team and the supervisors.
+5. **Recordings.** GIFs have 96 colours and no sound, so they look slightly less sharp than video. Check that the recorded flow is the one the team wants.
+6. **Fonts.** Nyoetes is a free font (1001 Fonts licence, personal and commercial use) that is not part of Windows or Office. Install `Nyoetes.ttf` on the presenting computer, or PowerPoint will substitute another font; Google Slides does not offer it either, so use the PDF there. The font has no Arabic letters, which is fine because the Arabic appears only inside the recordings. The PDF embeds it.
+7. **The ERD** is small on its slide. It is readable when zoomed in the PDF.
+8. **Time limit.** Rehearse once with the real handoffs.
 9. **Embedded video.** None was found in any deck; none is included.
-10. **The old 33- and 25-slide decks and their guides** are untouched and describe different structures.
