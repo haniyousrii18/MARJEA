@@ -16,8 +16,8 @@ export type NotificationRole = 'patient' | 'caregiver' | 'doctor' | 'reception' 
 
 export const NOTIFICATION_ROLES: NotificationRole[] = ['patient', 'caregiver', 'doctor', 'reception', 'center_manager', 'care_coordinator', 'platform_admin'];
 
-export type NotificationCategory = 'appointments' | 'messages' | 'records' | 'access' | 'operations' | 'account' | 'administration';
-export const NOTIFICATION_CATEGORIES: NotificationCategory[] = ['appointments', 'messages', 'records', 'access', 'operations', 'account', 'administration'];
+export type NotificationCategory = 'appointments' | 'messages' | 'records' | 'access' | 'operations' | 'account' | 'administration' | 'reminders';
+export const NOTIFICATION_CATEGORIES: NotificationCategory[] = ['appointments', 'messages', 'records', 'access', 'operations', 'account', 'administration', 'reminders'];
 
 /** Where a notification leads. The client maps each kind to a route per role; a kind is never a URL. */
 export type DestinationKind =
@@ -30,7 +30,8 @@ export type DestinationKind =
   | 'ops_messages'
   | 'coordination_task'
   | 'demo_request'
-  | 'account_security';
+  | 'account_security'
+  | 'home';
 
 /** Every supported event: its category and where it leads. Adding an event means adding it here first. */
 export const EVENTS = {
@@ -54,6 +55,8 @@ export const EVENTS = {
   'task.assigned': { category: 'operations', destination: 'coordination_task' },
   'demo_request.received': { category: 'administration', destination: 'demo_request' },
   'account.password_changed': { category: 'account', destination: 'account_security' },
+  'reminder.visit': { category: 'reminders', destination: 'home' },
+  'reminder.refill': { category: 'reminders', destination: 'home' },
 } as const satisfies Record<string, { category: NotificationCategory; destination: DestinationKind }>;
 
 export type EventType = keyof typeof EVENTS;
@@ -86,7 +89,7 @@ export interface NotifyInput {
   recipients: Recipient[];
   event: EventType;
   organizationId?: string | null;
-  related?: { type: 'appointment' | 'patient_message' | 'document' | 'ops_message' | 'care_task' | 'demo_request' | 'caregiver_delegation'; id: string };
+  related?: { type: 'appointment' | 'patient_message' | 'document' | 'ops_message' | 'care_task' | 'demo_request' | 'caregiver_delegation' | 'health_entry'; id: string };
   params?: Record<string, unknown>;
   dedupe: string;
   /** Who caused the event: they are never notified about their own action. */
@@ -401,4 +404,34 @@ export async function onDemoRequest(requestId: string): Promise<void> {
 export async function onPasswordChanged(userId: string, role: NotificationRole): Promise<void> {
   // The actor is the recipient here, deliberately: it is a security record of the change for the account owner.
   await notify({ recipients: [{ userId, role }], event: 'account.password_changed', dedupe: `account.password_changed:${Date.now()}` });
+}
+
+/** How many days ahead a visit or a refill date starts reminding. Kept in step with the home page (health/today.ts). */
+export const REMINDER_DAYS = 7;
+
+/**
+ * Reminders from the patient's own calendar: visit dates and medicine refill dates they recorded. There is no scheduler;
+ * they are created when the patient's app asks for its notifications. The dedupe key holds the date, so a changed date
+ * reminds again and an unchanged one never twice.
+ */
+export async function syncReminders(userId: string, patientId: string): Promise<void> {
+  try {
+    const due = await query(
+      `SELECT id, kind, to_char(CASE kind WHEN 'visit' THEN event_date ELSE refill_date END, 'YYYY-MM-DD') AS date
+         FROM health_entries
+        WHERE patient_id = $1 AND deleted_at IS NULL
+          AND ((kind = 'visit' AND event_date BETWEEN CURRENT_DATE AND CURRENT_DATE + $2::int)
+            OR (kind = 'medication' AND status = 'active' AND refill_date <= CURRENT_DATE + $2::int))`,
+      [patientId, REMINDER_DAYS]
+    );
+    for (const e of due.rows) {
+      const event: EventType = e.kind === 'visit' ? 'reminder.visit' : 'reminder.refill';
+      await notify({
+        recipients: [{ userId, role: 'patient' }], event, related: { type: 'health_entry', id: e.id },
+        params: { date: e.date }, dedupe: `${event}:${e.id}:${e.date}`,
+      });
+    }
+  } catch (err) {
+    console.error('[NOTIFICATION ERROR] reminders', err);
+  }
 }

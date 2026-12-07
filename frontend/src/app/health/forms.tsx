@@ -21,6 +21,7 @@ export interface Entry {
   startDate: string | null;
   endDate: string | null;
   eventDate: string | null;
+  refillDate: string | null;
   dose: string | null;
   frequency: string | null;
   reaction: string | null;
@@ -50,6 +51,7 @@ export const EntryForm: React.FC<{ kind: EntryKind; initial?: Partial<Entry> & {
     status: initial?.status ?? 'active',
     start_date: initial?.startDate ?? '',
     end_date: initial?.endDate ?? '',
+    refill_date: initial?.refillDate ?? '',
     event_date: initial?.eventDate ?? (kind === 'visit' ? '' : todayIso()),
     dose: initial?.dose ?? '',
     frequency: initial?.frequency ?? '',
@@ -72,7 +74,7 @@ export const EntryForm: React.FC<{ kind: EntryKind; initial?: Partial<Entry> & {
     setError('');
     const body: Record<string, unknown> = { kind, title: v.title.trim(), notes: v.notes.trim() || null };
     if (hasDates(kind)) Object.assign(body, { status: v.status, start_date: v.start_date || null, end_date: v.end_date || null });
-    if (kind === 'medication') Object.assign(body, { dose: v.dose.trim() || null, frequency: v.frequency.trim() || null, provider_name: v.provider_name.trim() || null });
+    if (kind === 'medication') Object.assign(body, { dose: v.dose.trim() || null, frequency: v.frequency.trim() || null, provider_name: v.provider_name.trim() || null, refill_date: (v.status === 'active' && v.refill_date) || null });
     if (kind === 'allergy') Object.assign(body, { reaction: v.reaction.trim() || null, severity: v.severity || null });
     if (kind === 'measurement') Object.assign(body, { value: v.value.trim(), unit: v.unit.trim() || null, event_date: v.event_date });
     if (kind === 'procedure' || kind === 'visit') Object.assign(body, { event_date: v.event_date, provider_name: v.provider_name.trim() || null });
@@ -151,6 +153,11 @@ export const EntryForm: React.FC<{ kind: EntryKind; initial?: Partial<Entry> & {
           <Field label={F.startDate} htmlFor="en-start">
             <DatePicker id="en-start" max={todayIso()} value={v.start_date} onChange={set('start_date')} />
           </Field>
+          {kind === 'medication' && v.status === 'active' && (
+            <Field label={F.refillDate} htmlFor="en-refill" help={F.refillHelp}>
+              <DatePicker id="en-refill" value={v.refill_date} onChange={set('refill_date')} />
+            </Field>
+          )}
           {v.status === 'past' && (
             <Field label={F.endDate} htmlFor="en-end">
               <DatePicker id="en-end" min={v.start_date || undefined} value={v.end_date} onChange={set('end_date')} />

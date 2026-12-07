@@ -23,10 +23,10 @@
   letter-spacing: 0;
 }
 
-/* type in English: Sora, a geometric display face, for headings over Plus Jakarta Sans body text */
-:lang(en) :is(h1, h2, h3, .hero-title, .l-h2, .na-title, .hp-h2, .na-top-page) {
-  font-family: 'Sora', var(--font-latin);
-  letter-spacing: -0.02em;
+/* English is one face everywhere, including the places that name their own (wordmark, big reading, key hint) */
+:lang(en) :is(h1, h2, h3, .hero-title, .l-h2, .na-title, .hp-h2, .na-top-page, .site-brand-name, .na-brand-name, .sf-name, .hp-bp-num, .hp-lib-kbd) {
+  font-family: var(--font-latin);
+  letter-spacing: 0;
 }
 
 /* ================================================================== focus: the logo's sky as a soft halo */
@@ -928,42 +928,7 @@
   color: var(--btn-disabled-ink);
 }
 
-/* home hero: white type on a gradient that stays dark enough everywhere; chips darken instead of lighten */
-.na-app .hp-td-hero {
-  background: var(--hero-gradient);
-}
-
-.hp-hero-kicker,
-.hp-hero-chip,
-.hp-hero-chip--count,
-.hp-td-hero .hp-td-date {
-  background: var(--hero-chip-bg);
-  border-color: var(--hero-chip-line);
-  color: var(--on-hero);
-}
-
-.hp-td-hero .hp-td-date-d {
-  color: var(--on-hero);
-}
-
-.hp-td-hero .hp-td-date-m {
-  color: var(--on-hero);
-  opacity: 0.9;
-}
-
-.hp-td-hero .na-btn {
-  background: var(--hero-chip-bg);
-  border-color: var(--hero-chip-line);
-}
-
 /* the hero's white CTA keeps deep teal ink in both themes */
-.na-app .hp-hero-cta,
-.hp-td-hero .na-btn--primary,
-.hp-td-hero .na-btn--primary:hover:not(:disabled) {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0b4f48;
-}
 
 /* the page-language rendering of a line kept as it was written (visit summary editor) */
 .hp-in-lang {

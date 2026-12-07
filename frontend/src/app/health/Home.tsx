@@ -1,30 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { UserText } from '../translate/UserText.js';
 import { useAuth } from '../../context/AuthContext.js';
 import { useApiData } from '../api.js';
 import { fill, formatDate, localeOf } from '../format.js';
 import { AppIcon, type IconName } from '../AppIcons.js';
-import { Button, ErrorState, PageHead, Pill } from '../ui.js';
+import { Button, Drawer, ErrorState, PageHead, Pill } from '../ui.js';
 import { useA } from '../useA.js';
-import { routeForRef } from './kit.js';
-import { WovenField } from '../../components/WovenField.js';
-import { CountUp } from '../../components/motion.js';
-import { BpCard } from './BpCard.js';
+import { Toast, routeForRef, useToast } from './kit.js';
+import { EntryForm, type Entry, type EntryKind } from './forms.js';
+import { BP_TITLE, BpCard } from './BpCard.js';
+import { REFILL_SOON_DAYS, daysUntil, isoDay, waitingSteps, type HomeFacts, type Step } from './today.js';
 
-interface HomeData {
-  counts: { entries: number; symptoms: number; documents: number };
-  lastSymptom: { id: string; description: string; onsetDate: string } | null;
+interface HomeData extends HomeFacts {
   upcoming: { kind: 'appointment'; id: string; date: string; time: string } | { kind: 'visit'; id: string; date: string; title: string } | null;
-  latestPrep: { id: string; visitDate: string | null; status: 'draft' | 'approved' } | null;
   activeShares: number;
-  documentsWithSuggestions: number;
-  assistantConsent: boolean;
 }
 
-/** The few fields of a timeline event the dashboard shows. The timeline itself stays read-only and lives on its own page. */
+/** The few fields of a timeline event the home page shows. */
 interface TlEvent {
   ref: string;
-  category: 'condition' | 'medication' | 'allergy' | 'procedure' | 'test' | 'symptom' | 'visit' | 'document' | 'other';
+  category: string;
   title: string;
   date: string | null;
   origin: 'record_ai' | 'patient' | 'clinician' | 'upload';
@@ -32,43 +27,11 @@ interface TlEvent {
   certainty: 'clear' | 'check' | 'conflict' | 'undated';
   source: { documentId: string } | null;
 }
-interface TlData {
-  events: TlEvent[];
-  status: { documents: { total: number; waiting: number } };
-}
 
-const CATEGORY_ICON: Record<TlEvent['category'], IconName> = {
-  condition: 'pulse',
-  medication: 'pill',
-  allergy: 'alert',
-  procedure: 'visit',
-  test: 'flask',
-  symptom: 'message',
-  visit: 'calendar',
-  document: 'documents',
-  other: 'scroll',
-};
-const ORIGIN_ICON: Record<TlEvent['origin'], IconName> = { record_ai: 'search', patient: 'user', clinician: 'shield', upload: 'upload' };
-const RECENT_COUNT = 4;
+const MEDS_SHOWN = 3;
+const RESULTS_SHOWN = 3;
 
-const dayStart = (iso: string) => new Date(`${iso}T00:00:00`);
-const todayStart = () => {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-};
-const daysUntil = (iso: string) => Math.round((dayStart(iso).getTime() - todayStart().getTime()) / 86_400_000);
-const isoToday = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-
-/** A section that enters in sequence. `--i` is its place in the order; reduced motion turns the entrance off. */
-const Block: React.FC<{ id: string; i: number; className?: string; children: React.ReactNode }> = ({ id, i, className, children }) => (
-  <section className={`hp-td-block${className ? ` ${className}` : ''}`} aria-labelledby={id} style={{ '--i': i } as React.CSSProperties}>
-    {children}
-  </section>
-);
+type Editing = { kind: 'medication' | 'visit'; initial?: Entry };
 
 const Skeleton: React.FC<{ lines?: number }> = ({ lines = 3 }) => {
   const A = useA();
@@ -81,26 +44,43 @@ const Skeleton: React.FC<{ lines?: number }> = ({ lines = 3 }) => {
   );
 };
 
-/** A row that leads somewhere: used for things that need the patient and for the few quick actions. */
-const Row: React.FC<{ icon: IconName; title: React.ReactNode; body?: string; onClick: () => void }> = ({ icon, title, body, onClick }) => (
-  <li>
-    <button type="button" className="hp-row" onClick={onClick}>
-      <span className="hp-row-icon" aria-hidden="true">
-        <AppIcon name={icon} size={20} />
-      </span>
-      <span className="hp-row-text">
-        <strong>{title}</strong>
-        {body && <span>{body}</span>}
-      </span>
-      <AppIcon name="chevron" size={16} className="hp-row-go" />
-    </button>
-  </li>
+/** A calendar leaf: the month over a large day. The date is always written in words beside it too. */
+const Leaf: React.FC<{ iso: string }> = ({ iso }) => {
+  const A = useA();
+  const day = new Date(`${iso}T00:00:00`);
+  const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(localeOf(A.lang), o).format(day);
+  return (
+    <span className="td-leaf" aria-hidden="true">
+      <span className="td-leaf-m">{part({ month: 'short' })}</span>
+      <span className="td-leaf-d">{part({ day: 'numeric' })}</span>
+    </span>
+  );
+};
+
+const Section: React.FC<{ id: string; i: number; title: string; action?: React.ReactNode; children: React.ReactNode }> = ({ id, i, title, action, children }) => (
+  <section className="hp-td-block" aria-labelledby={id} style={{ '--i': i } as React.CSSProperties}>
+    <div className="hp-section-h">
+      <h2 id={id} className="hp-h2">
+        {title}
+      </h2>
+      {action}
+    </div>
+    {children}
+  </section>
+);
+
+const Empty: React.FC<{ title: string; body: string; action?: React.ReactNode }> = ({ title, body, action }) => (
+  <div className="td-empty">
+    <p className="hp-td-lead">{title}</p>
+    <p className="na-muted">{body}</p>
+    {action && <div className="hp-td-actions">{action}</div>}
+  </div>
 );
 
 /**
- * Today. In order of what is time-sensitive: the next visit, what waits on the patient, the visit summary, and the latest
- * on the timeline. Everything shown comes from the record; a scheduled visit, a past event and a software reading are
- * labelled differently, and an empty section says what the patient can do next. No scores, streaks or invented data.
+ * Home. One thing to do next, the four common tasks, then the next visit, current medicines, test results and the visit
+ * summary. Everything shown comes from the patient's own record; Marjea books nothing, orders no refill and sends no
+ * message, so every action says what it really does.
  */
 export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
   const A = useA();
@@ -108,170 +88,248 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
   const T = A.health.tl;
   const { user } = useAuth();
   const home = useApiData<HomeData>('/api/record/home');
-  const events = useApiData<TlData>(`/api/record/events?lang=${A.lang}`);
+  const meds = useApiData<Entry[]>('/api/record/entries?kind=medication&status=active');
+  const visits = useApiData<Entry[]>('/api/record/entries?kind=visit');
+  const events = useApiData<{ events: TlEvent[] }>(`/api/record/events?lang=${A.lang}`);
+  const [editing, setEditing] = useState<Editing | null>(null);
+  const { toast, show, hide } = useToast();
+
   const name = user ? (A.lang === 'ar' ? user.fullNameAr : user.fullNameEn) : '';
   const first = name.trim().split(/\s+/)[0] ?? '';
-  const d = home.state.status === 'ready' ? home.state.data : null;
+  const today = new Date();
+  const todayLine = new Intl.DateTimeFormat(localeOf(A.lang), { weekday: 'long', day: 'numeric', month: 'long' }).format(today);
 
-  const when = (iso: string) => {
-    const n = daysUntil(iso);
-    return n <= 0 ? H.todayTag : n === 1 ? H.tomorrowTag : fill(H.inDays, { n });
+  const when = (days: number) => (days <= 0 ? H.today : days === 1 ? H.tomorrow : fill(H.inDays, { n: days }));
+  const upcoming = home.state.status === 'ready' ? home.state.data.upcoming : null;
+  const visit = upcoming?.kind === 'visit' && visits.state.status === 'ready' ? visits.state.data.find((v) => v.id === upcoming.id) : undefined;
+
+  const saved = (kind: EntryKind) => {
+    setEditing(null);
+    show({ text: A.health.common.saved });
+    home.reload();
+    events.reload();
+    if (kind === 'medication') meds.reload();
+    if (kind === 'visit') visits.reload();
   };
 
-  // ------------------------------------------------------------ upcoming care
-  const nextCare = () => {
-    if (home.state.status === 'loading') return <Skeleton lines={2} />;
-    if (home.state.status === 'error') return <ErrorState error={home.state.error} onRetry={home.reload} />;
-    const up = home.state.data.upcoming;
-    if (!up) {
-      return (
-        <div className="hp-td-empty">
-          <p className="hp-td-lead">{H.nothingUpcoming}</p>
-          <p className="na-muted">{H.nothingUpcomingBody}</p>
-          <div className="hp-td-actions">
-            <Button variant="primary" icon="plus" onClick={() => navigate('patient/profile?tab=visit&new=1')}>
-              {H.addVisit}
-            </Button>
-            <Button variant="quiet" onClick={() => navigate('patient/timeline?select=1')}>
-              {H.prepChoose}
-            </Button>
-          </div>
-        </div>
-      );
+  const changeVisit = visit && (
+    <Button variant="quiet" onClick={() => setEditing({ kind: 'visit', initial: visit })}>
+      {H.changeDate}
+    </Button>
+  );
+
+  // ------------------------------------------------------------ the next step
+  const describe = (s: Step<Entry>): { icon: IconName; title: React.ReactNode; body: string; cta: string; run: () => void; leaf?: string } => {
+    switch (s.kind) {
+      case 'refill':
+        return {
+          icon: 'pill',
+          title: <UserText text={s.med.title} />,
+          body: s.days < 0 ? fill(H.refillPassed, { date: formatDate(A.lang, s.med.refillDate) }) : fill(H.refillDue, { when: when(s.days) }),
+          cta: H.updateRefill,
+          run: () => setEditing({ kind: 'medication', initial: s.med }),
+        };
+      case 'prepare':
+        return {
+          icon: 'summary',
+          title: H.prepareTitle,
+          body: fill(H.prepareBody, { when: when(daysUntil(s.date, today)), date: formatDate(A.lang, s.date) }),
+          cta: H.prepareCta,
+          run: () => navigate('patient/timeline?select=1'),
+          leaf: s.date,
+        };
+      case 'draft':
+        return { icon: 'summary', title: H.draftTitle, body: H.draftBody, cta: H.draftCta, run: () => navigate(`patient/visits/prep/${s.id}`) };
+      case 'review':
+        return { icon: 'documents', title: H.reviewTitle, body: fill(H.reviewBody, { n: s.n }), cta: H.reviewCta, run: () => navigate('patient/documents') };
+      case 'start':
+        return { icon: 'documents', title: H.startTitle, body: H.startBody, cta: H.addDocument, run: () => navigate('patient/documents?new=1') };
     }
-    const day = dayStart(up.date);
-    const loc = localeOf(A.lang);
+  };
+
+  const nextStep = () => {
+    if (home.state.status === 'error') return <ErrorState error={home.state.error} onRetry={home.reload} />;
+    if (meds.state.status === 'error') return <ErrorState error={meds.state.error} onRetry={meds.reload} />;
+    if (home.state.status === 'loading' || meds.state.status === 'loading') return <Skeleton lines={2} />;
+    const [step, ...rest] = waitingSteps(home.state.data, meds.state.data, today);
+    const s = step && describe(step);
     return (
-      <div className="hp-td-next">
-        <div className="hp-td-date" aria-hidden="true">
-          <span className="hp-td-date-d na-ltr">{new Intl.DateTimeFormat(loc, { day: 'numeric' }).format(day)}</span>
-          <span className="hp-td-date-m">{new Intl.DateTimeFormat(loc, { month: 'short' }).format(day)}</span>
-        </div>
-        <div className="hp-td-next-body">
-          <p className="hp-td-lead">{up.kind === 'appointment' ? fill(H.appointment, { date: formatDate(A.lang, up.date), time: up.time }) : <UserText text={up.title} />}</p>
-          <p className="hp-td-meta">
-            <span className="hp-hero-chip">
-              <AppIcon name="calendar" size={15} />
-              {formatDate(A.lang, up.date)}
+      <>
+        <div className="td-next-row">
+          {s?.leaf ? (
+            <Leaf iso={s.leaf} />
+          ) : (
+            <span className="td-mark" aria-hidden="true">
+              <AppIcon name={s ? s.icon : 'check'} size={28} />
             </span>
-            <span className="hp-hero-chip hp-hero-chip--count">
-              <AppIcon name="clock" size={15} />
-              {when(up.date)}
-            </span>
-          </p>
+          )}
+          <div className="td-next-text">
+            <h2 className="td-next-title">
+              {s ? s.title : H.calmTitle}
+            </h2>
+            <p>{s ? s.body : H.calmBody}</p>
+          </div>
+          {s && (
+            <div className="td-next-actions">
+              <Button variant="primary" onClick={s.run}>
+                {s.cta}
+              </Button>
+              {step.kind === 'prepare' && changeVisit}
+              {step.kind === 'start' && (
+                <Button variant="quiet" onClick={() => setEditing({ kind: 'medication' })}>
+                  {H.addMedicine}
+                </Button>
+              )}
+            </div>
+          )}
         </div>
-        <button type="button" className="hp-hero-cta" onClick={() => navigate('patient/timeline?select=1')}>
-          <span className="hp-hero-cta-dot" aria-hidden="true" />
-          {H.prepareThis}
-        </button>
-      </div>
+        {rest.length > 0 && (
+          <div className="td-also">
+            <h3>{H.also}</h3>
+            <ul className="td-list">
+              {rest.map((r) => {
+                const x = describe(r);
+                return (
+                  <li key={r.kind === 'refill' ? r.med.id : r.kind}>
+                    <button type="button" className="td-line" onClick={x.run}>
+                      <AppIcon name={x.icon} size={20} />
+                      <span className="td-line-text">
+                        <strong>{x.title}</strong>
+                        <span>{x.body}</span>
+                      </span>
+                      <span className="td-line-go">{x.cta}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </>
     );
   };
 
-  // ------------------------------------------------------------ visit summary
-  const prep = () => {
+  // ------------------------------------------------------------ the four common tasks
+  const tasks: Array<{ icon: IconName; label: string; run: () => void }> = [
+    { icon: 'calendar', label: H.addVisit, run: () => setEditing({ kind: 'visit' }) },
+    { icon: 'message', label: H.recordSymptom, run: () => navigate('patient/symptoms?new=1') },
+    { icon: 'upload', label: H.addDocument, run: () => navigate('patient/documents?new=1') },
+    { icon: 'link', label: H.share, run: () => navigate('patient/sharing') },
+  ];
+
+  // ------------------------------------------------------------ next visit
+  const nextVisit = () => {
     if (home.state.status === 'loading') return <Skeleton lines={2} />;
     if (home.state.status === 'error') return <ErrorState error={home.state.error} onRetry={home.reload} />;
-    const p = home.state.data.latestPrep;
-    if (!p) {
+    if (!upcoming) {
       return (
-        <>
-          <p className="na-muted">{H.prepNone}</p>
-          <div className="hp-td-actions">
-            <Button icon="summary" onClick={() => navigate('patient/timeline?select=1')}>
-              {H.prepChoose}
+        <Empty
+          title={H.noVisitTitle}
+          body={H.noVisitBody}
+          action={
+            <Button icon="plus" onClick={() => setEditing({ kind: 'visit' })}>
+              {H.addVisit}
             </Button>
-          </div>
-        </>
+          }
+        />
       );
     }
     return (
       <>
-        <p className="hp-td-meta">
-          <Pill tone={p.status === 'draft' ? 'warn' : 'ok'}>{p.status === 'draft' ? H.prepDraftTag : H.prepApprovedTag}</Pill>
-          <span>{p.visitDate ? fill(H.prepForDate, { date: formatDate(A.lang, p.visitDate) }) : H.prepNoDate}</span>
-        </p>
-        <div className="hp-td-actions">
-          <Button variant={p.status === 'draft' ? 'primary' : undefined} onClick={() => navigate(`patient/visits/prep/${p.id}`)}>
-            {p.status === 'draft' ? H.continuePrep : H.prepOpen}
-          </Button>
-          {p.status === 'approved' && (
-            <Button variant="quiet" onClick={() => navigate('patient/sharing')}>
-              {H.manageShares}
+        <div className="td-visit">
+          <Leaf iso={upcoming.date} />
+          <div>
+            <p className="hp-td-lead">{upcoming.kind === 'appointment' ? fill(H.appointment, { time: upcoming.time }) : <UserText text={upcoming.title} />}</p>
+            {visit?.providerName && (
+              <p className="na-muted">
+                <UserText text={visit.providerName} />
+              </p>
+            )}
+            <p className="td-when">
+              <strong>{when(daysUntil(upcoming.date, today))}</strong>
+              <span>{formatDate(A.lang, upcoming.date)}</span>
+            </p>
+          </div>
+        </div>
+        {changeVisit && <div className="hp-td-actions">{changeVisit}</div>}
+      </>
+    );
+  };
+
+  // ------------------------------------------------------------ medicines
+  const medicines = () => {
+    if (meds.state.status === 'loading') return <Skeleton />;
+    if (meds.state.status === 'error') return <ErrorState error={meds.state.error} onRetry={meds.reload} />;
+    const list = meds.state.data;
+    if (!list.length) {
+      return (
+        <Empty
+          title={H.noMedsTitle}
+          body={H.noMedsBody}
+          action={
+            <Button icon="plus" onClick={() => setEditing({ kind: 'medication' })}>
+              {H.addMedicine}
             </Button>
-          )}
-          <Button variant="quiet" onClick={() => navigate('patient/timeline?select=1')}>
-            {H.prepChoose}
+          }
+        />
+      );
+    }
+    // soonest refill first, so a medicine that is due is never hidden under "all medicines"
+    const sorted = [...list].sort((a, b) => (a.refillDate ?? '9999').localeCompare(b.refillDate ?? '9999'));
+    return (
+      <>
+        <ul className="td-list">
+          {sorted.slice(0, MEDS_SHOWN).map((m) => (
+            <MedRow key={m.id} med={m} today={today} when={when} onOpen={() => setEditing({ kind: 'medication', initial: m })} />
+          ))}
+        </ul>
+        <div className="hp-td-actions">
+          <Button variant="quiet" icon="plus" onClick={() => setEditing({ kind: 'medication' })}>
+            {H.addMedicine}
+          </Button>
+          <Button variant="quiet" onClick={() => navigate('patient/profile?tab=medication')}>
+            {fill(H.allMedicines, { n: list.length })}
           </Button>
         </div>
       </>
     );
   };
 
-  // ------------------------------------------------------------ recent timeline
-  const recentList = () => {
+  // ------------------------------------------------------------ test results
+  const results = () => {
     if (events.state.status === 'loading') return <Skeleton />;
     if (events.state.status === 'error') return <ErrorState error={events.state.error} onRetry={events.reload} />;
-    const { events: all, status } = events.state.data;
-    if (all.length === 0) {
-      const waiting = status.documents.waiting > 0;
+    const now = isoDay(today);
+    // blood pressure has its own chart below, so its readings are not listed twice
+    const list = events.state.data.events.filter((e) => e.category === 'test' && !BP_TITLE.test(e.title) && (!e.date || e.date <= now)).slice(0, RESULTS_SHOWN);
+    if (!list.length) {
       return (
-        <div className="hp-td-empty">
-          <p className="hp-td-lead">{waiting ? T.empty.waitingTitle : H.emptyTitle}</p>
-          <p className="na-muted">{waiting ? T.empty.waitingBody : H.emptyBody}</p>
-          {!waiting && (
-            <div className="hp-td-actions">
-              <Button icon="plus" onClick={() => navigate('patient/symptoms?new=1')}>
-                {H.actions.symptom.title}
-              </Button>
-              <Button variant="quiet" onClick={() => navigate('patient/documents?new=1')}>
-                {H.actions.document.title}
-              </Button>
-            </div>
-          )}
-        </div>
+        <Empty
+          title={H.noResultsTitle}
+          body={H.noResultsBody}
+          action={
+            <Button icon="upload" onClick={() => navigate('patient/documents?new=1')}>
+              {H.addDocument}
+            </Button>
+          }
+        />
       );
     }
-    // Only what has already happened: a future-dated event is care still to come, shown above, not recent activity.
-    const today = isoToday();
-    const recent = all.filter((e) => e.date && e.date <= today).slice(0, RECENT_COUNT);
-    if (recent.length === 0) return <p className="na-muted">{H.noRecent}</p>;
     return (
-      <ul className="hp-td-events">
-        {recent.map((e) => {
+      <ul className="td-list">
+        {list.map((e) => {
           const unconfirmed = e.origin === 'record_ai' && !e.confirmedByPatient;
           const flag = e.certainty === 'check' || e.certainty === 'conflict' ? e.certainty : null;
-          const go = e.ref.startsWith('appt:') ? 'patient/timeline' : routeForRef(e.ref, e.source?.documentId);
           return (
             <li key={e.ref}>
-              <button type="button" className="hp-td-event" onClick={() => navigate(go)}>
-                <span className="hp-td-event-icon" aria-hidden="true">
-                  <AppIcon name={CATEGORY_ICON[e.category]} size={18} />
-                </span>
-                <span className="hp-td-event-text">
+              <button type="button" className="td-line" data-unconfirmed={unconfirmed || undefined} onClick={() => navigate(routeForRef(e.ref, e.source?.documentId))}>
+                <AppIcon name="flask" size={20} />
+                <span className="td-line-text">
                   <strong>
                     <UserText text={e.title} />
                   </strong>
-                  <span className="hp-td-event-meta">
-                    <time dateTime={e.date ?? undefined}>{formatDate(A.lang, e.date)}</time>
-                    <span aria-hidden="true">·</span>
-                    <span>{T.category[e.category]}</span>
-                  </span>
-                  <span className="hp-td-event-tags">
-                    <span className="hp-td-origin" data-unconfirmed={unconfirmed || undefined}>
-                      <AppIcon name={ORIGIN_ICON[e.origin]} size={14} />
-                      {T.origin[e.origin]}
-                    </span>
-                    {e.confirmedByPatient && <span className="hp-td-origin">{T.confirmedMark}</span>}
-                    {flag && (
-                      <Pill tone={flag === 'conflict' ? 'danger' : 'warn'}>
-                        <span className="hp-td-flag">
-                          <AppIcon name="alert" size={13} />
-                          {T.certainty[flag]}
-                        </span>
-                      </Pill>
-                    )}
-                  </span>
+                  <span>{[formatDate(A.lang, e.date), T.origin[e.origin]].filter(Boolean).join(' · ')}</span>
+                  {flag && <Pill tone={flag === 'conflict' ? 'danger' : 'warn'}>{T.certainty[flag]}</Pill>}
                 </span>
                 <AppIcon name="chevron" size={16} className="hp-row-go" />
               </button>
@@ -282,111 +340,117 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
     );
   };
 
-  // ------------------------------------------------------------ what waits on the patient
-  const attention: Array<{ key: string; icon: IconName; title: string; body: string; go: string }> = [];
-  if (d) {
-    if (d.documentsWithSuggestions > 0) attention.push({ key: 'sug', icon: 'documents', title: H.suggestionsTitle, body: fill(H.suggestionsBody, { n: d.documentsWithSuggestions }), go: 'patient/documents' });
-    if (d.activeShares > 0) attention.push({ key: 'shares', icon: 'link', title: H.sharesTitle, body: fill(H.sharesBody, { n: d.activeShares }), go: 'patient/sharing' });
-  }
-
-  const quick: Array<{ key: string; icon: IconName; title: string; body: string; go: string }> = [
-    { key: 'prep', icon: 'calendar', title: H.prepTitle, body: H.prepChoose, go: 'patient/timeline?select=1' },
-    { key: 'assistant', icon: 'message', title: H.actions.assistant.title, body: H.actions.assistant.body, go: 'patient/assistant' },
-    { key: 'symptom', icon: 'summary', title: H.actions.symptom.title, body: H.actions.symptom.body, go: 'patient/symptoms?new=1' },
-    { key: 'document', icon: 'documents', title: H.actions.document.title, body: H.actions.document.body, go: 'patient/documents?new=1' },
-  ];
+  // ------------------------------------------------------------ visit summary and sharing
+  const summary = () => {
+    if (home.state.status === 'loading') return <Skeleton lines={2} />;
+    if (home.state.status === 'error') return <ErrorState error={home.state.error} onRetry={home.reload} />;
+    const { latestPrep: p, activeShares } = home.state.data;
+    return (
+      <>
+        {p ? (
+          <p className="td-when">
+            <Pill tone={p.status === 'draft' ? 'warn' : 'ok'}>{p.status === 'draft' ? H.prepDraftTag : H.prepApprovedTag}</Pill>
+            <span>{p.visitDate ? fill(H.prepForDate, { date: formatDate(A.lang, p.visitDate) }) : H.prepNoDate}</span>
+          </p>
+        ) : (
+          <p className="na-muted">{H.prepNone}</p>
+        )}
+        <div className="hp-td-actions">
+          <Button onClick={() => navigate(p ? `patient/visits/prep/${p.id}` : 'patient/timeline?select=1')}>{p ? H.prepOpen : H.prepareCta}</Button>
+          {activeShares > 0 && (
+            <Button variant="quiet" icon="link" onClick={() => navigate('patient/sharing')}>
+              {fill(H.activeShares, { n: activeShares })}
+            </Button>
+          )}
+        </div>
+      </>
+    );
+  };
 
   return (
-    <>
-      <PageHead title={fill(H.greeting, { name: first })} />
-      <div className="hp-td">
-        {/* Up next: the one time-sensitive thing, on the brand gradient with silk threads moving behind it. */}
-        <Block id="td-next" i={0} className="hp-td-hero">
-          <WovenField variant="waves" tone="light" intensity={0.9} className="hp-hero-weave" />
-          <span className="hp-hero-kicker">
-            <span className="hp-hero-pulse" aria-hidden="true" />
-            <span id="td-next">{H.nextCare}</span>
-          </span>
-          {nextCare()}
-        </Block>
+    <div className="td">
+      <PageHead title={fill(H.greeting, { name: first })} subtitle={todayLine} />
 
-        <ul className="hp-quick" aria-label={H.quick}>
-          {quick.map((q, i) => (
-            <li key={q.key} style={{ '--i': i + 1 } as React.CSSProperties}>
-              <button type="button" className="hp-quick-tile" onClick={() => navigate(q.go)}>
-                <span className="hp-quick-icon" aria-hidden="true">
-                  <AppIcon name={q.icon} size={22} />
-                </span>
-                <span className="hp-quick-text">
-                  <strong>{q.title}</strong>
-                  <span>{q.body}</span>
-                </span>
-                <AppIcon name="chevron" size={16} className="hp-row-go" />
-              </button>
-            </li>
-          ))}
-        </ul>
+      <section className="td-next">
+        {nextStep()}
+      </section>
 
-        <div className="hp-td-grid">
-          <div className="hp-td-main">
-            <BpCard navigate={navigate} />
+      <ul className="td-tasks" aria-label={H.quick}>
+        {tasks.map((t) => (
+          <li key={t.label}>
+            <button type="button" className="td-task" onClick={t.run}>
+              <AppIcon name={t.icon} size={22} />
+              <span>{t.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-            <Block id="td-recent" i={4}>
-              <div className="hp-section-h">
-                <h2 id="td-recent" className="hp-h2">
-                  {H.timelineTitle}
-                </h2>
-                <Button small variant="quiet" onClick={() => navigate('patient/timeline')}>
-                  {H.seeAll}
-                </Button>
-              </div>
-              {recentList()}
-            </Block>
-
-            <Block id="td-prep" i={5}>
-              <h2 id="td-prep" className="hp-h2">
-                {H.prepTitle}
-              </h2>
-              {prep()}
-            </Block>
-          </div>
-
-          <div className="hp-td-side">
-            {attention.length > 0 && (
-              <Block id="td-attn" i={2} className="hp-td-attn">
-                <h2 id="td-attn" className="hp-h2">
-                  <span className="hp-review-glyph" aria-hidden="true">◌</span>
-                  {H.attention}
-                </h2>
-                <ul className="hp-rows">
-                  {attention.map((a) => (
-                    <Row key={a.key} icon={a.icon} title={a.title} body={a.body} onClick={() => navigate(a.go)} />
-                  ))}
-                </ul>
-              </Block>
-            )}
-
-            {d && (
-              <Block id="td-glance" i={6}>
-                <h2 id="td-glance" className="hp-h2">
-                  {H.glanceTitle}
-                </h2>
-                <dl className="hp-td-glance">
-                  {(['entries', 'symptoms', 'documents'] as const).map((k) => (
-                    <div key={k}>
-                      <dt>{H.glance[k]}</dt>
-                      <dd className="na-ltr">
-                        <CountUp value={d.counts[k]} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {d.lastSymptom && <p className="na-muted">{fill(H.lastSymptom, { date: formatDate(A.lang, d.lastSymptom.onsetDate) })}</p>}
-              </Block>
-            )}
-          </div>
-        </div>
+      <div className="td-grid">
+        {/* paired by size, so each row of two lines up: the two short cards, then the two lists */}
+        <Section id="td-visit" i={0} title={H.visitTitle}>
+          {nextVisit()}
+        </Section>
+        <Section id="td-prep" i={1} title={H.prepTitle}>
+          {summary()}
+        </Section>
+        <Section id="td-meds" i={2} title={H.medsTitle}>
+          {medicines()}
+        </Section>
+        <Section
+          id="td-results"
+          i={3}
+          title={H.resultsTitle}
+          action={
+            <Button small variant="quiet" onClick={() => navigate('patient/timeline')}>
+              {H.timeline}
+            </Button>
+          }
+        >
+          {results()}
+        </Section>
+        <BpCard navigate={navigate} />
       </div>
-    </>
+
+      {editing && (
+        <Drawer title={editing.initial ? H.edit[editing.kind] : editing.kind === 'visit' ? H.addVisit : H.addMedicine} onClose={() => setEditing(null)}>
+          <EntryForm kind={editing.kind} initial={editing.initial} onSaved={() => saved(editing.kind)} onCancel={() => setEditing(null)} />
+        </Drawer>
+      )}
+      <Toast toast={toast} onClose={hide} />
+    </div>
+  );
+};
+
+const MedRow: React.FC<{ med: Entry; today: Date; when: (days: number) => string; onOpen: () => void }> = ({ med, today, when, onOpen }) => {
+  const A = useA();
+  const H = A.health.home;
+  const days = med.refillDate ? daysUntil(med.refillDate, today) : null;
+  return (
+    <li>
+      <button type="button" className="td-line" onClick={onOpen}>
+        <AppIcon name="pill" size={20} />
+        <span className="td-line-text">
+          <strong>
+            <UserText text={med.title} />
+          </strong>
+          {(med.dose || med.frequency) && (
+            <span>
+              {med.dose && <UserText text={med.dose} />}
+              {med.dose && med.frequency && ' · '}
+              {med.frequency && <UserText text={med.frequency} />}
+            </span>
+          )}
+          {days !== null &&
+            (days <= REFILL_SOON_DAYS ? (
+              <Pill tone="warn">{days < 0 ? H.refillPassedTag : fill(H.refillTag, { when: when(days) })}</Pill>
+            ) : (
+              <span>{fill(H.refillOn, { date: formatDate(A.lang, med.refillDate) })}</span>
+            ))}
+          {med.reviewStatus === 'needs_review' && <Pill tone="warn">{A.health.common.reviewNeeds}</Pill>}
+        </span>
+        <span className="td-line-go">{A.health.common.edit}</span>
+      </button>
+    </li>
   );
 };

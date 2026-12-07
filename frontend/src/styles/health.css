@@ -50,19 +50,6 @@
 }
 
 /* ------------------------------------------------------------------ Today */
-/* Two columns on a wide screen: what is next and what to prepare on the reading side, what waits and quick actions beside it.
-   Below that one column, ordered by urgency (--i): next care, what needs you, summary, timeline, record, actions. */
-.hp-td {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-
-.hp-td-main,
-.hp-td-side {
-  display: contents;
-}
-
 .hp-td-block {
   display: grid;
   align-content: start;
@@ -85,25 +72,13 @@
 }
 
 @media (min-width: 1280px) {
-  .hp-td {
-    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
-    align-items: start;
-    gap: 24px;
-  }
+  
 
-  .hp-td-main,
-  .hp-td-side {
-    display: grid;
-    gap: 20px;
-  }
+  
 
   .hp-td-block {
     order: 0;
   }
-}
-
-.hp-td-hero {
-  background: color-mix(in srgb, var(--accent-surface) 42%, var(--surface));
 }
 
 .hp-td-lead {
@@ -115,149 +90,10 @@
   text-wrap: balance;
 }
 
-.hp-td-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
 .hp-td-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.hp-td-empty {
-  display: grid;
-  gap: 8px;
-}
-
-.hp-td-empty .hp-td-actions {
-  margin-block-start: 6px;
-}
-
-.hp-td-next {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px 16px;
-}
-
-.hp-td-date {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  inline-size: 68px;
-  block-size: 72px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface);
-  line-height: 1.1;
-}
-
-.hp-td-date-d {
-  font-size: 28px;
-  font-weight: 650;
-  color: var(--primary);
-}
-
-.hp-td-date-m {
-  font-size: 13px;
-  font-weight: 560;
-  color: var(--text-secondary);
-}
-
-.hp-td-next-body {
-  display: grid;
-  gap: 8px;
-  min-inline-size: 0;
-}
-
-.hp-td-next-cta {
-  grid-column: 1 / -1;
-  justify-self: start;
-  min-block-size: 52px;
-  padding-inline: 28px;
-}
-
-@media (min-width: 640px) {
-  .hp-td-next {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .hp-td-next-cta {
-    grid-column: auto;
-    justify-self: end;
-  }
-}
-
-/* rows that lead somewhere */
-.hp-rows {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hp-rows > li + li {
-  border-block-start: 1px solid var(--color-border-subtle);
-}
-
-.hp-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  inline-size: 100%;
-  min-block-size: 64px;
-  padding: 10px 4px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.hp-row:hover {
-  background: var(--color-bg-subtle);
-}
-
-.hp-row:active {
-  background: var(--accent-surface);
-}
-
-.hp-row-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--color-accent) 11%, transparent);
-  color: var(--color-accent-text, var(--color-accent));
-}
-
-.hp-row-text {
-  display: grid;
-  flex: 1;
-  gap: 1px;
-  min-inline-size: 0;
-}
-
-.hp-row-text strong {
-  font-size: 15.5px;
-  font-weight: 600;
-}
-
-.hp-row-text span {
-  font-size: 13.5px;
-  color: var(--color-body-gray);
-  line-height: 1.45;
 }
 
 .hp-row-go {
@@ -271,134 +107,10 @@
 }
 
 /* recent timeline: read-only rows, one per event, saying what it is and where it came from */
-.hp-td-events {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hp-td-events > li + li {
-  border-block-start: 1px solid var(--border);
-}
-
-.hp-td-event {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  inline-size: 100%;
-  min-block-size: 64px;
-  padding: 12px 4px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: background-color var(--motion-duration-fast, 160ms) ease;
-}
-
-.hp-td-event:hover {
-  background: var(--surface-muted);
-}
-
-.hp-td-event:active {
-  background: var(--accent-surface);
-}
-
-.hp-td-event:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.hp-td-event .hp-row-go {
-  align-self: center;
-}
-
-.hp-td-event-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 12px;
-  background: var(--surface-muted);
-  color: var(--primary);
-}
-
-.hp-td-event-text {
-  display: grid;
-  flex: 1;
-  gap: 3px;
-  min-inline-size: 0;
-}
-
-.hp-td-event-text strong {
-  font-size: 15.5px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.hp-td-event-meta,
-.hp-td-event-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.hp-td-origin {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding-block: 1px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
 
 /* a reading made by software and not yet confirmed is dashed, as everywhere else in the app */
-.hp-td-origin[data-unconfirmed] {
-  padding-inline: 8px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 999px;
-}
-
-.hp-td-flag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
 
 /* the record at a glance: three real counts, nothing scored */
-.hp-td-glance {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-}
-
-.hp-td-glance > div {
-  display: grid;
-  gap: 2px;
-  padding: 12px;
-  border-radius: 16px;
-  background: var(--surface-muted);
-}
-
-.hp-td-glance dt {
-  order: 2;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
-.hp-td-glance dd {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 640;
-  line-height: 1.15;
-}
 
 .hp-td-skel {
   display: grid;
@@ -433,10 +145,7 @@
     animation: none;
   }
 
-  .hp-td-event,
-  .hp-row {
-    transition: none;
-  }
+  
 }
 
 /* ------------------------------------------------------------------ lists of facts and documents: rows, not cards in cards */
@@ -511,7 +220,6 @@
   font-size: 12.5px;
   color: var(--color-text-muted);
 }
-
 
 .hp-prepitem {
   gap: 6px;
@@ -1438,7 +1146,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-row,
   .hp-action {
     transition: none;
   }

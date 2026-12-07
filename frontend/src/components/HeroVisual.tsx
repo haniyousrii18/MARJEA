@@ -146,7 +146,7 @@ export const HeroVisual: React.FC = () => {
 
   return (
     <div className="hero-visual">
-      <div className="hero-stage" aria-hidden="true" ref={stage}>
+      <div className="hero-stage" aria-hidden="true" ref={stage} data-weave-clear>
         <RecordArt />
         <div className="hero-card" ref={card}>
           <div className="hero-card-glass">

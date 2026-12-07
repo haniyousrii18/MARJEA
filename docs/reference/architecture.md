@@ -15,7 +15,7 @@ Express API  ── auth (JWT, IAuthProvider) ── ownership check per query (
    ├─ account access (sign-up, email confirmation, password reset) ──► mail service (SMTP)
    └─ rate limiter, audit log (ids and kinds only)
         |
-PostgreSQL (migrations 001-008)         Protected file store (outside the web root)
+PostgreSQL (migrations 001-009)         Protected file store (outside the web root)
                                         SMTP server (account email, optional)
 ```
 

@@ -219,7 +219,7 @@ export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: 
     <>
       <MailBanner />
       <ErrorBox message={error} />
-      <form className="auth-form" onSubmit={submit} noValidate>
+      <form className="auth-form auth-form--pairs" onSubmit={submit} noValidate>
         <AuthField id="reg-name" label={A.fullName} icon="user" value={name} onChange={setName} autoComplete="name" maxLength={120} error={say(fields.name) || undefined} autoFocus />
         <AuthField id="reg-email" label={A.email} icon="mail" type="email" value={email} onChange={setEmail} autoComplete="email" error={say(fields.email) || undefined} />
         <AuthField id="reg-pw" label={A.password} icon="lock" type="password" value={pw} onChange={setPw} autoComplete="new-password" hint={A.passwordRule} error={say(fields.pw) || undefined} />

@@ -57,9 +57,7 @@ body {
     background: var(--surface-glass-raised);
   }
 
-  .app-shell[data-view='home'] .app-main,
-  .app-shell[data-view='login'] .app-main,
-  .app-shell[data-view='register'] .app-main {
+  .app-shell[data-view='home'] .app-main {
     margin-top: calc((var(--bar-h) + 14px) * -1);
   }
 }
@@ -279,7 +277,6 @@ body {
   from {
     opacity: 0;
     translate: 0 0.35em;
-    filter: blur(10px);
   }
 }
 
@@ -333,7 +330,7 @@ body {
 .hero-points li:nth-child(3) { animation-delay: 0.69s; }
 .hero-points li:nth-child(4) { animation-delay: 0.76s; }
 
-@media (max-width: 899px) {
+@media (max-width: 959px) {
   .hero-visual {
     position: relative;
     inset: auto;
@@ -368,13 +365,145 @@ body {
   --na-side-w: 248px;
 }
 
-.na-ambient {
+/* the moving background (LivingBackdrop). The holes over the content are cut inside the canvas (WovenField avoidContent): no
+   CSS mask or opacity here, which would recomposite this full-screen layer under the frosted surfaces */
+.living-bg {
+  --living-glow: 20%;
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  /* the edge fade and strength are drawn into the canvas (WovenField vignette): no CSS mask or opacity here, which
-     made every scroll and hover frame recomposite this full-screen layer under the frosted surfaces */
+}
+
+/* grey body text keeps 4.5:1 even over the centre of a glow */
+:root:not([data-theme='dark']) .living-bg {
+  --living-glow: 14%;
+  /* deeper teal than the page's own weave tokens: the thin lines read clearly on the pale canvas */
+  --weave-node: 9, 84, 77;
+  --weave-thread: 15, 118, 108;
+}
+
+.living-bg::before,
+.living-bg::after {
+  content: '';
+  position: absolute;
+  inline-size: 70vmax;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) var(--living-glow), transparent), transparent);
+  animation: living-glow 14s ease-in-out infinite alternate;
+}
+
+.living-bg::before {
+  inset-block-start: -35vmax;
+  inset-inline-end: -12vmax;
+}
+
+.living-bg::after {
+  inset-block-end: -42vmax;
+  inset-inline-start: -18vmax;
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes living-glow {
+  from {
+    transform: translate(-8vmax, -3vmax) scale(0.85);
+  }
+
+  to {
+    transform: translate(8vmax, 5vmax) scale(1.2);
+  }
+}
+
+.living-bg > .weave {
+  position: absolute;
+  inset: 0;
+}
+
+.living-bg > .living-bg-waves {
+  inset-block-start: auto;
+  block-size: 38%;
+}
+
+/* the landing page lets the background through from top to bottom */
+.landing {
+  position: relative;
+  isolation: isolate;
+}
+
+.landing .hero {
+  background: transparent;
+}
+
+.landing .l-section--tint {
+  background: color-mix(in srgb, var(--color-bg-subtle) 45%, transparent);
+}
+
+
+/* the phone is drawn straight onto the page: a flat sheet of page colour under its column, no halo, no shapes */
+.auth .auth-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--auth-bg);
+  pointer-events: none;
+}
+
+/* stacked (phones, tablets): the sheet melts into the page above and below instead of ending on a line */
+@media (max-width: 899px) and (orientation: portrait) {
+  .auth .auth-hero::before {
+    background: linear-gradient(transparent, var(--auth-bg) 18% 82%, transparent);
+  }
+}
+
+/* beside the phone only: narrower than the free margin and ending above the headline, so it covers neither */
+.auth-flank {
+  position: absolute;
+  z-index: -1;
+  top: 18%;
+  inline-size: clamp(56px, 7.5vw, 140px);
+  max-block-size: 34%;
+  color: var(--primary);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.auth-flank--start {
+  left: 3%;
+}
+
+.auth-flank--end {
+  right: 3%;
+  scale: -1 -1;
+}
+
+/* the stacked hero is only a slim band: nothing to decorate */
+@media (max-width: 899px) {
+  .auth-flank {
+    display: none;
+  }
+}
+
+/* quieter glows behind the workspace, where they sit under headings */
+.na-app .living-bg::before,
+.na-app .living-bg::after {
+  opacity: 0.45;
+}
+
+/* the signed-in workspace honours the system motion setting */
+@media (prefers-reduced-motion: reduce) {
+  .na-app .living-bg::before,
+  .na-app .living-bg::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .living-bg {
+    display: none;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -595,8 +724,7 @@ body {
 .na-app .hp-panel,
 .na-app .hp-td-block,
 .na-app .hp-tl-card,
-.na-app .hp-sh-card,
-.na-app .hp-quick-tile {
+.na-app .hp-sh-card {
   border: 1px solid var(--glass-line);
   border-radius: var(--radius-card);
   background: var(--surface-card);
@@ -638,9 +766,6 @@ body {
 }
 
 /* hover lift: interactive surfaces rise 2px onto raised glass */
-.na-app .hp-quick-tile,
-.na-app .hp-td-event,
-.na-app .hp-row,
 .na-app .hp-sh-card,
 .na-app .hp-tl-card {
   transition:
@@ -651,7 +776,6 @@ body {
 }
 
 @media (hover: hover) {
-  .na-app .hp-quick-tile:hover,
   .na-app .hp-sh-card:hover,
   .na-app .hp-tl-item:hover .hp-tl-card {
     transform: translateY(-2px);
@@ -674,74 +798,6 @@ body {
 }
 
 /* ================================================================== home (patient/home) */
-.hp-td {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-
-/* Up next: the brand gradient, silk threads behind, white type */
-.na-app .hp-td-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  gap: 16px;
-  min-block-size: 232px;
-  padding: clamp(22px, 3vw, 36px);
-  border: 0;
-  border-radius: var(--radius-hero);
-  color: var(--on-hero);
-  background: var(--hero-gradient);
-  box-shadow: 0 28px 60px -30px rgba(14, 90, 82, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-:root[data-theme='dark'] .na-app .hp-td-hero {
-  box-shadow: 0 0 0 1px rgba(89, 195, 178, 0.22), 0 0 50px -16px rgba(89, 195, 178, 0.45);
-}
-
-.hp-hero-weave {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  mask-image: linear-gradient(to left, transparent 8%, #000 70%);
-}
-
-[dir='ltr'] .hp-hero-weave {
-  mask-image: linear-gradient(to right, transparent 8%, #000 70%);
-}
-
-.hp-hero-kicker {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.14);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.hp-hero-pulse {
-  position: relative;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background: #b8ffe9;
-  box-shadow: 0 0 10px #b8ffe9;
-}
-
-.hp-hero-pulse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1.5px solid #b8ffe9;
-  animation: hp-ping 2.2s var(--ease-out-cubic) infinite;
-}
 
 @keyframes hp-ping {
   to {
@@ -750,261 +806,7 @@ body {
   }
 }
 
-.hp-td-hero .hp-td-next {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 18px 22px;
-}
-
-.hp-td-hero .hp-td-date {
-  inline-size: 76px;
-  block-size: 84px;
-  border-radius: 20px;
-  color: var(--on-hero);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-}
-
-.hp-td-hero .hp-td-lead {
-  font-size: clamp(22px, 2.6vw, 32px);
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--on-hero);
-}
-
-.hp-td-hero .hp-td-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  color: var(--on-hero);
-}
-
-.hp-hero-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-block-size: 32px;
-  padding-inline: 12px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 560;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-}
-
-.hp-hero-chip--count {
-  background: rgba(255, 255, 255, 0.24);
-}
-
-.na-app .hp-hero-cta {
-  grid-column: 1 / -1;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-block-size: 52px;
-  padding-inline: 22px 26px;
-  border: 0;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #0e5a52;
-  font-size: 16px;
-  font-weight: 700;
-  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
-  transition: transform var(--motion-state) var(--ease-emphasized), box-shadow var(--motion-state) var(--ease-emphasized);
-}
-
-.na-app .hp-hero-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 255, 255, 0.35);
-}
-
-.na-app .hp-hero-cta:active {
-  transform: scale(0.98);
-  transition-duration: var(--motion-press);
-}
-
-.hp-hero-cta:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 3px;
-}
-
-.hp-hero-cta-dot {
-  inline-size: 10px;
-  block-size: 10px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
-}
-
 /* empty / error / loading inside the hero keep the white voice */
-.hp-td-hero .na-muted,
-.hp-td-hero .hp-td-empty p {
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.hp-td-hero .na-btn {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--on-hero);
-}
-
-.hp-td-hero .na-btn--primary {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0e5a52;
-  box-shadow: none;
-}
-
-.hp-td-hero .na-btn--primary:hover:not(:disabled) {
-  background: #ffffff;
-}
-
-.hp-td-hero .hp-td-skel i {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-/* quick actions: four glass tiles */
-.hp-quick {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hp-quick > li {
-  animation: hp-in var(--motion-enter) var(--ease-emphasized) both;
-  animation-delay: calc(var(--i) * var(--motion-stagger));
-}
-
-.na-app .hp-quick-tile {
-  inline-size: 100%;
-  block-size: 100%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  text-align: start;
-  color: var(--text-primary);
-}
-
-.hp-quick-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  inline-size: 52px;
-  block-size: 52px;
-  border-radius: 16px;
-  color: var(--primary);
-  background: color-mix(in srgb, var(--accent-surface) 70%, transparent);
-  transition: box-shadow var(--motion-state) var(--ease-emphasized), transform var(--motion-state) var(--ease-emphasized);
-}
-
-.hp-quick-tile:hover .hp-quick-icon {
-  box-shadow: var(--glow-primary-soft);
-  transform: scale(1.05);
-}
-
-.hp-quick-text {
-  flex: 1;
-  min-inline-size: 0;
-  display: grid;
-  gap: 2px;
-}
-
-.hp-quick-text strong {
-  font-size: 15.5px;
-  font-weight: 650;
-}
-
-.hp-quick-text span {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.hp-quick-tile .hp-row-go {
-  flex: none;
-  color: var(--text-secondary);
-  transition: transform var(--motion-state) var(--ease-emphasized);
-}
-
-[dir='rtl'] .hp-quick-tile .hp-row-go {
-  transform: scaleX(-1);
-}
-
-.hp-quick-tile:hover .hp-row-go {
-  transform: translateX(3px);
-}
-
-[dir='rtl'] .hp-quick-tile:hover .hp-row-go {
-  transform: scaleX(-1) translateX(3px);
-}
-
-.hp-td-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.hp-td-grid .hp-td-main,
-.hp-td-grid .hp-td-side {
-  display: grid;
-  gap: 20px;
-}
-
-.na-app .hp-td-grid .hp-td-block {
-  order: 0;
-  animation: hp-in var(--motion-enter) var(--ease-emphasized) both;
-  animation-delay: calc(var(--i) * var(--motion-stagger) + 120ms);
-}
-
-@media (min-width: 1100px) {
-  .hp-td-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
-  }
-}
-
-/* what waits on the patient: amber review card, amber glow only here */
-.na-app .hp-td-attn {
-  background: var(--review-amber-surface);
-  border-color: color-mix(in srgb, var(--review-amber) 35%, transparent);
-  box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--review-amber) 70%, transparent);
-}
-
-.hp-td-attn .hp-h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.hp-review-glyph {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
-  border-radius: 50%;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--review-amber-ink);
-  border: 2px solid var(--review-amber);
-  box-shadow: var(--glow-amber);
-}
-
-.hp-td-glance dd {
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.hp-td-event-icon,
-.hp-row-icon {
-  background: color-mix(in srgb, var(--accent-surface) 65%, transparent);
-  color: var(--primary);
-}
 
 /* ================================================================== timeline (patient/timeline) */
 /* The thread glows and draws itself in as the list scrolls; confirmed = filled teal, needs review = hollow amber. */

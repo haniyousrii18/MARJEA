@@ -53,16 +53,16 @@
           <mxGeometry height="56" width="220" y="60" as="geometry" />
         </mxCell>
         <mxCell id="c15" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=26;html=1;swimlaneFillColor=#FFFFFF;collapsible=0;marginBottom=0;" value="HealthEntry" vertex="1">
-          <mxGeometry height="194" width="220" x="40" y="300" as="geometry" />
+          <mxGeometry height="210" width="220" x="40" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="c16" parent="c15" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="- id : UUID&#xa;- kind : string&#xa;- title : string&#xa;- source : string&#xa;- reviewStatus : string&#xa;- eventDate : date" vertex="1">
-          <mxGeometry height="104" width="220" y="26" as="geometry" />
+        <mxCell id="c16" parent="c15" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="- id : UUID&#xa;- kind : string&#xa;- title : string&#xa;- source : string&#xa;- reviewStatus : string&#xa;- eventDate : date&#xa;- refillDate : date" vertex="1">
+          <mxGeometry height="120" width="220" y="26" as="geometry" />
         </mxCell>
         <mxCell id="c17" parent="c15" style="line;strokeWidth=1;align=left;verticalAlign=middle;rotatable=0;" value="" vertex="1">
-          <mxGeometry height="8" width="220" y="130" as="geometry" />
+          <mxGeometry height="8" width="220" y="146" as="geometry" />
         </mxCell>
         <mxCell id="c18" parent="c15" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="+ confirm()&#xa;+ edit()&#xa;+ softDelete()" vertex="1">
-          <mxGeometry height="56" width="220" y="138" as="geometry" />
+          <mxGeometry height="56" width="220" y="154" as="geometry" />
         </mxCell>
         <mxCell id="c19" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=26;html=1;swimlaneFillColor=#FFFFFF;collapsible=0;marginBottom=0;" value="SymptomReport" vertex="1">
           <mxGeometry height="162" width="220" x="300" y="300" as="geometry" />
@@ -303,6 +303,31 @@
         </mxCell>
         <mxCell id="mca51" connectable="0" parent="ca5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#333333;" value="0..*" vertex="1">
           <mxGeometry relative="1" x="0.8" y="-14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="cn1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=26;html=1;swimlaneFillColor=#FFFFFF;collapsible=0;marginBottom=0;" value="Notification" vertex="1">
+          <mxGeometry height="178" width="220" x="40" y="-230" as="geometry" />
+        </mxCell>
+        <mxCell id="cn2" parent="cn1" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="- id : UUID&#xa;- eventType : string&#xa;- category : string&#xa;- params : json&#xa;- readAt : datetime&#xa;- dismissedAt : datetime" vertex="1">
+          <mxGeometry height="104" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cn3" parent="cn1" style="line;strokeWidth=1;align=left;verticalAlign=middle;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="cn4" parent="cn1" style="text;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=0;" value="+ markRead()&#xa;+ dismiss()" vertex="1">
+          <mxGeometry height="40" width="220" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="cn5" edge="1" parent="1" source="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;startArrow=diamondThin;startFill=1;endArrow=none;startSize=14;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cn1" value="receives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mcn50" connectable="0" parent="cn5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#333333;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" y="14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mcn51" connectable="0" parent="cn5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#333333;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8" y="14" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>

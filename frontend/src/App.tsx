@@ -24,6 +24,7 @@ import './styles/marja.css';
 import './styles/hero-art.css';
 import './styles/sections.css';
 import './styles/responsive.css';
+import './styles/today.css';
 import { AppShell } from './app/AppShell.js';
 import { AUTHENTICATED_VIEWS } from './app/nav.js';
 
@@ -93,7 +94,8 @@ const MainContent: React.FC = () => {
   return (
     <div className="app-shell" data-view={currentView} style={{ display: 'flex', flexDirection: 'column' }}>
       <a className="skip-link" href="#main">{t.landing.skip}</a>
-      <Header currentView={currentView} setCurrentView={setCurrentView} />
+      {/* the sign-in screens carry their own brand and language/theme controls (LoginPage) */}
+      {(currentView === 'home' || currentView === 'workflow') && <Header currentView={currentView} setCurrentView={setCurrentView} />}
 
       <main id="main" tabIndex={-1} className="app-main" style={{ flex: 1, outline: 'none' }}>
         <PageTransition key={currentView} style={{ minHeight: '100%' }}>

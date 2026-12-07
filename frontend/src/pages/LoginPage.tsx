@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { LivingBackdrop } from '../components/LivingBackdrop.js';
 import { AuthArt } from '../components/AuthArt.js';
+import { ThemeToggle } from '../components/ThemeToggle.js';
 import { ShieldIcon, UserIcon } from '../components/LineIcon.js';
 import { useAuth } from '../context/AuthContext.js';
 import { useLang } from '../context/LangContext.js';
@@ -24,7 +26,7 @@ const DEMO_PASSWORD = 'Password123!';
 const DEMO_EMAIL = 'patient@marjea.health';
 
 export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMode = 'login', token = '', onLeaveLink }) => {
-  const { t, isRtl, lang } = useLang();
+  const { t, isRtl, lang, setLang } = useLang();
   const A = t.auth;
   const { login } = useAuth();
 
@@ -109,6 +111,23 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
 
   return (
     <div className="auth" data-busy={loading || undefined}>
+      <LivingBackdrop />
+      <header className="auth-top">
+        <button type="button" className="auth-brand" onClick={() => setCurrentView('home')} aria-label={`${t.brand.name} · ${t.nav.home}`}>
+          <img className="site-logo logo-tile" src="/logo-mark.svg" alt="" width={48} height={48} />
+          <img className="site-logo logo-float" src="/logo-mark-floating.svg" alt="" width={48} height={48} />
+          <span className="auth-brand-text">
+            <strong>{t.brand.name}</strong>
+            <span>{t.brand.tagline}</span>
+          </span>
+        </button>
+        <div className="auth-tools">
+          <ThemeToggle compact />
+          <button type="button" className="site-act" lang={lang === 'ar' ? 'en' : 'ar'} onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={lang === 'ar' ? 'English' : 'العربية'}>
+            {lang === 'ar' ? 'EN' : 'AR'}
+          </button>
+        </div>
+      </header>
       <AuthArt title={A.heroTitle} sub={A.heroSub} points={[A.heroPoint1, A.heroPoint2, A.heroPoint3]} dir={isRtl ? 'rtl' : 'ltr'} />
       <div className="auth-stage">
         <div className="auth-card motion-stagger" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -210,6 +229,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
           )}
         </div>
       </div>
+      <p className="auth-foot">
+        © {new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { useGrouping: false }).format(2026)} {t.brand.name}. {t.landing.footerRights}
+      </p>
     </div>
   );
 };

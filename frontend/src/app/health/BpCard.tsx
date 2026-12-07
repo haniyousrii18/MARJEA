@@ -7,7 +7,7 @@ import { useA } from '../useA.js';
 import type { Entry } from './forms.js';
 
 /** A blood-pressure measurement: a measurement entry titled as one, with a "120/80"-style value. Anything else is left alone. */
-const BP_TITLE = /ضغط|blood\s*pressure|\bB\.?P\b/i;
+export const BP_TITLE = /ضغط|blood\s*pressure|\bB\.?P\b/i;
 const BP_VALUE = /^\s*(\d{2,3})\s*\/\s*(\d{2,3})\s*$/;
 const MAX_POINTS = 7;
 
@@ -143,7 +143,7 @@ export const BpCard: React.FC<{ navigate: (r: string) => void }> = ({ navigate }
   }
 
   return (
-    <section className="hp-td-block hp-bp" aria-labelledby={titleId} style={{ '--i': 3 } as React.CSSProperties}>
+    <section className="hp-td-block hp-bp" aria-labelledby={titleId} style={{ '--i': 4 } as React.CSSProperties}>
       <div className="hp-section-h">
         <h2 id={titleId} className="hp-h2">
           <span className="hp-bp-icon" aria-hidden="true">

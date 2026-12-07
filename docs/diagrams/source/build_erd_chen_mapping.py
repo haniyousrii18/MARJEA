@@ -1,5 +1,5 @@
 """Marjea ERD in Chen notation, its relational mapping, and the combined diagrams PDF.
-Same entities, attributes and relationships as the database (migrations 001 to 008, active patient-owned model).
+Same entities, attributes and relationships as the database (migrations 001 to 009, active patient-owned model).
 Drawn in the style of the other diagrams: grey boxes, thin dark lines, Helvetica/Arial, straight right-angled connectors.
 
 Run: python build_erd_chen_mapping.py  ->  ../exports/
@@ -26,10 +26,11 @@ LW = 1.6
 ENTITIES = {
     'USERS': (['id', 'email', 'password_hash', 'email_verified_at', 'password_changed_at', 'name_changed_at'], ['id']),
     'AUTH_TOKENS': (['id', 'purpose', 'token_hash', 'expires_at', 'used_at'], ['id']),
+    'NOTIFICATIONS': (['id', 'event_type', 'category', 'params', 'related_id', 'dedupe_key', 'read_at', 'dismissed_at'], ['id']),
     'PATIENT_PROFILES': (['id', 'ai_assistant_consent_at'], ['id']),
     'AI_INTERACTIONS': (['id', 'kind', 'outcome'], ['id']),
     'CONTENT_TRANSLATIONS': (['source_hash', 'target_lang', 'translated_text'], ['source_hash', 'target_lang']),  # weak
-    'HEALTH_ENTRIES': (['id', 'kind', 'title', 'source', 'review_status', 'deleted_at'], ['id']),
+    'HEALTH_ENTRIES': (['id', 'kind', 'title', 'source', 'review_status', 'deleted_at', 'event_date', 'refill_date'], ['id']),
     'SYMPTOM_REPORTS': (['id', 'symptom_description', 'severity', 'onset_date', 'captured_via', 'deleted_at'], ['id']),
     'DOCUMENTS': (['id', 'file_name', 'storage_path', 'doc_type', 'deleted_at'], ['id']),
     'DOCUMENT_FACTS': (['id', 'patient_decision', 'value'], ['id']),
@@ -48,12 +49,13 @@ DW, DH = 160, 84            # relationship diamond
 # entity centre and attribute angles (degrees, 0 = right, 90 = down), radius x, radius y
 POS = {
     'USERS':                ((1650, 330), ([170, 200, 230, 270, 310, 340], 310, 190)),
+    'NOTIFICATIONS':        ((480, 330), ([105, 133, 160, 187, 214, 244, 281, 318], 320, 215)),
     'AUTH_TOKENS':          ((2750, 330), ([-130, -90, -50, -10, 30], 290, 185)),
     'PATIENT_PROFILES':     ((1650, 980), ([215, 325], 280, 150)),
     'AI_INTERACTIONS':      ((560, 980), ([130, 180, 230], 300, 160)),
     'CONTENT_TRANSLATIONS': ((2750, 980), ([-50, 0, 50], 310, 160)),
     'SYMPTOM_REPORTS':      ((420, 1780), ([-135, 100, 140, 180, -160, 55], 290, 190)),
-    'HEALTH_ENTRIES':       ((1100, 1780), ([-150, -120, 180, 150, 120, 60], 300, 190)),
+    'HEALTH_ENTRIES':       ((1100, 1780), ([-150, -120, 180, 150, 120, 60, -60, 30], 300, 190)),
     'DOCUMENTS':            ((1650, 1780), ([-140, -60, -10, 20, 50], 300, 190)),
     'VISIT_PREPS':          ((2250, 1780), ([-140, -60, 130, 60], 250, 190)),
     'RECORD_SHARES':        ((2900, 1780), ([-140, -40, -10, 20, 50], 320, 190)),
@@ -73,6 +75,7 @@ def R(e): return (POS[e][0][0] + EW / 2, POS[e][0][1])
 # ends: 'one' (exactly one), 'zone' (zero or one), 'many' (zero or many)
 RELS = [
     ('has profile', 'USERS', 'one', 'PATIENT_PROFILES', 'zone', False, [B('USERS'), T('PATIENT_PROFILES')], (1650, 655)),
+    ('receives', 'USERS', 'one', 'NOTIFICATIONS', 'many', False, [L('USERS'), R('NOTIFICATIONS')], (1000, 330)),
     ('issues', 'USERS', 'one', 'AUTH_TOKENS', 'many', False, [R('USERS'), L('AUTH_TOKENS')], (2200, 330)),
     ('logs', 'PATIENT_PROFILES', 'one', 'AI_INTERACTIONS', 'many', False, [L('PATIENT_PROFILES'), R('AI_INTERACTIONS')], (1100, 980)),
     ('caches', 'PATIENT_PROFILES', 'one', 'CONTENT_TRANSLATIONS', 'many', True, [R('PATIENT_PROFILES'), L('CONTENT_TRANSLATIONS')], (2200, 980)),
@@ -127,7 +130,7 @@ def on_path(d, path):
 
 
 def chen():
-    W, H = 3450, 2780
+    W, H = 3450, 3060
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis('off')
     ax.add_patch(Rectangle((0, 0), W, H, color='white', zorder=-5))
@@ -167,7 +170,7 @@ def chen():
             ax.add_patch(Rectangle((cx - EW / 2 + 6, cy - EH / 2 + 6), EW - 12, EH - 12, fill=False, edgecolor=EDGE, lw=1.4, zorder=6))
         ax.text(cx, cy, e, ha='center', va='center', fontsize=14, weight='bold', color=INK, zorder=7)
 
-    legend(ax, 60, 60)
+    legend(ax, 60, 2720)
     for ext in ('png', 'pdf'):
         fig.savefig(os.path.join(OUT, f'12-erd-chen.{ext}'), dpi=100 if ext == 'png' else 72)
     plt.close(fig)
@@ -194,11 +197,12 @@ def legend(ax, x, y):
 TABLES = [   # '*' marks a primary-key column
     ('USERS', ['id*', 'email', 'password_hash', 'email_verified_at', 'password_changed_at', 'name_changed_at']),
     ('AUTH_TOKENS', ['id*', 'user_id', 'purpose', 'token_hash', 'expires_at', 'used_at']),
+    ('NOTIFICATIONS', ['id*', 'recipient_user_id', 'event_type', 'category', 'params', 'related_id', 'dedupe_key', 'read_at', 'dismissed_at']),
     ('PATIENT_PROFILES', ['id*', 'user_id', 'ai_assistant_consent_at']),
     ('AI_INTERACTIONS', ['id*', 'patient_id', 'kind', 'outcome']),
     ('CONTENT_TRANSLATIONS', ['patient_id*', 'source_hash*', 'target_lang*', 'translated_text']),
     ('SYMPTOM_REPORTS', ['id*', 'patient_id', 'symptom_description', 'severity', 'onset_date', 'captured_via', 'deleted_at']),
-    ('HEALTH_ENTRIES', ['id*', 'patient_id', 'kind', 'title', 'source', 'review_status', 'source_document_id', 'source_fact_id', 'deleted_at']),
+    ('HEALTH_ENTRIES', ['id*', 'patient_id', 'kind', 'title', 'source', 'review_status', 'event_date', 'refill_date', 'source_document_id', 'source_fact_id', 'deleted_at']),
     ('DOCUMENTS', ['id*', 'patient_id', 'file_name', 'storage_path', 'doc_type', 'deleted_at']),
     ('DOCUMENT_FACTS', ['id*', 'document_id', 'patient_decision', 'value']),
     ('DOCUMENT_LINKS', ['document_id*', 'link_type*', 'target_id*', 'created_at']),
@@ -208,7 +212,7 @@ TABLES = [   # '*' marks a primary-key column
     ('SHARE_ACCESS_EVENTS', ['id*', 'share_id', 'event', 'occurred_at']),
 ]
 FKS = [   # (table, column, referenced table): every FK references the referenced table's id
-    ('AUTH_TOKENS', 'user_id', 'USERS'), ('PATIENT_PROFILES', 'user_id', 'USERS'),
+    ('AUTH_TOKENS', 'user_id', 'USERS'), ('PATIENT_PROFILES', 'user_id', 'USERS'), ('NOTIFICATIONS', 'recipient_user_id', 'USERS'),
     ('AI_INTERACTIONS', 'patient_id', 'PATIENT_PROFILES'), ('CONTENT_TRANSLATIONS', 'patient_id', 'PATIENT_PROFILES'),
     ('SYMPTOM_REPORTS', 'patient_id', 'PATIENT_PROFILES'), ('HEALTH_ENTRIES', 'patient_id', 'PATIENT_PROFILES'),
     ('HEALTH_ENTRIES', 'source_document_id', 'DOCUMENTS'), ('HEALTH_ENTRIES', 'source_fact_id', 'DOCUMENT_FACTS'),

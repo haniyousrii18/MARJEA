@@ -49,7 +49,6 @@
 /* ------------------------------------------------------------------ press feedback: instant, small, one rule for all */
 @media (prefers-reduced-motion: no-preference) {
   .na-app .na-btn,
-  .na-app .hp-row,
   .na-app .hp-action,
   .na-app .na-chip {
     transition-property: background-color, border-color, color, transform, box-shadow;

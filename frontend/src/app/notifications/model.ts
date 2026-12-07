@@ -27,6 +27,7 @@ import { ROLE_BASE } from '../nav.js';
  *  task.assigned             the care coordinator owner   coordination_task  open
  *  demo_request.received     platform administrators      demo_request       open
  *  account.password_changed  the account owner            account_security   open
+ *  reminder.visit / .refill  patient                      home               open
  *
  *  * only while an active, unexpired delegation grants the matching permission (re-checked on every read).
  */
@@ -62,6 +63,8 @@ export function destinationRoute(n: NotificationDto, role: AppRole): string | nu
       return 'patient/documents';
     case 'records':
       return 'patient/timeline';
+    case 'home':
+      return `${base}/home`;
     case 'account_security':
       return `${base}/settings?tab=security`;
     default:

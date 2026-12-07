@@ -43,7 +43,7 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         // Precache only the static app shell (hashed JS/CSS, HTML, icons).
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,ttf}'],
         cleanupOutdatedCaches: true, // delete caches from previous precache versions
         clientsClaim: false, // do not take over open tabs mid-session; the update banner controls it
         skipWaiting: false, // new worker waits until the user accepts the update

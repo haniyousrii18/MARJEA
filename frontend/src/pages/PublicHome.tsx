@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLang } from '../context/LangContext.js';
 import { HeroVisual } from '../components/HeroVisual.js';
+import { LivingBackdrop } from '../components/LivingBackdrop.js';
 import { LetterReveal } from '../components/LetterReveal.js';
 import { ArrowIcon, CheckIcon, LeafIcon, ShieldIcon } from '../components/LineIcon.js';
 import { m } from 'motion/react';
@@ -115,11 +116,12 @@ export const PublicHome: React.FC<Props> = ({ setCurrentView }) => {
 
   return (
     <div className="landing">
+      <LivingBackdrop interactive />
       {/* ------------------------------------------------------------ hero: full width, image behind, text on one side */}
       <section className="hero" aria-labelledby="hero-title">
         <HeroVisual />
         <div className="l-container hero-inner">
-          <div className="hero-copy motion-stagger">
+          <div className="hero-copy motion-stagger" data-weave-clear>
             <span className="hero-pill">
               <LeafIcon />
               {t.brand.tagline}
