@@ -2,7 +2,7 @@
 
 Plan for `Marjea-Presentation.pptx` / `.pdf`. This file is separate from the deck and is not embedded in it.
 
-**Status of the project in this talk:** a graduation prototype. The UI/UX section shows short recordings of the running prototype (synthetic data only); the visual-direction slide and the OCR and chatbot slides use Figma exports; the AI features are not yet validated and no accuracy is claimed.
+**Status of the project in this talk:** a graduation project whose system is presented as still to be implemented. The UI/UX section shows the proposed design as short prototype recordings (synthetic data only); the visual-direction slide and the OCR and chatbot slides use Figma exports; the AI features are not yet validated and no accuracy is claimed.
 
 **Changes after supervisor feedback:** a divider slide between sections; more screens, two per slide, now as short animated recordings (GIF) of the prototype that play and loop by themselves; diagram slides show only the title and the diagram; less text on the other slides; new fonts (Nyoetes, a handwriting-style font, for all text); soft fade transitions on every slide, a slide-in on the section dividers, and gentle fade-in animations that run on their own, so nobody has to click; the PDF is exported from the same file and contains the images.
 
@@ -23,7 +23,7 @@ Presenter names are not printed on the slides; the team will assign speakers ora
 
 **Files** (all in `presentation/`): `Marjea-Presentation.pptx` (Nyoetes font, install `Nyoetes.ttf` first), `Marjea-Presentation-GoogleSlides.pptx` (same content in Patrick Hand, for Google Slides), `Marjea-Presentation.pdf` (read-only, GIFs show their first frame).
 
-**Before the day:** each person reads their part of the guide and rehearses with a timer; the team names who answers questions (slide 22); the team confirms the "prototype" wording (section 4); one full run on the presenting computer with the font installed.
+**Before the day:** each person reads their part of the guide and rehearses with a timer; the team names who answers questions (slide 22); everyone uses the "proposed design" wording (section 4); one full run on the presenting computer with the font installed.
 
 ## 2. Slide-by-slide outline and timing
 
@@ -68,7 +68,7 @@ Every slide has speaker notes in the first person plural, in proposal tense. Spo
 1. **Who takes questions.** The Introduction presenter does not present again, so slide 22 names nobody.
 2. **The presenter allocation is inferred** from the earlier plans, and the UI/UX section is split between Abdelrahman and Marwan to balance the load. Rebalance if wanted.
 3. **Diagram slides show no explanation text,** as requested. The "AI steps are planned" note and the legend were removed from the flowchart slide, so say it aloud.
-4. **Prototype wording.** Earlier versions called the product a proposal that was not implemented. The recordings show it running, so the slides now say "prototype" and the AI slides say "not yet validated". Confirm this wording with the team and the supervisors.
+4. **Planned wording.** The talk presents the system as still to be implemented: slides 9 to 14 are tagged "Proposed design", slide 20 says "planned architecture", the notes use future wording, and the AI slides say "not yet validated". If asked about progress: there is a prototype with synthetic data that shows the idea, and building the full system is the next phase. Confirm this with the supervisors.
 5. **Recordings.** GIFs have 96 colours and no sound, so they look slightly less sharp than video. Check that the recorded flow is the one the team wants.
 6. **Fonts.** Nyoetes is a free font (1001 Fonts licence, personal and commercial use) that is not part of Windows or Office. Install `Nyoetes.ttf` on the presenting computer, or PowerPoint will substitute another font; Google Slides does not offer it either, so use the PDF there. The font has no Arabic letters, which is fine because the Arabic appears only inside the recordings. The PDF embeds it.
 7. **The ERD** is small on its slide. It is readable when zoomed in the PDF.
