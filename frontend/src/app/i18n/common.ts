@@ -39,7 +39,7 @@ const ar = {
     generic: 'بعض المعلومات غير صحيحة. راجعها وحاول مرة أخرى.',
     fields: {
       title: 'العنوان', dose: 'الجرعة', frequency: 'التكرار', reaction: 'التفاعل', value: 'القيمة', unit: 'الوحدة', provider_name: 'اسم الجهة',
-      notes: 'الملاحظات', start_date: 'تاريخ البدء', end_date: 'تاريخ الانتهاء', event_date: 'التاريخ', duration_text: 'المدة', better_factors: 'ما يخفف الأعراض', worse_factors: 'ما يزيد الأعراض',
+      notes: 'الملاحظات', start_date: 'تاريخ البدء', end_date: 'تاريخ الانتهاء', refill_date: 'موعد إعادة صرف الدواء', event_date: 'التاريخ', duration_text: 'المدة', better_factors: 'ما يخفف الأعراض', worse_factors: 'ما يزيد الأعراض',
     } as Record<string, string>,
     rules: {
       jsonBody: 'حدث خطأ في النموذج. حاول مرة أخرى.',
@@ -228,7 +228,7 @@ const en: typeof ar = {
     generic: 'Some of the information is not valid. Please check it and try again.',
     fields: {
       title: 'Title', dose: 'Dose', frequency: 'Frequency', reaction: 'Reaction', value: 'Value', unit: 'Unit', provider_name: 'Provider',
-      notes: 'Notes', start_date: 'Start date', end_date: 'End date', event_date: 'Date', duration_text: 'Duration', better_factors: 'What helps', worse_factors: 'What makes it worse',
+      notes: 'Notes', start_date: 'Start date', end_date: 'End date', refill_date: 'Next refill date', event_date: 'Date', duration_text: 'Duration', better_factors: 'What helps', worse_factors: 'What makes it worse',
     },
     rules: {
       jsonBody: 'Something went wrong with the form. Please try again.',

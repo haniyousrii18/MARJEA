@@ -51,13 +51,13 @@ const TEXT_FIELDS: Array<[string, number]> = [
   ['provider_name', 200],
   ['notes', 2000],
 ];
-const DATE_FIELDS = ['start_date', 'end_date', 'event_date'];
+const DATE_FIELDS = ['start_date', 'end_date', 'event_date', 'refill_date'];
 const SPEC: FieldSpec = { text: TEXT_FIELDS, dates: DATE_FIELDS };
 
 /** Which fields mean something for each kind. Anything else sent for that kind is ignored, never stored. */
 const KIND_FIELDS: Record<EntryKind, string[]> = {
   condition: ['title', 'status', 'start_date', 'end_date', 'notes'],
-  medication: ['title', 'dose', 'frequency', 'status', 'start_date', 'end_date', 'provider_name', 'notes'],
+  medication: ['title', 'dose', 'frequency', 'status', 'start_date', 'end_date', 'refill_date', 'provider_name', 'notes'],
   allergy: ['title', 'reaction', 'severity', 'notes'],
   procedure: ['title', 'event_date', 'provider_name', 'notes'],
   measurement: ['title', 'value', 'unit', 'event_date', 'notes'],

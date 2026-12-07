@@ -34,6 +34,7 @@ const entryOut = (r: any) => ({
   startDate: r.start_date ?? null,
   endDate: r.end_date ?? null,
   eventDate: r.event_date ?? null,
+  refillDate: r.refill_date ?? null,
   dose: r.dose,
   frequency: r.frequency,
   reaction: r.reaction,
@@ -52,7 +53,7 @@ const entryOut = (r: any) => ({
 });
 
 const ENTRY_COLS = `id, patient_id, kind, title, status, to_char(start_date,'YYYY-MM-DD') start_date, to_char(end_date,'YYYY-MM-DD') end_date,
-  to_char(event_date,'YYYY-MM-DD') event_date, dose, frequency, reaction, severity, value, unit, provider_name, notes, source, review_status,
+  to_char(event_date,'YYYY-MM-DD') event_date, to_char(refill_date,'YYYY-MM-DD') refill_date, dose, frequency, reaction, severity, value, unit, provider_name, notes, source, review_status,
   source_document_id, confirmed_at, created_at, updated_at, deleted_at`;
 
 // ---------------------------------------------------------------- entries

@@ -489,7 +489,7 @@ Widths: "full" means fill container inside 16 margins. Heights: controls 48, com
 
 | Aspect | Direction |
 |---|---|
-| Typography | Arabic headings Cairo, Arabic body IBM Plex Sans Arabic; English headings Sora, body Plus Jakarta Sans; wordmark El Messiri [Fact]. The Figma connection did not offer IBM Plex Sans Arabic, so the draft frames use **Noto Sans Arabic** for Arabic body text. Swap it if your font picker has IBM Plex Sans Arabic |
+| Typography | Arabic headings Cairo, Arabic body IBM Plex Sans Arabic; all English text Nyoetes; wordmark El Messiri [Fact]. The Figma connection did not offer IBM Plex Sans Arabic, so the draft frames use **Noto Sans Arabic** for Arabic body text. Swap it if your font picker has IBM Plex Sans Arabic |
 | Colour | Teal for action and selection only. Amber needs review, green confirmed, red danger or revoke, teal information, grey neutral; always with a word or glyph [Fact] |
 | Spacing | 4 base; 12 between items, 28 between sections [Fact] |
 | Icons | One outline set, 20 in controls, 24 in navigation, 1.75 stroke [Proposed value]. Mirror directional icons (back, chevron) in Arabic; do not mirror clocks, logos, check marks |

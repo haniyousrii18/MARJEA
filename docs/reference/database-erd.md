@@ -1,10 +1,10 @@
 # Database Design & Entity Relationship — Marjea | مرجع
 
-> **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/12-erd.png) (editable source `diagrams/source/erd-diagram.drawio`, mapped to relational form in `diagrams/exports/13-erd-mapping.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables and account access; 008 adds one column for name changes.
+> **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/12-erd.png) (editable source `diagrams/source/erd-diagram.drawio`, mapped to relational form in `diagrams/exports/13-erd-mapping.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables and account access; 008 adds one column for name changes; 009 adds the medicine refill date.
 
 ## Active data model (patient-owned record)
 
-Migrations `001` to `008`, each with a rollback in `database/migrations/rollback/` (except `001`). Every private table is reached through `patient_profiles`, and the server filters each query by the session's patient profile.
+Migrations `001` to `009`, each with a rollback in `database/migrations/rollback/` (except `001`). Every private table is reached through `patient_profiles`, and the server filters each query by the session's patient profile.
 
 ```mermaid
 erDiagram
@@ -349,6 +349,9 @@ Additive and reversible (`database/migrations/rollback/002_down.sql`), applied b
 ## 3b. Migration 003: caregivers, operational messages, AI review of documents
 
 Additive and reversible (`rollback/003_down.sql`). Adds `caregiver_delegations` (access a patient grants to a caregiver account, per capability, expiring), `ops_messages` and `ops_message_replies` (reception to clinician messages without clinical content), `patient_messages.sent_by_caregiver_id`, `documents.ai_processing_allowed`, and the document-reading tables `document_processing` (one row per document: status, provider, model, suggested type) and `document_facts` (readings kept apart from verified data). Only `document_processing` and `document_facts` are still used by the patient-only app; the rest is unused.
+
+## Migration 009: refill date
+`health_entries.refill_date DATE`, optional, used only for medicines. Reminders built from it and from visit dates are rows in `notifications`. Reversible (`rollback/009_down.sql`).
 
 ## 4. Migration 004: notifications
 

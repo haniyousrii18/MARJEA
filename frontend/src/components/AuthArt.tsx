@@ -51,10 +51,6 @@ const Mark: React.FC = () => (
         <stop offset="0" stopColor="var(--primary-hover)" />
         <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
-      <radialGradient id="auth-halo" cx="210" cy="230" r="230" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="var(--auth-halo)" />
-        <stop offset="1" stopColor="var(--auth-halo)" stopOpacity="0" />
-      </radialGradient>
       <clipPath id="auth-screen-clip">
         <rect x="133" y="48" width="154" height="364" rx="22" />
       </clipPath>
@@ -63,7 +59,6 @@ const Mark: React.FC = () => (
       </clipPath>
     </defs>
 
-    <circle className="auth-mark-halo" cx="210" cy="230" r="230" fill="url(#auth-halo)" />
 
     {/* threads behind the phone */}
     <g className="auth-orbits auth-orbits--back">
@@ -173,9 +168,24 @@ export interface AuthArtProps {
   dir: 'rtl' | 'ltr';
 }
 
+/* A faint, still echo of the logo's knotted network on each side of the phone. */
+const NODES = [
+  [78, 12], [34, 46], [66, 82], [14, 104], [48, 138], [82, 168],
+];
+
+const Flank: React.FC<{ at: 'start' | 'end' }> = ({ at }) => (
+  <svg className={`auth-flank auth-flank--${at}`} viewBox="0 0 100 180" aria-hidden="true" focusable="false">
+    <path d={`M${NODES.join('L')}M${NODES[1]}L${NODES[3]}M${NODES[2]}L${NODES[4]}`} fill="none" stroke="currentColor" strokeOpacity="0.55" vectorEffect="non-scaling-stroke" />
+    {NODES.map(([x, y]) => (
+      <circle key={y} cx={x} cy={y} r="2.4" fill="currentColor" />
+    ))}
+  </svg>
+);
+
 export const AuthArt: React.FC<AuthArtProps> = ({ title, sub, points, dir }) => (
   <section className="auth-hero" dir={dir}>
-    <div className="auth-hero-glow" aria-hidden="true" />
+    <Flank at="start" />
+    <Flank at="end" />
     <div className="auth-hero-mark" aria-hidden="true">
       <Mark />
     </div>

@@ -258,8 +258,7 @@
 .na-app .na-tab:focus-visible,
 .na-app .na-nav-link:focus-visible,
 .na-app .hp-mode:focus-visible,
-.na-app .hp-tab:focus-visible,
-.na-app .hp-row:focus-visible {
+.na-app .hp-tab:focus-visible {
   outline: none;
   box-shadow: var(--na-ring);
 }

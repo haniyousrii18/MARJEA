@@ -38,8 +38,8 @@
 /* ---------------------------------------------------------------- stage: art on top, card on the floor in front */
 .hero-stage {
   /* as wide as the column allows, but never taller than the first screen */
-  inline-size: clamp(260px, calc((min(100dvh, 860px) - var(--bar-h) - 110px) / 1.42), min(100%, 560px));
-  aspect-ratio: 1 / 1.42;
+  inline-size: clamp(320px, calc((min(100dvh, 860px) - var(--bar-h) - 110px) / 1.46), min(100%, 560px));
+  aspect-ratio: 1 / 1.46;
 }
 
 /* The art and the card share one scene on the page background: no panels, no dividing lines, no glow halos. The card
@@ -62,6 +62,57 @@
 .hero-card {
   inset-inline: 3%;
   inset-block-end: 4%;
+}
+
+/* The art scales with the stage, so the card must too: fixed pixel sizes made it climb over the art on smaller stages
+   (short windows, zoom in, phones). One unit follows the stage width; the floor keeps the labels readable. */
+.hero-stage {
+  container-type: inline-size;
+}
+
+.hero-card {
+  --u: max(100cqi / 560, 0.63px);
+}
+
+.hero-card-glass {
+  padding: calc(24 * var(--u));
+  border-radius: calc(26 * var(--u));
+}
+
+.hero-card-title {
+  margin-block-end: calc(12 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+
+.hero-card-rows {
+  gap: calc(10 * var(--u));
+}
+
+.hero-card-rows li {
+  grid-template-columns: calc(34 * var(--u)) auto minmax(0, 1fr) calc(24 * var(--u));
+  gap: calc(12 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+
+.hero-card-icon {
+  inline-size: calc(34 * var(--u));
+  block-size: calc(34 * var(--u));
+  border-radius: calc(10 * var(--u));
+}
+
+.hero-card-icon svg {
+  inline-size: calc(20 * var(--u));
+  block-size: calc(20 * var(--u));
+}
+
+.hero-card-bar {
+  block-size: calc(8 * var(--u));
+}
+
+.hero-card-state {
+  inline-size: calc(22 * var(--u));
+  block-size: calc(22 * var(--u));
+  font-size: calc(13 * var(--u));
 }
 
 [dir='rtl'] .hero-card {
@@ -92,11 +143,33 @@
   animation-play-state: paused !important;
 }
 
-@media (max-width: 899px) {
+/* side by side: half the width each, so the card stays clear of the text column */
+@media (min-width: 960px) {
+  .hero-visual {
+    width: 50%;
+  }
+}
+
+/* short side-by-side windows (zoomed in): the hero grows to hold the smallest stage instead of sliding it under the bar */
+@media (min-width: 960px) and (max-height: 660px) {
+  .landing .hero {
+    min-height: calc(var(--bar-h) + 520px);
+  }
+
+  .hero-visual {
+    padding-block: calc(var(--bar-h) + 16px) 24px;
+  }
+}
+
+@media (max-width: 959px) {
   /* on a phone the card is tall for its width: a slightly longer stage, so it still stands in front of the ring's base */
   .hero-stage {
     inline-size: min(100%, 420px);
-    aspect-ratio: 1 / 1.5;
+    aspect-ratio: 1 / 1.55;
+  }
+
+  .hero-card {
+    --u: max(100cqi / 520, 0.63px);
   }
 }
 
@@ -422,11 +495,9 @@
   0% {
     opacity: 0;
     transform: translateY(0.42em) scale(0.82);
-    filter: blur(8px);
   }
   55% {
     opacity: 1;
-    filter: blur(0);
     color: color-mix(in srgb, var(--primary) 45%, #ffffff);
   }
   100% {

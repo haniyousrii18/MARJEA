@@ -11,7 +11,7 @@ import { useNotifications } from './NotificationsContext.js';
 import { eventKey, type NotificationDto } from './model.js';
 
 const PAGE = 20;
-const CATEGORIES = ['appointments', 'messages', 'records', 'access', 'operations', 'account', 'administration'] as const;
+const CATEGORIES = ['appointments', 'messages', 'records', 'access', 'operations', 'reminders', 'account', 'administration'] as const;
 type Status = 'all' | 'unread' | 'archived';
 interface Summary {
   total: number;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowIcon } from '../components/LineIcon.js';
+import { LivingBackdrop } from '../components/LivingBackdrop.js';
 import { DrawLine, Pop, Reveal } from '../components/motion.js';
 import { useLang } from '../context/LangContext.js';
 
@@ -29,6 +30,7 @@ export const WorkflowPage: React.FC<Props> = ({ setCurrentView }) => {
 
   return (
     <div className="landing wf">
+      <LivingBackdrop interactive />
       <section className="l-section wf-section" aria-labelledby="wf-title">
         <div className="l-container l-split">
           <Reveal className="l-head l-head--sticky">

@@ -8,7 +8,7 @@ import { UNAUTHORIZED_EVENT } from './api.js';
 import { NAV, ROLE_BASE, appRoleOf, belongsToRole, currentItem, homeRoute, isActive } from './nav.js';
 import { resolvePage } from './routes.js';
 import { EMPHASIZED, WorkspaceMotion } from '../components/motion.js';
-import { WovenField } from '../components/WovenField.js';
+import { LivingBackdrop } from '../components/LivingBackdrop.js';
 import { m } from 'motion/react';
 import { SearchCombobox } from './search/SearchCombobox.js';
 import { routeForRef } from './health/kit.js';
@@ -208,9 +208,7 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
 
   return (
     <div className="na-app" data-collapsed={compact} data-rail-locked={compact && isDesktop && railLocked} data-peek={peeking} data-rail={rail} data-drawer={drawer ? 'open' : 'closed'} data-role={role ?? 'none'} data-ws-theme={wsTheme}>
-      <div className="na-ambient" aria-hidden="true">
-        <WovenField variant="field" animate={false} intensity={wsTheme === 'dark' ? 0.75 : 0.5} vignette={wsTheme === 'dark' ? 1 : 0.7} />
-      </div>
+      <LivingBackdrop />
       <a className="na-skip" href="#na-main">
         {A.common.shell.skip}
       </a>

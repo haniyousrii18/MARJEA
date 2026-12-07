@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { query } from '../config/db.js';
 import { authenticate } from '../middleware/auth.js';
-import { NOTIFICATION_CATEGORIES, NOTIFICATION_ROLES, type NotificationRole } from '../services/notificationService.js';
+import { NOTIFICATION_CATEGORIES, NOTIFICATION_ROLES, syncReminders, type NotificationRole } from '../services/notificationService.js';
 import { apiError, clampInt, isUuid, serverError } from '../services/validation.js';
 
 /**
@@ -17,6 +17,11 @@ import { apiError, clampInt, isUuid, serverError } from '../services/validation.
  */
 export const notificationRouter = Router();
 notificationRouter.use(authenticate);
+// Visit and refill reminders come due with time rather than with an action, so they are brought up to date on each read.
+notificationRouter.use(async (req, _res, next) => {
+  if (req.method === 'GET' && req.user?.patientProfileId) await syncReminders(req.user.id, req.user.patientProfileId);
+  next();
+});
 
 type Action = { id: 'open' | 'confirm_appointment'; kind: 'navigate' | 'api' };
 
@@ -60,7 +65,7 @@ function filters(req: Request): { sql: string; params: unknown[] } | { error: st
 }
 
 /** What the person can do with a notification right now, decided on the server from the current state of the record. */
-function describe(row: any, appointments: Map<string, string>, messages: Map<string, string>, documents: Map<string, string>) {
+function describe(row: any, appointments: Map<string, string>, messages: Map<string, string>, documents: Map<string, string>, entries: Map<string, string>) {
   let state: 'current' | 'handled' | 'unavailable' = row.handled_at ? 'handled' : 'current';
   const actions: Action[] = [];
   const open: Action = { id: 'open', kind: 'navigate' };
@@ -87,6 +92,13 @@ function describe(row: any, appointments: Map<string, string>, messages: Map<str
       if (row.event_type === 'document.awaiting_review' && status !== 'unreviewed') state = 'handled';
       actions.push(open);
     }
+  } else if (row.related_type === 'health_entry') {
+    const date = entries.get(row.related_id);
+    if (date === undefined) state = 'unavailable';
+    else {
+      if (date !== row.params?.date) state = 'handled'; // the patient moved or cleared the date
+      actions.push(open);
+    }
   } else {
     actions.push(open);
   }
@@ -100,6 +112,12 @@ async function lookup(rows: any[]) {
     appointments: await map('SELECT id, status AS s FROM appointments WHERE id = ANY($1::uuid[])', ids('appointment')),
     messages: await map('SELECT id, status AS s FROM patient_messages WHERE id = ANY($1::uuid[])', ids('patient_message')),
     documents: await map('SELECT id, review_status AS s FROM documents WHERE id = ANY($1::uuid[])', ids('document')),
+    entries: await map(
+      // a visit that has already passed gives '', which reads as handled
+      `SELECT id, COALESCE(to_char(CASE kind WHEN 'visit' THEN CASE WHEN event_date >= CURRENT_DATE THEN event_date END ELSE refill_date END, 'YYYY-MM-DD'), '') AS s
+         FROM health_entries WHERE id = ANY($1::uuid[]) AND deleted_at IS NULL`,
+      ids('health_entry')
+    ),
   };
 }
 
@@ -142,7 +160,7 @@ notificationRouter.get('/', async (req: Request, res: Response): Promise<void> =
     const state = await lookup(rows.rows);
     res.json({
       success: true,
-      data: rows.rows.map((r) => dto(r, describe(r, state.appointments, state.messages, state.documents))),
+      data: rows.rows.map((r) => dto(r, describe(r, state.appointments, state.messages, state.documents, state.entries))),
       meta: { unreadCount: unread.rows[0].c, total: total.rows[0].c, limit, offset },
     });
   } catch (err) {
@@ -232,7 +250,7 @@ async function mutate(req: Request, res: Response, set: string): Promise<void> {
       return;
     }
     const state = await lookup(r.rows);
-    res.json({ success: true, data: dto(r.rows[0], describe(r.rows[0], state.appointments, state.messages, state.documents)) });
+    res.json({ success: true, data: dto(r.rows[0], describe(r.rows[0], state.appointments, state.messages, state.documents, state.entries)) });
   } catch (err) {
     res.status(500).json(serverError(err));
   }
@@ -263,7 +281,7 @@ notificationRouter.post('/:id/refresh', async (req: Request, res: Response): Pro
       return;
     }
     const state = await lookup(found.rows);
-    const d = describe(found.rows[0], state.appointments, state.messages, state.documents);
+    const d = describe(found.rows[0], state.appointments, state.messages, state.documents, state.entries);
     if (d.state === 'handled' && !found.rows[0].handled_at) {
       await query('UPDATE notifications SET handled_at = NOW() WHERE id = $1', [id]);
       found.rows[0].handled_at = new Date();

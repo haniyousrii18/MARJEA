@@ -48,6 +48,9 @@ VALUES
 ('10000000-0000-0000-0000-000000000001', 'visit', 'متابعة ضغط الدم', NULL, NULL, CURRENT_DATE - 14, NULL, NULL, NULL, NULL, NULL, NULL, 'د. فيصل الشمري — مركز النور', 'بدأ أملوديبين وطُلبت تحاليل دم.', 'patient', 'confirmed', NOW()),
 ('10000000-0000-0000-0000-000000000001', 'visit', 'زيارة متابعة القلب', NULL, NULL, CURRENT_DATE + 5, NULL, NULL, NULL, NULL, NULL, NULL, 'د. فيصل الشمري — مركز النور', 'موعد المتابعة بعد أسبوعين من بدء الدواء.', 'patient', 'confirmed', NOW());
 
+-- one medicine with a refill date, so the home page and the notifications have a reminder to show
+UPDATE health_entries SET refill_date = CURRENT_DATE + 6 WHERE patient_id = '10000000-0000-0000-0000-000000000001' AND title = 'أملوديبين';
+
 -- -----------------------------------------------------------------------------
 -- 4. Symptoms (three)
 -- -----------------------------------------------------------------------------

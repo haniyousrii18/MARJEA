@@ -5,8 +5,6 @@
   --auth-bg: var(--color-bg-canvas);
   --auth-side-bg: var(--color-bg-elevated);
   --auth-divider: var(--color-border-subtle);
-  --auth-halo: color-mix(in srgb, var(--color-accent) 32%, transparent);
-  --auth-glow: radial-gradient(48% 56% at 50% 46%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, color-mix(in srgb, var(--color-accent) 7%, transparent) 48%, transparent 74%);
   --auth-plate: var(--text-primary);
   --auth-plate-line: var(--background);
   --auth-phone-line: color-mix(in srgb, var(--text-primary) 40%, transparent);
@@ -38,15 +36,14 @@
 
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 'top hero' 'stage hero' 'foot hero';
   min-height: 100dvh;
-  padding-top: var(--bar-h);
   background: var(--auth-bg);
   color: var(--auth-ink);
-  /* the two columns keep their sides in both languages; each one sets its own text direction */
-  direction: ltr;
 }
 
 :root[data-theme='dark'] .auth {
@@ -63,8 +60,82 @@
   --auth-chip-line: color-mix(in srgb, var(--color-accent-text) 50%, transparent);
 }
 
+/* ------------------------------------------------------------------ brand and controls, footer line */
+.auth-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(14px, 2.5dvh, 26px) clamp(16px, 3.5vw, 56px) 0;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.auth-brand img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.auth-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.auth-brand-text strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.auth-brand-text span {
+  font-size: 13px;
+  color: var(--auth-muted);
+}
+
+.auth-tools {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--auth-field-border);
+  border-radius: 999px;
+  background: var(--auth-card-bg);
+}
+
+.auth-tools .site-act {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  font-weight: 620;
+}
+
+.auth-foot {
+  grid-area: foot;
+  margin: 0;
+  padding: 4px 16px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--auth-muted);
+}
+
 /* ------------------------------------------------------------------ hero column */
 .auth-hero {
+  grid-area: hero;
+  border-inline-start: 1px solid var(--auth-divider);
   position: relative;
   min-width: 0;
   display: flex;
@@ -74,14 +145,6 @@
   gap: clamp(12px, 2.6dvh, 30px);
   padding: clamp(16px, 3dvh, 44px) clamp(20px, 4vw, 56px);
   text-align: start;
-}
-
-.auth-hero-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--auth-glow);
-  pointer-events: none;
 }
 
 .auth-hero-mark {
@@ -98,11 +161,6 @@
   overflow: visible;
 }
 
-.auth-mark-halo {
-  animation: authBreathe 6s ease-in-out infinite;
-  transform-origin: 210px 230px;
-}
-
 /* the phone */
 .auth-phone {
   transform-box: fill-box;
@@ -111,7 +169,6 @@
 }
 
 .auth-phone-float {
-  filter: drop-shadow(0 24px 36px rgba(var(--shadow-color), 0.28));
   animation: authFloat 7s ease-in-out 1.6s infinite;
 }
 
@@ -420,11 +477,6 @@
   50% { transform: translateY(-9px); }
 }
 
-@keyframes authBreathe {
-  0%, 100% { opacity: 0.75; transform: scale(0.97); }
-  50% { opacity: 1; transform: scale(1.03); }
-}
-
 @keyframes authKnot {
   0%, 100% { transform: scale(1); }
   45% { transform: scale(1.25); }
@@ -449,14 +501,13 @@
 
 /* ------------------------------------------------------------------ sign-in column */
 .auth-stage {
+  grid-area: stage;
   position: relative;
   min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(20px, 4dvh, 48px) clamp(16px, 4vw, 56px);
-  background: var(--auth-side-bg);
-  border-inline-start: 1px solid var(--auth-divider);
+  padding: clamp(12px, 2.2dvh, 40px) clamp(16px, 4vw, 56px);
 }
 
 /* ------------------------------------------------------------------ card */
@@ -1027,25 +1078,26 @@
 @media (max-width: 899px) {
   .auth {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 'top' 'hero' 'stage' 'foot';
   }
 
   /* compact hero: the mark and the headline only, so the form is on the first screen */
   .auth-hero {
     flex-direction: row;
     justify-content: center;
-    flex-wrap: wrap;
     gap: 6px 18px;
-    padding: 18px 20px 6px;
+    padding: 12px 20px 6px;
+    border-inline-start: 0;
   }
 
   .auth-hero-mark {
-    width: clamp(110px, 32vw, 150px);
+    width: clamp(84px, 22vw, 130px);
   }
 
   .auth-hero-copy {
-    flex: 1 1 200px;
-    max-width: 26rem;
+    flex: 0 1 auto;
+    max-width: 18rem;
     gap: 6px;
   }
 
@@ -1060,9 +1112,7 @@
 
   .auth-stage {
     align-items: flex-start;
-    padding: 14px clamp(14px, 4vw, 28px) 32px;
-    border-inline-start: 0;
-    background: transparent;
+    padding: 14px clamp(14px, 4vw, 28px) 16px;
   }
 
   .auth-card {
@@ -1070,29 +1120,19 @@
   }
 }
 
-@media (max-width: 419px) {
-  .auth-hero {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .auth-hero-copy {
-    align-items: center;
-    flex-basis: auto;
-  }
-}
-
 /* landscape phones: hero beside the card again, so the form is not pushed below the fold */
 @media (max-width: 899px) and (orientation: landscape) and (max-height: 520px) {
   .auth {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'top hero' 'stage hero' 'foot hero';
   }
 
   .auth-hero {
     flex-direction: column;
     justify-content: center;
     padding: 12px 16px;
+    border-inline-start: 1px solid var(--auth-divider);
   }
 
   .auth-hero-copy {
@@ -1104,19 +1144,185 @@
   .auth-stage {
     align-items: center;
     padding: 14px clamp(14px, 3vw, 28px);
-    border-inline-start: 1px solid var(--auth-divider);
-    background: var(--auth-side-bg);
   }
 }
 
-/* short landscape screens: the mark shrinks so the card is reachable without a long scroll */
-@media (min-width: 900px) and (max-height: 620px) {
-  .auth-hero-mark {
-    width: clamp(150px, 38dvh, 260px);
+/* two columns: the art stays on screen while a long form (sign-up) scrolls beside it */
+@media (min-width: 900px) {
+  .auth-hero {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 100dvh;
+  }
+}
+
+/* One fluid scale for every control, icon, shape and line of text. Sizes follow the screen height (a laptop at
+   125-150% display scaling or a zoomed browser has only 550-850 CSS pixels), so they change together and smoothly.
+   Text sizes keep a rem part, so zooming in still enlarges them. */
+.auth {
+  --auth-field-h: clamp(52px, 6.8dvh, 60px);
+  --auth-btn-h: clamp(40px, 5.9dvh, 54px);
+  --auth-btn2-h: clamp(36px, 5.2dvh, 48px);
+  --auth-tool: clamp(34px, 4.6dvh, 42px);
+  --auth-logo: clamp(38px, 5.6dvh, 52px);
+  --auth-gap: clamp(6px, 1.7dvh, 16px);
+  --auth-pad: clamp(12px, 3.4dvh, 34px);
+  --auth-icon-size: clamp(16px, 2.2dvh, 20px);
+  --auth-card-w: clamp(420px, 30vw, 480px);
+  --auth-fs-title: clamp(1.3rem, 0.5rem + 2.1dvh, 2.1rem);
+  --auth-fs-body: clamp(0.8125rem, 0.55rem + 0.65dvh, 0.9375rem);
+  --auth-fs-input: clamp(0.9375rem, 0.7rem + 0.55dvh, 1rem);
+  --auth-fs-small: clamp(0.71875rem, 0.5rem + 0.5dvh, 0.8125rem);
+}
+
+@media (min-width: 1800px) and (min-height: 1000px) {
+  .auth {
+    --auth-field-h: 70px;
+    --auth-btn-h: 60px;
+    --auth-btn2-h: 54px;
+    --auth-tool: 46px;
+    --auth-logo: 60px;
+    --auth-gap: 18px;
+    --auth-pad: 42px;
+    --auth-icon-size: 22px;
+    --auth-card-w: 560px;
+    --auth-fs-title: 2.4rem;
+    --auth-fs-body: 1.0625rem;
+    --auth-fs-input: 1.125rem;
+    --auth-fs-small: 0.875rem;
+  }
+}
+
+.auth-top { padding-top: clamp(8px, 2.4dvh, 26px); }
+.auth-brand img { width: var(--auth-logo); height: var(--auth-logo); }
+.auth-brand-text strong { font-size: calc(var(--auth-fs-body) * 1.35); line-height: 1.3; }
+.auth-brand-text span { font-size: var(--auth-fs-small); }
+.auth-tools { padding: clamp(3px, 0.6dvh, 5px); }
+.auth-tools .site-act { min-width: var(--auth-tool); height: var(--auth-tool); font-size: var(--auth-fs-body); }
+.auth-tools .site-act svg { width: var(--auth-icon-size); height: var(--auth-icon-size); }
+
+.auth-stage { padding-block: clamp(6px, 2dvh, 40px); }
+.auth-card { max-width: var(--auth-card-w); gap: var(--auth-gap); padding: var(--auth-pad) clamp(18px, 2.4vw, 36px); }
+.auth-head { gap: calc(var(--auth-gap) * 0.25); }
+.auth-eyebrow { font-size: var(--auth-fs-small); padding-block: clamp(2px, 0.6dvh, 5px); }
+.auth-eyebrow svg,
+.auth-input-icon svg,
+.auth-eye svg,
+.auth-demo svg,
+.auth-submit-arrow { width: var(--auth-icon-size); height: var(--auth-icon-size); }
+.auth-title { font-size: var(--auth-fs-title); }
+.auth-sub,
+.auth-check,
+.auth-linkbtn,
+.auth-demo,
+.auth-switch,
+.auth-or { font-size: var(--auth-fs-body); }
+.auth-form { gap: var(--auth-gap); }
+/* the value sits under the floated label: its top padding is the label's own height plus the label's offset */
+.auth-input { min-height: var(--auth-field-h); padding-block: calc(var(--auth-fs-small) * 1.4 + 7px) 3px; font-size: var(--auth-fs-input); line-height: 1.35; }
+.auth-label { font-size: var(--auth-fs-input); }
+.auth-input:focus ~ .auth-label,
+.auth-input:not(:placeholder-shown) ~ .auth-label { top: 5px; font-size: var(--auth-fs-small); line-height: 1.4; }
+.auth-submit { min-height: var(--auth-btn-h); margin-top: 0; font-size: var(--auth-fs-input); }
+.auth-demo { min-height: var(--auth-btn2-h); }
+.auth-hint,
+.auth-foot { font-size: var(--auth-fs-small); }
+.auth-foot { padding-block: 2px clamp(4px, 1.4dvh, 14px); }
+
+/* sign-up is the longest form: wherever height is short (laptops, zoomed browsers, phones) its card and notice
+   tighten, the fields pair up when there is width, and phones drop the art, so the form fits the screen */
+@media (max-width: 899px), (max-height: 900px) {
+  .auth-card:has(.auth-form--pairs) {
+    gap: calc(var(--auth-gap) * 0.7);
+    padding-block: calc(var(--auth-pad) * 0.6);
   }
 
+  .auth-card:has(.auth-form--pairs) .auth-panel {
+    gap: 4px;
+    padding: 8px 12px;
+  }
+
+  .auth-card:has(.auth-form--pairs) .auth-panel :is(p, .auth-panel-title) {
+    font-size: var(--auth-fs-small);
+    line-height: 1.45;
+  }
+}
+
+@media (min-width: 600px) and (max-height: 900px), (min-width: 600px) and (max-width: 899px) {
+  .auth-card:has(.auth-form--pairs) {
+    max-width: 580px;
+  }
+
+  .auth-form--pairs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .auth-form--pairs > .auth-submit {
+    grid-column: 1 / -1;
+  }
+}
+
+/* on narrower two-column screens the form takes the larger share, so paired labels are not cut off */
+@media (min-width: 899.02px) and (max-width: 1365px) and (max-height: 900px) {
+  .auth:has(.auth-form--pairs) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  /* the art column is narrow here: without the points it never grows taller than the form */
+  .auth:has(.auth-form--pairs) .auth-hero-points {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .auth:has(.auth-form--pairs) .auth-hero {
+    display: none;
+  }
+}
+
+/* fingers need 44px whatever the height */
+@media (pointer: coarse) {
+  .auth {
+    --auth-btn-h: clamp(44px, 5.9dvh, 54px);
+    --auth-btn2-h: 44px;
+    --auth-tool: 44px;
+  }
+}
+
+/* the art column, wherever it is a column: the phone, its orbit and the words scale with the room it has */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  .auth-hero { gap: clamp(8px, 2.6dvh, 30px); padding-block: clamp(10px, 3dvh, 44px); }
+  .auth-hero-mark { width: clamp(120px, min(30vw, 40dvh), 520px); }
+  .auth-hero-copy { gap: clamp(6px, 1.4dvh, 14px); max-width: clamp(20rem, 32vw, 40rem); }
+  .auth-hero-title { font-size: clamp(1.4rem, 0.4rem + min(2.2vw, 3.6dvh), 3rem); }
+  .auth-hero-sub { font-size: clamp(0.875rem, 0.5rem + 0.8dvh, 1.25rem); }
+  .auth-hero-points { gap: clamp(2px, 1.1dvh, 12px); }
+  .auth-hero-points li { font-size: clamp(0.8125rem, 0.48rem + 0.75dvh, 1.15rem); }
+}
+
+/* too short even for that (phones on their side, heavy zoom): the extra points give way to the form */
+@media (max-height: 520px) {
   .auth-hero-points {
     display: none;
+  }
+}
+
+/* very narrow (small phones, 400% zoom): the controls drop under the brand instead of squeezing it */
+@media (max-width: 359px) {
+  .auth-top {
+    flex-wrap: wrap;
+    padding-inline: 12px;
+  }
+
+  .auth-stage {
+    padding-inline: 8px;
+  }
+
+  .auth-card {
+    padding: 18px 14px;
   }
 }
 
@@ -1128,4 +1334,63 @@
     transition: none !important;
   }
 
+}
+
+/* phones: everything stays, arranged as one centred column with room between the parts */
+@media (max-width: 599px) {
+  .auth {
+    --auth-gap: 14px;
+    --auth-pad: 24px;
+    --auth-btn-h: 48px;
+    --auth-tool: 36px;
+    --auth-logo: 44px;
+  }
+
+  .auth .auth-top {
+    gap: 10px;
+    padding-block-start: 14px;
+  }
+
+  .auth .auth-brand-text span {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .auth .auth-hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 18px 4px;
+    text-align: center;
+  }
+
+  .auth .auth-hero-mark {
+    width: 150px;
+  }
+
+  .auth .auth-hero-copy {
+    align-items: center;
+    max-width: 18rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .auth .auth-hero-title {
+    font-size: 1.35rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .auth .auth-stage {
+    padding-block: 14px 10px;
+  }
+
+  .auth .auth-card {
+    padding-inline: 20px;
+  }
+
+  /* sign-up is long already: it still drops the art */
+  .auth:has(.auth-form--pairs) .auth-hero {
+    display: none;
+  }
 }

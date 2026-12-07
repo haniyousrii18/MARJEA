@@ -33,6 +33,7 @@ const ar = {
     operations: 'التشغيل',
     account: 'الحساب',
     administration: 'إدارة المنصة',
+    reminders: 'التذكيرات',
   },
   status: { unread: 'غير مقروء', read: 'مقروء', handled: 'تمت المعالجة', unavailable: 'لم يعد متاحاً' },
   actions: {
@@ -71,6 +72,8 @@ const ar = {
     'task.assigned': { title: 'مهمة جديدة مسندة إليك', body: 'افتح المهام لعرضها.' },
     'demo_request.received': { title: 'طلب عرض تجريبي جديد', body: 'وصل طلب جديد من الموقع.' },
     'account.password_changed': { title: 'تم تغيير كلمة المرور', body: 'تغيّرت كلمة مرور حسابك.' },
+    'reminder.visit': { title: 'تذكير بزيارتك', body: 'زيارتك المسجَّلة يوم {date}.' },
+    'reminder.refill': { title: 'تذكير بإعادة صرف دواء', body: 'موعد إعادة الصرف يوم {date}.' },
   },
 };
 
@@ -106,6 +109,7 @@ const en: typeof ar = {
     operations: 'Operations',
     account: 'Account',
     administration: 'Platform administration',
+    reminders: 'Reminders',
   },
   status: { unread: 'Unread', read: 'Read', handled: 'Handled', unavailable: 'No longer available' },
   actions: {
@@ -144,6 +148,8 @@ const en: typeof ar = {
     'task.assigned': { title: 'New task assigned to you', body: 'Open tasks to view it.' },
     'demo_request.received': { title: 'New demo request', body: 'A new request arrived from the website.' },
     'account.password_changed': { title: 'Password changed', body: 'Your account password was changed.' },
+    'reminder.visit': { title: 'Visit reminder', body: 'Your recorded visit is on {date}.' },
+    'reminder.refill': { title: 'Refill reminder', body: 'The refill date is {date}.' },
   },
 };
 

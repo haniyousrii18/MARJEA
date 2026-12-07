@@ -16,27 +16,6 @@
   font-size: clamp(22px, min(2.6vw, 5dvh), 32px);
 }
 
-/* ---------------------------------------------------------------- quick actions: 4, 2 or 1 per row, never 3 + 1 */
-.hp-td {
-  container: hp-today / inline-size;
-}
-
-.hp-quick {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@container hp-today (min-width: 520px) {
-  .hp-quick {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@container hp-today (min-width: 940px) {
-  .hp-quick {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* ---------------------------------------------------------------- very wide windows (zoomed out, 4K) */
 /* The page column stops at 1320px; the floating top bar now stops with it instead of running edge to edge. */
 @media (min-width: 1024px) {
@@ -231,6 +210,91 @@
   }
 }
 
+/* phones: a slimmer bar and a centred hero with full-width actions, so the first screen reads as one column.
+   Chained with .site-bar / .landing to win over the later sheets. */
+@media (max-width: 599px) {
+  .site-bar .site-brand {
+    min-height: 44px;
+    gap: 8px;
+  }
+
+  .site-bar .site-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .site-bar .site-brand-name {
+    font-size: 22px;
+  }
+
+  .site-bar .site-bar-inner {
+    padding-block: 4px;
+    row-gap: 0;
+  }
+
+  .site-bar .site-nav button {
+    font-size: 14px;
+  }
+
+  .site-bar .site-account-role {
+    display: none;
+  }
+
+  .landing .hero-inner {
+    padding-block: 20px 16px;
+  }
+
+  .landing .hero-copy {
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    max-width: none;
+  }
+
+  .landing .hero-lead {
+    font-size: 15px;
+    max-width: 42ch;
+  }
+
+  .landing .hero-actions {
+    display: grid;
+    align-self: stretch;
+    gap: 10px;
+    inline-size: min(100%, 360px);
+    margin-inline: auto;
+  }
+}
+
+/* wide phones: the page links and sign in / register fit on one row (the signed-in chip is too wide for it) */
+@media (min-width: 480px) and (max-width: 599px) {
+  .site-bar:has(.site-cta) .site-bar-inner {
+    grid-template-areas:
+      'brand actions'
+      'nav auth';
+  }
+
+  .site-bar:has(.site-cta) .site-actions {
+    justify-self: end;
+  }
+
+  .site-bar:has(.site-cta) .site-nav {
+    border: 0;
+    padding: 0;
+    grid-auto-columns: auto;
+    justify-content: start;
+  }
+
+  .site-bar:has(.site-cta) .site-auth {
+    grid-auto-columns: auto;
+    padding-block: 4px;
+  }
+
+  .site-bar:has(.site-cta) .site-cta {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
+
 /* ================================================================== workspace top bar: search at every width
    Wide (>=1024px): centred between the two button groups (redesign.css). Medium: it takes the free middle of the
    bar. Phones: the bar wraps and the search gets a full-width second row under the buttons. */
@@ -278,4 +342,44 @@
   .na-app .na-top-search .hp-sc-panel {
     max-block-size: min(60dvh, 480px);
   }
+}
+
+/* ================================================================== one box scale for every workspace page
+   Same corner, gap and padding as the home page. `main` is in the selectors to win over each page's own card rule. */
+.na-app main {
+  --page-gap: 16px;
+  --page-pad: clamp(16px, 2.4vw, 24px);
+}
+
+/* the home page spaces its heading with its own grid gap */
+.na-app main :not(.td) > .na-pagehead {
+  margin-block-end: var(--page-gap);
+}
+
+.na-app main :is(.hp-td-block, .hp-panel, .hp-lib-panel, .hp-as-sources, .hp-tl-card, .na-set-panel, .na-ntr-card, .hp-entry, .hp-vx-card, .hp-sh-card, .hp-doc, .hp-sh-stats > div) {
+  border-radius: var(--na-r-card, 24px);
+}
+
+.na-app main :is(.hp-panel, .hp-lib-panel, .hp-as-sources, .hp-tl-card, .na-set-panel) {
+  padding: var(--page-pad);
+}
+
+.na-app main :is(.hp-entry, .hp-vx-card, .hp-sh-card, .hp-doc, .hp-sh-stats > div) {
+  padding: var(--page-gap);
+}
+
+.na-app main :is(.hp-stack, .hp-lib, .hp-entries, .hp-vx-list, .hp-sh-list, .hp-sh-stats, .hp-docs) {
+  gap: var(--page-gap);
+}
+
+/* cards in one list stand at the same height, whether or not they have a note */
+.na-app main :is(.hp-pf-card, .hp-vx-card, .hp-sh-card) {
+  min-block-size: 136px;
+  align-content: center;
+}
+
+/* dir="auto" skips a child that sets its own dir (UserText), so such a title falls back to left-to-right and drifts away
+   from its card in Arabic */
+html[dir='rtl'] .na-app main [dir='auto']:has(> [dir]) {
+  text-align: right;
 }

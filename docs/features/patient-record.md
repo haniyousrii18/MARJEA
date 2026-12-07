@@ -6,7 +6,7 @@ Migration `005_patient_owned_record.sql` (rollback `rollback/005_down.sql`) adds
 
 | Area | Tables | API (all `Authorization: Bearer`, patient only unless noted) |
 |---|---|---|
-| Health profile | `health_entries` (condition, medication, allergy, procedure, measurement, visit; `source` + `review_status`) | `/api/record/entries` (GET, POST, PATCH `/:id`, DELETE `/:id`, POST `/:id/restore`) |
+| Health profile | `health_entries` (condition, medication, allergy, procedure, measurement, visit; `source` + `review_status`; a medicine may hold a `refill_date`) | `/api/record/entries` (GET, POST, PATCH `/:id`, DELETE `/:id`, POST `/:id/restore`) |
 | Timeline (read-only) | none of its own: derived from the rows below | `/api/record/events` (GET only). Events from clinicians' released records, the patient's entries and symptoms, and software readings of documents (`document_facts`), each with origin, certainty (clear / check / conflict / undated), confidence, source document, page and passage. No POST, PATCH or DELETE exists for it. |
 | Symptoms | `symptom_reports` (+ duration, frequency, better/worse, soft delete) | `/api/record/symptoms` (same verbs), `/api/portal/timeline` (now includes `patient_entry`) |
 | Document vault | `documents` (center now optional, `doc_type`, `provider_name`, soft delete), `document_links`, `document_facts.patient_decision` | `/api/vault/documents` (list/filter, upload, PATCH, DELETE, restore, `/analyze`, `/suggestions`, confirm/dismiss); original file: `/api/documents/:id/download` |

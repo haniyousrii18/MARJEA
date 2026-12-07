@@ -27,7 +27,7 @@ interface Props {
  * buttons: each stops its click from reaching the body, does only its own job, and a consequential one asks first.
  * "Read" is shown apart from "handled": reading never completes the task the notification is about.
  */
-const CATEGORY_ICON: Record<string, IconName> = { appointments: 'calendar', messages: 'message', records: 'documents', access: 'users', account: 'lock', operations: 'checks', administration: 'building' };
+const CATEGORY_ICON: Record<string, IconName> = { appointments: 'calendar', messages: 'message', records: 'documents', access: 'users', account: 'lock', operations: 'checks', administration: 'building', reminders: 'clock' };
 
 export const NotificationItem: React.FC<Props> = ({ n, archived, role, navigate, onChanged, onRemoved, onNavigated, variant = 'panel' }) => {
   const A = useA();

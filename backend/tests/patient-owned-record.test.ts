@@ -75,6 +75,30 @@ describe('patient-owned record', () => {
       }
     });
 
+    it('keeps a refill date on a medicine, clears it, and ignores it on other kinds', async () => {
+      const med = await call('post', '/api/record/entries', patient).send({ kind: 'medication', title: 'Refill check', refill_date: '2030-01-15' });
+      expect(med.body.data.refillDate).toBe('2030-01-15');
+      const cleared = await call('patch', `/api/record/entries/${med.body.data.id}`, patient).send({ refill_date: null });
+      expect(cleared.body.data.refillDate).toBeNull();
+      const allergy = await call('post', '/api/record/entries', patient).send({ kind: 'allergy', title: 'Refill check', refill_date: '2030-01-15' });
+      expect(allergy.body.data.refillDate).toBeNull();
+      await call('delete', `/api/record/entries/${med.body.data.id}`, patient);
+      await call('delete', `/api/record/entries/${allergy.body.data.id}`, patient);
+    });
+
+    it('reminds once about a due refill, and marks it handled when the date moves', async () => {
+      const day = new Date().toISOString().slice(0, 10);
+      const med = await call('post', '/api/record/entries', patient).send({ kind: 'medication', title: 'Reminder check', refill_date: day });
+      const mine = async () => (await call('get', '/api/notifications?role=patient&category=reminders&limit=50', patient)).body.data.filter((n: any) => n.relatedId === med.body.data.id);
+      await mine();
+      const first = await mine();
+      expect(first).toHaveLength(1);
+      expect(first[0]).toMatchObject({ eventType: 'reminder.refill', state: 'current', params: { date: day }, destination: { kind: 'home' } });
+      await call('patch', `/api/record/entries/${med.body.data.id}`, patient).send({ refill_date: '2099-01-01' });
+      expect((await mine())[0].state).toBe('handled');
+      await call('delete', `/api/record/entries/${med.body.data.id}`, patient);
+    });
+
     it('records an assistant-drafted entry as such, only because the patient posted it', async () => {
       const res = await call('post', '/api/record/entries', patient).send({ kind: 'allergy', title: 'Penicillin', reaction: 'rash', severity: 'moderate', captured_via: 'assistant' });
       expect(res.status).toBe(201);

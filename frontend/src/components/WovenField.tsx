@@ -21,15 +21,19 @@ interface Props {
   interactive?: boolean;
   /** false draws one still frame (redrawn on resize and theme change) and never runs a frame loop. */
   animate?: boolean;
-  /**
-   * Fades the drawing out toward the edges (an ellipse centred a little above the middle) and sets its overall
-   * strength, inside the canvas. A CSS mask or opacity on a full-screen fixed layer makes the browser recomposite it
-   * under every frosted surface on each scroll and hover frame; baked into the pixels, it is a plain static layer.
-   */
-  vignette?: number;
+  /** Draws only in empty space: holes are cut over every line of text, picture, control and card on the page. */
+  avoidContent?: boolean;
 }
 
 type V3 = [number, number, number];
+
+/** What the backdrop must not run behind, besides text: pictures, controls, bars and the boxes of every page. */
+const CONTENT = [
+  '.site-bar, .na-side, .na-top, button, a, input, select, textarea, img, svg, table, [role="dialog"]',
+  '.na-card, .hp-panel, .hp-td-block, .td-next, .td-task, .hp-tl-card, .hp-tl-kinds, .hp-vx-card, .hp-sh-card',
+  '.hp-sh-stats > div, .hp-entry, .hp-doc, .hp-lib-panel, .hp-as-sources, .na-set-panel, .na-notice',
+  '.trust-tile, .hero-stage, .hero-pill, .auth-card, .auth-hero',
+].join(', ');
 
 const TAU = Math.PI * 2;
 
@@ -61,7 +65,7 @@ function rng(seed: number) {
   };
 }
 
-export const WovenField: React.FC<Props> = ({ variant, tone = 'theme', className, intensity = 1, interactive = false, animate = true, vignette }) => {
+export const WovenField: React.FC<Props> = ({ variant, tone = 'theme', className, intensity = 1, interactive = false, animate = true, avoidContent = false }) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -130,7 +134,8 @@ export const WovenField: React.FC<Props> = ({ variant, tone = 'theme', className
     const resize = () => {
       const box = canvas.getBoundingClientRect();
       // Soft, glowing lines gain nothing past 1.5x, and every extra pixel is cleared and redrawn each frame.
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // the full-screen field is a faint backdrop: 1x is enough, and it is the biggest canvas of the three
+      dpr = Math.min(window.devicePixelRatio || 1, variant === 'field' || avoidContent ? 1 : 1.5);
       w = Math.max(1, box.width);
       h = Math.max(1, box.height);
       canvas.width = Math.round(w * dpr);
@@ -332,26 +337,80 @@ export const WovenField: React.FC<Props> = ({ variant, tone = 'theme', className
       if (variant === 'sculpture') drawSculpture(t + 4);
       else if (variant === 'field') drawField(t + 10);
       else drawWaves(t + 2);
-      if (vignette !== undefined) {
-        // keep the drawing only inside a soft ellipse: radius 120% x 90% at (50%, 40%), solid to 30%, gone by 85%
-        const c = ctx!;
-        c.save();
-        c.globalCompositeOperation = 'destination-in';
-        c.translate(w * 0.5, h * 0.4);
-        c.scale(w * 1.2, h * 0.9);
-        const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-        g.addColorStop(0.3, `rgba(0, 0, 0, ${vignette})`);
-        g.addColorStop(0.85, 'rgba(0, 0, 0, 0)');
-        c.fillStyle = g;
-        c.fillRect(-1, -1, 2, 2);
-        c.restore();
-      }
+      clearBehind();
+      if (avoidContent) cutContent(now);
     }
 
-    // The background field and the silk waves drift so slowly that 20 and 15 frames a second look the same as 60, and
+    // ---------------------------------------------------------------- holes over the page's content (avoidContent)
+    // Measuring is the costly part, so the shapes of the holes are kept until the page scrolls or changes (and for a
+    // second at most, which catches things that slide in with CSS). Cutting them is two fills a frame.
+    let holes: [Path2D, Path2D] | null = null;
+    let measured = 0;
+    function measureContent() {
+      const own = canvas!.getBoundingClientRect();
+      const inner = new Path2D();
+      const outer = new Path2D();
+      const add = (r: DOMRect) => {
+        if (r.width < 2 || r.height < 2 || r.bottom < own.top || r.top > own.bottom) return;
+        const x = r.left - own.left;
+        const y = r.top - own.top;
+        inner.roundRect(x - 8, y - 8, r.width + 16, r.height + 16, 14);
+        outer.roundRect(x - 22, y - 22, r.width + 44, r.height + 44, 26);
+      };
+      for (const el of document.querySelectorAll(CONTENT)) add(el.getBoundingClientRect());
+      const range = document.createRange();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!n.nodeValue!.trim()) continue;
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) add(r);
+      }
+      holes = [inner, outer];
+    }
+    function cutContent(now: number) {
+      if (!holes || now - measured > 1000) {
+        measured = now;
+        measureContent();
+      }
+      const c = ctx!;
+      c.save();
+      c.globalCompositeOperation = 'destination-out';
+      c.globalAlpha = 0.6;
+      c.fill(holes![1]);
+      c.globalAlpha = 1;
+      c.fill(holes![0]);
+      c.restore();
+    }
+
+    // The network only fills empty space: a soft hole is cut over artwork, text and section headings.
+    // Rounded rectangles, not ellipses, so the first and last words in the corners of a text block are covered too.
+    function clearBehind() {
+      const targets = document.querySelectorAll('[data-weave-clear], .landing .l-head, .landing .trust-copy');
+      if (!targets.length) return;
+      const own = canvas!.getBoundingClientRect();
+      const c = ctx!;
+      c.save();
+      c.globalCompositeOperation = 'destination-out';
+      c.fillStyle = '#000';
+      for (const el of targets) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || r.bottom < own.top - 48 || r.top > own.bottom + 48) continue;
+        // stacked faint passes, widest first, make the feathered edge without a per-frame blur
+        for (let i = 5; i >= 0; i--) {
+          const pad = i * 9;
+          c.globalAlpha = i ? 0.3 : 1;
+          c.beginPath();
+          c.roundRect(r.left - own.left - pad, r.top - own.top - pad, r.width + pad * 2, r.height + pad * 2, 40 + pad);
+          c.fill();
+        }
+      }
+      c.restore();
+    }
+
+    // The background field and the silk waves drift so slowly that 12 and 15 frames a second look the same as 60, and
     // every frame skipped is canvas work the main thread does not do and a frame the frosted surfaces above it do not
     // have to re-blur.
-    const frameGap = variant === 'field' ? 1000 / 20 : variant === 'waves' ? 1000 / 15 : 0;
+    const frameGap = variant === 'field' ? 1000 / 12 : variant === 'waves' ? 1000 / 15 : 0;
     let last = 0;
     const loop = (now: number) => {
       if (now - last >= frameGap) {
@@ -402,17 +461,27 @@ export const WovenField: React.FC<Props> = ({ variant, tone = 'theme', className
     if (interactive) window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('visibilitychange', sync);
     reduce.addEventListener('change', sync);
+    // a still frame has no loop, so scrolling must move its holes with the page
+    const onScroll = () => {
+      holes = null;
+      if (!running) draw(performance.now());
+    };
+    const content = new MutationObserver(onScroll);
+    if (avoidContent) content.observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       pause();
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
+      content.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', sync);
       reduce.removeEventListener('change', sync);
+      window.removeEventListener('scroll', onScroll);
     };
-  }, [variant, tone, intensity, interactive, animate, vignette]);
+  }, [variant, tone, intensity, interactive, animate, avoidContent]);
 
   return <canvas ref={ref} className={`weave weave--${variant}${className ? ` ${className}` : ''}`} aria-hidden="true" />;
 };

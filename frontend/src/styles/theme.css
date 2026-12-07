@@ -133,7 +133,7 @@
 .hp-preview {
   /* Fonts */
   --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
-  --font-latin: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-latin: 'Nyoetes', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Surfaces */
   --color-bg-canvas: var(--background);
@@ -356,6 +356,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* The English typeface, same as the presentation. Regular only (bold is synthesised); size-adjust makes up for its small x-height. */
+@font-face {
+  font-family: 'Nyoetes';
+  src: url('./fonts/Nyoetes.ttf') format('truetype');
+  font-display: swap;
+  size-adjust: 125%;
 }
 
 html {
