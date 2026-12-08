@@ -442,6 +442,16 @@
   display: none;
 }
 
+/* The health file's tab bar wears the same container as the timeline bar above, so the two read as one family. */
+.na-app .hp-pf-tabs {
+  padding: 6px;
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
 .hp-tl-kind {
   display: inline-flex;
   align-items: center;
@@ -469,14 +479,16 @@
 
 /* The active filter pill and the selected tab of the health file are marked the same way: one rule, so they cannot drift. */
 .hp-tl-kind[aria-pressed='true'],
-.na-app .hp-pf-tabs .na-tab[aria-current='page'] {
+.na-app .hp-pf-tabs .na-tab[aria-current='page'],
+.na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'] {
   color: var(--on-primary);
   background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #7fe3d2));
   box-shadow: var(--glow-primary-soft);
 }
 
 :root[data-theme='dark'] .hp-tl-kind[aria-pressed='true'],
-:root[data-theme='dark'] .na-app .hp-pf-tabs .na-tab[aria-current='page'] {
+:root[data-theme='dark'] .na-app .hp-pf-tabs .na-tab[aria-current='page'],
+:root[data-theme='dark'] .na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'] {
   color: var(--text-primary);
   background: linear-gradient(135deg, rgba(89, 195, 178, 0.34), rgba(89, 195, 178, 0.16));
   border-color: rgba(121, 212, 197, 0.55);
@@ -876,6 +888,7 @@
 .site-cta--fill,
 .hp-tl-kind[aria-pressed='true'],
 .na-app .hp-pf-tabs .na-tab[aria-current='page'],
+.na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'],
 .na-app .hp-msg--me,
 .na-nav-pill {
   background: var(--btn-primary-bg);
