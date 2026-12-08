@@ -188,7 +188,9 @@
 .site-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  /* Same rhythm as the app bar (.na-top-end in redesign.css): the install button and the capsule keep the gap the
+     bell and the capsule keep inside the app, so the two bars read alike at every width. */
+  gap: clamp(8px, 1.5vw, 14px);
   flex: none;
   margin-inline-start: auto;
 }
@@ -264,7 +266,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-inline-start: 6px;
+  /* The divider is this box's inline-start border, so the space before it comes from the bar's own column gap
+     (.site-bar-inner in responsive.css: clamp(8px, 2vw, 28px)). Cancel that gap and re-add 15px, the space the
+     border already leaves before the sign-in buttons (1px border + 14px padding), so the line sits between two
+     equal gaps. The stacked layouts under 600px reset this margin to 0. */
+  margin-inline-start: calc(15px - clamp(8px, 2vw, 28px));
   padding-inline-start: 14px;
   border-inline-start: 1px solid var(--color-border-subtle);
   min-width: 0;
