@@ -472,9 +472,9 @@
   align-items: center;
   gap: 10px;
   padding: 0 10px 0 6px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--color-cloud-card-hover);
+  border: 1px solid var(--capsule-line);
+  border-radius: 14px;
+  background: var(--capsule-fill);
   text-align: start;
 }
 
@@ -504,8 +504,9 @@
 }
 
 .na-account-name {
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--color-body-gray);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3569,4 +3570,4 @@ th[data-today] .na-sched-daybtn {
 }
 .na-ut-auto {
   font-style: italic;
-}
+  }
