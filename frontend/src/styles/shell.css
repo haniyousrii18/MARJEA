@@ -205,6 +205,44 @@
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
+/* One stadium capsule for the theme and language controls: thin single line, no divider between them. */
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 44px;
+  padding-inline: 4px;
+  border: 1px solid var(--capsule-line);
+  border-radius: 999px;
+  background: var(--capsule-fill);
+}
+
+.site-actions .capsule > .site-act {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+
+/* The language control is text, so it sizes to its label instead of a square. */
+.site-actions .capsule > .site-act:has(.site-act-code) {
+  width: auto;
+  min-width: 36px;
+  padding-inline: 12px;
+}
+
+/* A button standing on its own beside the capsule wears the same line, radius and height. */
+.site-act--capsule {
+  border: 1px solid var(--capsule-line);
+  border-radius: 999px;
+  background: var(--capsule-fill);
+}
+
+.site-act-code {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
 .site-act:hover {
   color: var(--color-ink);
   background: var(--color-cloud-card-hover);
@@ -478,4 +516,3 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
