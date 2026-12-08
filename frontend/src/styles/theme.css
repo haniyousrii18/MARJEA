@@ -13,9 +13,9 @@
    do not write a colour literal in a component rule.
    ============================================================================= */
 
-/* .hp-preview is a sheet of paper (the summary exactly as the clinician reads it): it keeps the light tokens in dark mode too. */
-:root,
-.hp-preview {
+/* Every surface follows the theme, including the in-app preview of the clinician summary. The sheet that stays on
+   paper in both themes is the printed copy and the QR code: those pin --paper / --paper-ink themselves. */
+:root {
   /* ---- layer 1: light ---- */
   --background: #f7f9f8;
   --surface: #ffffff;
@@ -129,8 +129,7 @@
 }
 
 /* ---- layer 2: component names, aliases of layer 1 (identical in both themes) ---- */
-:root,
-.hp-preview {
+:root {
   /* Fonts */
   --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
   --font-latin: 'Nyoetes', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
