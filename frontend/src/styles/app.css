@@ -415,8 +415,8 @@
 }
 
 .na-lang-code {
-  font-size: 13px;
-  font-weight: 620;
+  font-size: 14.5px;
+  font-weight: 650;
 }
 
 .na-lang-btn {
@@ -446,7 +446,7 @@
 
 .na-app .na-top-end .na-icon-btn.na-nt-bell {
   border: 1px solid var(--capsule-line);
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--capsule-fill);
 }
 
@@ -3569,4 +3569,4 @@ th[data-today] .na-sched-daybtn {
 }
 .na-ut-auto {
   font-style: italic;
-}
+    }
