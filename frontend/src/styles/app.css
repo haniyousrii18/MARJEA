@@ -429,6 +429,27 @@
   justify-content: center;
 }
 
+/* Theme and language share one capsule (.capsule in shell.css); the bell beside them is its own capsule. */
+.na-app .na-toggle-pair .na-icon-btn {
+  width: 36px;
+  height: 36px;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  border-radius: 999px;
+}
+
+.na-app .na-toggle-pair .na-lang-btn {
+  width: auto;
+  min-width: 36px;
+  padding: 0 12px;
+}
+
+.na-app .na-top-end .na-icon-btn.na-nt-bell {
+  border: 1px solid var(--capsule-line);
+  border-radius: 999px;
+  background: var(--capsule-fill);
+}
+
 .na-select-mini {
   min-height: 40px;
   max-width: clamp(120px, 20vw, 220px);
@@ -3548,4 +3569,4 @@ th[data-today] .na-sched-daybtn {
 }
 .na-ut-auto {
   font-style: italic;
-}
+  }
