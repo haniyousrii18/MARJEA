@@ -488,7 +488,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  /* Same corner ratio as the 44px capsule (14/44), so the chip reads as one family at 32px. */
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 620;
   color: var(--on-primary);
@@ -506,7 +507,6 @@
 .na-account-name {
   font-size: 14.5px;
   font-weight: 650;
-  color: var(--color-body-gray);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3570,4 +3570,4 @@ th[data-today] .na-sched-daybtn {
 }
 .na-ut-auto {
   font-style: italic;
-}
+    }
