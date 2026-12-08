@@ -69,7 +69,8 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ compact }) => {
       title={description}
       onClick={() => setPreference(target)}
     >
-      {icons[preference]}
+      {/* the icon shows the mode the button switches to, not the one you are in */}
+      {icons[target]}
       {!compact && (
         <span className="site-util-label">
           {c.group}: {c[preference]}
