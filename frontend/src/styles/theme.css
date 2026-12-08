@@ -1291,6 +1291,9 @@ svg {
   --glass-blur: blur(18px) saturate(1.4);
   --glass-edge: rgba(255, 255, 255, 0.9);
   --glass-line: color-mix(in srgb, var(--border) 80%, transparent);
+  /* Language + theme capsule: one stadium, one thin line, no divider. */
+  --capsule-fill: color-mix(in srgb, var(--surface-glass-raised) 60%, transparent);
+  --capsule-line: color-mix(in srgb, var(--color-ink) 22%, transparent);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 30px -14px rgba(var(--shadow-color), 0.22), 0 2px 6px -2px rgba(var(--shadow-color), 0.06);
   --glass-shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 22px 44px -18px rgba(var(--shadow-color), 0.3), 0 4px 10px -4px rgba(var(--shadow-color), 0.08);
   --glow-primary: 0 0 24px rgba(19, 124, 114, 0.35);
@@ -1323,6 +1326,8 @@ svg {
   --surface-card-raised: rgba(31, 53, 64, 0.94);
   --glass-edge: rgba(255, 255, 255, 0.07);
   --glass-line: rgba(121, 212, 197, 0.14);
+  --capsule-fill: color-mix(in srgb, var(--surface-glass-raised) 60%, transparent);
+  --capsule-line: color-mix(in srgb, var(--color-ink) 42%, transparent);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px -20px rgba(0, 0, 0, 0.7);
   --glass-shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 26px 50px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(89, 195, 178, 0.08);
   --glow-primary: 0 0 28px rgba(89, 195, 178, 0.45);
