@@ -422,24 +422,32 @@
 }
 
 /* ================================================================== timeline: kind chips, month heads, side panel */
+/* One row that scrolls sideways when the column is narrow, inside the same rounded container. */
 .hp-tl-kinds {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 6px;
   border-radius: 18px;
   border: 1px solid var(--glass-line);
   background: var(--surface-glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  inline-size: fit-content;
   max-inline-size: 100%;
+}
+
+.hp-tl-kinds::-webkit-scrollbar {
+  display: none;
 }
 
 .hp-tl-kind {
   display: inline-flex;
   align-items: center;
+  flex: none;
   gap: 8px;
+  white-space: nowrap;
   min-block-size: 44px;
   padding-inline: 16px;
   border-radius: 13px;
@@ -459,13 +467,16 @@
   background: color-mix(in srgb, var(--primary) 8%, transparent);
 }
 
-.hp-tl-kind[aria-pressed='true'] {
+/* The active filter pill and the selected tab of the health file are marked the same way: one rule, so they cannot drift. */
+.hp-tl-kind[aria-pressed='true'],
+.na-app .hp-pf-tabs .na-tab[aria-current='page'] {
   color: var(--on-primary);
   background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #7fe3d2));
   box-shadow: var(--glow-primary-soft);
 }
 
-:root[data-theme='dark'] .hp-tl-kind[aria-pressed='true'] {
+:root[data-theme='dark'] .hp-tl-kind[aria-pressed='true'],
+:root[data-theme='dark'] .na-app .hp-pf-tabs .na-tab[aria-current='page'] {
   color: var(--text-primary);
   background: linear-gradient(135deg, rgba(89, 195, 178, 0.34), rgba(89, 195, 178, 0.16));
   border-color: rgba(121, 212, 197, 0.55);
@@ -864,6 +875,7 @@
 .site-act--primary,
 .site-cta--fill,
 .hp-tl-kind[aria-pressed='true'],
+.na-app .hp-pf-tabs .na-tab[aria-current='page'],
 .na-app .hp-msg--me,
 .na-nav-pill {
   background: var(--btn-primary-bg);
