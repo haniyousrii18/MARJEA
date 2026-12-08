@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLang } from '../context/LangContext.js';
 import { useAuth } from '../context/AuthContext.js';
 import { ThemeToggle } from './ThemeToggle.js';
-import { DownloadIcon, GlobeIcon } from './LineIcon.js';
+import { DownloadIcon } from './LineIcon.js';
 import { useInstall } from '../pwa/InstallContext.js';
 
 interface HeaderProps {
@@ -94,14 +94,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView }) =
         {/* Icon utilities: install, theme, language. */}
         <div className="site-actions" role="group" aria-label={t.landing.menu}>
           {installApp.available && (
-            <button type="button" className="site-act" onClick={() => void installApp.install()} aria-label={t.nav.install} title={t.nav.install}>
+            <button type="button" className="site-act site-act--capsule" onClick={() => void installApp.install()} aria-label={t.nav.install} title={t.nav.install}>
               <DownloadIcon />
             </button>
           )}
-          <ThemeToggle compact />
-          <button type="button" className="site-act" onClick={() => setLang(otherLang)} lang={otherLang} aria-label={otherLangName} title={otherLangName}>
-            <GlobeIcon />
-          </button>
+          <div className="capsule">
+            <ThemeToggle compact />
+            <button type="button" className="site-act" onClick={() => setLang(otherLang)} lang={otherLang} aria-label={otherLangName} title={otherLangName}>
+              <span className="site-act-code" aria-hidden="true">{otherLang.toUpperCase()}</span>
+            </button>
+          </div>
         </div>
 
         {user ? (
