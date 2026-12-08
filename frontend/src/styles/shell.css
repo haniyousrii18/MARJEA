@@ -253,6 +253,12 @@
   color: var(--text-primary);
 }
 
+/* The install glyph carries a thinner stroke than the label beside it, so at the same colour it reads fainter.
+   Give it the weight the label and the theme glyph already carry. */
+.site-actions .site-act--capsule svg {
+  stroke-width: 2.1;
+}
+
 .site-act-code {
   font-size: 14.5px;
   font-weight: 650;
@@ -345,7 +351,7 @@
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 620;
   color: var(--on-primary);
