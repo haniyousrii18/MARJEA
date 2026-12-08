@@ -207,15 +207,16 @@
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
-/* One stadium capsule for the theme and language controls: thin single line, no divider between them. */
+/* The theme and language controls share one capsule shaped like the sign-in buttons beside it:
+   44px tall, 14px radius, one 1px line at 28% ink, 22px from the border to the label. */
 .capsule {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   block-size: 44px;
-  padding-inline: 4px;
+  padding-inline: 10px;
   border: 1px solid var(--capsule-line);
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--capsule-fill);
 }
 
@@ -235,12 +236,12 @@
 /* A button standing on its own beside the capsule wears the same line, radius and height. */
 .site-act--capsule {
   border: 1px solid var(--capsule-line);
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--capsule-fill);
 }
 
 .site-act-code {
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 650;
   letter-spacing: 0.02em;
 }
