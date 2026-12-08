@@ -240,6 +240,19 @@
   background: var(--capsule-fill);
 }
 
+/* On the public bar the capsule and the install button take the sign-in button's own fill and ink
+   (.site-cta--ghost in marja.css: nothing behind, --text-primary for the label), so the three read
+   as one family beside each other. */
+.site-actions .capsule,
+.site-actions .site-act--capsule {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.site-actions .capsule .site-act {
+  color: var(--text-primary);
+}
+
 .site-act-code {
   font-size: 14.5px;
   font-weight: 650;
