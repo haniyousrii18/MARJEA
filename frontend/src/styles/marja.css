@@ -19,13 +19,20 @@
 
 /* ================================================================== type: Cairo headings, Plex body in Arabic */
 :lang(ar) :is(h1, h2, h3, .hero-title, .na-title, .hp-h2, .na-top-page, .hp-td-lead) {
-  font-family: 'Cairo', var(--font-arabic);
+  font-family: 'Inter Latin', 'Cairo', var(--font-arabic);
   letter-spacing: 0;
 }
 
-/* English is one face everywhere, including the places that name their own (wordmark, big reading, key hint) */
-:lang(en) :is(h1, h2, h3, .hero-title, .l-h2, .na-title, .hp-h2, .na-top-page, .site-brand-name, .na-brand-name, .sf-name, .hp-bp-num, .hp-lib-kbd) {
+/* English is one face everywhere (big reading, key hint) */
+:lang(en) :is(h1, h2, h3, .hero-title, .l-h2, .na-title, .hp-h2, .na-top-page, .hp-bp-num, .hp-lib-kbd) {
   font-family: var(--font-latin);
+  letter-spacing: 0;
+}
+
+/* The wordmark is the one exception: it keeps the face it has today in each language, El Messiri in Arabic and
+   Nyoetes in English, and is never swept into Inter. */
+:lang(en) :is(.site-brand-name, .na-brand-name, .sf-name) {
+  font-family: var(--font-latin-nyoetes);
   letter-spacing: 0;
 }
 
@@ -230,7 +237,7 @@
 }
 
 .hp-bp-num {
-  font-family: 'Cairo', var(--font-latin);
+  font-family: 'Inter', 'Cairo', var(--font-latin);
   font-size: clamp(32px, 3.4vw, 42px);
   font-weight: 800;
   line-height: 1.1;

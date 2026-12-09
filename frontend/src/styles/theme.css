@@ -131,8 +131,12 @@
 /* ---- layer 2: component names, aliases of layer 1 (identical in both themes) ---- */
 :root {
   /* Fonts */
-  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
-  --font-latin: 'Nyoetes', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Inter draws every Latin glyph. In an Arabic sentence it is limited to letters and digits (see the second
+     @font-face), so the word spaces and punctuation around the Arabic stay with the Arabic faces. */
+  --font-arabic: 'Inter Latin', 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  --font-latin: 'Inter', 'Nyoetes', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* The English stack before Inter. Only the wordmark uses it, so the word renders exactly as it does today. */
+  --font-latin-nyoetes: 'Nyoetes', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Surfaces */
   --color-bg-canvas: var(--background);
@@ -363,6 +367,27 @@
   src: url('./fonts/Nyoetes.ttf') format('truetype');
   font-display: swap;
   size-adjust: 125%;
+}
+
+/* Inter, self-hosted latin subset (one variable file, 100-900). It replaces Nyoetes for English and gives Arabic
+   pages an English face too. It carries no Arabic, so Arabic still resolves to IBM Plex Sans Arabic / Cairo. */
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/Inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The same file, limited to Latin letters and digits. Used inside Arabic text: a Latin word becomes Inter while the
+   spaces, full stops, slashes and brackets around it stay exactly as the Arabic face draws them today. */
+@font-face {
+  font-family: 'Inter Latin';
+  src: url('./fonts/Inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0041-005A, U+0061-007A, U+00C0-024F, U+1E00-1EFF;
 }
 
 html {
