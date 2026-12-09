@@ -19,13 +19,20 @@
 
 /* ================================================================== type: Cairo headings, Plex body in Arabic */
 :lang(ar) :is(h1, h2, h3, .hero-title, .na-title, .hp-h2, .na-top-page, .hp-td-lead) {
-  font-family: 'Cairo', var(--font-arabic);
+  font-family: 'Inter Latin', 'Cairo', var(--font-arabic);
   letter-spacing: 0;
 }
 
-/* English is one face everywhere, including the places that name their own (wordmark, big reading, key hint) */
-:lang(en) :is(h1, h2, h3, .hero-title, .l-h2, .na-title, .hp-h2, .na-top-page, .site-brand-name, .na-brand-name, .sf-name, .hp-bp-num, .hp-lib-kbd) {
+/* English is one face everywhere (big reading, key hint) */
+:lang(en) :is(h1, h2, h3, .hero-title, .l-h2, .na-title, .hp-h2, .na-top-page, .hp-bp-num, .hp-lib-kbd) {
   font-family: var(--font-latin);
+  letter-spacing: 0;
+}
+
+/* The wordmark is the one exception: it keeps the face it has today in each language, El Messiri in Arabic and
+   Nyoetes in English, and is never swept into Inter. */
+:lang(en) :is(.site-brand-name, .na-brand-name, .sf-name) {
+  font-family: var(--font-latin-nyoetes);
   letter-spacing: 0;
 }
 
@@ -230,7 +237,7 @@
 }
 
 .hp-bp-num {
-  font-family: 'Cairo', var(--font-latin);
+  font-family: 'Inter', 'Cairo', var(--font-latin);
   font-size: clamp(32px, 3.4vw, 42px);
   font-weight: 800;
   line-height: 1.1;
@@ -422,24 +429,42 @@
 }
 
 /* ================================================================== timeline: kind chips, month heads, side panel */
+/* One row that scrolls sideways when the column is narrow, inside the same rounded container. */
 .hp-tl-kinds {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 6px;
   border-radius: 18px;
   border: 1px solid var(--glass-line);
   background: var(--surface-glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  inline-size: fit-content;
   max-inline-size: 100%;
+}
+
+.hp-tl-kinds::-webkit-scrollbar {
+  display: none;
+}
+
+/* The health file's tab bar wears the same container as the timeline bar above, so the two read as one family. */
+.na-app .hp-pf-tabs {
+  padding: 6px;
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .hp-tl-kind {
   display: inline-flex;
   align-items: center;
+  flex: none;
   gap: 8px;
+  white-space: nowrap;
   min-block-size: 44px;
   padding-inline: 16px;
   border-radius: 13px;
@@ -459,17 +484,29 @@
   background: color-mix(in srgb, var(--primary) 8%, transparent);
 }
 
-.hp-tl-kind[aria-pressed='true'] {
+/* The active filter pill and the selected tab of the health file are marked the same way: one rule, so they cannot drift. */
+.hp-tl-kind[aria-pressed='true'],
+.na-app .hp-pf-tabs .na-tab[aria-current='page'],
+.na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'] {
   color: var(--on-primary);
   background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #7fe3d2));
   box-shadow: var(--glow-primary-soft);
 }
 
-:root[data-theme='dark'] .hp-tl-kind[aria-pressed='true'] {
+:root[data-theme='dark'] .hp-tl-kind[aria-pressed='true'],
+:root[data-theme='dark'] .na-app .hp-pf-tabs .na-tab[aria-current='page'],
+:root[data-theme='dark'] .na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'] {
   color: var(--text-primary);
   background: linear-gradient(135deg, rgba(89, 195, 178, 0.34), rgba(89, 195, 178, 0.16));
   border-color: rgba(121, 212, 197, 0.55);
   box-shadow: var(--glow-primary);
+}
+
+/* The documents tab has no border to turn teal, so its outline is drawn inside the pill: same 1px line, same colour, and the tab keeps its exact size. */
+:root[data-theme='dark'] .na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'] {
+  box-shadow:
+    inset 0 0 0 1px rgba(121, 212, 197, 0.55),
+    var(--glow-primary);
 }
 
 .hp-tl-year {
@@ -864,6 +901,8 @@
 .site-act--primary,
 .site-cta--fill,
 .hp-tl-kind[aria-pressed='true'],
+.na-app .hp-pf-tabs .na-tab[aria-current='page'],
+.na-app .hp-lib-scope .hp-lib-tab[aria-selected='true'],
 .na-app .hp-msg--me,
 .na-nav-pill {
   background: var(--btn-primary-bg);
