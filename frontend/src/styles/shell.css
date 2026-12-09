@@ -69,9 +69,9 @@
   border-radius: 12px;
 }
 
-/* The mark (logo-mark.png) is the Marja "S" with its white tile removed, so it sits straight on the page. */
+/* The mark has no tile, so it sits straight on the page; brand-lt / brand-dk are its two theme builds. */
 .site-logo {
-  width: 54px;
+  width: auto;
   height: 54px;
   margin-inline-end: -2px;
   object-fit: contain;
@@ -429,7 +429,7 @@
   }
 
   .site-logo {
-    width: 38px;
+    width: auto;
     height: 38px;
   }
 

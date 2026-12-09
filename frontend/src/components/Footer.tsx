@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandMark } from './BrandMark';
 import { useLang } from '../context/LangContext.js';
 import { ArrowIcon, CheckIcon, ShieldIcon } from './LineIcon.js';
 
@@ -34,7 +35,7 @@ export const Footer: React.FC<{ setCurrentView: (view: string) => void }> = ({ s
         <div className="sf-grid">
           <div className="sf-brand">
             <button type="button" className="sf-brand-row" onClick={() => go('home')} aria-label={`${t.brand.name} · ${t.nav.home}`}>
-              <img className="sf-logo" src="/logo-mark.svg" alt="" width={40} height={40} />
+              <BrandMark className="sf-logo" size={44} />
               <span className="sf-name">{t.brand.name}</span>
             </button>
             <p className="sf-lead">{t.brand.subtitle}</p>

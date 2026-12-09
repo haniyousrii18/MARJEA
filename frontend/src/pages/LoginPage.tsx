@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrandMark } from '../components/BrandMark';
 import { LivingBackdrop } from '../components/LivingBackdrop.js';
 import { AuthArt } from '../components/AuthArt.js';
 import { ThemeToggle } from '../components/ThemeToggle.js';
@@ -114,8 +115,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
       <LivingBackdrop />
       <header className="auth-top">
         <button type="button" className="auth-brand" onClick={() => setCurrentView('home')} aria-label={`${t.brand.name} · ${t.nav.home}`}>
-          <img className="site-logo logo-tile" src="/logo-mark.svg" alt="" width={48} height={48} />
-          <img className="site-logo logo-float" src="/logo-mark-floating.svg" alt="" width={48} height={48} />
+          <BrandMark className="site-logo" size={48} />
           <span className="auth-brand-text">
             <strong>{t.brand.name}</strong>
             <span>{t.brand.tagline}</span>

@@ -187,8 +187,8 @@
 
 .sf-logo {
   flex: none;
-  inline-size: 40px;
-  block-size: 40px;
+  inline-size: auto;
+  block-size: 44px;
   object-fit: contain;
 }
 

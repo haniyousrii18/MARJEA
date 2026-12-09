@@ -539,7 +539,7 @@ body {
 }
 
 .na-brand img {
-  inline-size: 44px;
+  inline-size: auto;
   block-size: 44px;
   filter: drop-shadow(0 0 12px color-mix(in srgb, var(--primary) 45%, transparent));
 }
@@ -904,7 +904,7 @@ body {
 }
 
 .hp-qr-logo {
-  inline-size: 44px;
+  inline-size: auto;
   block-size: 44px;
 }
 

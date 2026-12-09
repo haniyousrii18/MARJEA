@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { BrandMark } from '../components/BrandMark';
 import { SnapshotView, type Snapshot } from '../app/health/SnapshotView.js';
 import { appT } from '../app/i18n/index.js';
 import { AppIcon } from '../app/AppIcons.js';
@@ -119,7 +120,7 @@ export const ShareView: React.FC = () => {
     <div className="sv-page" dir={dir} lang={uiLang}>
       <header className="sv-bar">
         <span className="sv-brand">
-          <img src="/logo-mark.svg" alt="" width={28} height={28} />
+          <BrandMark size={28} />
           {T.brand}
         </span>
         <span className="sv-bar-end">

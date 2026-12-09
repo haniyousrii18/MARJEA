@@ -12,7 +12,7 @@
 }
 
 :root[data-theme='dark'] {
-  --wordmark: #f5faf8;
+  --wordmark: var(--logo-sky);
   --logo-halo: drop-shadow(0 0 16px rgba(56, 207, 224, 0.45));
   --focus-glow: 0 0 0 3px rgba(56, 207, 224, 0.4), 0 0 18px rgba(56, 207, 224, 0.35);
 }
@@ -46,6 +46,18 @@
 .na-brand img,
 .sf-logo {
   filter: var(--logo-halo);
+}
+
+.brand-dk {
+  display: none;
+}
+
+:root[data-theme='dark'] .brand-lt {
+  display: none;
+}
+
+:root[data-theme='dark'] .brand-dk {
+  display: inline;
 }
 
 .site-brand-name,
@@ -167,7 +179,7 @@
   }
 
   .na-app .na-brand img {
-    inline-size: 34px;
+    inline-size: auto;
     block-size: 34px;
   }
 
@@ -864,6 +876,10 @@
   box-shadow: 0 0 14px color-mix(in srgb, var(--logo-sky) 30%, transparent);
 }
 
+:root[data-theme='dark'] .na-app .hp-thread .hp-msg:not(.hp-msg--me)::before {
+  background-image: url('/logo-mark-dark.svg');
+}
+
 /* ================================================================== contrast: one button system, AA in both themes */
 /*
  * Every filled action uses the same tokens. Light: white on deep teal, never fading into mint (worst stop 5.1:1).
@@ -1016,17 +1032,3 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent);
 }
 
-/* ================================================================== logo: floating glow mark on dark, glass tile on light
-   The Network M mark ships two assets: a dark glass tile that stays legible on light surfaces and the
-   bare floating bubbles that sit straight on dark ones. The public header swaps between them with the theme. */
-.site-logo.logo-float {
-  display: none;
-}
-
-:root[data-theme='dark'] .site-logo.logo-tile {
-  display: none;
-}
-
-:root[data-theme='dark'] .site-logo.logo-float {
-  display: block;
-}

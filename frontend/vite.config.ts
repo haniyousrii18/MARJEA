@@ -19,7 +19,7 @@ export default defineConfig(({ command }) => ({
       // "prompt": a new service worker waits until the user accepts the update banner.
       registerType: 'prompt',
       injectRegister: false, // registered manually in src/pwa/PwaPrompts.tsx
-      includeAssets: ['logo-mark.svg', 'icons/apple-touch-icon.png', 'icons/favicon-16.png', 'icons/favicon-32.png'],
+      includeAssets: ['logo-mark.svg', 'logo-mark-dark.svg', 'icons/apple-touch-icon.png', 'icons/favicon-16.png', 'icons/favicon-32.png'],
       manifest: {
         id: './',
         name: 'مرجع | Marjea',

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { BrandMark } from './BrandMark';
 import { useLang } from '../context/LangContext.js';
 import { useAuth } from '../context/AuthContext.js';
 import { ThemeToggle } from './ThemeToggle.js';
@@ -76,8 +77,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView }) =
     <header ref={barRef} className="site-bar" data-overlay={OVERLAY_VIEWS.includes(currentView)} data-scrolled={scrolled} data-menu={false}>
       <div className="site-bar-inner">
         <button type="button" className="site-brand" onClick={() => go('home')} aria-label={`${t.brand.name} · ${t.nav.home}`}>
-          <img className="site-logo logo-tile" src="/logo-mark.svg" alt="" width={54} height={54} />
-          <img className="site-logo logo-float" src="/logo-mark-floating.svg" alt="" width={54} height={54} />
+          <BrandMark className="site-logo" size={54} />
           <span className="site-brand-text">
             <span className="site-brand-name">{t.brand.name}</span>
           </span>

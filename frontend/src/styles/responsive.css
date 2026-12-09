@@ -32,7 +32,7 @@
   }
 
   .site-logo {
-    width: 40px;
+    width: auto;
     height: 40px;
   }
 
@@ -219,7 +219,7 @@
   }
 
   .site-bar .site-logo {
-    width: 38px;
+    width: auto;
     height: 38px;
   }
 
