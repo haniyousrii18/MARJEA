@@ -862,6 +862,36 @@
   color: var(--warning-text);
 }
 
+/* Dark mode: the preview is not a raised sheet inside the dialog, it is the dialog's own surface, so the whole page
+   reads as one shade. Each block then reuses a component the app already has, at its own dark colours: the header is
+   the dashboard's "prepare your visit summary" card (.td-next, today.css), the allergies are the "draft, not approved"
+   status pill (.na-pill[data-tone='warn'], app.css), and the visit reason is the next-visit card
+   (.hp-vx-card[data-first], health.css). Light mode keeps the sheet and its tinted blocks. */
+:root[data-theme='dark'] .hp-preview {
+  background: var(--color-bg-elevated);
+  color: var(--color-ink);
+}
+
+/* .td-next */
+:root[data-theme='dark'] .hp-sv-id {
+  background: color-mix(in srgb, var(--accent-surface) 46%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+/* .na-pill[data-tone='warn'] */
+:root[data-theme='dark'] .hp-sv-sec--allergies {
+  background: var(--color-status-draft-bg);
+  border-color: var(--color-status-draft-border);
+  color: var(--color-status-draft-text);
+}
+
+/* .hp-vx-card[data-first] */
+:root[data-theme='dark'] .hp-sv-lead {
+  background: var(--color-accent-surface);
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
 .hp-sv-list {
   display: grid;
   margin: 0;
@@ -3167,4 +3197,4 @@
   .hp-sc-spin {
     animation-duration: 2s;
   }
-}
+  }
