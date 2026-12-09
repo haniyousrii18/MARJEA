@@ -595,7 +595,7 @@ export const PatientTimeline: React.FC<{ navigate: (r: string) => void }> = ({ n
             onToggle={() => setShowFilters((v) => !v)}
             onReset={reset}
             active={[
-              ...cats.map((c) => ({ key: `c-${c}`, label: T.category[c], onRemove: () => setCats(cats.filter((x) => x !== c)) })),
+              // The kinds bar right below already shows which category is on, so it is not repeated as a chip.
               ...origins.map((o) => ({ key: `o-${o}`, label: T.origin[o], onRemove: () => setOrigins(origins.filter((x) => x !== o)) })),
               ...flags.map((f) => ({ key: `f-${f}`, label: T.certainty[f as (typeof FLAGS)[number]], onRemove: () => setFlags(flags.filter((x) => x !== f)) })),
               ...(from ? [{ key: 'from', label: `${A.common.filters.from}: ${formatDate(A.lang, from)}`, onRemove: () => setFrom('') }] : []),
