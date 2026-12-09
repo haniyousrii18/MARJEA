@@ -393,12 +393,15 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
           <div className="na-top-end">
           {role && <NotificationBell role={role} navigate={navigate} />}
 
-          <button type="button" className="na-icon-btn" lang={otherLang} onClick={() => setLang(otherLang)} aria-label={otherLangName} title={otherLangName}>
-            <AppIcon name="globe" size={20} />
-          </button>
-          <button type="button" className="na-icon-btn" onClick={() => workspace.setTheme(wsTheme === 'dark' ? 'light' : 'dark')} aria-label={themeLabel} title={themeLabel}>
-            <AppIcon name={wsTheme === 'dark' ? 'moon' : 'sun'} size={20} />
-          </button>
+          {/* Theme and language read as one pair; the bell above stays a standalone icon button. */}
+          <div className="na-toggle-pair capsule">
+            <button type="button" className="na-icon-btn" onClick={() => workspace.setTheme(wsTheme === 'dark' ? 'light' : 'dark')} aria-label={themeLabel} title={themeLabel}>
+              <AppIcon name={wsTheme === 'dark' ? 'sun' : 'moon'} size={20} />
+            </button>
+            <button type="button" className="na-icon-btn na-lang-btn" lang={otherLang} onClick={() => setLang(otherLang)} aria-label={otherLangName} title={otherLangName}>
+              <span className="na-lang-code" aria-hidden="true">{otherLang.toUpperCase()}</span>
+            </button>
+          </div>
 
           <div className="na-account">
             <button

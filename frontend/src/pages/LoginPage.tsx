@@ -124,7 +124,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
         <div className="auth-tools">
           <ThemeToggle compact />
           <button type="button" className="site-act" lang={lang === 'ar' ? 'en' : 'ar'} onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={lang === 'ar' ? 'English' : 'العربية'}>
-            {lang === 'ar' ? 'EN' : 'AR'}
+            <span className="site-act-code" aria-hidden="true">{lang === 'ar' ? 'EN' : 'AR'}</span>
           </button>
         </div>
       </header>

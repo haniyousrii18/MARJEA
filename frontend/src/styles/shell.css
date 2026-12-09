@@ -188,7 +188,9 @@
 .site-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  /* Same rhythm as the app bar (.na-top-end in redesign.css): the install button and the capsule keep the gap the
+     bell and the capsule keep inside the app, so the two bars read alike at every width. */
+  gap: clamp(8px, 1.5vw, 14px);
   flex: none;
   margin-inline-start: auto;
 }
@@ -203,6 +205,64 @@
   border-radius: 50%;
   color: var(--color-body-gray);
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+/* The theme and language controls share one capsule shaped like the sign-in buttons beside it:
+   44px tall, 14px radius, one 1px line at 28% ink, 22px from the border to the label. */
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--capsule-line);
+  border-radius: 14px;
+  background: var(--capsule-fill);
+}
+
+.site-actions .capsule > .site-act {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+
+/* The language control is text, so it sizes to its label instead of a square. */
+.site-actions .capsule > .site-act:has(.site-act-code) {
+  width: auto;
+  min-width: 36px;
+  padding-inline: 12px;
+}
+
+/* A button standing on its own beside the capsule wears the same line, radius and height. */
+.site-act--capsule {
+  border: 1px solid var(--capsule-line);
+  border-radius: 14px;
+  background: var(--capsule-fill);
+}
+
+/* On the public bar the capsule and the install button take the sign-in button's own fill and ink
+   (.site-cta--ghost in marja.css: nothing behind, --text-primary for the label), so the three read
+   as one family beside each other. */
+.site-actions .capsule,
+.site-actions .site-act--capsule {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.site-actions .capsule .site-act {
+  color: var(--text-primary);
+}
+
+/* The install glyph carries a thinner stroke than the label beside it, so at the same colour it reads fainter.
+   Give it the weight the label and the theme glyph already carry. */
+.site-actions .site-act--capsule svg {
+  stroke-width: 2.1;
+}
+
+.site-act-code {
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .site-act:hover {
@@ -226,7 +286,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-inline-start: 6px;
+  /* The divider is this box's inline-start border, so the space before it comes from the bar's own column gap
+     (.site-bar-inner in responsive.css: clamp(8px, 2vw, 28px)). Cancel that gap and re-add 15px, the space the
+     border already leaves before the sign-in buttons (1px border + 14px padding), so the line sits between two
+     equal gaps. The stacked layouts under 600px reset this margin to 0. */
+  margin-inline-start: calc(15px - clamp(8px, 2vw, 28px));
   padding-inline-start: 14px;
   border-inline-start: 1px solid var(--color-border-subtle);
   min-width: 0;
@@ -287,7 +351,7 @@
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 620;
   color: var(--on-primary);
