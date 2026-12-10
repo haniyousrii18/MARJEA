@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BrandMark } from '../components/BrandMark';
 import { PatientTranslationProvider } from './translate/TranslationContext.js';
 import { useAuth } from '../context/AuthContext.js';
 import { useLang } from '../context/LangContext.js';
@@ -235,7 +236,7 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
       >
         <div className="na-side-head">
           <div className="na-brand">
-            <img src="/logo-mark.svg" alt="" width={40} height={40} />
+            <BrandMark size={40} />
             <span className="na-brand-text">
               <span className="na-brand-name">{brandName}</span>
               <span className="na-brand-role">{roleLabel}</span>
