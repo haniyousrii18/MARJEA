@@ -93,6 +93,19 @@ export function toGeminiSchema(schema: any): any {
   return out;
 }
 
+
+/**
+ * Least-thinking config per model generation. Gemini 2.x takes thinkingBudget (0 = off);
+ * Gemini 3+ and the -latest aliases (which now resolve to 3.x) reject budget 0 on Flash-Lite
+ * and take thinkingLevel instead — MINIMAL on Lite, LOW elsewhere (MINIMAL is not accepted
+ * by every Flash). Sending both fields is an API error, so exactly one is sent.
+ */
+export function thinkingConfigFor(model: string) {
+  const version = model.match(/gemini-(\d+)\./);
+  if (version && Number(version[1]) <= 2) return { thinkingBudget: 0 };
+  return { thinkingLevel: /lite/.test(model) ? 'MINIMAL' : 'LOW' };
+}
+
 /** Request body for one Gemini structured call. Exported for tests (thinking must stay OFF: see below). */
 export function geminiBody(model: string, req: StructuredRequest) {
   return {
@@ -105,14 +118,14 @@ export function geminiBody(model: string, req: StructuredRequest) {
       temperature: 0.2,
       // The reply is a short structured object grounded in text we already selected; prolonged model
       // "thinking" only adds seconds of latency (and free-tier timeouts) without improving it.
-      thinkingConfig: { thinkingBudget: 0 },
+      thinkingConfig: thinkingConfigFor(model),
     },
   };
 }
 
 class GeminiChat implements ChatProvider {
   readonly name = 'gemini';
-  readonly model = ENV.AI_MODEL || 'gemini-2.5-flash-lite';
+  readonly model = ENV.AI_MODEL || 'gemini-flash-lite-latest';
   isConfigured() {
     return ENV.AI_PROVIDER === 'gemini' && ENV.GEMINI_API_KEY.length > 0;
   }
