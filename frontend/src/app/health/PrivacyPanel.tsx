@@ -5,13 +5,13 @@ import { fill, formatDate } from '../format.js';
 import { AppIcon, type IconName } from '../AppIcons.js';
 import { Async, Button, Dialog, EmptyState, Field, Notice, Pill } from '../ui.js';
 import { useA } from '../useA.js';
+import { EmergencyCardSection } from './EmergencyCard.js';
 
 /**
  * Privacy & sharing (Settings): the patient's active doctor shares, each revocable here; exporting their own
  * data (a readable PDF summary or an HL7 FHIR file, generated on demand); and deleting the account for good.
  * Creating a share and its full history live on the sharing page; this tab is the control surface — what is
- * shared right now, stopping it, taking the record out, and removing it entirely. The emergency card arrives
- * in a later change and is not shown until it works.
+ * shared right now, stopping it, the emergency card and its QR, taking the record out, and removing it entirely.
  */
 
 interface Share {
@@ -244,6 +244,8 @@ export const PrivacySection: React.FC<{ navigate: (route: string) => void; accou
 
       {account.isPatient && (
         <>
+          <EmergencyCardSection />
+
           <div className="na-set-group">
             <h3 className="na-set-group-h">{P.dataGroup}</h3>
             <div className="na-set-row">

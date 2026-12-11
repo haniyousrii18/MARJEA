@@ -1,0 +1,335 @@
+/*
+ * The emergency card: the Settings > Privacy & sharing section, the printable physical card,
+ * and the public essentials page a scan opens (#/emergency/<token>, chrome shared with share.css).
+ */
+
+/* ------------------------------------------------------------------ settings section */
+.na-emg-box {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: var(--color-bg-subtle);
+}
+
+.na-emg-box > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.na-emg-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.na-emg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 6px;
+}
+
+.na-emg-print-intro {
+  margin-block-start: 0;
+  color: var(--color-body-gray);
+}
+
+/* ------------------------------------------------------------------ the printable card */
+/* Paper colours in both themes: what is shown is what prints. Sized like a wallet card, wide
+   enough for the allergy and condition lines to stay readable without a phone. */
+.na-emg-card {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding: 18px 20px;
+  border: 1.5px solid #0f766e;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #182b36;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.na-emg-card-main {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  flex: 1;
+  min-width: 0;
+}
+
+.na-emg-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 750;
+  color: #0f766e;
+}
+
+/* The card is paper in both themes, so it always carries the light-theme logo build. */
+.na-emg-card .brand-lt {
+  display: block !important;
+}
+
+.na-emg-card .brand-dk {
+  display: none !important;
+}
+
+.na-emg-card-name {
+  font-size: 1.3em;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.na-emg-card-blood {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.na-emg-card-blood span,
+.na-emg-card-line span {
+  color: #52707d;
+  font-size: 0.9em;
+  font-weight: 650;
+  flex: none;
+}
+
+.na-emg-card-blood strong {
+  font-size: 2em;
+  line-height: 1;
+  color: #b91c1c;
+}
+
+.na-emg-card-line {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.na-emg-card-line strong {
+  overflow-wrap: anywhere;
+}
+
+.na-emg-card-line--allergy strong {
+  color: #b91c1c;
+}
+
+.na-emg-card-issued {
+  color: #52707d;
+  font-size: 0.85em;
+}
+
+.na-emg-card-qr {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  flex: none;
+  text-align: center;
+  font-size: 0.82em;
+  color: #52707d;
+  max-inline-size: 150px;
+}
+
+.na-emg-qr {
+  inline-size: 140px;
+  block-size: 140px;
+}
+
+.na-emg-qr--wait {
+  background: #eef4f4;
+  border-radius: 8px;
+}
+
+@media (max-width: 520px) {
+  .na-emg-card {
+    flex-direction: column;
+  }
+  .na-emg-card-qr {
+    max-inline-size: none;
+  }
+}
+
+/* While the print dialog is open, printing prints the card alone, at wallet-card width. */
+@media print {
+  body.emg-printing-card * {
+    visibility: hidden;
+  }
+  body.emg-printing-card .na-emg-card,
+  body.emg-printing-card .na-emg-card * {
+    visibility: visible;
+  }
+  body.emg-printing-card .na-emg-card {
+    position: fixed;
+    inset-block-start: 12mm;
+    inset-inline-start: 12mm;
+    inline-size: 150mm;
+    max-inline-size: none;
+  }
+  body.emg-printing-card .na-emg-noprint {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ public essentials page */
+.na-emg-page {
+  display: grid;
+  gap: 14px;
+}
+
+.na-emg-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  background: var(--color-bg-elevated);
+}
+
+.na-emg-id h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 720;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.na-emg-heading {
+  margin: 4px 0 0;
+  color: var(--color-body-gray);
+  font-weight: 620;
+}
+
+.na-emg-blood {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 22px;
+  border: 1px solid var(--color-status-danger-border, var(--color-border-strong));
+  border-radius: 16px;
+  background: var(--color-status-danger-bg, var(--color-bg-subtle));
+  text-align: center;
+}
+
+.na-emg-blood span {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--color-body-gray);
+}
+
+.na-emg-blood strong {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--color-status-danger-text);
+}
+
+.na-emg-blood small {
+  color: var(--color-body-gray);
+}
+
+.na-emg-sec {
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  background: var(--color-bg-elevated);
+}
+
+.na-emg-sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+/* Allergies are the one thing that must not be missed: danger surface, larger names. */
+.na-emg-sec--allergy {
+  border-color: var(--color-status-danger-border, var(--color-border-strong));
+  background: var(--color-status-danger-bg, var(--color-bg-elevated));
+}
+
+.na-emg-sec--allergy h2 {
+  color: var(--color-status-danger-text);
+}
+
+.na-emg-sec--allergy .na-emg-list strong {
+  font-size: 1.15em;
+  color: var(--color-status-danger-text);
+}
+
+.na-emg-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.na-emg-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.na-emg-list span {
+  color: var(--color-body-gray);
+}
+
+.na-emg-empty {
+  margin: 0;
+  color: var(--color-body-gray);
+}
+
+.na-emg-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.na-emg-contact > div {
+  display: grid;
+  gap: 2px;
+}
+
+.na-emg-contact strong {
+  font-size: 1.1em;
+}
+
+.na-emg-contact span {
+  color: var(--color-body-gray);
+  font-variant-numeric: tabular-nums;
+}
+
+.na-emg-call {
+  text-decoration: none;
+}
+
+.na-emg-updated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: var(--color-body-gray);
+  font-size: 14px;
+}
+
+.na-emg-note {
+  margin: 0;
+  color: var(--color-body-gray);
+  font-size: 14px;
+  line-height: 1.7;
+}
