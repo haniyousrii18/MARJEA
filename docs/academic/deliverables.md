@@ -15,7 +15,7 @@
 | 7 | Test plan and automated tests | `docs/guides/test-plan.md`, `backend/tests/`, `frontend/tests/` |
 | 8 | User guide and demo script | `docs/guides/user-guide.md`, section 4 below |
 | 9 | Design system | `DESIGN.md` |
-| 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/`; the sources used in the book are in `docs/academic/book/figures/` |
+| 10 | System analysis diagrams (context, DFD 0-2, activity, flowchart, use case, sequence, state, class, ERD, ERD mapping) | `docs/diagrams/` (HTML in `html/`, PDF and PNG in `exports/`); the sources used in the book are in `docs/academic/book/figures/` |
 | 11 | Graduation book, chapters 1-4 (Word and PDF) | `docs/academic/book/` |
 | 12 | Project plan and the web screens | `docs/design/Marjea-Plan-and-Screens.pdf` |
 | 13 | The 10 screens printed in the book | `docs/design/book-screens/` |
