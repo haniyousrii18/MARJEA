@@ -154,7 +154,6 @@ describe('POST /api/translations', () => {
   it('answers per text, with no AI consent involved', async () => {
     ENV.TRANSLATION_PROVIDER = '';
     const token = await as.patient();
-    await call('post', '/api/assistant/consent', token).send({ allowed: false });
     const res = await call('post', '/api/translations', token).send({ texts: [AR, EN], target: 'en' });
     expect(res.status).toBe(200);
     expect(res.body.data.items).toEqual([{ status: 'unavailable', reason: 'no_provider' }, { status: 'same' }]);

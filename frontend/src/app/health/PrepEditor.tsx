@@ -169,7 +169,7 @@ export const PrepEditor: React.FC<{ id: string; navigate: (r: string) => void }>
   const [version, setVersion] = useState(0);
   const loaded = useApiData<Prep>(`/api/prep/${id}?v=${version}`);
   const summary = useApiData<PortalSummary>('/api/portal/summary');
-  const ai = useApiData<{ configured: boolean; consent: boolean }>('/api/assistant/status');
+  const ai = useApiData<{ configured: boolean }>('/api/assistant/status');
   const [content, setContent] = useState<PrepContent | null>(null);
   const [visitDate, setVisitDate] = useState<string | null>(null);
   const [status, setStatus] = useState<'draft' | 'approved'>('draft');
@@ -294,7 +294,7 @@ export const PrepEditor: React.FC<{ id: string; navigate: (r: string) => void }>
     const sec = content.sections.find((s) => s.key === 'documents')!;
     snapshot.documents = sec.items.filter((i) => i.source.ref).map((i) => ({ id: i.source.ref!, title: i.text, docType: null, providerName: null, mimeType: '', fileSize: 0, documentDate: i.date }));
   }
-  const canSuggest = ai.state.status === 'ready' && ai.state.data.configured && ai.state.data.consent;
+  const canSuggest = ai.state.status === 'ready' && ai.state.data.configured;
 
   return (
     <>

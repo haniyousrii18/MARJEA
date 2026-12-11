@@ -319,7 +319,7 @@ recordRouter.get('/events', async (req: Request, res: Response): Promise<void> =
 recordRouter.get('/home', async (req: Request, res: Response): Promise<void> => {
   const p = pid(req);
   try {
-    const [counts, lastSymptom, nextAppt, nextVisit, draft, shares, pending, consent] = await Promise.all([
+    const [counts, lastSymptom, nextAppt, nextVisit, draft, shares, pending] = await Promise.all([
       query(
         `SELECT (SELECT COUNT(*)::int FROM health_entries WHERE patient_id = $1 AND deleted_at IS NULL) AS entries,
                 (SELECT COUNT(*)::int FROM symptom_reports WHERE patient_id = $1 AND deleted_at IS NULL) AS symptoms,
@@ -340,7 +340,6 @@ recordRouter.get('/home', async (req: Request, res: Response): Promise<void> => 
          WHERE f.patient_id = $1 AND d.deleted_at IS NULL AND f.patient_decision IS NULL AND f.review_status <> 'rejected' AND d.source_type = 'patient_uploaded'`,
         [p]
       ),
-      query('SELECT ai_assistant_consent_at FROM patient_profiles WHERE id = $1', [p]),
     ]);
     const appt = nextAppt.rows[0];
     const visit = nextVisit.rows[0];
@@ -359,7 +358,6 @@ recordRouter.get('/home', async (req: Request, res: Response): Promise<void> => 
         latestPrep: draft.rows[0] ? { id: draft.rows[0].id, visitDate: draft.rows[0].visit_date, status: draft.rows[0].status } : null,
         activeShares: shares.rows[0].n,
         documentsWithSuggestions: pending.rows[0].n,
-        assistantConsent: !!consent.rows[0]?.ai_assistant_consent_at,
       },
     });
   } catch (err) {
