@@ -118,3 +118,21 @@ export function passwordChangedMail(to: string, lang: MailLang, name: string): M
   };
   return build(to, lang, lang === 'ar' ? ar : en, name);
 }
+
+/** The sign-up email: the 6-digit code to type on the site (no link, so nothing to click on a phishing copy). */
+export function verifyCodeMail(to: string, lang: MailLang, name: string, code: string): Mail {
+  const ar = lang === 'ar';
+  const subject = ar ? 'رمز تأكيد بريدك في مرجع' : 'Your Marjea confirmation code';
+  const hello = ar ? `مرحباً ${name}،` : `Hello ${name},`;
+  const line = ar ? 'أدخل هذا الرمز في صفحة التسجيل لتأكيد بريدك الإلكتروني. صالح لمدة 15 دقيقة.' : 'Enter this code on the sign-up page to confirm your email address. It is valid for 15 minutes.';
+  const footer = ar ? 'إذا لم تنشئ حساباً في مرجع فتجاهل هذه الرسالة، ولن يحدث شيء.' : 'If you did not create a Marjea account, ignore this message and nothing will happen.';
+  const text = [hello, '', line, '', code, '', footer].join('\n');
+  const html = `<!doctype html><html lang="${lang}" dir="${ar ? 'rtl' : 'ltr'}"><body style="margin:0;padding:24px;background:#fbf6f1;font-family:Arial,Helvetica,sans-serif;color:#2b1d14">
+<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px;border:1px solid #ead9c9">
+<p style="margin:0 0 16px;font-size:18px;font-weight:bold">${esc(hello)}</p>
+<p style="margin:0 0 12px;line-height:1.6">${esc(line)}</p>
+<p style="margin:20px 0;font-size:32px;letter-spacing:8px;font-weight:bold;direction:ltr;text-align:center">${esc(code)}</p>
+<p style="margin:16px 0 0;font-size:13px;color:#6b5a4d;line-height:1.6">${esc(footer)}</p>
+</div></body></html>`;
+  return { to, subject, text, html };
+}

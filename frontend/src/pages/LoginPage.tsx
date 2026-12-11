@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext.js';
 import { useLang } from '../context/LangContext.js';
 import { useSiteMsgState, type Msg, type SiteStrings } from '../app/useMsg.js';
 import { AuthField, CompleteProfileForm, ForgotForm, GoogleButton, InboxPanel, RegisterForm, ResetForm, VerifyPanel, authErrorMsg, authPost, googleErrorMsg, useGoogleEnabled } from './AccessForms.js';
+import { clerkSessionToken, endClerkSession } from '../lib/clerk.js';
 
 /** Which screen the card shows. The address can open some of them directly (the links in the emails, the Google return). */
 export type AccessMode = 'login' | 'register' | 'forgot' | 'reset' | 'verify' | 'inbox-register' | 'inbox-forgot' | 'complete' | 'google' | 'google-error';
@@ -101,8 +102,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
     if (mode !== 'google' || exchanged.current) return;
     exchanged.current = true;
     setLoading(true);
-    void authPost('/google/exchange', { token }).then((r) => {
+    const exchange = token === 'clerk' ? clerkSessionToken().then((t) => authPost('/clerk/exchange', { token: t })) : authPost('/google/exchange', { token });
+    void exchange.then((r) => {
       setLoading(false);
+      if (token === 'clerk') void endClerkSession();
       if (!r.ok) {
         go('login');
         setErrorMsg(authErrorMsg(r));

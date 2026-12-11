@@ -4,6 +4,7 @@ import { Select } from '../app/Select.js';
 import { AlertIcon, CheckIcon, EyeIcon, LockIcon, MailIcon, PhoneIcon, UserIcon } from '../components/LineIcon.js';
 import { useLang } from '../context/LangContext.js';
 import type { translations } from '../i18n/translations.js';
+import { CLERK_KEY, startClerkGoogle } from '../lib/clerk.js';
 import { useSiteMsg, useSiteMsgState, type Msg, type SiteStrings } from '../app/useMsg.js';
 
 /**
@@ -302,6 +303,10 @@ export const DobFields: React.FC<{ value: DobParts; onChange: (d: DobParts) => v
 
 export const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
 export const PHONE_RE = /^\+?[0-9][0-9\s-]{5,18}[0-9]$/;
+export const NAME_RE = /^\p{L}[\p{L}\p{M}\s'’.-]*$/u;
+/** Typing filters: a name takes no digits, a phone takes only digits, a leading + and separators. */
+const nameChars = (x: string) => x.replace(/[^\p{L}\p{M}\s'’.-]/gu, '');
+const phoneChars = (x: string) => x.replace(/(?!^\+)[^0-9\s-]/g, '');
 
 export interface IntakeState {
   firstName: string;
@@ -321,11 +326,11 @@ export type IntakeErrors = Partial<Record<'firstName' | 'familyName' | 'phone' |
 /** Client-side wording of the same rules the server enforces (services/profileIntake.ts). */
 export function validateIntake(v: IntakeState): IntakeErrors {
   const next: IntakeErrors = {};
-  if (v.firstName.trim().length < 1) next.firstName = (X) => X.auth.errors.nameInvalid;
-  if (v.familyName.trim().length < 1) next.familyName = (X) => X.auth.errors.nameInvalid;
+  if (!NAME_RE.test(v.firstName.trim())) next.firstName = (X) => X.auth.errors.nameInvalid;
+  if (!NAME_RE.test(v.familyName.trim())) next.familyName = (X) => X.auth.errors.nameInvalid;
   if (!PHONE_RE.test(v.phone.trim())) next.phone = (X) => X.auth.errors.phoneInvalid;
   if (!dobIso(v.dob)) next.dob = (X) => X.auth.errors.dobInvalid;
-  if (v.ecName.trim().length < 2) next.ecName = (X) => X.auth.errors.emergencyNameInvalid;
+  if (v.ecName.trim().length < 2 || !NAME_RE.test(v.ecName.trim())) next.ecName = (X) => X.auth.errors.emergencyNameInvalid;
   if (!PHONE_RE.test(v.ecPhone.trim())) next.ecPhone = (X) => X.auth.errors.emergencyPhoneInvalid;
   if (v.height.trim() && !(Number(v.height) >= 30 && Number(v.height) <= 300)) next.height = (X) => X.auth.errors.heightInvalid;
   if (v.weight.trim() && !(Number(v.weight) >= 1 && Number(v.weight) <= 500)) next.weight = (X) => X.auth.errors.weightInvalid;
@@ -413,19 +418,19 @@ export const IntakeFields: React.FC<{
 
   const names = (
     <div className="auth-row2">
-      <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: x })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} autoFocus={part === 'names'} />
-      <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: x })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
+      <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: nameChars(x) })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} autoFocus={part === 'names'} />
+      <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: nameChars(x) })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
     </div>
   );
 
-  const phone = <AuthField id={`${idPrefix}-phone`} label={A.mobile} icon="phone" type="tel" value={v.phone} onChange={(x) => up({ phone: x })} autoComplete="tel" inputMode="tel" maxLength={20} error={say(errors.phone) || undefined} />;
+  const phone = <AuthField id={`${idPrefix}-phone`} label={A.mobile} icon="phone" type="tel" value={v.phone} onChange={(x) => up({ phone: phoneChars(x) })} autoComplete="tel" inputMode="tel" maxLength={20} error={say(errors.phone) || undefined} />;
 
   const dob = <DobFields value={v.dob} onChange={(d) => up({ dob: d })} error={say(errors.dob) || undefined} />;
 
   const rest = (
     <>
-      <AuthField id={`${idPrefix}-ecname`} label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: x })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} autoFocus={autoFocusFirst} />
-      <AuthField id={`${idPrefix}-ecphone`} label={A.emergencyContactPhone} icon="phone" type="tel" value={v.ecPhone} onChange={(x) => up({ ecPhone: x })} autoComplete="off" inputMode="tel" maxLength={20} error={say(errors.ecPhone) || undefined} />
+      <AuthField id={`${idPrefix}-ecname`} label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: nameChars(x) })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} autoFocus={autoFocusFirst} />
+      <AuthField id={`${idPrefix}-ecphone`} label={A.emergencyContactPhone} icon="phone" type="tel" value={v.ecPhone} onChange={(x) => up({ ecPhone: phoneChars(x) })} autoComplete="off" inputMode="tel" maxLength={20} error={say(errors.ecPhone) || undefined} />
       <div className="auth-field auth-span2 auth-optional auth-group-start">
         <div className="auth-section-head">{A.optionalSection}</div>
         <AuthSelectField id={`${idPrefix}-blood`} ariaLabel={A.bloodType} value={v.blood} onChange={(x) => up({ blood: x })} error={say(errors.blood) || undefined}>
@@ -484,6 +489,14 @@ const GoogleMark: React.FC = () => (
 /** The Google button: a plain link into the server-run OAuth flow (the secret and the exchange stay server-side). */
 export const GoogleButton: React.FC<{ label: string }> = ({ label }) => {
   const { lang } = useLang();
+  if (CLERK_KEY) {
+    return (
+      <button type="button" className="auth-google" onClick={() => void startClerkGoogle()}>
+        <GoogleMark />
+        {label}
+      </button>
+    );
+  }
   return (
     <a className="auth-google" href={`/api/auth/google/start?lang=${lang}`}>
       <GoogleMark />
