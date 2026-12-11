@@ -1495,6 +1495,126 @@
   color: var(--auth-muted);
 }
 
+/* The dropdown's open list is portalled to <body> on these screens (there is no .na-app to hold it), and
+   ui-kit.css scopes every .sel-pop rule to .na-app — so without this block the list rendered unstyled and
+   in-flow at the foot of the page instead of under its field. Same look as the app list, in theme tokens
+   (the --auth-* and --na-* tokens do not reach <body>). */
+body > .sel-catch,
+body > .sel-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 390;
+}
+
+body > .sel-scrim {
+  background: var(--color-overlay);
+}
+
+body > .sel-pop {
+  position: fixed;
+  z-index: 400;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  background: var(--color-bg-elevated);
+  box-shadow: 0 14px 34px -10px rgba(var(--shadow-color), 0.28), 0 0 0 1px var(--color-border-subtle);
+  outline: none;
+  animation: naPop var(--motion-duration-fast, 160ms) var(--motion-ease-out, ease) both;
+}
+
+:root[data-theme='dark'] body > .sel-pop {
+  box-shadow: 0 14px 34px -10px rgba(var(--shadow-color), 0.6), 0 0 0 1px var(--color-border-subtle);
+}
+
+body > .sel-pop .sel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 52px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 50%, var(--color-bg-elevated));
+  border-radius: 14px;
+  background: var(--color-bg-canvas);
+  color: var(--color-ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+body > .sel-pop .sel-opt-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+body > .sel-pop .sel-opt[data-active='true'] {
+  border-color: color-mix(in srgb, var(--color-ink) 68%, var(--color-bg-elevated));
+  background: var(--color-bg-subtle);
+}
+
+body > .sel-pop:focus-visible .sel-opt[data-active='true'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+body > .sel-pop .sel-opt[data-selected='true'] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg-elevated));
+}
+
+body > .sel-pop .sel-opt[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body > .sel-pop .sel-radio {
+  position: relative;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 2px solid color-mix(in srgb, var(--color-ink) 50%, var(--color-bg-elevated));
+  border-radius: 999px;
+}
+
+body > .sel-pop .sel-opt[data-selected='true'] .sel-radio {
+  border-color: var(--color-accent);
+}
+
+body > .sel-pop .sel-opt[data-selected='true'] .sel-radio::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+/* phones: the list is a bottom sheet over the scrim, with room for the safe area */
+body > .sel-pop.sel-sheet {
+  inset: auto 0 0 0;
+  inline-size: auto;
+  max-block-size: min(calc(72 * var(--dvh, 1dvh)), 560px);
+  padding: 12px 12px max(16px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  border-inline: 0;
+  border-block-end: 0;
+  animation: naRise var(--motion-duration-normal, 240ms) var(--motion-ease-out, ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > .sel-pop,
+  body > .sel-pop .sel-opt {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* the date of birth: three pickers of exactly the same width in one row */
 .auth-dob-row {
   display: grid;
