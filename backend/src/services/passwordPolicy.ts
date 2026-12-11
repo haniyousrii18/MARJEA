@@ -7,7 +7,9 @@ export function isStrongPassword(password: unknown): password is string {
     password.length >= 8 &&
     Buffer.byteLength(password, 'utf8') <= BCRYPT_MAX_BYTES &&
     /[A-Za-z\u0600-\u06FF]/.test(password) &&
-    /[0-9]/.test(password)
+    /[0-9]/.test(password) &&
+    // a symbol: anything that is not a letter, a digit or whitespace (e.g. ! @ # $ % & * - _)
+    /[^A-Za-z0-9\u0600-\u06FF\s]/.test(password)
   );
 }
 
