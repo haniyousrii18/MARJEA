@@ -66,6 +66,10 @@ export function authErrorText(A: AuthStrings, r: Pick<AuthResult, 'status' | 'co
       return E.weakPassword;
     case 'LINK_INVALID':
       return E.linkInvalid;
+    case 'CODE_INVALID':
+      return E.codeInvalid;
+    case 'PHONE_TAKEN':
+      return E.phoneTaken;
     case 'GOOGLE_FAILED':
     case 'GOOGLE_NOT_CONFIGURED':
       return E.googleFailed;
@@ -948,13 +952,25 @@ export const VerifyPanel: React.FC<{ token: string; onLogin: () => void; onAskAg
 
 // ------------------------------------------------------------------------------------------------------- inbox
 
-export const InboxPanel: React.FC<{ kind: 'register' | 'forgot'; email: string; onBack: () => void }> = ({ kind, email, onBack }) => {
+export const InboxPanel: React.FC<{ kind: 'register' | 'forgot'; email: string; onBack: () => void; onVerified?: () => void }> = ({ kind, email, onBack, onVerified }) => {
   const { t, lang } = useLang();
   const A = t.auth;
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useSiteMsgState();
   const [error, setError] = useSiteMsgState();
   const [dev, setDev] = useState(false);
+  const [emailCode, setEmailCode] = useState('');
+  const [phoneCode, setPhoneCode] = useState('');
+
+  const confirm = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    const r = await authPost('/verify-code', { email, emailCode, phoneCode });
+    setBusy(false);
+    if (r.ok) onVerified?.();
+    else setError(authErrorMsg(r));
+  };
 
   useEffect(() => {
     void fetch('/api/auth/access-status')
@@ -981,10 +997,21 @@ export const InboxPanel: React.FC<{ kind: 'register' | 'forgot'; email: string; 
         {dev && (
           <p className="auth-hint" role="note">
             {A.devMail}
+            {kind === 'register' && ` ${A.devSms}`}
           </p>
         )}
       </div>
-      <ErrorBox message={error} />
+      {kind === 'register' && (
+        <form onSubmit={(e) => void confirm(e)} noValidate>
+          <AuthField id="code-email" label={A.emailCodeLabel} icon="mail" value={emailCode} onChange={(x) => setEmailCode(x.replace(/\D/g, ''))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus />
+          <AuthField id="code-phone" label={A.phoneCodeLabel} icon="phone" value={phoneCode} onChange={(x) => setPhoneCode(x.replace(/\D/g, ''))} inputMode="numeric" autoComplete="off" maxLength={6} />
+          <ErrorBox message={error} />
+          <button type="submit" className="auth-submit" disabled={busy || emailCode.length !== 6 || phoneCode.length !== 6}>
+            {A.confirmCodes}
+          </button>
+        </form>
+      )}
+      {kind !== 'register' && <ErrorBox message={error} />}
       {note && (
         <p className="auth-hint" role="status" style={{ textAlign: 'center' }}>
           {note}

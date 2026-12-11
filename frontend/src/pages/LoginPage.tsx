@@ -265,7 +265,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
           {mode === 'verify' && <VerifyPanel token={token} onLogin={() => toLogin()} onAskAgain={() => go('forgot')} />}
 
           {(mode === 'inbox-register' || mode === 'inbox-forgot') && (
-            <InboxPanel kind={mode === 'inbox-register' ? 'register' : 'forgot'} email={sentTo} onBack={() => go('login')} />
+            <InboxPanel kind={mode === 'inbox-register' ? 'register' : 'forgot'} email={sentTo} onBack={() => go('login')} onVerified={() => toLogin((X) => X.auth.verifiedBody)} />
           )}
 
           {mode === 'google' && (

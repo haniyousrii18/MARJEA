@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import { Router, Request, Response } from 'express';
 import { authProvider } from '../auth/authProvider.js';
+import { ENV } from '../config/env.js';
 import { pool, query } from '../config/db.js';
 import { apiLimiter } from '../services/apiLimit.js';
 import { logAuditEvent } from '../services/auditService.js';
@@ -40,7 +41,8 @@ const VERIFY_HOURS = 24;
 const RESET_HOURS = 1;
 
 const emailOf = (req: Request): string => (typeof req.body?.email === 'string' ? normalizeEmail(req.body.email) : 'unknown');
-const perIp = (windowMs: number, max: number) => rateLimit({ windowMs, max, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' });
+// The test suite signs up far more often from one address than a person would, so its ceiling is lifted.
+const perIp = (windowMs: number, max: number) => rateLimit({ windowMs, max: ENV.NODE_ENV === 'test' ? max * 50 : max, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' });
 const perEmail = (name: string, windowMs: number, max: number) => rateLimit({ windowMs, max, key: (req) => `${name}:${emailOf(req)}`, code: 'RATE_LIMITED', message: 'Too many attempts for this address. Please wait a while and try again.' });
 
 const accepted = (res: Response) => res.status(202).json({ success: true, data: { accepted: true } });
