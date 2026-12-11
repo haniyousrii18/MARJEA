@@ -8,7 +8,7 @@ import { useA } from '../useA.js';
 import { SymptomForm, SYMPTOM_FREQ, type SymptomValue } from './forms.js';
 import { SearchCombobox } from '../search/SearchCombobox.js';
 import { WovenField } from '../../components/WovenField.js';
-import { MicButton, OriginPill, SeverityPicker, Toast, UrgentNotice, routeForRef, useOnline, useSafetyCheck, useSpeech, useToast, type Origin } from './kit.js';
+import { MicButton, OriginPill, SeverityPicker, SpeakButton, Toast, UrgentNotice, routeForRef, useOnline, useSafetyCheck, useSpeech, useToast, type Origin } from './kit.js';
 import { DatePicker } from '../DatePicker.js';
 
 interface Citation {
@@ -157,6 +157,7 @@ export const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: 
     <li className="hp-msg">
       <span className="hp-msg-who">{T.assistant}</span>
       <p dir="auto">{m.content}</p>
+      <SpeakButton id={`msg-${m.id}`} text={m.content} />
       {r?.kind === 'reply' && r.nextQuestion && !m.content.includes(r.nextQuestion) && (
         <p dir="auto">
           <strong>{r.nextQuestion}</strong>

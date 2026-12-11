@@ -11,6 +11,8 @@
     "mail:test": "tsx scripts/test-mail.ts",
     "translate:models": "tsx scripts/download-translation-models.ts",
     "seed": "tsx scripts/seed.ts",
+    "rag:ingest": "tsx scripts/rag-ingest.ts",
+    "rag:eval": "tsx scripts/rag-eval.ts",
     "db:check": "tsx scripts/check-database.ts schema",
     "db:rollback-check": "tsx scripts/check-database.ts rollback",
     "test:unit": "vitest run tests/ai-providers.test.ts tests/health-units.test.ts tests/names.test.ts",

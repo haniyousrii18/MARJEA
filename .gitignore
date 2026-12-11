@@ -23,3 +23,11 @@ dev-dist/
 
 # Local translation models (downloaded by `npm run translate:models`, hundreds of MB)
 backend/models/
+
+# ML workspace (ml/): virtualenv, trained weights and ONNX exports are large and reproducible
+# (python ml/train.py, ml/export_onnx.py) — only code, data and reports are committed.
+ml/.venv/
+ml/model/
+ml/onnx/
+ml/runs/
+ml/__pycache__/

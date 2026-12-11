@@ -271,6 +271,64 @@ export const MicButton: React.FC<{ listening: boolean; supported: boolean; onSta
   );
 };
 
+// ---------------------------------------------------------------- speech output (read aloud)
+
+/**
+ * Read-aloud for assistant replies, using the browser's own speech synthesis (client-side only: the text is
+ * already on this device, nothing is sent anywhere). Where the browser has no synthesis, `supported` is false
+ * and no button is rendered at all. Speaking stops when the component unmounts or another text is started.
+ */
+export function useReadAloud(lang: 'ar' | 'en') {
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+  const stop = useCallback(() => {
+    if (supported) window.speechSynthesis.cancel();
+    setSpeakingId(null);
+  }, [supported]);
+
+  const speak = useCallback(
+    (id: string, text: string) => {
+      if (!supported || !text.trim()) return;
+      if (speakingId === id) {
+        stop();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
+      u.onend = () => setSpeakingId((cur) => (cur === id ? null : cur));
+      u.onerror = () => setSpeakingId((cur) => (cur === id ? null : cur));
+      setSpeakingId(id);
+      window.speechSynthesis.speak(u);
+    },
+    [supported, lang, speakingId, stop],
+  );
+
+  useEffect(() => () => {
+    if (supported) window.speechSynthesis.cancel();
+  }, [supported]);
+
+  return { supported, speakingId, speak, stop };
+}
+
+export const SpeakButton: React.FC<{ id: string; text: string }> = ({ id, text }) => {
+  const A = useA();
+  const T = A.health.assistant;
+  const { supported, speakingId, speak } = useReadAloud(A.lang);
+  if (!supported) return null;
+  const speaking = speakingId === id;
+  return (
+    <button type="button" className="na-btn na-btn--small" aria-pressed={speaking} onClick={() => speak(id, text)}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9.4 9.4 0 010 13" />
+      </svg>
+      {speaking ? T.stopListen : T.listen}
+    </button>
+  );
+};
+
 // ---------------------------------------------------------------- images
 
 export const MAX_BYTES = 4 * 1024 * 1024;

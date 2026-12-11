@@ -48,6 +48,10 @@ export const ENV = {
   MAIL_FROM: process.env.MAIL_FROM || 'Marjea <no-reply@marjea.local>',
   // The address of the website, used to build the links in those emails (the token travels in the #fragment, never in a path).
   APP_URL: (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, ''),
+  // Clinician knowledge search (RAG, audience='clinician') is reachable only with this shared session token in the
+  // X-Clinician-Session header. PLACEHOLDER by design: it stands in for the future clinician verification session
+  // (see routes/clinicianKnowledgeRoutes.ts). Empty = the clinician endpoint is disabled entirely.
+  CLINICIAN_SESSION_TOKEN: process.env.CLINICIAN_SESSION_TOKEN || '',
   // Sign-in with Google (OAuth 2.0 authorization code, server-side). Off unless both values are set: the button is
   // hidden and the endpoints refuse. The redirect URI must be registered in the Google Cloud console exactly as
   // used; it defaults to the site origin's /api/auth/google/callback (the dev proxy and the production reverse

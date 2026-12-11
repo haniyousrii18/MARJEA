@@ -100,6 +100,28 @@ assistantRouter.post('/chat', burst, async (req: Request, res: Response): Promis
   }
 });
 
+// POST /api/assistant/knowledge-search  { question, language? }
+// Retrieval over the reviewed PATIENT knowledge library (RAG, retrieval half). Fully local: the question is
+// embedded on this server, nothing is sent to any AI provider, and NO patient record is read — the library is
+// public education content, identical for every patient, so there is nothing of anyone's to leak. It returns
+// cited passages only; generating a written answer from them stays behind the AI gate in /chat above.
+// The clinician collection is structurally unreachable here: audience is fixed to 'patient'.
+assistantRouter.post('/knowledge-search', burst, async (req: Request, res: Response): Promise<void> => {
+  const question = typeof req.body?.question === 'string' ? req.body.question.trim().slice(0, 1000) : '';
+  if (!question) return void res.status(400).json(apiError('VALIDATION_ERROR', 'question is required.'));
+  if (req.body?.audience !== undefined && req.body.audience !== 'patient') {
+    return void res.status(403).json(apiError('AUDIENCE_FORBIDDEN', 'The patient library search covers patient material only.'));
+  }
+  const language = req.body?.language === 'en' ? 'en' : req.body?.language === 'ar' ? 'ar' : undefined;
+  try {
+    const { searchKnowledge } = await import('../services/rag/retrieve.js');
+    const result = await searchKnowledge(question, { audience: 'patient', language });
+    res.json({ success: true, data: result });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
 // POST /api/assistant/overview  { prep_id }   AI wording for the summary overview; returns text, saves nothing
 assistantRouter.post('/overview', burst, async (req: Request, res: Response): Promise<void> => {
   if (!isUuid(req.body?.prep_id)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'prep_id is required.'));
