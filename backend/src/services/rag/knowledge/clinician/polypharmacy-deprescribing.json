@@ -1,0 +1,44 @@
+{
+  "slug": "polypharmacy-deprescribing",
+  "audience": "clinician",
+  "publisher": "NICE (UK) — cited as reference",
+  "url": "https://www.nice.org.uk/guidance/ng5",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "مراجعة تعدد الأدوية ومبادئ إيقاف الأدوية غير اللازمة",
+    "en": "Polypharmacy review and deprescribing principles"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "لماذا تهم المراجعة؟",
+        "text": "يزداد تعدد الأدوية مع تعدد الأمراض المزمنة وتقدم العمر، ويرفع خطر التفاعلات والآثار الجانبية والسقوط والارتباك وضعف الالتزام، خاصة مع الأدوية ذات التأثير المضاد للكولين أو المهدئ. مراجعة الأدوية المنظمة ليست تقليل العدد لذاته، بل التأكد أن كل دواء له استطباب حالي وفائدة تفوق ضرره لهذا المريض في هذا الوقت. تُعطى الأولوية لكبار السن والوهن وتعدد الأمراض وقصور الكلى وتاريخ السقوط أو دخول المستشفى بسبب الأدوية. يُشرك المريض ومقدم الرعاية في تحديد الأهداف والأعراض المزعجة وأعباء الجرعات. سؤال المريض عن الأدوية التي يجدها مرهقة أو غير مفيدة يكشف أولويات قد لا تظهر في السجل الطبي."
+      },
+      {
+        "heading": "خطوات عملية",
+        "text": "تُجمع قائمة كاملة تشمل الأدوية دون وصفة والمكملات والأعشاب، ويُتحقق من الاستطباب والجرعة والمدة والفاعلية والآثار لكل دواء، ومن التكرارات العلاجية والتفاعلات وملاءمة الجرعة لوظائف الكلى والكبد. تُستخدم أدوات مساعدة كمعايير الأدوية غير المناسبة لكبار السن دون أن تحل محل الحكم السريري. يُرتَّب الإيقاف تدريجياً دواءً واحداً غالباً في كل مرة، مع خطة خفض جرعة للأدوية المسببة لأعراض انسحاب كالبنزوديازيبينات ومثبطات مضخة البروتون ومضادات الاكتئاب، وشرح ما قد يشعر به المريض ومتى يتواصل. البدء بتغيير واحد واضح الأثر يبني ثقة المريض بالعملية ويجعل تقييم النتيجة أسهل على الجميع. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "المتابعة والتوثيق",
+        "text": "بعد أي تغيير تُراجع الأعراض وضغط الدم والتحاليل ذات الصلة خلال فترة محددة، ويُتفق على معايير إعادة الدواء إن عادت الحالة الأصلية. يُوثَّق سبب الإيقاف أو الاستمرار وخطة المراقبة في السجل ويُبلَّغ الصيدلي وبقية الفريق والمريض بقائمة محدثة واضحة. تُبسَّط الأنظمة الدوائية بتزامن مواعيد الصرف واستخدام وسائل مساعدة عند الحاجة، مع الحذر من علب تنظيم الأدوية إن تغيرت الخطة كثيراً. المراجعة عملية مستمرة عند كل انتقال رعاية أو دخول مستشفى أو تغير حالة، لا حدثاً سنوياً وحيداً. مزامنة مراجعة الأدوية مع مراجعة الأمراض المزمنة تربط كل دواء بهدفه الحالي وتمنع استمراره بالقصور الذاتي."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Why review matters",
+        "text": "Polypharmacy grows with multimorbidity and ageing, raising risks of interactions, adverse effects, falls, confusion and poor adherence, especially with anticholinergic or sedative medicines. Structured medication review is not about reducing numbers for its own sake, but ensuring each medicine has a current indication and benefit outweighing harm for this patient now. Prioritise older age, frailty, multimorbidity, kidney impairment, and history of falls or drug-related admissions. Involve the patient and carer in setting goals and identifying troublesome symptoms and dosing burdens. Asking patients which medicines they find burdensome or unhelpful reveals priorities that may not appear in the medical record."
+      },
+      {
+        "heading": "Practical steps",
+        "text": "Compile a complete list including over-the-counter products, supplements and herbals, and check indication, dose, duration, effectiveness and adverse effects for each, plus therapeutic duplication, interactions and dose suitability for kidney and liver function. Use aids such as criteria for potentially inappropriate medicines in older adults without replacing clinical judgement. Usually taper one medicine at a time, with dose-reduction plans for drugs causing withdrawal such as benzodiazepines, proton pump inhibitors and antidepressants, explaining what the patient may feel and when to make contact. Starting with one change of clear effect builds patient confidence in the process and makes judging the outcome easier for everyone."
+      },
+      {
+        "heading": "Follow-up and documentation",
+        "text": "After any change, review symptoms, blood pressure and relevant tests within a set period, agreeing criteria for restarting if the original condition returns. Document reasons for stopping or continuing and the monitoring plan, and share an updated clear list with pharmacist, team and patient. Simplify regimens by synchronising refill dates and using adherence aids where helpful, cautiously if plans change often. Review is continuous at every care transition, admission or change in condition, not a single annual event. Aligning medication review with chronic disease review links each drug to its current goal and prevents continuation by inertia."
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "headache-red-flags",
+  "audience": "patient",
+  "publisher": "NHS (UK)",
+  "url": "https://www.nhs.uk/conditions/headaches/",
+  "license": "Original team summary grounded in NHS content (Open Government Licence); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "الصداع: الأسباب الشائعة وعلامات التحذير",
+    "en": "Headache: common causes and warning signs"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "أنواع شائعة",
+        "text": "معظم الصداع ليس خطيراً. صداع التوتر شائع ويشبه ضغطاً أو رباطاً حول الرأس، ويرتبط بالإجهاد وقلة النوم والجفاف وإجهاد العين. الشقيقة تسبب غالباً ألماً نابضاً في جهة واحدة مع غثيان وحساسية للضوء والصوت، وقد تسبقها أعراض بصرية مؤقتة عند بعض الناس. كما قد يسبب البرد والتهاب الجيوب وارتفاع ضغط الدم الشديد والإفراط في المسكنات صداعاً. تسجيل توقيت الصداع ومدته ومحفزاته والأدوية المستخدمة في مفكرة يساعد الطبيب على تمييز النوع ووضع خطة مناسبة. الصداع المرتبط بقلة النوم أو تخطي الوجبات يتحسن غالباً بانتظام النوم والأكل وشرب الماء الكافي يومياً. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "ما الذي يساعد عادة؟",
+        "text": "الراحة في مكان هادئ مظلم، وشرب الماء، وتناول وجبة خفيفة عند الجوع، والنوم المنتظم قد تخفف كثيراً من النوبات. المسكنات البسيطة بالجرعة الموصى بها تفيد إذا أُخذت مبكراً، لكن الإفراط فيها أياماً كثيرة كل شهر قد يسبب صداعاً ارتدادياً يصعب علاجه. للشقيقة أدوية خاصة يصفها الطبيب عند الحاجة. تجنب القيادة أو العمل الخطر أثناء نوبة شديدة أو أعراض بصرية. وإذا تكرر الصداع أو عطّل حياتك اليومية، فناقش مع الطبيب أسبابه وعلاجات وقائية محتملة بدل الاكتفاء بالمسكنات. احتفظ بمفكرة الصداع في ملفك الصحي وشاركها مع الطبيب، فالنمط عبر الأسابيع أبلغ من نوبة واحدة."
+      },
+      {
+        "heading": "علامات تستدعي رعاية عاجلة",
+        "text": "اطلب رعاية عاجلة فوراً عند صداع مفاجئ شديد يبلغ ذروته خلال لحظات، أو صداع مع ضعف أو خدر أو صعوبة كلام أو تشوش رؤية أو إغماء أو تشنج، أو حمى مع تيبس الرقبة وطفح، أو صداع بعد إصابة في الرأس، أو صداع يزداد باستمرار أو يوقظك من النوم أو يتغير نمطه المعتاد بوضوح، خاصة بعد سن الخمسين أو مع ضعف المناعة أو السرطان. هذه العلامات لا تعني بالضرورة مرضاً خطيراً، لكنها تستحق تقييماً سريعاً لاستبعاده. لا تقُد السيارة إذا صاحب الصداع تشوش رؤية أو دوخة شديدة، واطلب مساعدة شخص قريب منك فوراً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Common types",
+        "text": "Most headaches are not dangerous. Tension headache is common, feels like pressure or a tight band around the head, and is linked to stress, poor sleep, dehydration and eye strain. Migraine often causes throbbing pain on one side with nausea and sensitivity to light and sound, sometimes preceded by temporary visual symptoms. Colds, sinus inflammation, severely raised blood pressure and overusing painkillers can also cause headache. Recording timing, duration, triggers and medicines used in a diary helps your clinician identify the type and plan treatment. Headache linked to poor sleep or skipped meals often improves with regular sleep, meals and adequate daily water."
+      },
+      {
+        "heading": "What usually helps",
+        "text": "Resting in a quiet, dark room, drinking water, eating a snack if hungry, and regular sleep can ease many attacks. Simple painkillers at the recommended dose help if taken early, but using them on many days each month can cause medication-overuse headache that is hard to treat. Migraine has specific medicines a clinician can prescribe when needed. Avoid driving or hazardous work during a severe attack or visual symptoms. If headaches recur or disrupt daily life, discuss causes and possible preventive treatments rather than relying only on painkillers. Keep your headache diary in your health record and share it with your clinician; the pattern over weeks says more than one attack."
+      },
+      {
+        "heading": "Signs needing urgent care",
+        "text": "Seek urgent care immediately for a sudden severe headache peaking within moments, or headache with weakness, numbness, speech difficulty, vision changes, fainting or seizure, or fever with neck stiffness and rash, or headache after a head injury, or headache that steadily worsens, wakes you from sleep, or clearly changes its usual pattern, especially after age fifty or with a weakened immune system or cancer. These signs do not necessarily mean serious disease, but they deserve rapid assessment to rule it out. Do not drive if headache comes with visual disturbance or severe dizziness; ask someone nearby for help immediately."
+      }
+    ]
+  }
+}

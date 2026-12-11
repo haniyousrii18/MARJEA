@@ -1,0 +1,44 @@
+{
+  "slug": "smoking-cessation",
+  "audience": "patient",
+  "publisher": "World Health Organization",
+  "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+  "license": "Original team summary grounded in WHO fact sheets (CC BY-NC-SA 3.0 IGO); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "الإقلاع عن التدخين: لماذا وكيف ينجح الناس",
+    "en": "Quitting smoking: why and how people succeed"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "لماذا يستحق الإقلاع العناء؟",
+        "text": "التدخين يضر القلب والرئتين والأوعية الدموية ويزيد خطر السرطان والسكتة وأمراض الجهاز التنفسي، ويؤثر أيضاً في من حولك عبر التدخين السلبي. الخبر الجيد أن فوائد الإقلاع تبدأ سريعاً: يتحسن التنفس والدورة الدموية خلال أسابيع، وينخفض خطر أمراض القلب تدريجياً مع السنوات. لا يوجد عمر متأخر جداً للإقلاع؛ فحتى بعد سنوات طويلة من التدخين أو بعد تشخيص مرض مزمن، يظل التوقف مفيداً للصحة وجودة الحياة وفاعلية العلاجات الأخرى. كل محاولة إقلاع تقرّبك من النجاح حتى لو لم تكتمل. حساب ما تنفقه شهرياً على التدخين وتحويله لهدف تحبه يجعل فائدة الإقلاع ملموسة منذ الأسابيع الأولى."
+      },
+      {
+        "heading": "كيف ينجح الناس عادة؟",
+        "text": "النجاح غالباً نتيجة خطة لا قوة إرادة فقط: حدد تاريخاً قريباً للإقلاع، وأخبر أسرتك وأصدقاءك، وتخلص من السجائر والولاعات، وحدد محفزاتك مثل القهوة أو التوتر أو بعد الطعام وضع بدائل لها كالمشي أو العلكة أو شرب الماء. أعراض الانسحاب كالعصبية والرغبة الشديدة تبلغ ذروتها في الأيام الأولى ثم تخف تدريجياً، وكل موجة رغبة تمر خلال دقائق. الأدوية المساعدة مثل بدائل النيكوتين أو أدوية يصفها الطبيب تزيد فرص النجاح، خاصة مع دعم أو متابعة. استبدل عادة السيجارة بعد القهوة بمشي قصير أو تنظيف الأسنان، فكسر الارتباط اليومي يضعف الرغبة تدريجياً. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "التعامل مع الانتكاس والدعم",
+        "text": "الزلّة ليست فشلاً نهائياً؛ كثير من الناس يحتاجون محاولات عدة قبل التوقف الدائم. إذا دخنت سيجارة، فلا تجعلها سبباً للعودة الكاملة، بل راجع ما حدث وعدّل خطتك واستأنف فوراً. تجنب في الأسابيع الأولى الأماكن والرفقة المرتبطة بالتدخين قدر الإمكان، وكافئ نفسك بما توفره من مال. اسأل طبيبك أو الصيدلي عن وسائل المساعدة المتاحة وخدمات دعم الإقلاع، وأخبره إذا كنت حاملاً أو تتناول أدوية نفسية أو للقلب، لأن جرعات بعض الأدوية قد تحتاج مراجعة بعد الإقلاع. شارك تقدمك مع شخص تثق به واطلب دعمه في الأيام الصعبة، فالدعم الاجتماعي يرفع فرص الاستمرار كثيراً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Why quitting is worth it",
+        "text": "Smoking harms the heart, lungs and blood vessels and raises the risk of cancer, stroke and respiratory disease, and it also affects people around you through second-hand smoke. The good news is that benefits begin quickly: breathing and circulation improve within weeks, and heart disease risk falls gradually over the years. There is no age too late to quit; even after many years of smoking or a chronic disease diagnosis, stopping still helps health, quality of life and how well other treatments work. Every quit attempt brings you closer, even if it does not last. Calculating your monthly smoking spend and redirecting it to a goal you love makes quitting's benefit tangible from the first weeks."
+      },
+      {
+        "heading": "How people usually succeed",
+        "text": "Success usually comes from a plan, not willpower alone: set a near quit date, tell family and friends, remove cigarettes and lighters, and identify your triggers such as coffee, stress or after meals, with alternatives ready like walking, gum or drinking water. Withdrawal symptoms such as irritability and strong cravings peak in the first days then fade, and each craving wave passes within minutes. Stop-smoking medicines such as nicotine replacement or prescribed treatments raise the chance of success, especially with support or follow-up. Replace the cigarette after coffee with a short walk or brushing your teeth; breaking daily associations gradually weakens cravings."
+      },
+      {
+        "heading": "Handling slips and getting support",
+        "text": "A slip is not final failure; many people need several attempts before stopping for good. If you smoke a cigarette, do not let it become a full relapse: review what happened, adjust your plan and restart immediately. In the first weeks, avoid places and company linked with smoking where possible, and reward yourself with the money saved. Ask your clinician or pharmacist about available aids and quit-support services, and mention if you are pregnant or take mental-health or heart medicines, because some doses may need review after quitting. Share your progress with someone you trust and ask for support on hard days; social support greatly raises staying quit."
+      }
+    ]
+  }
+}

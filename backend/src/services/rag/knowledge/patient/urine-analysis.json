@@ -1,0 +1,44 @@
+{
+  "slug": "urine-analysis",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/lab-tests/urinalysis/",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "تحليل البول ببساطة",
+    "en": "Urine analysis explained"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا يفحص تحليل البول؟",
+        "text": "تحليل البول فحص لعينة بول يبحث عن مواد لا ينبغي أن توجد بكميات كبيرة عادة، وعن علامات عدوى أو مرض. يفحص المختبر لون البول وصفاءه وكثافته وحموضته، ويستخدم شرائط كيميائية للكشف عن البروتين والسكر والدم والكيتونات ومواد تدل على البكتيريا أو الالتهاب. وقد تُفحص العينة أيضاً بالمجهر لعدّ كريات الدم البيضاء والحمراء والبكتيريا والبلورات. ووجود بروتين أو دم متكرر قد يستدعي فحص الكلى أو المسالك البولية، بينما قد يدل السكر في البول على ارتفاع سكر الدم. ولهذا يُعد تحليل البول فحصاً بسيطاً لكنه غني بالمعلومات عن أجهزة عدة بالجسم."
+      },
+      {
+        "heading": "كيف تجمع العينة بشكل صحيح؟",
+        "text": "العينة النظيفة مهمة لأن تلوثها من الجلد قد يضلّل النتيجة. اغسل يديك، ونظّف المنطقة كما يرشدك المختبر، وابدأ التبوّل في المرحاض، ثم اجمع الجزء الأوسط من مجرى البول في الوعاء المعقم دون لمس داخله، وأكمل التبوّل في المرحاض. أغلق الوعاء وسلّمه سريعاً، أو احفظه كما يرشدك المختبر إن تأخر التسليم. وأخبر الطبيب إن كنت في الدورة الشهرية أو تتناول أدوية أو فيتامينات قد تلوّن البول أو تؤثر في الشرائط، ولا تحتاج عادة إلى صيام لهذا التحليل وحده. وإذا لم تستطع جمع العينة في المختبر فاسأل عن الطريقة الصحيحة لنقلها وحفظها."
+      },
+      {
+        "heading": "تفسير النتيجة ومتى تطلب الرعاية",
+        "text": "نتيجة غير طبيعية واحدة لا تعني دائماً مرضاً؛ فالرياضة والحمى والجفاف والتلوث قد تسبب بروتيناً أو دماً عابراً، لذا يعيد الطبيب التحليل غالباً بعينة نظيفة قبل أي استنتاج، ويربطه بأعراضك وتحاليل الدم. واتجاه النتائج عبر الزمن، كبروتين مستمر في عينات متكررة، أهم من عينة منفردة. لا تبدأ مضاداً حيوياً بناءً على التقرير وحده. واطلب الرعاية بسرعة عند دم واضح في البول مع جلطات، أو عجز عن التبوّل، أو حمى مع ألم في الخاصرة وقيء، واسأل طبيبك عما تعنيه نتيجتك. واحتفظ بنتائجك مرتبة بالتاريخ، خاصة إن طلب الطبيب إعادة التحليل بعد فترة قصيرة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What a urine analysis checks",
+        "text": "A urine analysis examines a urine sample for substances that should not normally be present in large amounts, and for signs of infection or disease. The laboratory checks the urine's colour, clarity, concentration and acidity, and uses chemical strips to detect protein, sugar, blood, ketones and substances suggesting bacteria or inflammation. The sample may also be examined under a microscope to count white and red blood cells, bacteria and crystals. Repeated protein or blood can prompt checks of the kidneys or urinary tract, while sugar in the urine can point to high blood sugar."
+      },
+      {
+        "heading": "How to collect the sample correctly",
+        "text": "A clean sample matters because contamination from the skin can mislead the result. Wash your hands, clean the area as the laboratory instructs, start urinating into the toilet, then collect the middle part of the stream in the sterile container without touching its inside, and finish in the toilet. Close the container and hand it in promptly, or store it as the laboratory advises if delivery will be delayed. Tell your doctor if you are menstruating or taking medicines or vitamins that can colour urine or affect the strips; this test alone usually needs no fasting."
+      },
+      {
+        "heading": "Interpreting the result and when to seek care",
+        "text": "One abnormal result does not always mean disease; exercise, fever, dehydration and contamination can cause passing protein or blood, so your doctor often repeats the test with a clean sample before drawing conclusions, and relates it to your symptoms and blood tests. The trend over time, such as persistent protein in repeated samples, matters more than a single sample. Do not start an antibiotic based on the report alone. Seek care promptly for visible blood in the urine with clots, inability to urinate, or fever with flank pain and vomiting, and ask your doctor what your result means."
+      }
+    ]
+  }
+}

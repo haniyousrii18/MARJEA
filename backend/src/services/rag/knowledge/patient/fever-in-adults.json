@@ -1,0 +1,44 @@
+{
+  "slug": "fever-in-adults",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/fever.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "الحمى عند البالغين: الأسباب ومتى تطلب الرعاية",
+    "en": "Fever in adults: causes and when to seek care"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ما الحمى؟",
+        "text": "الحمى ارتفاع حرارة الجسم عن المعتاد، وتُعد غالباً ٣٨ درجة مئوية أو أكثر، وهي ليست مرضاً بحد ذاتها بل علامة على أن الجسم يقاوم عدوى أو التهاباً. أكثر الأسباب شيوعاً عدوى فيروسية مثل البرد والإنفلونزا، وقد تنتج أيضاً عن عدوى بكتيرية أو التهابات أخرى أو بعض الأدوية أو ضربات الشمس. رقم الحرارة وحده لا يحدد الخطورة؛ فشعورك العام والأعراض المصاحبة وعمرك وأمراضك المزمنة أهم. قِس الحرارة بميزان موثوق وسجّل القراءات وأوقاتها لتشاركها مع الطبيب. الارتعاش والقشعريرة قد يصاحبان ارتفاع الحرارة، ولا يعنيان وحدهما أن العدوى خطيرة أو أنها بكتيرية بالضرورة."
+      },
+      {
+        "heading": "العناية في المنزل",
+        "text": "اشرب سوائل بانتظام واسترح، وخفف الملابس والغطاء دون تبريد الجسم بقوة أو حمامات باردة مفاجئة. يمكن استخدام الباراسيتامول أو الإيبوبروفين بالجرعات الموصى بها لتخفيف الانزعاج، لا لمجرد مطاردة رقم طبيعي. لا تستخدم مضاداً حيوياً من نفسك لعلاج الحمى، لأن أكثر الأسباب فيروسية. راقب الأعراض المصاحبة مثل السعال أو ألم التبول أو الطفح أو ألم الأذن، فهي تساعد الطبيب على تحديد مصدر العدوى. معظم الحميات الفيروسية تتحسن خلال أيام قليلة مع الراحة والسوائل. تجنب تغطية الجسم بأغطية ثقيلة أثناء القشعريرة الطويلة، واكتفِ بما يريحك مع متابعة قياس الحرارة دورياً. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "متى تطلب الرعاية؟",
+        "text": "اطلب رعاية عاجلة عند ضيق النفس أو ألم الصدر أو تشوش الذهن أو نعاس شديد أو تيبس الرقبة مع صداع شديد أو طفح لا يختفي بالضغط أو قيء متكرر أو علامات جفاف أو ألم شديد في البطن أو الظهر. وتواصل مع الطبيب إذا استمرت الحمى أكثر من ثلاثة أيام، أو تجاوزت ٣٩٫٤ درجة، أو عادت بعد تحسن، أو كنت حاملاً أو مصاباً بضعف مناعة أو مرض مزمن مهم. كبار السن قد تكون حماهم أقل وضوحاً رغم عدوى خطيرة، فانتبه لتغير السلوك أو الشهية. إذا كنت تتناول أدوية مثبطة للمناعة، فاتفق مسبقاً مع طبيبك على خطة واضحة عند أول ارتفاع للحرارة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What fever is",
+        "text": "Fever is a body temperature above normal, usually 38 degrees Celsius or more. It is not an illness itself but a sign the body is fighting infection or inflammation. The commonest causes are viral infections such as colds and flu, but bacterial infections, other inflammation, some medicines and heatstroke can also cause it. The number alone does not show how serious it is; how you feel overall, accompanying symptoms, your age and chronic conditions matter more. Measure with a reliable thermometer and note readings and times to share with your clinician. Shivering and chills can accompany rising temperature and alone do not mean the infection is serious or necessarily bacterial."
+      },
+      {
+        "heading": "Care at home",
+        "text": "Drink fluids regularly, rest, and lighten clothing and bedding without aggressively cooling the body or using sudden cold baths. Paracetamol or ibuprofen at recommended doses can ease discomfort, rather than simply chasing a normal number. Do not start an antibiotic yourself for fever, because most causes are viral. Watch accompanying symptoms such as cough, painful urination, rash or ear pain, as they help the clinician find the source. Most viral fevers improve within a few days with rest and fluids. Avoid heavy blankets during prolonged shivering; use only what comforts you while continuing to check temperature periodically."
+      },
+      {
+        "heading": "When to seek care",
+        "text": "Seek urgent care for breathlessness, chest pain, confusion, severe drowsiness, neck stiffness with severe headache, a rash that does not fade under pressure, repeated vomiting, signs of dehydration, or severe abdominal or back pain. Contact a clinician if fever lasts more than three days, exceeds 39.4 degrees, returns after improving, or if you are pregnant, immunocompromised or have a significant chronic illness. Older adults may mount less fever despite serious infection, so watch for changes in behaviour or appetite. If you take immunosuppressant medicines, agree a clear plan with your clinician in advance for the first temperature rise."
+      }
+    ]
+  }
+}

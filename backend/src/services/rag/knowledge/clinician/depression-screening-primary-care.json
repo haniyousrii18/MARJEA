@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "publisher": "NICE guideline NG222",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "اكتشاف الحالات وأدوات الفحص",
+        "text": "فكّر في الاكتئاب والقلق عند استمرار انخفاض المزاج أو فقدان الاهتمام والمتعة أسبوعين أو أكثر، أو عند أعراض جسدية متكررة غير مفسرة، أو أرق وإرهاق، أو تراجع الأداء في العمل والمنزل، خاصة مع مرض مزمن أو ألم مستمر أو ما بعد الولادة أو لدى كبار السن. وتساعد أدوات مثل استبيان صحة المريض بصورتيه القصيرة والكاملة ومقياس القلق العام على تقدير الشدة وتتبع التغير، لكنها أدوات مساعدة لا تشخيصات بحد ذاتها، وتُفسَّر دائماً ضمن المقابلة السريرية والسياق الثقافي واللغوي للمريض. واسأل مباشرة وباحترام عن المزاج والقلق ونوبات الهلع وتجنب المواقف، فكثير من المرضى لا يبادرون بذكرها."
+      },
+      {
+        "heading": "تقييم الخطورة والأسباب الجسدية",
+        "text": "قيّم خطورة إيذاء النفس في كل حالة: أفكار الانتحار ونيته وخططه ووسائله المتاحة، وإيذاء النفس السابق، وعوامل الحماية والدعم الاجتماعي، إضافة إلى أعراض الذهان أو الهوس وتعاطي الكحول والمواد ومشكلات الحماية في المنزل. وافحص الأسباب الجسدية المساهمة عند الاستطباب، مثل قصور الغدة الدرقية وفقر الدم ونقص الفيتامينات واضطراب النوم والألم غير المعالج، وراجع الأدوية التي قد تؤثر في المزاج. ولا تتردد في إشراك الأسرة بموافقة المريض، وتوثيق خطة سلامة واضحة تتضمن ما يفعله المريض عند تدهور حالته ومن يتصل به في أي ساعة، خاصة خارج أوقات العمل. ووثّق مستوى الخطورة الحالي ومبرراته وخطة إعادة تقييمه في الزيارة التالية القريبة."
+      },
+      {
+        "heading": "التدبير المتدرج والمتابعة",
+        "text": "طابِق التدخل مع الشدة وتفضيل المريض: التثقيف والمتابعة النشطة للحالات الخفيفة، والعلاجات النفسية المنظمة كالعلاج المعرفي السلوكي وتنشيط السلوك، ومضادات الاكتئاب عند الاكتئاب المتوسط إلى الشديد أو استمرار الأعراض رغم العلاج النفسي، مع شرح بدء المفعول التدريجي والآثار الجانبية ومخاطر الإيقاف المفاجئ. وراجع المريض مبكراً بعد بدء الدواء، وخلال أسبوع عند ارتفاع الخطورة أو صغر السن، ثم بانتظام لقياس الاستجابة بأداة موحدة وتعديل الخطة عند غياب التحسن. وأحل بصورة عاجلة عند نية انتحارية نشطة أو ذهان أو عجز عن العناية الذاتية، وأحل روتينياً عند التعقيد أو عدم الاستجابة لخطوات العلاج الأولى."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Case finding and screening tools",
+        "text": "Consider depression and anxiety when low mood or loss of interest and pleasure persists for two weeks or more, or with recurrent unexplained physical symptoms, insomnia and fatigue, or declining function at work and home, especially alongside chronic disease, persistent pain, the postnatal period or older age. Tools such as the short and full Patient Health Questionnaire and the Generalised Anxiety Disorder scale help estimate severity and track change, but they are aids rather than diagnoses and must always be interpreted within the clinical interview and the patient's cultural and linguistic context. Ask directly and respectfully about mood, worry, panic attacks and avoidance, which many patients do not volunteer."
+      },
+      {
+        "heading": "Risk assessment and physical causes",
+        "text": "Assess self-harm risk in every case: suicidal thoughts, intent, plans and access to means, previous self-harm, and protective factors and social support, together with psychotic or manic symptoms, alcohol and substance use, and safeguarding concerns at home. Check contributing physical causes where indicated, such as hypothyroidism, anaemia, vitamin deficiency, sleep disturbance and untreated pain, and review medicines that can affect mood. Involve family with the patient's consent, and document a clear safety plan covering what the patient will do if things worsen and whom to contact at any hour, especially out of hours."
+      },
+      {
+        "heading": "Stepped management and follow-up",
+        "text": "Match intervention to severity and patient preference: education and active monitoring for mild presentations, structured psychological therapies such as cognitive behavioural therapy and behavioural activation, and antidepressants for moderate to severe depression or symptoms persisting despite psychological therapy, explaining gradual onset of benefit, adverse effects and risks of abrupt stopping. Review early after starting medication, within a week where risk is high or the patient is young, then regularly, measuring response with a standard tool and adjusting the plan if improvement is absent. Refer urgently for active suicidal intent, psychosis or inability to self-care, and routinely for complexity or non-response to first steps."
+      }
+    ]
+  },
+  "slug": "depression-screening-primary-care",
+  "title": {
+    "ar": "فحص الاكتئاب والقلق في الرعاية الأولية",
+    "en": "Depression and anxiety screening in primary care"
+  },
+  "url": "https://www.nice.org.uk/guidance/ng222",
+  "version": "Marjea team summary v1 (original wording)"
+}

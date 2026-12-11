@@ -1,0 +1,44 @@
+{
+  "slug": "heart-failure-management",
+  "audience": "clinician",
+  "publisher": "NICE (UK) — cited as reference",
+  "url": "https://www.nice.org.uk/guidance/ng106",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "نظرة عامة على تقييم قصور القلب ومتابعته",
+    "en": "Heart failure assessment and follow-up overview"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "التعرف والتقييم الأولي",
+        "text": "يُشتبه بقصور القلب عند ضيق نفس جهدي أو اضطجاعي، وإرهاق، وتورم الكاحلين، وزيادة وزن سريعة، خاصة مع تاريخ احتشاء عضلة قلب أو ارتفاع ضغط أو مرض صمامات. يشمل التقييم الفحص السريري وتخطيط القلب وقياس الببتيدات الناتريوريتية وتحاليل أساسية كوظائف الكلى والدم والغدة الدرقية، ثم تخطيط صدى القلب لتحديد الكسر القذفي والسبب. تُستبعد وتعالج العوامل المفاقمة كفقر الدم واضطراب النظم والعدوى وعدم الالتزام بالأدوية أو الملح. الإحالة المبكرة لفريق قصور القلب تحسّن التشخيص وضبط العلاج. تقييم الاكتئاب والقدرة الوظيفية وجودة الحياة جزء من الرعاية الشاملة، لا يقتصر على الأرقام والفحوصات المخبرية."
+      },
+      {
+        "heading": "مبادئ العلاج",
+        "text": "في قصور القلب مع كسر قذفي منخفض، تقوم الركائز على مثبطات الإنزيم المحول أو مثبطات مستقبل الأنجيوتنسين مع النيبريليسين، وحاصرات بيتا، ومضادات مستقبلات القشرانيات المعدنية، ومثبطات SGLT2، وتُعايَر تدريجياً مع مراقبة الضغط والنبض ووظائف الكلى والبوتاسيوم. تُستخدم المدرات لتخفيف الاحتقان بأقل جرعة فعالة. وتشمل الرعاية معالجة السبب، وضبط الضغط والنظم والسكري، والتطعيمات، وإعادة التأهيل القلبي، وتقييم الحاجة لأجهزة عند الاستطباب. في الكسر القذفي المحفوظ يتركز العلاج على الاحتقان والأمراض المرافقة وضبط الضغط. تعليم المريض قراءة ملصقات الطعام لكمية الملح يساعد عملياً أكثر من نصيحة عامة بتقليل الملح فقط. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "المتابعة وعلامات التدهور",
+        "text": "تشمل المتابعة وزناً يومياً منزلياً وخطة عمل مكتوبة: زيادة كيلوغرامين تقريباً خلال أيام، أو ضيق نفس متزايد، أو عجز عن الاستلقاء، أو تورم متصاعد تستدعي تواصلاً سريعاً وتعديل المدرات وفق الخطة. تُراجع وظائف الكلى والشوارد بعد تغييرات العلاج، ويُقيَّم الالتزام والملح والسوائل والأدوية المفاقمة كمضادات الالتهاب. تُناقش أهداف الرعاية والتخطيط المسبق مبكراً بما يناسب تفضيلات المريض، وتُنسَّق الرعاية بين الطبيب العام وفريق القلب والتمريض المتخصص والصيدلي لدعم الاستمرارية وتقليل دخول المستشفى. تنسيق مواعيد التحاليل مع زيارات المعايرة يقلل عبء الحضور المتكرر ويحسن التزام المرضى بالمتابعة طويلة الأمد. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Recognition and initial assessment",
+        "text": "Suspect heart failure with exertional or orthopnoeic breathlessness, fatigue, ankle swelling and rapid weight gain, especially with prior myocardial infarction, hypertension or valve disease. Assessment includes examination, ECG, natriuretic peptides and basic tests such as kidney function, blood count and thyroid function, then echocardiography to define ejection fraction and cause. Identify and treat aggravating factors such as anaemia, arrhythmia, infection, and poor adherence to medicines or salt restriction. Early referral to a heart failure team improves diagnosis and treatment optimisation. Assessing depression, functional capacity and quality of life is part of comprehensive care, not numbers and laboratory tests alone."
+      },
+      {
+        "heading": "Treatment principles",
+        "text": "In heart failure with reduced ejection fraction, pillars are ACE inhibitors or angiotensin receptor-neprilysin inhibitors, beta blockers, mineralocorticoid receptor antagonists and SGLT2 inhibitors, titrated gradually while monitoring blood pressure, pulse, kidney function and potassium. Use diuretics for congestion at the lowest effective dose. Care also covers treating the cause, controlling blood pressure, rhythm and diabetes, vaccinations, cardiac rehabilitation and assessing device indications. With preserved ejection fraction, treatment centres on congestion, comorbidities and blood pressure control. Teaching patients to read food labels for salt content helps more practically than general advice to reduce salt alone."
+      },
+      {
+        "heading": "Follow-up and deterioration signs",
+        "text": "Follow-up includes daily home weights and a written action plan: roughly two kilograms gained over a few days, increasing breathlessness, inability to lie flat, or worsening swelling should prompt rapid contact and diuretic adjustment per plan. Recheck kidney function and electrolytes after treatment changes, and review adherence, salt and fluid intake, and aggravating medicines such as anti-inflammatory drugs. Discuss goals of care and advance planning early, aligned with patient preferences, and coordinate care across primary care, cardiology, specialist nursing and pharmacy to support continuity and reduce admissions. Aligning blood tests with titration visits reduces repeated attendance burden and improves patients' long-term follow-up adherence."
+      }
+    ]
+  }
+}

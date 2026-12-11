@@ -1,0 +1,44 @@
+{
+  "slug": "kidney-function-tests",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/lab-tests/kidney-function-tests/",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "تحاليل وظائف الكلى: الكرياتينين واليوريا وeGFR",
+    "en": "Kidney function tests: creatinine, urea and eGFR"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا تقيس هذه التحاليل؟",
+        "text": "ترشّح الكليتان الفضلات والماء الزائد من الدم، وتقدّر تحاليل وظائف الكلى مدى جودة هذا الترشيح. الكرياتينين فضلة تنتجها العضلات وتطرحها الكلى، فيرتفع مستواه في الدم عادة عندما يضعف الترشيح، لكنه يتأثر أيضاً بحجم العضلات والطعام. واليوريا فضلة أخرى من تكسير البروتين، تتأثر بالجفاف وكمية البروتين المأكولة. أما eGFR فهو تقدير محسوب لمعدل الترشيح من الكرياتينين مع العمر والجنس، ويُعرض كرقم واحد يساعد على متابعة وظائف الكلى عبر الزمن ومقارنتها بين الزيارات. وكلما انخفضت قيمة eGFR أكثر دلّ ذلك عموماً على ضعف أكبر في الترشيح."
+      },
+      {
+        "heading": "لماذا تُطلب وكيف تستعد لها؟",
+        "text": "تُطلب هذه التحاليل لمتابعة من لديهم سكري أو ضغط مرتفع أو مرض كلى معروف، وللتحقق من سلامة الكلى قبل أدوية أو فحوصات تصويرية معينة، وضمن فحوصات دورية. ولا تحتاج عادة إلى صيام خاص، لكن اشرب الماء كالمعتاد ما لم يُطلب غير ذلك، لأن الجفاف قد يرفع اليوريا والكرياتينين مؤقتاً. وأخبر طبيبك بأدويتك ومكملاتك، فبعضها يؤثر في الكلى أو في نتيجة التحليل، ولا توقف أي دواء من نفسك. وتختلف النطاقات المرجعية بين المختبرات، لذا اعتمد على تقريرك أنت. واذكر للطبيب أيضاً أي مسكنات أو أعشاب تتناولها بانتظام ولو دون وصفة طبية."
+      },
+      {
+        "heading": "تفسير النتيجة ومتى تطلب الرعاية",
+        "text": "نتيجة واحدة غير طبيعية لا تعني بالضرورة مرض كلى دائماً؛ فقد يعيدها الطبيب بعد علاج جفاف أو مرض عابر، ويطلب تحليل بول وقياس ضغط الدم لاستكمال الصورة. واتجاه قيمك عبر الأشهر والسنوات أبلغ من رقم منفرد، خاصة قيمة eGFR. لا تبدأ حمية خاصة أو مكملات بناءً على التقرير وحده، واسأل طبيبك عما تعنيه النتيجة لحالتك ومتى تعاد. واطلب الرعاية بسرعة عند قلة شديدة في البول، أو تورّم سريع، أو ضيق نفس، أو غثيان وقيء مستمرين، أو تشوّش، خاصة مع مرض حاد. واحتفظ بنتائجك مرتبة بالتاريخ لأن المقارنة عبر الزيارات تكشف أي تغير تدريجي مبكراً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What these tests measure",
+        "text": "Your kidneys filter waste and extra water from the blood, and kidney function tests estimate how well that filtering is working. Creatinine is a waste product made by muscles and cleared by the kidneys, so its blood level usually rises when filtering weakens, although it is also affected by muscle size and diet. Urea is another waste product from breaking down protein, and is affected by dehydration and how much protein you eat. eGFR is a calculated estimate of the filtration rate from creatinine together with age and sex, shown as a single number that helps track kidney function over time and compare visits."
+      },
+      {
+        "heading": "Why they are ordered and how to prepare",
+        "text": "These tests are ordered to monitor people with diabetes, high blood pressure or known kidney disease, to check the kidneys before certain medicines or imaging scans, and as part of routine check-ups. They usually need no special fasting, but drink water as usual unless told otherwise, because dehydration can temporarily raise urea and creatinine. Tell your doctor about your medicines and supplements, since some affect the kidneys or the test result, and do not stop any medicine on your own. Reference ranges differ between laboratories, so rely on the range printed on your own report."
+      },
+      {
+        "heading": "Interpreting the result and when to seek care",
+        "text": "One abnormal result does not necessarily mean permanent kidney disease; your doctor may repeat it after treating dehydration or a passing illness, and may add a urine test and blood pressure measurement to complete the picture. The trend of your values over months and years, especially eGFR, says more than a single number. Do not start a special diet or supplements based on the report alone, and ask your doctor what the result means for you and when it should be repeated. Seek care promptly for greatly reduced urine, rapid swelling, breathlessness, persistent nausea and vomiting, or confusion, especially during an acute illness."
+      }
+    ]
+  }
+}

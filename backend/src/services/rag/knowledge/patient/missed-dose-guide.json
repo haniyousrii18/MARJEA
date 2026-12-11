@@ -1,0 +1,44 @@
+{
+  "slug": "missed-dose-guide",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/takingmedicines.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "ماذا تفعل إذا نسيت جرعة؟ دليل عام",
+    "en": "What to do if you miss a dose (general guide)"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "القاعدة العامة الأولى",
+        "text": "نسيان جرعة يحدث لكثير من الناس، والتصرف الصحيح يعتمد على الدواء نفسه وتوقيت الجرعة التالية وحالتك الصحية. ابدأ دائماً بقراءة نشرة دوائك أو الملصق على العبوة؛ فكثير من النشرات تشرح ما يجب فعله عند النسيان. قاعدة عامة شائعة هي تناول الجرعة المنسية عند تذكرها إذا لم يقترب موعد التالية، وتخطيها إذا اقترب، لكن توجد استثناءات مهمة. لا تضاعف الجرعة التالية لتعويض المنسية إلا إذا أخبرك الطبيب أو الصيدلي أو نشرة الدواء بذلك صراحة. وإذا كانت النشرة غير واضحة أو فقدتها، فاطلب نسخة من الصيدلي أو اسأله مباشرة قبل اتخاذ قرار قد لا يناسب دواءك."
+      },
+      {
+        "heading": "أدوية تحتاج حذراً خاصاً",
+        "text": "بعض الأدوية حساسة للتوقيت، مثل بعض أدوية الصرع والقلب وزرع الأعضاء والسكري وموانع الحمل وبعض المضادات الحيوية، فاتصل بالصيدلي أو طبيبك إذا لم تكن متأكداً بدلاً من التخمين. إذا نسيت جرعات متكررة، فلا تحاول التعويض دفعة واحدة، وأخبر طبيبك بصراحة؛ فقد يبسّط الجدول أو يغيّر الدواء أو يقترح وسائل تذكير. سجّل الجرعة المنسية وتوقيتها، وراقب أي أعراض، ولا توقف علاجك كلياً لأنك نسيت مرة واحدة دون مشورة طبية. ويمكن أن يساعد ربط الجرعات بجدول مكتوب واضح على معرفة ما تناولته فعلاً وتجنب الشك المتكرر حول الجرعة اليومية. ويمكن للصيدلي أيضاً التحقق من أهمية التوقيت مع الطعام أو الأدوية الأخرى."
+      },
+      {
+        "heading": "الوقاية ومتى تطلب المساعدة",
+        "text": "تساعد عادات بسيطة على التذكر: ربط الدواء بوجبة أو روتين يومي ثابت، ومنبه الهاتف، وعلبة تنظيم أسبوعية إذا ناسبك ذلك ونصحك الصيدلي، وقائمة أدوية محدثة في ملفك الصحي. اطلب الرعاية بسرعة إذا تناولت جرعة زائدة بالخطأ، أو ظهرت أعراض شديدة بعد جرعة منسية أو مضاعفة، أو كان الدواء من النوع الذي حذّرك الطبيب من تفويته. عند الشك اتصل بالصيدلي؛ فهو يستطيع إرشادك بحسب دوائك المحدد. واسأل طبيبك في زيارتك القادمة: ماذا أفعل تحديداً إذا نسيت هذا الدواء؟ واحتفظ برقم الصيدلية أو وسيلة التواصل مع فريقك الطبي في مكان يسهل الوصول إليه عند الحاجة في أي وقت."
+      }
+    ],
+    "en": [
+      {
+        "heading": "The general first rule",
+        "text": "Missing a dose happens to many people, and the right action depends on the medicine itself, when the next dose is due, and your health condition. Always start by reading your medicine leaflet or the label on the package; many leaflets explain what to do after a missed dose. A common general rule is to take the missed dose when you remember if the next one is not near, and skip it if it is, but there are important exceptions. Never double the next dose to catch up unless your doctor, pharmacist or leaflet explicitly says so. Keeping a clear written schedule can also show what you have actually taken and prevent repeated doubt about a daily dose."
+      },
+      {
+        "heading": "Medicines needing special care",
+        "text": "Some medicines are sensitive to timing, such as certain epilepsy, heart, transplant and diabetes medicines, contraceptives and some antibiotics, so contact your pharmacist or doctor if unsure instead of guessing. If you miss doses repeatedly, do not try to catch up all at once, and tell your doctor honestly; they may simplify the schedule, change the medicine or suggest reminders. Record the missed dose and its timing, watch for symptoms, and do not stop treatment entirely because you forgot once, without medical advice. A pharmacist can also check whether timing with food or other medicines matters for the dose you missed."
+      },
+      {
+        "heading": "Prevention and when to get help",
+        "text": "Simple habits help you remember: linking medicine to a meal or fixed daily routine, a phone alarm, a weekly organiser box if it suits you and your pharmacist advises it, and an up-to-date medicine list in your health record. Seek care promptly if you accidentally take an extra dose, develop severe symptoms after a missed or doubled dose, or the medicine is one your doctor warned you not to miss. When in doubt, call your pharmacist for advice on your specific medicine, and ask your doctor at your next visit exactly what to do if you miss it."
+      }
+    ]
+  }
+}
