@@ -2,7 +2,7 @@
 
 Each page is 210 x 297 mm with the book's text block (150 mm wide, 30 mm side margins, 25 mm top and bottom), so a
 diagram can be printed or exported to PDF at exactly the book size. Run: python docs/diagrams/source/build_html.py
-The model follows the code as it is now (migrations 001-009, the routes under backend/src/routes, the patient app).
+The model follows the code as it is now (migrations 001-012, the routes under backend/src/routes, the patient app).
 """
 import os
 import sys
@@ -52,8 +52,8 @@ def d01():
     flow([(123, 70), (95, 70)], 'Share token (QR / link),' + nl + 'document and translation' + nl + 'requests', 109, 64.2)
     flow([(95, 82), (123, 82)], 'Read-only summary,' + nl + 'permitted documents,' + nl + 'translated wording,' + nl + 'access outcome', 109, 90.5)
     # AI (top)
-    flow([(65, 56), (65, 22)], 'Document, or minimised' + nl + 'question and context' + nl + '(only with consent)', 63, 39, 'end')
-    flow([(85, 22), (85, 56)], 'Suggestions and answers' + nl + '(only with consent)', 87, 39, 'start')
+    flow([(65, 56), (65, 22)], 'Document, or minimised' + nl + 'question and context', 63, 39, 'end')
+    flow([(85, 22), (85, 56)], 'Suggestions and answers', 87, 39, 'start')
     page = fig_html(s, 150) + cap('4.1', 'Context diagram of the system')
     add('1-context-diagram', 'Figure 4.1', 'Context diagram of the system', [page], [s])
 
@@ -230,7 +230,6 @@ def d04():
     s.edge([bot, top], dash=True, head='ao'); s.label(top[0] + 2, (top[1] + bot[1]) / 2, '«extend»', size=1.9, anchor='start')
     top, bot = s.A('c1.b'), s.A('c2.t')
     s.edge([bot, top], dash=True, head='ao'); s.label(top[0] + 2, (top[1] + bot[1]) / 2, '«extend»', size=1.9, anchor='start')
-    s.label(121, AY - 3, 'consent required', size=1.95)
     page = fig_html(s, 226) + cap('4.2', 'Use case diagram of the system')
     add('2-use-case-diagram', 'Figure 4.2', 'Use case diagram of the system', [page], [s])
 
@@ -350,7 +349,7 @@ def d07():
     spec = {
         'tok': ('AuthToken', ['- id : UUID', '- purpose : string', '- tokenHash : string', '- expiresAt : datetime', '- usedAt : datetime'], [], None, 'plain'),
         'usr': ('User', ['- id : UUID', '- authProviderId : string', '- email : string', '- passwordHash : string', '- emailVerifiedAt : datetime', '- passwordChangedAt : datetime', '- nameChangedAt : datetime'], ['+ signIn()', '+ resetPassword()'], None, 'key'),
-        'pro': ('PatientProfile', ['- id : UUID', '- userId : UUID', '- preferredLanguage : string', '- aiAssistantConsentAt : datetime'], [], None, 'key'),
+        'pro': ('PatientProfile', ['- id : UUID', '- userId : UUID', '- preferredLanguage : string'], [], None, 'key'),
         'hea': ('HealthEntry', ['- id : UUID', '- kind : string', '- title : string', '- source : string', '- reviewStatus : string', '- eventDate : date', '- refillDate : date'], ['+ confirm()', '+ edit()', '+ softDelete()'], None, 'plain'),
         'doc': ('Document', ['- id : UUID', '- fileName : string', '- docType : string', '- providerName : string', '- storagePath : string'], ['+ upload()', '+ restore()'], None, 'plain'),
         'vis': ('VisitPrep', ['- id : UUID', '- visitDate : date', '- status : string', '- content : json'], ['+ edit()', '+ approve()'], None, 'plain'),
@@ -392,7 +391,7 @@ def d07():
     # row 2: Assistant ..> Profile, Profile -- SymptomReport
     y2 = top['pro'] + 9
     s.edge([(R1, y2), (C2, y2)], dash=True, head='ao')
-    L((R1 + C2) / 2, y2 - 4.2, 'reads context'); L((R1 + C2) / 2, y2 - 1.8, '(with consent)')
+    L((R1 + C2) / 2, y2 - 3, 'reads context')
     s.edge([(R2, y2), (C3, y2)], arrow='none'); L((R2 + C3) / 2, y2 - 1.8, 'records'); L(R2 + 0.8, y2 + 2.4, '1', 'start'); L(C3 - 0.8, y2 + 2.4, '0..*', 'end')
     # bus under PatientProfile: owns / stores / prepares / creates
     pb = bot['pro']
@@ -424,7 +423,7 @@ TABLES = {
     'USERS': [('id', 'PK'), ('auth_provider_id', 'UK'), ('email', 'UK'), ('password_hash', ''), ('email_verified_at', ''), ('password_changed_at', ''), ('name_changed_at', '')],
     'AUTH_TOKENS': [('id', 'PK'), ('user_id', 'FK'), ('purpose', ''), ('token_hash', 'UK'), ('expires_at', ''), ('used_at', '')],
     'NOTIFICATIONS': [('id', 'PK'), ('recipient_user_id', 'FK'), ('event_type', ''), ('category', ''), ('params', ''), ('related_id', ''), ('dedupe_key', ''), ('read_at', ''), ('dismissed_at', '')],
-    'PATIENT_PROFILES': [('id', 'PK'), ('user_id', 'FK'), ('ai_assistant_consent_at', '')],
+    'PATIENT_PROFILES': [('id', 'PK'), ('user_id', 'FK')],
     'AI_INTERACTIONS': [('id', 'PK'), ('patient_id', 'FK'), ('kind', ''), ('outcome', '')],
     'CONTENT_TRANSLATIONS': [('patient_id', 'PK, FK'), ('source_hash', 'PK'), ('target_lang', 'PK'), ('translated_text', '')],
     'HEALTH_ENTRIES': [('id', 'PK'), ('patient_id', 'FK'), ('kind', ''), ('title', ''), ('source', ''), ('review_status', ''), ('event_date', ''), ('refill_date', ''), ('source_document_id', 'FK'), ('source_fact_id', 'FK'), ('deleted_at', '')],

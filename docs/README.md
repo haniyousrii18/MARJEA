@@ -53,7 +53,7 @@ Repository root: [README](../README.md), [PRODUCT.md](../PRODUCT.md) (product co
 See [design/README.md](design/README.md): the 10 book screens, the project plan, the Penpot file.
 
 ## Diagrams
-See [diagrams/README.md](diagrams/README.md): context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and ERD mapping.
+See [diagrams/README.md](diagrams/README.md): context, use case, sequence, class, activity, state, ERD and ERD mapping.
 
 ## Academic
 See [academic/README.md](academic/README.md): graduation book, capstone deliverables.

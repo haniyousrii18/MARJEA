@@ -1,10 +1,12 @@
 # Database Design & Entity Relationship — Marjea | مرجع
 
-> **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/png/7-erd.png) (editable source `diagrams/source/build_html.py`, mapped to relational form in `diagrams/exports/pdf/8-erd-mapping-schema.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables and account access; 008 adds one column for name changes; 009 adds the medicine refill date.
+> **Scope note:** the app is patient-only. The active data model is described in "Active data model" below and drawn in [the ERD diagram](../diagrams/exports/png/7-erd.png) (source `diagrams/source/build_html.py`, mapped to relational form in `diagrams/exports/pdf/8-erd-mapping-schema.pdf`). Sections 1-4 describe the earlier multi-center platform (organizations, memberships, appointments, visits, prescriptions, labs, consents, care coordination, caregivers, ops messages, demo requests). Those tables stay in the schema but are unused, except `users`, `patient_profiles`, approved `visits`/`prescriptions`/`lab_*` read by the portal summary, `documents`, `document_*`, `patient_allergies`, `symptom_reports`, `audit_logs` and `notifications`. Migrations 005-007 add the patient-owned tables and account access; 008 adds one column for name changes; 009 adds the medicine refill date.
 
 ## Active data model (patient-owned record)
 
-Migrations `001` to `009`, each with a rollback in `database/migrations/rollback/` (except `001`). Every private table is reached through `patient_profiles`, and the server filters each query by the session's patient profile.
+Migrations `001` to `012`, each with a rollback in `database/migrations/rollback/` (except `001`). Every private table is reached through `patient_profiles`, and the server filters each query by the session's patient profile.
+
+Since `009`: `010` adds the Google sign-in token purpose to `auth_tokens`, `011` adds `knowledge_sources` and `knowledge_chunks` (reference material for the assistant, not patient-owned, so not drawn below) and `012` drops `patient_profiles.ai_assistant_consent_at` because the assistant is always on.
 
 ```mermaid
 erDiagram
