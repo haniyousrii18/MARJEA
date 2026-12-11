@@ -151,7 +151,7 @@ describe('Gemini model selection', () => {
     const fetchStub = vi
       .fn()
       .mockResolvedValueOnce(reply(404, { error: { status: 'NOT_FOUND' } }))
-      .mockResolvedValueOnce(reply(200, { models: [m('gemini-3.8-flash'), m('gemini-2.5-flash-lite')] }))
+      .mockResolvedValueOnce(reply(200, { models: [m('gemini-3.8-flash'), m('gemini-3.5-flash-lite')] }))
       .mockResolvedValueOnce(reply(200, ok));
     vi.stubGlobal('fetch', fetchStub);
 
@@ -193,9 +193,16 @@ describe('Gemini chat latency behaviour', () => {
     maxTokens: 700,
   };
 
-  it('sends thinkingBudget 0 so replies are not slowed by prolonged thinking', () => {
-    const body: any = geminiBody('gemini-2.5-flash-lite', req);
-    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
+  it('asks for the least thinking, in the shape each model generation accepts', () => {
+    // Flash-Lite defaults to minimal thinking already; sending it a thinkingConfig can
+    // itself 400, so Lite requests carry none.
+    expect((geminiBody('gemini-3.5-flash-lite', req) as any).generationConfig.thinkingConfig)
+      .toBeUndefined();
+    expect((geminiBody('gemini-flash-latest', req) as any).generationConfig.thinkingConfig)
+      .toEqual({ thinkingLevel: 'LOW' });
+    // Gemini 2.x only accepts the budget form.
+    expect((geminiBody('gemini-2.5-flash', req) as any).generationConfig.thinkingConfig)
+      .toEqual({ thinkingBudget: 0 });
   });
 
   it('retries once automatically on rate limit instead of failing the patient', async () => {
@@ -208,6 +215,31 @@ describe('Gemini chat latency behaviour', () => {
     const out: any = await getChatProvider()!.complete(req);
     expect(out.message).toBe('ok');
     expect(fetchStub).toHaveBeenCalledTimes(2);
+  });
+
+  it('logs the provider error message server-side on a 400, without changing the user-facing error', async () => {
+    ENV.AI_PROVIDER = 'gemini';
+    ENV.GEMINI_API_KEY = 'test-key';
+    const fetchStub = vi.fn().mockResolvedValue(reply(400, { error: { code: 400, message: 'Invalid JSON payload received. Unknown name "x".', status: 'INVALID_ARGUMENT' } }));
+    vi.stubGlobal('fetch', fetchStub);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(getChatProvider()!.complete(req)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(log.mock.calls.flat().join(' ')).toContain('INVALID_ARGUMENT');
+    expect(log.mock.calls.flat().join(' ')).toContain('Unknown name');
+    expect(log.mock.calls.flat().join(' ')).not.toContain('test-key');
+    log.mockRestore();
+  });
+
+  it('ignores thoughtSignature parts when parsing the structured reply', async () => {
+    ENV.AI_PROVIDER = 'gemini';
+    ENV.GEMINI_API_KEY = 'test-key';
+    const body = { candidates: [{ content: { parts: [
+      { text: JSON.stringify({ intent: 'answer', message: 'ok' }), thoughtSignature: 'sig' },
+      { thoughtSignature: 'sig-only' },
+    ] } }], modelVersion: 'gemini-3.5-flash-lite' };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reply(200, body)));
+    const out: any = await getChatProvider()!.complete(req);
+    expect(out.message).toBe('ok');
   });
 
   it('does not retry auth failures', async () => {
