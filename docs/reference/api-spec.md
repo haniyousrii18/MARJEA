@@ -5,8 +5,9 @@ Base path `/api`. JSON in and out. Success: `{ "success": true, "data": ..., "me
 ## Auth and account
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/auth/register` | `{ email, password, fullName, lang }` → `202` the same for a known and an unknown address; mails a confirmation link |
-| POST | `/auth/verify-email` | `{ token }` single-use link, valid 24 hours |
+| POST | `/auth/register` | `{ email, password, firstName, familyName, phone, dateOfBirth, emergencyContactName, emergencyContactPhone, …, lang }` → `202` the same for a known and an unknown address; sends a code by email and by SMS; `409 PHONE_TAKEN` if a confirmed account has the number; `503 SMS_NOT_CONFIGURED` |
+| POST | `/auth/verify-code` | `{ email, emailCode, phoneCode }` both 6-digit codes, valid 15 minutes, five tries; `400 CODE_INVALID` for every failure |
+| POST | `/auth/clerk/exchange` | `{ token }` a Clerk session token → the usual sign-in payload |
 | POST | `/auth/resend-verification` | `{ email, lang }` → `202` either way |
 | POST | `/auth/forgot-password` | `{ email, lang }` → `202` either way; mails a reset link |
 | POST | `/auth/reset-password` | `{ token, newPassword, lang }` single-use link, valid 1 hour; signs out every other device |

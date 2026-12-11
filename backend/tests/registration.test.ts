@@ -3,6 +3,7 @@ import { afterAll, afterEach, describe, expect, it } from 'vitest';
 import { app } from '../src/app.js';
 import { pool } from '../src/config/db.js';
 import { clearOutbox, outbox } from '../src/services/mail/mail.js';
+import { clearSmsOutbox, smsOutbox } from '../src/services/sms.js';
 
 // Registration with the full intake: the personal details asked once at sign-up land on the patient profile,
 // and height/weight become the first measurements. Mail goes to the in-memory dev outbox.
@@ -10,7 +11,7 @@ const PW = 'Sup3rSecret1!';
 const api = (path: string) => request(app).post(`/api/auth${path}`);
 let n = 0;
 const email = () => `reg-test-${Date.now()}-${n++}@example.test`;
-const tokenIn = (text: string) => /#\/verify-email\/([A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? '';
+const codeIn = (text: string) => /\b(\d{6})\b/.exec(text)?.[1] ?? '';
 
 const INTAKE = {
   firstName: 'Sara',
@@ -33,9 +34,10 @@ afterAll(cleanup);
 
 async function registerFull(e: string, extra: Record<string, unknown> = {}) {
   clearOutbox();
+  clearSmsOutbox();
   const res = await api('/register').send({ email: e, password: PW, lang: 'en', ...INTAKE, ...extra });
   expect(res.status).toBe(202);
-  await api('/verify-email').send({ token: tokenIn(outbox[outbox.length - 1].text) });
+  await api('/verify-code').send({ email: e, emailCode: codeIn(outbox[outbox.length - 1].text), phoneCode: codeIn(smsOutbox[smsOutbox.length - 1].text) });
   return res;
 }
 

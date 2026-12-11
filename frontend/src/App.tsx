@@ -25,6 +25,8 @@ import './styles/hero-art.css';
 import './styles/sections.css';
 import './styles/responsive.css';
 import './styles/today.css';
+import { AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
+import { CLERK_KEY } from './lib/clerk.js';
 import { AppShell } from './app/AppShell.js';
 import { AUTHENTICATED_VIEWS } from './app/nav.js';
 
@@ -39,6 +41,7 @@ function parseAccessRoute(): { mode: AccessMode; token: string } | null {
   if (g) return { mode: 'google', token: g[1] };
   const ge = /^#\/google-error\/([A-Z_]+)$/.exec(window.location.hash);
   if (ge) return { mode: 'google-error', token: ge[1] };
+  if (CLERK_KEY && window.location.hash === '#/clerk') return { mode: 'google', token: 'clerk' };
   if (window.location.hash === '#/forgot-password') return { mode: 'forgot', token: '' };
   return null;
 }
@@ -136,6 +139,10 @@ const MainContent: React.FC = () => {
 };
 
 export const App: React.FC = () => {
+  // Clerk sends the person back here from Google; it finishes the sign-in and moves on to #/clerk.
+  if (CLERK_KEY && window.location.pathname === '/sso-callback') {
+    return <AuthenticateWithRedirectCallback signInForceRedirectUrl="/#/clerk" signUpForceRedirectUrl="/#/clerk" />;
+  }
   return (
     <ThemeProvider>
       <MotionRoot>

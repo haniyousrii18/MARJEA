@@ -4,6 +4,7 @@ import { ENV } from '../config/env.js';
 import { pool, query } from '../config/db.js';
 import { apiLimiter } from '../services/apiLimit.js';
 import { logAuditEvent } from '../services/auditService.js';
+import { clerkConfigured, verifyClerkIdentity } from '../services/clerkAuth.js';
 import { exchangeGoogleCode, googleAuthUrl, googleConfigured, readState, signState, GoogleAuthError } from '../services/googleAuth.js';
 import { generateToken, hashToken, isTokenShape } from '../services/health/shareToken.js';
 import { completeName, hasArabic } from '../services/names/transliterate.js';
@@ -57,6 +58,76 @@ async function issueHandoff(userId: string): Promise<string> {
   return token;
 }
 
+/**
+ * Finds or creates the account for a Google-proven identity (used by the server flow and by Clerk). Returns the user id,
+ * or the error code the site shows. A first sign-in creates a patient profile with only a name and an email.
+ */
+export async function signInGoogleIdentity(rawEmail: string, sub: string, displayName: string, ip: string | undefined): Promise<{ userId: string } | { error: string }> {
+  const email = normalizeEmail(rawEmail);
+  const providerId = `google_${sub}`;
+  let user = (await query('SELECT id, is_active, email_verified_at FROM users WHERE auth_provider_id = $1 OR LOWER(email) = $2', [providerId, email])).rows[0];
+  if (user && !user.is_active) return { error: 'ACCOUNT_SUSPENDED' };
+  if (!user) {
+    const display = displayName || email.split('@')[0];
+    const names = completeName(hasArabic(display) ? { ar: display } : { en: display });
+    const client = await pool.connect();
+    let userId: string;
+    try {
+      await client.query('BEGIN');
+      const u = await client.query(
+        `INSERT INTO users (auth_provider_id, email, password_hash, full_name_ar, full_name_en, system_role, is_active, email_verified_at)
+         VALUES ($1,$2,NULL,$3,$4,'user',true,NOW()) RETURNING id`,
+        [providerId, email, names.ar, names.en],
+      );
+      userId = u.rows[0].id;
+      await client.query(`INSERT INTO patient_profiles (user_id, full_name_ar, full_name_en, email) VALUES ($1,$2,$3,$4)`, [userId, names.ar, names.en, email]);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK');
+      throw err;
+    } finally {
+      client.release();
+    }
+    logAuditEvent({ actorId: userId, actorEmail: email, action: 'AUTH_REGISTERED_GOOGLE', resourceType: 'auth', ipAddress: ip });
+    user = { id: userId };
+  } else if (!user.email_verified_at) {
+    // Google proved this address belongs to the caller — the very thing the confirmation link proves.
+    await query('UPDATE users SET email_verified_at = NOW(), updated_at = NOW() WHERE id = $1', [user.id]);
+  }
+  const info = await patientSessionInfo(user.id);
+  if (ENV.PATIENT_ONLY_MODE && !info.patientProfileId) return { error: 'PATIENT_ONLY_MODE' };
+  return { userId: user.id };
+}
+
+/** The session payload email login returns, for an active user row. */
+async function sendSession(res: Response, ip: string | undefined, user: any, provider: string): Promise<void> {
+  const memRes = await query(
+    `SELECT m.*, o.name_ar as organization_name_ar, o.name_en as organization_name_en, o.code as organization_code
+     FROM organization_memberships m JOIN organizations o ON m.organization_id = o.id
+     WHERE m.user_id = $1 AND m.status = 'active'`,
+    [user.id],
+  );
+  const info = await patientSessionInfo(user.id);
+  const token = authProvider.generateToken({ userId: user.id, email: user.email, systemRole: user.system_role }, { remember: true });
+  logAuditEvent({ actorId: user.id, actorEmail: user.email, actorRole: user.system_role, action: 'AUTH_LOGIN_SUCCESS', resourceType: 'auth', ipAddress: ip, details: { provider } });
+  res.json({
+    success: true,
+    data: {
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        fullNameAr: user.full_name_ar,
+        fullNameEn: user.full_name_en,
+        systemRole: user.system_role,
+        patientProfileId: info.patientProfileId,
+        profileComplete: info.profileComplete,
+        memberships: memRes.rows,
+      },
+    },
+  });
+}
+
 // GET /api/auth/google/callback?code=&state=
 googleRouter.get('/google/callback', async (req: Request, res: Response): Promise<void> => {
   if (!googleConfigured()) return void failToSite(res, 'GOOGLE_NOT_CONFIGURED');
@@ -65,43 +136,9 @@ googleRouter.get('/google/callback', async (req: Request, res: Response): Promis
   if (typeof req.query.code !== 'string' || !req.query.code) return void failToSite(res, 'GOOGLE_FAILED');
   try {
     const identity = await exchangeGoogleCode(req.query.code);
-    const email = normalizeEmail(identity.email);
-    const providerId = `google_${identity.sub}`;
-
-    let user = (await query('SELECT id, is_active, email_verified_at FROM users WHERE auth_provider_id = $1 OR LOWER(email) = $2', [providerId, email])).rows[0];
-    if (user && !user.is_active) return void failToSite(res, 'ACCOUNT_SUSPENDED');
-
-    if (!user) {
-      const display = identity.name || [identity.givenName, identity.familyName].filter(Boolean).join(' ') || email.split('@')[0];
-      const names = completeName(hasArabic(display) ? { ar: display } : { en: display });
-      const client = await pool.connect();
-      let userId: string;
-      try {
-        await client.query('BEGIN');
-        const u = await client.query(
-          `INSERT INTO users (auth_provider_id, email, password_hash, full_name_ar, full_name_en, system_role, is_active, email_verified_at)
-           VALUES ($1,$2,NULL,$3,$4,'user',true,NOW()) RETURNING id`,
-          [providerId, email, names.ar, names.en],
-        );
-        userId = u.rows[0].id;
-        await client.query(`INSERT INTO patient_profiles (user_id, full_name_ar, full_name_en, email) VALUES ($1,$2,$3,$4)`, [userId, names.ar, names.en, email]);
-        await client.query('COMMIT');
-      } catch (err) {
-        await client.query('ROLLBACK');
-        throw err;
-      } finally {
-        client.release();
-      }
-      logAuditEvent({ actorId: userId, actorEmail: email, action: 'AUTH_REGISTERED_GOOGLE', resourceType: 'auth', ipAddress: req.ip });
-      user = { id: userId, is_active: true, email_verified_at: new Date() };
-    } else if (!user.email_verified_at) {
-      // Google proved this address belongs to the caller — the very thing the confirmation link proves.
-      await query('UPDATE users SET email_verified_at = NOW(), updated_at = NOW() WHERE id = $1', [user.id]);
-    }
-
-    const info = await patientSessionInfo(user.id);
-    if (ENV.PATIENT_ONLY_MODE && !info.patientProfileId) return void failToSite(res, 'PATIENT_ONLY_MODE');
-    backToSite(res, `#/google/${await issueHandoff(user.id)}`);
+    const r = await signInGoogleIdentity(identity.email, identity.sub, identity.name || [identity.givenName, identity.familyName].filter(Boolean).join(' '), req.ip);
+    if ('error' in r) return void failToSite(res, r.error);
+    backToSite(res, `#/google/${await issueHandoff(r.userId)}`);
   } catch (err) {
     if (err instanceof GoogleAuthError) return void failToSite(res, err.code === 'GOOGLE_NOT_CONFIGURED' ? 'GOOGLE_NOT_CONFIGURED' : 'GOOGLE_FAILED');
     console.error('Google callback error:', err);
@@ -127,31 +164,26 @@ googleRouter.post(
       if (!user || !user.is_active) return void res.status(403).json(apiError('ACCOUNT_SUSPENDED', 'Account is deactivated. Contact platform administrator.'));
       await query('UPDATE auth_tokens SET used_at = NOW() WHERE id = $1', [t.id]);
 
-      const memRes = await query(
-        `SELECT m.*, o.name_ar as organization_name_ar, o.name_en as organization_name_en, o.code as organization_code
-         FROM organization_memberships m JOIN organizations o ON m.organization_id = o.id
-         WHERE m.user_id = $1 AND m.status = 'active'`,
-        [user.id],
-      );
-      const info = await patientSessionInfo(user.id);
-      const token = authProvider.generateToken({ userId: user.id, email: user.email, systemRole: user.system_role }, { remember: true });
-      logAuditEvent({ actorId: user.id, actorEmail: user.email, actorRole: user.system_role, action: 'AUTH_LOGIN_SUCCESS', resourceType: 'auth', ipAddress: req.ip, details: { provider: 'google' } });
-      res.json({
-        success: true,
-        data: {
-          token,
-          user: {
-            id: user.id,
-            email: user.email,
-            fullNameAr: user.full_name_ar,
-            fullNameEn: user.full_name_en,
-            systemRole: user.system_role,
-            patientProfileId: info.patientProfileId,
-            profileComplete: info.profileComplete,
-            memberships: memRes.rows,
-          },
-        },
-      });
+      await sendSession(res, req.ip, user, 'google');
+    } catch (err) {
+      res.status(500).json(serverError(err));
+    }
+  },
+);
+
+// POST /api/auth/clerk/exchange  { token }  — a Clerk session token, proven by Clerk's signature, becomes our session.
+googleRouter.post(
+  '/clerk/exchange',
+  rateLimit({ windowMs: 15 * 60_000, max: 30, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' }),
+  async (req: Request, res: Response): Promise<void> => {
+    try {
+      if (!clerkConfigured()) return void res.status(503).json(apiError('GOOGLE_NOT_CONFIGURED', 'Sign-in with Google is not set up on this server.'));
+      const id = await verifyClerkIdentity(req.body?.token);
+      if (!id) return void res.status(400).json(apiError('LINK_INVALID', 'This sign-in link is not valid any more. Try again.'));
+      const r = await signInGoogleIdentity(id.email, id.sub, id.name, req.ip);
+      if ('error' in r) return void res.status(403).json(apiError(r.error, r.error === 'ACCOUNT_SUSPENDED' ? 'Account is deactivated. Contact platform administrator.' : 'This portal is for patients only.'));
+      const user = (await query('SELECT id, email, full_name_ar, full_name_en, system_role FROM users WHERE id = $1', [r.userId])).rows[0];
+      await sendSession(res, req.ip, user, 'clerk');
     } catch (err) {
       res.status(500).json(serverError(err));
     }

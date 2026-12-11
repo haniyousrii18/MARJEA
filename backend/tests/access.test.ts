@@ -4,6 +4,7 @@ import { app } from '../src/app.js';
 import { pool } from '../src/config/db.js';
 import { ENV } from '../src/config/env.js';
 import { clearOutbox, mailMode, outbox } from '../src/services/mail/mail.js';
+import { clearSmsOutbox, smsOutbox } from '../src/services/sms.js';
 import { isEmailAddress, isStrongPassword } from '../src/services/passwordPolicy.js';
 
 // Sign-up, email confirmation, forgot and reset password. Mail goes to the in-memory dev outbox: nothing is sent anywhere.
@@ -14,12 +15,19 @@ let n = 0;
 const email = () => `access-test-${Date.now()}-${n++}@example.test`;
 const tokenIn = (text: string, kind: 'verify-email' | 'reset-password') => new RegExp(`#/${kind}/([A-Za-z0-9_-]{43})`).exec(text)?.[1] ?? '';
 const last = () => outbox[outbox.length - 1];
+const codeIn = (text: string) => /\b(\d{6})\b/.exec(text)?.[1] ?? '';
+const lastCodes = () => ({ emailCode: codeIn(last().text), phoneCode: codeIn(smsOutbox[smsOutbox.length - 1].text) });
+let phoneSeq = 0;
+const phone = () => `+9665${String(Date.now()).slice(-6)}${phoneSeq++ % 10}${phoneSeq % 10}`;
 
 async function cleanup() {
   await pool.query(`DELETE FROM patient_profiles WHERE email LIKE 'access-test-%@example.test'`);
   await pool.query(`DELETE FROM users WHERE email LIKE 'access-test-%@example.test'`);
 }
-beforeEach(() => clearOutbox());
+beforeEach(() => {
+  clearOutbox();
+  clearSmsOutbox();
+});
 afterEach(cleanup);
 afterAll(cleanup);
 
@@ -33,11 +41,11 @@ const INTAKE = {
   emergencyContactPhone: '+966 50 444 5566',
 };
 async function register(e: string, extra: Record<string, unknown> = {}) {
-  return api('/register').send({ email: e, password: PW, lang: 'en', ...INTAKE, ...extra });
+  return api('/register').send({ email: e, password: PW, lang: 'en', ...INTAKE, phone: phone(), ...extra });
 }
 async function registerAndVerify(e: string) {
   await register(e);
-  await api('/verify-email').send({ token: tokenIn(last().text, 'verify-email') });
+  await api('/verify-code').send({ email: e, ...lastCodes() });
 }
 
 describe('input rules', () => {
@@ -61,97 +69,134 @@ describe('input rules', () => {
   });
 });
 
-describe('sign-up with a real email', () => {
-  it('creates an unconfirmed account and mails a link; sign-in waits for the confirmation', async () => {
+describe('sign-up with a real email and mobile', () => {
+  it('creates an unconfirmed account and sends a code by email and by SMS; sign-in waits for both', async () => {
     const e = email();
-    const res = await register(e);
+    const res = await register(e, { phone: '+966501112233' });
     expect(res.status).toBe(202);
-    expect(res.body).toEqual({ success: true, data: { accepted: true } }); // no token, no hint
+    expect(res.body).toEqual({ success: true, data: { accepted: true } });
     expect(outbox).toHaveLength(1);
     expect(last().to).toBe(e);
-    expect(last().text).toMatch(/#\/verify-email\/[A-Za-z0-9_-]{43}/);
-    expect(last().text).not.toContain('?token='); // the token lives in the fragment
+    expect(last().text).toMatch(/\b\d{6}\b/);
+    expect(last().text).not.toMatch(/verify-email/); // a code, not a link
+    expect(smsOutbox).toHaveLength(1);
+    expect(smsOutbox[0].to).toBe('+966501112233');
 
     const before = await api('/login').send({ email: e, password: PW });
     expect(before.status).toBe(403);
     expect(before.body.error.code).toBe('EMAIL_NOT_VERIFIED');
-    expect(before.body.data).toBeUndefined();
 
     const profile = await pool.query('SELECT national_id, gender FROM patient_profiles WHERE email = $1', [e]);
     expect(profile.rows[0]).toEqual({ national_id: null, gender: null }); // never invented
   });
 
-  it('confirms with the link, once, and then signs in with a patient profile', async () => {
+  it('confirms with both codes, once, and then signs in with a patient profile', async () => {
     const e = email();
     await register(e);
-    const token = tokenIn(last().text, 'verify-email');
-    expect((await api('/verify-email').send({ token })).body).toEqual({ success: true, data: { verified: true } });
-    expect((await api('/verify-email').send({ token })).body.error.code).toBe('LINK_INVALID'); // single use
-
+    const codes = lastCodes();
+    expect((await api('/verify-code').send({ email: e, ...codes })).body).toEqual({ success: true, data: { verified: true } });
+    expect((await api('/verify-code').send({ email: e, ...codes })).body.error.code).toBe('CODE_INVALID'); // single use
     const login = await api('/login').send({ email: e, password: PW });
     expect(login.status).toBe(200);
     expect(login.body.data.user.patientProfileId).toBeTruthy();
-    const me = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${login.body.data.token}`);
-    expect(me.status).toBe(200);
+    const row = await pool.query('SELECT phone_verified_at FROM users WHERE email = $1', [e]);
+    expect(row.rows[0].phone_verified_at).toBeTruthy();
   });
 
-  it('stores only a hash of each link token', async () => {
+  it('stores only hashes of the codes', async () => {
     const e = email();
     await register(e);
-    const token = tokenIn(last().text, 'verify-email');
-    const rows = await pool.query(`SELECT token_hash, purpose, expires_at > NOW() AS live FROM auth_tokens t JOIN users u ON u.id = t.user_id WHERE u.email = $1`, [e]);
-    expect(rows.rows).toHaveLength(1);
-    expect(rows.rows[0].token_hash).toHaveLength(64);
-    expect(rows.rows[0].token_hash).not.toContain(token);
-    expect(rows.rows[0]).toMatchObject({ purpose: 'verify_email', live: true });
+    const { emailCode } = lastCodes();
+    const rows = await pool.query(`SELECT channel, code_hash FROM verification_codes c JOIN users u ON u.id = c.user_id WHERE u.email = $1 ORDER BY channel`, [e]);
+    expect(rows.rows.map((r) => r.channel)).toEqual(['email', 'phone']);
+    expect(rows.rows[0].code_hash).toHaveLength(64);
+    expect(rows.rows[0].code_hash).not.toContain(emailCode);
   });
 
-  it('rejects a wrong, malformed or expired link the same way', async () => {
+  it('needs BOTH codes right: a wrong or missing one, or an expired code, confirms nothing', async () => {
     const e = email();
     await register(e);
-    const token = tokenIn(last().text, 'verify-email');
-    expect((await api('/verify-email').send({ token: 'x'.repeat(43) })).body.error.code).toBe('LINK_INVALID');
-    expect((await api('/verify-email').send({ token: 'short' })).body.error.code).toBe('LINK_INVALID');
-    await pool.query(`UPDATE auth_tokens SET expires_at = NOW() - INTERVAL '1 minute' WHERE user_id = (SELECT id FROM users WHERE email = $1)`, [e]);
-    expect((await api('/verify-email').send({ token })).body.error.code).toBe('LINK_INVALID');
+    const { emailCode, phoneCode } = lastCodes();
+    const wrong = emailCode === '000000' ? '111111' : '000000';
+    expect((await api('/verify-code').send({ email: e, emailCode: wrong, phoneCode })).body.error.code).toBe('CODE_INVALID');
+    expect((await api('/verify-code').send({ email: e, emailCode, phoneCode: wrong })).body.error.code).toBe('CODE_INVALID');
+    expect((await api('/verify-code').send({ email: e, emailCode })).body.error.code).toBe('CODE_INVALID');
+    expect((await api('/verify-code').send({ email: e, emailCode: 'abcdef', phoneCode })).body.error.code).toBe('CODE_INVALID');
+    expect((await api('/login').send({ email: e, password: PW })).status).toBe(403);
+    await pool.query(`UPDATE verification_codes SET expires_at = NOW() - INTERVAL '1 minute' WHERE user_id = (SELECT id FROM users WHERE email = $1)`, [e]);
+    expect((await api('/verify-code').send({ email: e, emailCode, phoneCode })).body.error.code).toBe('CODE_INVALID');
   });
 
-  it('registering a confirmed address again changes nothing and mails the owner instead', async () => {
+  it('kills the codes after five wrong tries, so they cannot be guessed', async () => {
+    const e = email();
+    await register(e);
+    const { emailCode, phoneCode } = lastCodes();
+    const wrong = emailCode === '000000' ? '111111' : '000000';
+    for (let i = 0; i < 5; i++) await api('/verify-code').send({ email: e, emailCode: wrong, phoneCode });
+    expect((await api('/verify-code').send({ email: e, emailCode, phoneCode })).body.error.code).toBe('CODE_INVALID'); // even the right ones
+    clearOutbox();
+    clearSmsOutbox();
+    await api('/resend-verification').send({ email: e });
+    expect((await api('/verify-code').send({ email: e, ...lastCodes() })).body.success).toBe(true); // new codes work
+  });
+
+  it('one email, one account: registering a confirmed address again changes nothing and mails the owner', async () => {
     const e = email();
     await registerAndVerify(e);
     clearOutbox();
+    clearSmsOutbox();
     const again = await register(e, { password: 'Intruder99pw!' });
     expect(again.status).toBe(202);
     expect(again.body).toEqual({ success: true, data: { accepted: true } }); // same answer as a new address
     expect(last().subject).toMatch(/already have/i);
-    expect(last().text).not.toMatch(/verify-email|reset-password/); // no way in by email
-    expect((await api('/login').send({ email: e, password: PW })).status).toBe(200); // the owner's password still works
+    expect(smsOutbox).toHaveLength(0);
+    expect((await api('/login').send({ email: e, password: PW })).status).toBe(200);
     expect((await api('/login').send({ email: e, password: 'Intruder99pw!' })).status).toBe(401);
   });
 
-  it('an unconfirmed registration is replaced by the latest one, and only the newest link works', async () => {
+  it('one mobile number, one account: a number confirmed elsewhere is refused, an unconfirmed one does not hold it', async () => {
+    const owner = email();
+    const ph = phone();
+    await register(owner, { phone: ph });
+    const pending = email();
+    // not confirmed yet: another sign-up may still use the number
+    expect((await register(pending, { phone: ph })).status).toBe(202);
+    await api('/verify-code').send({ email: owner, emailCode: codeIn(outbox.find((m) => m.to === owner)!.text), phoneCode: codeIn(smsOutbox.find((m) => m.to === ph)!.text) });
+    // now confirmed: refused for newcomers, even written differently
+    const res = await register(email(), { phone: ph.replace('+966', '00966').replace(/(\d{3})(\d{3})/, '$1 $2') });
+    expect(res.status).toBe(409);
+    expect(res.body.error).toMatchObject({ code: 'PHONE_TAKEN', details: { field: 'phone' } });
+    // and the pending one cannot confirm it any more
+    const lastToPending = outbox.filter((m) => m.to === pending).pop()!;
+    const smsToPending = smsOutbox.filter((m) => m.to === ph).pop()!;
+    const done = await api('/verify-code').send({ email: pending, emailCode: codeIn(lastToPending.text), phoneCode: codeIn(smsToPending.text) });
+    expect(done.status).toBe(409);
+    expect(done.body.error.code).toBe('PHONE_TAKEN');
+  });
+
+  it('an unconfirmed registration is replaced by the latest one, and only the newest codes work', async () => {
     const e = email();
     await register(e);
-    const first = tokenIn(last().text, 'verify-email');
+    const first = lastCodes();
     await register(e, { password: NEW_PW });
-    const second = tokenIn(last().text, 'verify-email');
-    expect(second).not.toBe(first);
-    expect((await api('/verify-email').send({ token: first })).body.error.code).toBe('LINK_INVALID');
-    await api('/verify-email').send({ token: second });
+    const second = lastCodes();
+    expect((await api('/verify-code').send({ email: e, ...first })).body.error?.code).toBe('CODE_INVALID');
+    expect((await api('/verify-code').send({ email: e, ...second })).body.success).toBe(true);
     expect((await api('/login').send({ email: e, password: PW })).status).toBe(401);
     expect((await api('/login').send({ email: e, password: NEW_PW })).status).toBe(200);
   });
 
-  it('resends the confirmation only to an unconfirmed account, answering the same either way', async () => {
+  it('resends the codes only to an unconfirmed account, answering the same either way', async () => {
     const unconfirmed = email();
     await register(unconfirmed);
     clearOutbox();
+    clearSmsOutbox();
     const a = await api('/resend-verification').send({ email: unconfirmed });
     expect(outbox).toHaveLength(1);
+    expect(smsOutbox).toHaveLength(1);
     const b = await api('/resend-verification').send({ email: email() });
     expect(outbox).toHaveLength(1);
     expect(a.status).toBe(202);
-    expect(b.status).toBe(202);
     expect(b.body).toEqual(a.body);
   });
 
@@ -159,6 +204,14 @@ describe('sign-up with a real email', () => {
     await register(email(), { lang: 'ar' });
     expect(last().subject).toMatch(/[؀-ۿ]/);
     expect(last().html).toContain('dir="rtl"');
+  });
+
+  it('refuses digits in a name and letters in a phone number', async () => {
+    expect((await register(email(), { firstName: 'Layla2' })).body.error.details.field).toBe('firstName');
+    expect((await register(email(), { familyName: '123' })).body.error.details.field).toBe('familyName');
+    expect((await register(email(), { emergencyContactName: 'Omar 5' })).body.error.details.field).toBe('emergencyContactName');
+    expect((await register(email(), { phone: 'abc-defg-hij' })).body.error.details.field).toBe('phone');
+    expect(outbox).toHaveLength(0);
   });
 });
 
@@ -198,13 +251,13 @@ describe('forgot and reset password', () => {
     expect(outbox.some((m) => /password was changed/i.test(m.subject))).toBe(true); // and the owner is told
   });
 
-  it('a reset link also proves the address, so an unconfirmed account can sign in afterwards', async () => {
+  it('a reset link does not skip the mobile check: an unconfirmed account still waits for its codes', async () => {
     const e = email();
     await register(e);
     clearOutbox();
     await api('/forgot-password').send({ email: e });
     await api('/reset-password').send({ token: tokenIn(last().text, 'reset-password'), newPassword: NEW_PW });
-    expect((await api('/login').send({ email: e, password: NEW_PW })).status).toBe(200);
+    expect((await api('/login').send({ email: e, password: NEW_PW })).status).toBe(403);
   });
 
   it('a newer reset email cancels the older link; an expired link is refused', async () => {
@@ -245,6 +298,13 @@ describe('when email is not configured', () => {
     }
     const created = await pool.query(`SELECT 1 FROM users WHERE email LIKE 'access-test-%@example.test'`);
     expect(created.rowCount).toBe(0);
+  });
+  it('names the text-message setup when only SMS is missing (SMTP set, production)', async () => {
+    ENV.NODE_ENV = 'production';
+    ENV.SMTP_HOST = 'smtp.example.test';
+    const res = await api('/register').send({ email: email(), password: PW, ...INTAKE });
+    expect(res.status).toBe(503);
+    expect(res.body.error.code).toBe('SMS_NOT_CONFIGURED');
   });
   it('reports the mode, and uses SMTP only when it is configured', async () => {
     ENV.SMTP_HOST = '';

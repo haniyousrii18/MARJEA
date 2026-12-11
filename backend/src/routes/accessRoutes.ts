@@ -1,15 +1,19 @@
 import { randomUUID } from 'crypto';
 import { Router, Request, Response } from 'express';
 import { authProvider } from '../auth/authProvider.js';
+import { ENV } from '../config/env.js';
 import { pool, query } from '../config/db.js';
 import { apiLimiter } from '../services/apiLimit.js';
 import { logAuditEvent } from '../services/auditService.js';
 import { generateToken, hashToken, isTokenShape } from '../services/health/shareToken.js';
 import { MailNotConfiguredError, mailMode, sendMail } from '../services/mail/mail.js';
-import { alreadyRegisteredMail, mailLang, passwordChangedMail, resetPasswordMail, verifyEmailMail, type MailLang } from '../services/mail/templates.js';
+import { alreadyRegisteredMail, mailLang, passwordChangedMail, resetPasswordMail, verifyCodeMail, type MailLang } from '../services/mail/templates.js';
 import { isEmailAddress, isStrongPassword, normalizeEmail } from '../services/passwordPolicy.js';
 import { clearIntakeMeasurements, fullNameOf, insertIntakeMeasurements, parseProfileIntake, patientSessionInfo } from '../services/profileIntake.js';
+import { SmsNotConfiguredError, sendSms, smsMode } from '../services/sms.js';
+import { checkCodes, issueCode, phoneTaken } from '../services/verificationCodes.js';
 import { googleConfigured } from '../services/googleAuth.js';
+import { clerkConfigured } from '../services/clerkAuth.js';
 import { authenticate } from '../middleware/auth.js';
 import { rateLimit } from '../services/rateLimit.js';
 import { apiError, serverError } from '../services/validation.js';
@@ -37,10 +41,12 @@ const VERIFY_HOURS = 24;
 const RESET_HOURS = 1;
 
 const emailOf = (req: Request): string => (typeof req.body?.email === 'string' ? normalizeEmail(req.body.email) : 'unknown');
-const perIp = (windowMs: number, max: number) => rateLimit({ windowMs, max, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' });
+// The test suite signs up far more often from one address than a person would, so its ceiling is lifted.
+const perIp = (windowMs: number, max: number) => rateLimit({ windowMs, max: ENV.NODE_ENV === 'test' ? max * 50 : max, code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a while and try again.' });
 const perEmail = (name: string, windowMs: number, max: number) => rateLimit({ windowMs, max, key: (req) => `${name}:${emailOf(req)}`, code: 'RATE_LIMITED', message: 'Too many attempts for this address. Please wait a while and try again.' });
 
 const accepted = (res: Response) => res.status(202).json({ success: true, data: { accepted: true } });
+const smsOff = (res: Response) => res.status(503).json(apiError('SMS_NOT_CONFIGURED', 'Text messages are not set up on this server, so sign-up cannot be done right now.'));
 const mailOff = (res: Response) => res.status(503).json(apiError('EMAIL_NOT_CONFIGURED', 'Email is not set up on this server, so this cannot be done right now.'));
 
 const audit = (req: Request, action: string, actorId?: string) => logAuditEvent({ actorId, action, resourceType: 'auth', ipAddress: req.ip });
@@ -51,6 +57,13 @@ async function issueToken(userId: string, purpose: 'verify_email' | 'reset_passw
   await query(`DELETE FROM auth_tokens WHERE user_id = $1 AND purpose = $2 AND used_at IS NULL`, [userId, purpose]);
   await query(`INSERT INTO auth_tokens (user_id, purpose, token_hash, expires_at) VALUES ($1,$2,$3, NOW() + make_interval(hours => $4))`, [userId, purpose, hashToken(token), hours]);
   return token;
+}
+
+/** Sends the sign-up codes: one to the email, one by SMS to the number on the account. Throws if either cannot be sent. */
+async function sendSignupCodes(userId: string, email: string, phone: string, lang: MailLang, name: string): Promise<void> {
+  await sendMail(verifyCodeMail(email, lang, name, await issueCode(userId, 'email')));
+  const code = await issueCode(userId, 'phone');
+  await sendSms(phone, lang === 'ar' ? `رمز التحقق في مرجع: ${code}` : `Your Marjea verification code: ${code}`);
 }
 
 /** The unused, unexpired token row for a link, or null. The same answer for "wrong", "used" and "expired". */
@@ -76,6 +89,8 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
   const intake = parseProfileIntake(req.body);
   if (!intake.ok) return void res.status(400).json(apiError('VALIDATION_ERROR', intake.message, { field: intake.field }));
   if (mailMode() === 'off') return void mailOff(res);
+  if (smsMode() === 'off') return void smsOff(res);
+  if (await phoneTaken(intake.value.phone)) return void res.status(409).json(apiError('PHONE_TAKEN', 'This mobile number is already used by another account.', { field: 'phone' }));
 
   const v = intake.value;
   const name = fullNameOf(v);
@@ -85,6 +100,7 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
     const existing = await query('SELECT id, email_verified_at, auth_provider_id FROM users WHERE LOWER(email) = $1', [email]);
     const row = existing.rows[0];
     let mail;
+    let toVerify: { id: string } | null = null;
     if (row && row.email_verified_at) {
       // A verified account already owns this address. Say nothing different to the caller; tell the owner by email.
       mail = alreadyRegisteredMail(email, lang);
@@ -111,7 +127,7 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
       } finally {
         client.release();
       }
-      mail = verifyEmailMail(email, lang, name, await issueToken(row.id, 'verify_email', VERIFY_HOURS));
+      toVerify = { id: row.id };
     } else if (row) {
       // An account made by an administrator or the seed: not ours to change.
       mail = alreadyRegisteredMail(email, lang);
@@ -141,13 +157,15 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
         client.release();
       }
       audit(req, 'AUTH_REGISTERED', userId);
-      mail = verifyEmailMail(email, lang, name, await issueToken(userId, 'verify_email', VERIFY_HOURS));
+      toVerify = { id: userId };
     }
     try {
-      await sendMail(mail);
+      if (toVerify) await sendSignupCodes(toVerify.id, email, v.phone, lang, name);
+      else await sendMail(mail!);
     } catch (err) {
       if (err instanceof MailNotConfiguredError) return void mailOff(res);
-      console.error('[Mail] could not send the registration email:', (err as Error)?.message);
+      if (err instanceof SmsNotConfiguredError) return void smsOff(res);
+      console.error('[Mail/SMS] could not send the registration codes:', (err as Error)?.message);
       return void res.status(502).json(apiError('EMAIL_SEND_FAILED', 'We could not send the email right now. Please try again in a few minutes.'));
     }
     accepted(res);
@@ -170,6 +188,24 @@ accessRouter.post('/verify-email', perIp(15 * 60_000, 30), async (req: Request, 
   }
 });
 
+// POST /api/auth/verify-code  { email, emailCode, phoneCode }
+// Both 6-digit codes (one from the email, one from the SMS) confirm the account. The same answer for every kind of failure.
+accessRouter.post('/verify-code', perIp(15 * 60_000, 30), perEmail('verifycode', 15 * 60_000, 10), async (req: Request, res: Response): Promise<void> => {
+  try {
+    const email = emailOf(req);
+    const bad = () => res.status(400).json(apiError('CODE_INVALID', 'These codes are not right or have expired. Check them, or ask for new ones.'));
+    const u = (await query(`SELECT id, phone FROM users WHERE LOWER(email) = $1 AND email_verified_at IS NULL AND is_active AND auth_provider_id LIKE 'local_signup_%'`, [email])).rows[0];
+    if (!u || !(await checkCodes(u.id, req.body?.emailCode, req.body?.phoneCode))) return void bad();
+    // Someone else may have confirmed this number while this sign-up waited: the first to prove it keeps it.
+    if (await phoneTaken(u.phone, u.id)) return void res.status(409).json(apiError('PHONE_TAKEN', 'This mobile number is already used by another account.', { field: 'phone' }));
+    await query('UPDATE users SET email_verified_at = NOW(), phone_verified_at = NOW(), updated_at = NOW() WHERE id = $1', [u.id]);
+    audit(req, 'AUTH_EMAIL_VERIFIED', u.id);
+    res.json({ success: true, data: { verified: true } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
 // POST /api/auth/resend-verification  { email, lang }
 accessRouter.post('/resend-verification', perIp(60 * 60_000, 20), perEmail('resend', 60 * 60_000, 3), async (req: Request, res: Response): Promise<void> => {
   const email = emailOf(req);
@@ -177,11 +213,11 @@ accessRouter.post('/resend-verification', perIp(60 * 60_000, 20), perEmail('rese
   if (!isEmailAddress(email)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Enter a valid email address.', { field: 'email' }));
   if (mailMode() === 'off') return void mailOff(res);
   try {
-    const r = await query(`SELECT id, full_name_en FROM users WHERE LOWER(email) = $1 AND email_verified_at IS NULL AND is_active AND auth_provider_id LIKE 'local_signup_%'`, [email]);
+    const r = await query(`SELECT id, full_name_en, phone FROM users WHERE LOWER(email) = $1 AND email_verified_at IS NULL AND is_active AND auth_provider_id LIKE 'local_signup_%'`, [email]);
     const u = r.rows[0];
     if (u) {
       try {
-        await sendMail(verifyEmailMail(email, lang, u.full_name_en, await issueToken(u.id, 'verify_email', VERIFY_HOURS)));
+        await sendSignupCodes(u.id, email, u.phone, lang, u.full_name_en);
       } catch (err) {
         console.error('[Mail] could not send the confirmation email:', (err as Error)?.message);
       }
@@ -229,7 +265,7 @@ accessRouter.post('/reset-password', perIp(15 * 60_000, 30), async (req: Request
     try {
       await client.query('BEGIN');
       await client.query(
-        'UPDATE users SET password_hash = $2, password_changed_at = NOW(), email_verified_at = COALESCE(email_verified_at, NOW()), updated_at = NOW() WHERE id = $1',
+        'UPDATE users SET password_hash = $2, password_changed_at = NOW(), updated_at = NOW() WHERE id = $1',
         [t.user_id, hash],
       );
       await client.query(`UPDATE auth_tokens SET used_at = NOW() WHERE id = $1`, [t.id]);
@@ -309,6 +345,7 @@ accessRouter.post('/complete-profile', authenticate, async (req: Request, res: R
   try {
     const info = await patientSessionInfo(req.user!.id);
     if (!info.patientProfileId) return void res.status(403).json(apiError('PATIENT_ONLY', 'Only a patient account has a profile to complete.'));
+    if (await phoneTaken(v.phone, req.user!.id)) return void res.status(409).json(apiError('PHONE_TAKEN', 'This mobile number is already used by another account.', { field: 'phone' }));
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
@@ -336,5 +373,5 @@ accessRouter.post('/complete-profile', authenticate, async (req: Request, res: R
 
 /** What the site needs to know to explain things honestly: whether email can actually be sent right now, and whether Google sign-in is configured. */
 accessRouter.get('/access-status', (_req: Request, res: Response): void => {
-  res.json({ success: true, data: { mail: mailMode(), google: googleConfigured() } });
+  res.json({ success: true, data: { mail: mailMode(), google: googleConfigured() || clerkConfigured(), clerk: clerkConfigured() } });
 });

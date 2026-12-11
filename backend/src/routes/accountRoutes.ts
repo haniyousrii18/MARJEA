@@ -1,3 +1,4 @@
+import { phoneTaken } from '../services/verificationCodes.js';
 import { Router, Request, Response } from 'express';
 import { isStrongPassword } from '../services/passwordPolicy.js';
 import { query } from '../config/db.js';
@@ -161,6 +162,10 @@ accountRouter.patch('/profile', async (req: Request, res: Response): Promise<voi
       res.status(400).json(apiError('VALIDATION_ERROR', 'Enter a valid phone number.', { field: 'phone' }));
       return;
     }
+    if (raw !== null && (await phoneTaken(raw, user.id))) {
+      res.status(409).json(apiError('PHONE_TAKEN', 'This mobile number is already used by another account.', { field: 'phone' }));
+      return;
+    }
     changes.phone = raw;
   }
   const nameSent = body.fullNameAr !== undefined || body.fullNameEn !== undefined;
@@ -218,6 +223,10 @@ accountRouter.patch('/patient-contact', requirePatient, async (req: Request, res
     const v = optional(body.phone, 20);
     if (v === null || !PHONE_RE.test(v)) {
       res.status(400).json(apiError('VALIDATION_ERROR', 'Enter a valid phone number.', { field: 'phone' }));
+      return;
+    }
+    if (await phoneTaken(v, user.id)) {
+      res.status(409).json(apiError('PHONE_TAKEN', 'This mobile number is already used by another account.', { field: 'phone' }));
       return;
     }
     changes.phone = v;
