@@ -127,7 +127,7 @@ export function geminiBody(model: string, req: StructuredRequest) {
 
 class GeminiChat implements ChatProvider {
   readonly name = 'gemini';
-  readonly model = ENV.AI_MODEL || 'gemini-flash-lite-latest';
+  readonly model = ENV.AI_MODEL || 'gemini-3.5-flash-lite';
   isConfigured() {
     return ENV.AI_PROVIDER === 'gemini' && ENV.GEMINI_API_KEY.length > 0;
   }
