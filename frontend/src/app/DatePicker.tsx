@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useA } from './useA.js';
 import { AppIcon } from './AppIcons.js';
 import { formatDate, localeOf, todayIso } from './format.js';
+import { cssRect, cssViewport } from '../lib/viewport.js';
 
 /**
  * The one calendar of the app. It replaces <input type="date"> so every date field looks and behaves the same:
@@ -87,9 +88,8 @@ export const DatePicker: React.FC<DatePickerProps> = ({ id, value, onChange, min
   const place = useCallback(() => {
     const el = trigger.current;
     if (!el || sheet) return setPos(null);
-    const r = el.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const r = cssRect(el);
+    const { w: vw, h: vh } = cssViewport();
     const width = Math.min(352, vw - 16);
     let left = isRtl ? r.right - width : r.left;
     left = Math.max(8, Math.min(left, vw - width - 8));

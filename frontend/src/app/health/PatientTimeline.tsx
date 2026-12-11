@@ -6,7 +6,8 @@ import { DatePicker } from '../DatePicker.js';
 import { fill, formatDate, localeOf } from '../format.js';
 import { Button, Drawer, EmptyState, ErrorState, Field, Notice, PageHead, Pill } from '../ui.js';
 import { useA } from '../useA.js';
-import { FilterBar, FilterToggle } from './filters.js';
+import { FloatingFilter } from './FloatingFilter.js';
+import { TimelinePeriod } from './TimelinePeriod.js';
 import { routeForRef } from './kit.js';
 import { useMsgState } from '../useMsg.js';
 import { DrawLine, Pop, Reveal } from '../../components/motion.js';
@@ -108,10 +109,9 @@ const EventCard: React.FC<{
   const A = useA();
   const T = A.health.tl;
   const uid = useId();
-  const flag = e.certainty === 'clear' ? null : e.certainty;
 
   return (
-    <Reveal as="li" y={16} i={index % 5} id={`tl-${e.ref.replace(':', '-')}`} className="hp-tl-item" data-open={(open && inPanel) || undefined} data-origin={e.origin} data-flag={flag ?? undefined} data-chosen={chosen || undefined} data-review={e.origin === 'record_ai' && !e.confirmedByPatient ? 'pending' : 'settled'}>
+    <Reveal as="li" y={16} i={index % 5} id={`tl-${e.ref.replace(':', '-')}`} className="hp-tl-item" data-open={(open && inPanel) || undefined} data-chosen={chosen || undefined}>
       <Pop className="hp-tl-dot l-node" i={index % 5} aria-hidden="true">
         <AppIcon name={CATEGORY_ICON[e.category]} size={19} />
       </Pop>
@@ -119,7 +119,6 @@ const EventCard: React.FC<{
         <div className="hp-tl-head">
           <div className="hp-tl-when">
             {e.date ? <time dateTime={e.date}>{formatDate(A.lang, e.date)}</time> : <span>{T.undated}</span>}
-            <span className="hp-tl-cat">{T.category[e.category]}</span>
           </div>
           {selecting && (
             <label className="hp-tl-pick" data-disabled={(!chosen && atLimit) || undefined}>
@@ -135,35 +134,13 @@ const EventCard: React.FC<{
         <h3 id={`${uid}-t`} className="hp-tl-title">
           <UserText text={e.title} />
         </h3>
-        {e.detail && (
-          <p className="hp-tl-detail">
-            <DetailText text={e.detail} />
-          </p>
-        )}
-
-        <div className="hp-tl-marks">
-          <span className="hp-tl-origin">
-            <AppIcon name={ORIGIN_ICON[e.origin]} size={15} />
-            {T.origin[e.origin]}
-          </span>
-          {e.confirmedByPatient && <span className="hp-tl-mark">{T.confirmedMark}</span>}
-          {flag && (
-            <Pill tone={FLAG_TONE[flag]}>
-              <span className="hp-tl-pill">
-                <AppIcon name={FLAG_ICON[flag]} size={14} />
-                {T.certainty[flag]}
-              </span>
-            </Pill>
-          )}
-        </div>
-        {flag && <p className="hp-tl-flagnote">{T.certaintyHelp[flag]}</p>}
-
         <button type="button" className="hp-tl-more" aria-expanded={open} aria-controls={inPanel ? 'hp-tl-panel' : `${uid}-src`} onClick={() => onOpen(open ? null : e.ref)}>
           {open ? T.source.hide : T.source.show}
           <AppIcon name="chevron" size={14} className="hp-tl-chev" />
         </button>
         {open && !inPanel && (
           <div className="hp-tl-source" id={`${uid}-src`}>
+            <EventFacts event={e} />
             <SourceDetails event={e} byRef={byRef} onOpenDocument={onOpenDocument} onJump={onJump} />
           </div>
         )}
@@ -172,8 +149,41 @@ const EventCard: React.FC<{
   );
 };
 
+/** Everything about an event that is not its title and date: the kind, notes, where it came from, and any "check this" flag. Shown only when it is opened. */
+const EventFacts: React.FC<{ event: TlEvent }> = ({ event: e }) => {
+  const A = useA();
+  const T = A.health.tl;
+  const flag = e.certainty === 'clear' ? null : e.certainty;
+  return (
+    <div className="hp-tl-facts">
+      <p className="hp-tl-cat">{T.category[e.category]}</p>
+      {e.detail && (
+        <p className="hp-tl-detail">
+          <DetailText text={e.detail} />
+        </p>
+      )}
+      <div className="hp-tl-marks">
+        <span className="hp-tl-origin">
+          <AppIcon name={ORIGIN_ICON[e.origin]} size={15} />
+          {T.origin[e.origin]}
+        </span>
+        {e.confirmedByPatient && <span className="hp-tl-mark">{T.confirmedMark}</span>}
+        {flag && (
+          <Pill tone={FLAG_TONE[flag]}>
+            <span className="hp-tl-pill">
+              <AppIcon name={FLAG_ICON[flag]} size={14} />
+              {T.certainty[flag]}
+            </span>
+          </Pill>
+        )}
+      </div>
+      {flag && <p className="hp-tl-flagnote">{T.certaintyHelp[flag]}</p>}
+    </div>
+  );
+};
+
 /** Where an event came from: the origin note, the document, page and passage, confidence, conflicts, and a way to the file. */
-const SourceDetails: React.FC<{ event: TlEvent; byRef: Map<string, TlEvent>; onOpenDocument: (e: TlEvent) => void; onJump: (ref: string) => void }> = ({ event: e, byRef, onOpenDocument, onJump }) => {
+const SourceDetails: React.FC<{ event: TlEvent; byRef: Map<string, TlEvent>; onOpenDocument: (e: TlEvent) => void; onJump: (ref: string) => void; noOpen?: boolean }> = ({ event: e, byRef, onOpenDocument, onJump, noOpen }) => {
   const A = useA();
   const T = A.health.tl;
   const noteKey = e.origin === 'record_ai' && e.confirmedByPatient ? 'confirmed' : e.origin;
@@ -238,7 +248,7 @@ const SourceDetails: React.FC<{ event: TlEvent; byRef: Map<string, TlEvent>; onO
                 </ul>
               </div>
             )}
-            {e.source && (
+            {e.source && !noOpen && (
               <Button small variant="quiet" icon="external" onClick={() => onOpenDocument(e)}>
                 {T.source.open}
               </Button>
@@ -252,7 +262,7 @@ const SourceDetails: React.FC<{ event: TlEvent; byRef: Map<string, TlEvent>; onO
  * reading that is not confirmed yet points to its document, where the patient confirms or dismisses it; the timeline
  * itself stays read-only.
  */
-const DetailPanel: React.FC<{ event: TlEvent | null; byRef: Map<string, TlEvent>; onClose: () => void; onOpenDocument: (e: TlEvent) => void; onJump: (ref: string) => void }> = ({ event: e, byRef, onClose, onOpenDocument, onJump }) => {
+const DetailPanel: React.FC<{ event: TlEvent | null; byRef: Map<string, TlEvent>; onClose: () => void; onOpenDocument: (e: TlEvent) => void; onJump: (ref: string) => void; onShare: (ref: string) => void; onOpenLatest?: () => void }> = ({ event: e, byRef, onClose, onOpenDocument, onJump, onShare, onOpenLatest }) => {
   const A = useA();
   const T = A.health.tl;
   const P = T.panel;
@@ -260,9 +270,15 @@ const DetailPanel: React.FC<{ event: TlEvent | null; byRef: Map<string, TlEvent>
     return (
       <aside id="hp-tl-panel" className="hp-tl-panel hp-tl-panel--empty" aria-label={P.title}>
         <span className="hp-tl-panel-glyph" aria-hidden="true">
-          <AppIcon name="timeline" size={22} />
+          <AppIcon name="documents" size={22} />
         </span>
+        <h2 className="hp-tl-panel-emptytitle">{T.period.emptyTitle}</h2>
         <p className="na-muted">{P.empty}</p>
+        {onOpenLatest && (
+          <Button small onClick={onOpenLatest}>
+            {T.period.openLatest}
+          </Button>
+        )}
       </aside>
     );
   }
@@ -316,17 +332,27 @@ const DetailPanel: React.FC<{ event: TlEvent | null; byRef: Map<string, TlEvent>
           </p>
         </section>
       )}
-      <div className="hp-tl-panel-source">
-        <SourceDetails event={e} byRef={byRef} onOpenDocument={onOpenDocument} onJump={onJump} />
-      </div>
-      {pending && e.source && (
-        <div className="hp-tl-panel-actions">
-          <Button variant="primary" icon="documents" onClick={() => onOpenDocument(e)}>
-            {P.review}
-          </Button>
-          <p className="na-help">{P.reviewNote}</p>
-        </div>
+      {e.certainty !== 'clear' && (
+        <p className="hp-tl-flagnote">
+          <strong>{T.certainty[e.certainty]}.</strong> {T.certaintyHelp[e.certainty]}
+        </p>
       )}
+      <div className="hp-tl-panel-source">
+        <SourceDetails event={e} byRef={byRef} onOpenDocument={onOpenDocument} onJump={onJump} noOpen />
+      </div>
+      <div className="hp-tl-panel-actions">
+        <div className="hp-tl-panel-btns">
+          {e.source && (
+            <Button variant="primary" icon={pending ? 'documents' : 'external'} onClick={() => onOpenDocument(e)}>
+              {pending ? P.review : T.source.open}
+            </Button>
+          )}
+          <Button icon="summary" onClick={() => onShare(e.ref)}>
+            {T.period.shareVisit}
+          </Button>
+        </div>
+        {pending && e.source && <p className="na-help">{P.reviewNote}</p>}
+      </div>
     </aside>
   );
 };
@@ -479,8 +505,8 @@ export const PatientTimeline: React.FC<{ navigate: (r: string) => void }> = ({ n
   const [flags, setFlags] = useState<string[]>([]);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
-  const filtersId = useId();
+  // The page opens on the period picker; ?select=1 (from Today) goes straight to the list.
+  const [picked, setPicked] = useState(() => /[?&]select=1/.test(window.location.hash));
   // Opening the page with ?select=1 (from Today) starts choosing events for a visit summary.
   const [selecting, setSelecting] = useState(() => /[?&]select=1/.test(window.location.hash));
   const [chosen, setChosen] = useState<string[]>([]);
@@ -549,14 +575,25 @@ export const PatientTimeline: React.FC<{ navigate: (r: string) => void }> = ({ n
 
   const presentCats = useMemo(() => CATEGORIES.filter((c) => all.some((e) => e.category === c)), [all]);
   const chosenEvents = chosen.map((r) => byRef.get(r)).filter((e): e is TlEvent => !!e);
-  const activeFilters = cats.length + origins.length + flags.length + (from ? 1 : 0) + (to ? 1 : 0);
   const filtersActive = cats.length + origins.length + flags.length + (from ? 1 : 0) + (to ? 1 : 0) > 0;
   const status = state.status === 'ready' ? state.data.status : null;
+  const gate = state.status === 'ready' && all.length > 0 && !picked;
+  const share = (ref: string) => {
+    setSelecting(true);
+    setChosen((c) => (c.includes(ref) ? c : [...c, ref]));
+  };
   const docs = status?.documents;
 
-  const actions = (
+  const upload = (
+    <Button small variant="quiet" icon="plus" onClick={() => navigate('patient/documents?new=1')}>
+      {A.health.home.addDocument}
+    </Button>
+  );
+  const actions = gate ? (
+    upload
+  ) : (
     <>
-      {all.length > 0 && <FilterToggle open={showFilters} count={activeFilters} controls={filtersId} onToggle={() => setShowFilters((v) => !v)} />}
+      {upload}
       <Button small variant="quiet" icon="message" onClick={() => navigate('patient/symptoms')} title={T.reportSymptomHelp}>
         {T.reportSymptom}
       </Button>
@@ -586,100 +623,104 @@ export const PatientTimeline: React.FC<{ navigate: (r: string) => void }> = ({ n
 
   return (
     <>
-      <PageHead title={T.title} subtitle={T.subtitle} actions={actions} />
+      <PageHead
+        title={T.title}
+        subtitle={gate ? T.period.subtitle : T.subtitle}
+        actions={actions}
+        back={!gate && picked && all.length > 0 ? { label: A.health.common.back, onClick: () => (/[?&]select=1/.test(window.location.hash) && window.history.length > 1 ? window.history.back() : (setSelecting(false), setChosen([]), setPicked(false))) } : undefined}
+      />
       <div className="hp-stack hp-tl-stack">
-        {all.length > 0 && (
-          <FilterBar
-            external={{ controls: filtersId }}
-            open={showFilters}
-            onToggle={() => setShowFilters((v) => !v)}
-            onReset={reset}
-            active={[
-              // The kinds bar right below already shows which category is on, so it is not repeated as a chip.
-              ...origins.map((o) => ({ key: `o-${o}`, label: T.origin[o], onRemove: () => setOrigins(origins.filter((x) => x !== o)) })),
-              ...flags.map((f) => ({ key: `f-${f}`, label: T.certainty[f as (typeof FLAGS)[number]], onRemove: () => setFlags(flags.filter((x) => x !== f)) })),
-              ...(from ? [{ key: 'from', label: `${A.common.filters.from}: ${formatDate(A.lang, from)}`, onRemove: () => setFrom('') }] : []),
-              ...(to ? [{ key: 'to', label: `${A.common.filters.to}: ${formatDate(A.lang, to)}`, onRemove: () => setTo('') }] : []),
-            ]}
-          >
-            <fieldset className="hp-fieldset">
-              <legend>{T.filters.category}</legend>
-              <div className="na-chips">
-                {CATEGORIES.map((c) => (
-                  <button key={c} type="button" className="na-chip" aria-pressed={cats.includes(c)} onClick={() => toggle(cats, setCats, c)}>
-                    {T.category[c]}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <div className="hp-fgrid">
-              <fieldset className="hp-fieldset">
-                <legend>{T.filters.origin}</legend>
-                <div className="na-chips">
-                  {ORIGINS.map((o) => (
-                    <button key={o} type="button" className="na-chip" aria-pressed={origins.includes(o)} onClick={() => toggle(origins, setOrigins, o)}>
-                      {T.origin[o]}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="hp-fieldset">
-                <legend>{T.filters.certainty}</legend>
-                <div className="na-chips">
-                  {FLAGS.map((f) => (
-                    <button key={f} type="button" className="na-chip" aria-pressed={flags.includes(f)} onClick={() => toggle(flags, setFlags, f)}>
-                      {T.certainty[f]}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
-            <fieldset className="hp-fieldset">
-              <legend>{T.filters.range}</legend>
-              <div className="na-chips">
-                {(['all', 'd30', 'm3', 'y1', 'custom'] as const).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className="na-chip"
-                    aria-pressed={rangeKey === k}
-                    onClick={() => {
-                      if (k === 'custom') return setCustomRange(true);
-                      setCustomRange(false);
-                      setTo('');
-                      setFrom(k === 'all' ? '' : isoDaysAgo(RANGE_DAYS[k]));
-                    }}
-                  >
-                    {T.filters.quick[k]}
-                  </button>
-                ))}
-              </div>
-              {rangeKey === 'custom' && (
-                <div className="hp-pair">
-                  <Field label={A.common.filters.from} htmlFor="tl-from">
-                    <DatePicker id="tl-from" value={from} max={to || todayIso()} onChange={(e) => setFrom(e.target.value)} />
-                  </Field>
-                  <Field label={A.common.filters.to} htmlFor="tl-to">
-                    <DatePicker id="tl-to" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
-                  </Field>
-                </div>
-              )}
-            </fieldset>
-          </FilterBar>
+        {gate && (
+          <TimelinePeriod
+            dates={all.flatMap((e) => (e.date ? [e.date] : []))}
+            from={from || undefined}
+            to={to || undefined}
+            onApply={(f, t) => {
+              setFrom(f);
+              setTo(t);
+              setPicked(true);
+            }}
+          />
         )}
 
-        {all.length > 0 && presentCats.length > 1 && (
-          <div className="hp-tl-kinds" role="group" aria-label={T.kinds.label}>
-            <button type="button" className="hp-tl-kind" aria-pressed={cats.length === 0} onClick={() => setCats([])}>
-              {T.kinds.all}
-            </button>
-            {presentCats.map((c) => (
-              <button key={c} type="button" className="hp-tl-kind" aria-pressed={cats.length === 1 && cats[0] === c} onClick={() => setCats(cats.length === 1 && cats[0] === c ? [] : [c])}>
-                <AppIcon name={CATEGORY_ICON[c]} size={16} />
-                {T.category[c]}
-              </button>
-            ))}
-          </div>
+        {all.length > 0 && picked && (
+          <FloatingFilter
+            label={A.health.common.filters}
+            resetLabel={A.health.common.clearAll}
+            badge={cats.length + origins.length + flags.length}
+            onReset={() => {
+              setCats([]);
+              setOrigins([]);
+              setFlags([]);
+            }}
+            groups={[
+              {
+                id: 'period',
+                label: T.filters.range,
+                icon: 'calendar',
+                active: false,
+                content: (
+                  <div className="hp-ff-group">
+                    <p className="hp-ff-note">
+                      <bdi>{from || to ? `${from ? formatDate(A.lang, from) : '…'} - ${to ? formatDate(A.lang, to) : '…'}` : T.filters.quick.all}</bdi>
+                    </p>
+                    <p className="hp-ff-note">{fill(T.period.count, { n: visible.length })}</p>
+                    <Button small onClick={() => setPicked(false)}>
+                      {T.period.edit}
+                    </Button>
+                  </div>
+                ),
+              },
+              {
+                id: 'cat',
+                label: T.filters.category,
+                icon: 'list',
+                active: cats.length > 0,
+                content: (
+                  <div className="na-chips">
+                    <button type="button" className="na-chip" aria-pressed={cats.length === 0} onClick={() => setCats([])}>
+                      {T.kinds.all}
+                    </button>
+                    {presentCats.map((c) => (
+                      <button key={c} type="button" className="na-chip" aria-pressed={cats.includes(c)} onClick={() => toggle(cats, setCats, c)}>
+                        {T.category[c]}
+                      </button>
+                    ))}
+                  </div>
+                ),
+              },
+              {
+                id: 'origin',
+                label: T.filters.origin,
+                icon: 'search',
+                active: origins.length > 0,
+                content: (
+                  <div className="na-chips">
+                    {ORIGINS.map((o) => (
+                      <button key={o} type="button" className="na-chip" aria-pressed={origins.includes(o)} onClick={() => toggle(origins, setOrigins, o)}>
+                        {T.origin[o]}
+                      </button>
+                    ))}
+                  </div>
+                ),
+              },
+              {
+                id: 'flag',
+                label: T.filters.certainty,
+                icon: 'alert',
+                active: flags.length > 0,
+                content: (
+                  <div className="na-chips">
+                    {FLAGS.map((f) => (
+                      <button key={f} type="button" className="na-chip" aria-pressed={flags.includes(f)} onClick={() => toggle(flags, setFlags, f)}>
+                        {T.certainty[f]}
+                      </button>
+                    ))}
+                  </div>
+                ),
+              },
+            ]}
+          />
         )}
 
         {selecting && (
@@ -691,11 +732,11 @@ export const PatientTimeline: React.FC<{ navigate: (r: string) => void }> = ({ n
         {state.status === 'loading' && <Skeleton />}
         {state.status === 'error' && <ErrorState error={state.error} onRetry={() => void reload()} />}
         {state.status === 'ready' && all.length === 0 && emptyBlock()}
-        {state.status === 'ready' && all.length > 0 && visible.length === 0 && (
+        {state.status === 'ready' && picked && all.length > 0 && visible.length === 0 && (
           <EmptyState title={T.empty.filteredTitle} body={T.empty.filteredBody} action={<Button small onClick={reset}>{A.health.common.clearAll}</Button>} />
         )}
 
-        {visible.length > 0 && (
+        {picked && visible.length > 0 && (
           <div className="hp-tl-layout" data-panel={wide || undefined}>
             <div className="hp-tl-flow">
             <p className={filtersActive ? 'na-help' : 'hp-visually-hidden'} role="status">
@@ -732,7 +773,7 @@ export const PatientTimeline: React.FC<{ navigate: (r: string) => void }> = ({ n
               </section>
             ))}
             </div>
-            {wide && <DetailPanel event={openRef ? (byRef.get(openRef) ?? null) : null} byRef={byRef} onClose={() => setOpenRef(null)} onOpenDocument={openDocument} onJump={jump} />}
+            {wide && <DetailPanel event={openRef ? (byRef.get(openRef) ?? null) : null} byRef={byRef} onClose={() => setOpenRef(null)} onOpenDocument={openDocument} onJump={jump} onShare={share} onOpenLatest={() => setOpenRef(visible[0]?.ref ?? null)} />}
           </div>
         )}
         {filtersActive && visible.length > 0 && <span className="hp-visually-hidden" role="status">{fill(T.count, { n: visible.length, total: all.length })}</span>}

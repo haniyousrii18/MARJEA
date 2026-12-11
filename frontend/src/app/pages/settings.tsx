@@ -338,26 +338,31 @@ const PreferencesSection: React.FC = () => {
   const { workspace } = useTheme();
   return (
     <Block>
+      <p className="na-muted">{S.hint}</p>
       <div className="na-set-pref">
-        <div role="group" aria-labelledby="set-lang-label">
+        <div role="group" aria-labelledby="set-lang-label" className="na-set-choice">
           <p id="set-lang-label" className="na-label">{S.language}</p>
-          <div className="na-row">
+          <div className="na-set-seg">
             {(['ar', 'en'] as const).map((l) => (
-              <Button key={l} small variant={lang === l ? 'primary' : undefined} aria-pressed={lang === l} lang={l} onClick={() => setLang(l)}>
-                {lang === l ? '✓ ' : ''}{S[l]}
-              </Button>
+              <button key={l} type="button" className="na-set-opt" aria-pressed={lang === l} lang={l} onClick={() => setLang(l)}>
+                <AppIcon name="globe" size={16} />
+                {S[l]}
+              </button>
             ))}
           </div>
+          <p className="na-help">{S.languageHelp}</p>
         </div>
-        <div role="group" aria-labelledby="set-theme-label">
+        <div role="group" aria-labelledby="set-theme-label" className="na-set-choice">
           <p id="set-theme-label" className="na-label">{S.theme}</p>
-          <div className="na-row">
+          <div className="na-set-seg">
             {(['light', 'dark'] as const).map((t) => (
-              <Button key={t} small variant={workspace.preference === t ? 'primary' : undefined} aria-pressed={workspace.preference === t} onClick={() => workspace.setPreference(t)}>
-                {workspace.preference === t ? '✓ ' : ''}{S[t]}
-              </Button>
+              <button key={t} type="button" className="na-set-opt" aria-pressed={workspace.preference === t} onClick={() => workspace.setPreference(t)}>
+                <AppIcon name={t === 'light' ? 'sun' : 'moon'} size={16} />
+                {S[t]}
+              </button>
             ))}
           </div>
+          <p className="na-help">{S.themeHelp}</p>
         </div>
       </div>
     </Block>

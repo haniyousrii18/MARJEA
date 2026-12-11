@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { UserText } from '../translate/UserText.js';
-import { useApiData, useMutation } from '../api.js';
+import { useMutation } from '../api.js';
+import { useVisitsFeed } from './visitsFeed.js';
 import { fill, formatDate, localeOf, todayIso } from '../format.js';
 import type { TimelineItem } from '../record/Timeline.js';
-import { Async, Button, Drawer, EmptyState, Field, Notice, PageHead, Pill, Select } from '../ui.js';
+import { Async, Button, Drawer, EmptyState, Field, Notice, PageHead, Select } from '../ui.js';
 import { useA } from '../useA.js';
 import { EntryForm, type Entry } from './forms.js';
 import { ConfirmDialog, Toast, useToast } from './kit.js';
@@ -130,8 +131,9 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
   const [starting, setStarting] = useState<{ date?: string } | null>(() => (/[?&]new=1/.test(window.location.hash) ? {} : null));
   const [adding, setAdding] = useState(false);
   const [askDelete, setAskDelete] = useState<Prep | null>(null);
-  const preps = useApiData<Prep[]>(`/api/prep?v=${version}`);
-  const upcoming = useApiData<TimelineItem[]>(`/api/portal/timeline?type=appointment,patient_entry&limit=40&v=${version}`);
+  const feed = useVisitsFeed(version);
+  const preps = { state: feed.preps, reload: feed.reload };
+  const upcoming = { state: feed.upcoming, reload: feed.reload };
   const { run } = useMutation();
   const { toast, show, hide } = useToast();
   const today = todayIso();
@@ -141,6 +143,14 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
     return items
       .filter((i) => (i.type === 'appointment' && String(i.data.date) >= today && !['cancelled', 'completed'].includes(String(i.data.status))) || (i.type === 'patient_entry' && i.data.kind === 'visit' && i.occurredAt.slice(0, 10) >= today))
       .sort((a, b) => (a.occurredAt < b.occurredAt ? -1 : 1));
+  }, [upcoming.state, today]);
+
+  // visits already behind us, newest first: the same fetch, the other side of today
+  const past = useMemo(() => {
+    const items = upcoming.state.status === 'ready' ? upcoming.state.data : [];
+    return items
+      .filter((i) => (i.type === 'appointment' && String(i.data.date) < today) || (i.type === 'patient_entry' && i.data.kind === 'visit' && i.occurredAt.slice(0, 10) < today))
+      .sort((a, b) => (a.occurredAt < b.occurredAt ? 1 : -1));
   }, [upcoming.state, today]);
 
   const [upSort, setUpSort] = useState<'soonest' | 'latest'>('soonest');
@@ -182,12 +192,24 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
       <PageHead
         title={V.title}
         subtitle={V.subtitle}
-        actions={
-          <Button variant="primary" icon="plus" onClick={() => setStarting({})}>
-            {V.prepareTitle}
-          </Button>
-        }
       />
+      <section className="hp-vx-ask" aria-labelledby="vx-ask">
+        <span className="hp-vx-ask-ico" aria-hidden="true">
+          <AppIcon name="message" size={24} />
+        </span>
+        <div className="hp-vx-ask-text">
+          <h2 id="vx-ask">{V.ask.title}</h2>
+          <p className="na-muted">{V.ask.body}</p>
+        </div>
+        <div className="hp-vx-ask-act">
+          <Button variant="primary" icon="message" onClick={() => navigate('patient/assistant')}>
+            {V.ask.text}
+          </Button>
+          <Button icon="pulse" disabled title={V.ask.voiceSoon}>
+            {V.ask.voice}
+          </Button>
+        </div>
+      </section>
       <div className="hp-vx">
         <section className="hp-vx-col" aria-labelledby="vx-up">
           <header className="hp-vx-head">
@@ -199,12 +221,9 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
                   <option value="latest">{V.sortUpcoming.latest}</option>
                 </Select>
               )}
-              <Button small variant="quiet" icon="plus" onClick={() => setAdding(true)}>
-                {V.addVisit}
-              </Button>
             </div>
           </header>
-          <Async state={upcoming.state} onRetry={upcoming.reload} isEmpty={() => future.length === 0} empty={<EmptyState title={V.upcomingEmpty} action={<Button small icon="plus" onClick={() => setAdding(true)}>{V.addVisit}</Button>} />}>
+          <Async state={upcoming.state} onRetry={upcoming.reload} isEmpty={() => future.length === 0} empty={<EmptyState title={V.upcomingEmpty} body={V.upcomingEmptyBody} />}>
             {() => (
               <ul className="hp-vx-list">
                 {futureSorted.map((i, idx) => {
@@ -215,16 +234,11 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
                     <Reveal as="li" y={10} i={idx} key={i.id} className="hp-vx-card" data-first={i.id === future[0]?.id || undefined}>
                       <DateTile date={date} lang={A.lang} />
                       <div className="hp-vx-body">
-                        {i.id === future[0]?.id && <span className="hp-vx-next">{V.next}</span>}
                         <strong dir="auto">
                           <UserText text={i.type === 'appointment' ? i.data.reason || V.appointment : i.data.title} />
                         </strong>
                         <span className="hp-vx-sub">
                           {[formatDate(A.lang, date), i.type === 'appointment' ? i.data.startTime : '', soon].filter(Boolean).join(' · ')}
-                        </span>
-                        <span className="hp-vx-tags">
-                          <Pill>{i.type === 'appointment' ? V.appointment : V.myVisit}</Pill>
-                          {prep && <Pill tone={prep.status === 'approved' ? 'ok' : 'warn'}>{prep.status === 'approved' ? V.approved : V.draft}</Pill>}
                         </span>
                       </div>
                       <div className="hp-vx-act">
@@ -233,11 +247,45 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
                             {V.openPrep}
                           </Button>
                         ) : (
-                          <Button small onClick={() => setStarting({ date })}>
+                          <Button small onClick={() => navigate('patient/assistant')}>
                             {V.prepare}
                           </Button>
                         )}
                       </div>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            )}
+          </Async>
+        </section>
+
+        <section className="hp-vx-col" aria-labelledby="vx-past">
+          <header className="hp-vx-head">
+            <h2 id="vx-past">{V.past}</h2>
+          </header>
+          <Async state={upcoming.state} onRetry={upcoming.reload} isEmpty={() => past.length === 0} empty={<EmptyState title={V.pastEmpty} body={V.pastEmptyBody} />}>
+            {() => (
+              <ul className="hp-vx-list">
+                {past.map((i, idx) => {
+                  const date = i.type === 'appointment' ? String(i.data.date) : i.occurredAt.slice(0, 10);
+                  const prep = prepForDate(date);
+                  return (
+                    <Reveal as="li" y={10} i={idx} key={i.id} className="hp-vx-card">
+                      <DateTile date={date} lang={A.lang} muted />
+                      <div className="hp-vx-body">
+                        <strong dir="auto">
+                          <UserText text={i.type === 'appointment' ? i.data.reason || V.appointment : i.data.title} />
+                        </strong>
+                        <span className="hp-vx-sub">{formatDate(A.lang, date)}</span>
+                      </div>
+                      {prep && (
+                        <div className="hp-vx-act">
+                          <Button small onClick={() => navigate(`patient/visits/prep/${prep.id}`)}>
+                            {V.open}
+                          </Button>
+                        </div>
+                      )}
                     </Reveal>
                   );
                 })}
@@ -258,7 +306,7 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
               </Select>
             )}
           </header>
-          <Async state={preps.state} onRetry={preps.reload} isEmpty={(d) => d.length === 0} empty={<EmptyState title={V.prepsEmpty} body={V.prepareBody} action={<Button variant="primary" onClick={() => setStarting({})}>{V.prepareTitle}</Button>} />}>
+          <Async state={preps.state} onRetry={preps.reload} isEmpty={(d) => d.length === 0} empty={<EmptyState title={V.prepsEmpty} body={V.prepsEmptyBody} />}>
             {() => (
               <ul className="hp-vx-list">
                 {prepsSorted.map((p, idx) => {
@@ -270,12 +318,7 @@ export const PatientVisits: React.FC<{ navigate: (r: string) => void }> = ({ nav
                       <div className="hp-vx-body">
                         <strong dir="auto">{title}</strong>
                         <span className="hp-vx-sub">
-                          {[p.visitDate ? fill(V.forDate, { date: formatDate(A.lang, p.visitDate) }) : V.noVisitDate, n > 0 ? fill(V.itemsCount, { n }) : '', fill(V.updated, { date: formatDate(A.lang, p.updatedAt) })].filter(Boolean).join(' · ')}
-                        </span>
-                        <span className="hp-vx-tags">
-                          <Pill tone={p.status === 'approved' ? 'ok' : 'warn'}>
-                            <span aria-hidden="true">{p.status === 'approved' ? '✓' : '○'}</span> {p.status === 'approved' ? V.approved : V.draft}
-                          </Pill>
+                          {[p.visitDate ? fill(V.forDate, { date: formatDate(A.lang, p.visitDate) }) : V.noVisitDate, n > 0 ? fill(V.itemsCount, { n }) : '', fill(V.updated, { date: formatDate(A.lang, p.updatedAt) }), p.status === 'approved' ? V.approved : V.draft].filter(Boolean).join(' · ')}
                         </span>
                       </div>
                       <div className="hp-vx-act">

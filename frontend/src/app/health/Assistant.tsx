@@ -133,7 +133,7 @@ const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = (
   );
 };
 
-const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: (d: Record<string, any>, id: number) => void; onDiscard: (id: number) => void; savedIds: Set<number>; discarded: Set<number> }> = ({ m, navigate, onDraft, onDiscard, savedIds, discarded }) => {
+export const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: (d: Record<string, any>, id: number) => void; onDiscard: (id: number) => void; savedIds: Set<number>; discarded: Set<number> }> = ({ m, navigate, onDraft, onDiscard, savedIds, discarded }) => {
   const A = useA();
   const T = A.health.assistant;
   if (m.role === 'user') {
@@ -406,7 +406,11 @@ const Search: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
 
 let nextId = 1;
 
-export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
+/**
+ * The conversation engine behind both surfaces (the page and the floating panel): status, consent, thread, send, retry
+ * and the symptom-draft state. It calls only /api/assistant/status, /consent and /chat.
+ */
+export function useAssistantChat() {
   const A = useA();
   const T = A.health.assistant;
   const status = useApiData<Status>('/api/assistant/status');
@@ -421,24 +425,11 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
   const [editing, setEditing] = useState<{ id: number | null; value: SymptomValue; origin: 'assistant' | 'form' | 'voice' } | null>(null);
   const [saved, setSaved] = useState<Set<number>>(new Set());
   const [discarded, setDiscarded] = useState<Set<number>>(new Set());
-  const [mode, setMode] = useState<'ask' | 'symptom' | 'search'>('ask');
   const { toast, show, hide } = useToast();
-  const end = useRef<HTMLDivElement>(null);
-  const box = useRef<HTMLTextAreaElement>(null);
-
   const st = status.state.status === 'ready' ? status.state.data : null;
   const configured = !!st?.configured;
   const consented = consentOverride ?? !!st?.consent;
   const ready = configured && consented;
-
-  const speech = useSpeech(
-    A.lang,
-    useCallback((t: string) => setInput((x) => (x ? `${x} ${t}` : t)), []),
-  );
-
-  useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
-  }, [msgs.length, sending]);
 
   const setConsent = async (allowed: boolean) => {
     const res = await consent.run('/api/assistant/consent', 'POST', { allowed });
@@ -485,6 +476,26 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
     worseFactors: d.worse_factors ?? null,
     notes: d.notes ?? null,
   });
+
+  return { status, consent, online, msgs, input, setInput, sending, error, editing, setEditing, saved, setSaved, discarded, setDiscarded, toast, show, hide, st, configured, consented, ready, setConsent, send, retry, draftToValue };
+}
+
+export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
+  const A = useA();
+  const T = A.health.assistant;
+  const { status, consent, online, msgs, input, setInput, sending, error, editing, setEditing, saved, setSaved, discarded, setDiscarded, toast, show, hide, st, configured, consented, ready, setConsent, send, retry, draftToValue } = useAssistantChat();
+  const [mode, setMode] = useState<'ask' | 'symptom' | 'search'>('ask');
+  const end = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
+
+  const speech = useSpeech(
+    A.lang,
+    useCallback((t: string) => setInput((x) => (x ? `${x} ${t}` : t)), []),
+  );
+
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  }, [msgs.length, sending]);
 
   const quick = [T.quick.lastTest, T.quick.meds, T.quick.prepare];
 
