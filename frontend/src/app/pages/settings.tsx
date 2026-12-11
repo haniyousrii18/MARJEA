@@ -16,9 +16,9 @@ import pkg from '../../../package.json';
 /**
  * Settings, reorganized into seven tabs: account, my health data, privacy & sharing, security, notifications,
  * appearance & language, and about the app. Every control either saves to the server (the API acts on the
- * signed-in account only) or is labelled "this device". Nothing is shown that does not work: data export,
- * account deletion, the emergency card and the sessions list arrive in later changes, so they are not here yet,
- * and push notifications are marked "coming soon" because there is no push infrastructure.
+ * signed-in account only) or is labelled "this device". Nothing is shown that does not work: the emergency
+ * card and the sessions list arrive in later changes, so they are not here yet, and push notifications are
+ * marked "coming soon" because there is no push infrastructure.
  */
 
 interface NotificationPreferences {
@@ -888,7 +888,7 @@ export const Settings: React.FC<{ role: AppRole; navigate: (route: string) => vo
           const panels: Record<TabId, React.ReactNode> = {
             account: <AccountTab data={data} onSaved={reload} />,
             health: <HealthTab data={data} onSaved={reload} />,
-            privacy: <PrivacySection navigate={navigate} />,
+            privacy: <PrivacySection navigate={navigate} account={{ email: data.email, isPatient: data.isPatient, hasPassword: data.hasPassword }} />,
             security: <SecurityTab data={data} />,
             notifications: <NotificationsTab data={data} />,
             appearance: <AppearanceTab />,
