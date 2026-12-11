@@ -1530,21 +1530,25 @@
   background: var(--auth-card-border);
 }
 
-/* the small figure standing over the height and weight fields */
-.auth-figure {
-  display: flex;
-  justify-content: center;
-  color: var(--auth-icon);
-}
-
-.auth-figure svg {
-  width: 40px;
-  height: 40px;
-}
-
-/* a little air before a new group (the emergency contact follows the optional section) */
+/* a little air before a new group (the optional section follows the emergency contact) */
 .auth-group-start {
   margin-top: calc(var(--auth-gap, 14px) * 0.75);
+}
+
+/* the password rule, full-width under the password row: inside either half of the row it wrapped onto two
+   lines, so it lives outside the row, on a single line at a touch under the hint size */
+.auth-pw-hint {
+  margin-top: calc(var(--auth-gap, 14px) * -0.45);
+  white-space: nowrap;
+  font-size: calc(var(--auth-fs-small, 12.5px) * 0.94);
+}
+
+/* on phone widths the Latin wording is the long one: its size follows the width there, so the line still
+   fits the card instead of wrapping or spilling (the Arabic wording is shorter and fits either way) */
+@media (max-width: 480px) {
+  .auth-pw-hint {
+    font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.84), 2.6vw);
+  }
 }
 
 @media (min-width: 600px) and (max-height: 900px), (min-width: 600px) and (max-width: 899px) {
