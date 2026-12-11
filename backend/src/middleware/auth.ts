@@ -12,6 +12,8 @@ declare global {
   namespace Express {
     interface Request {
       user?: AuthenticatedUser;
+      /** The user_sessions row the presented token belongs to (the current session). */
+      sessionId?: string;
       tenantId?: string;
       currentMembership?: OrganizationMembership;
     }
@@ -61,6 +63,35 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
       return;
     }
     delete (user as any).password_changed_at;
+
+    // The token must belong to a live server-side session (see services/sessions). A token with no
+    // session id predates sessions and is refused rather than grandfathered: it could never be
+    // listed or ended in Settings, so its owner signs in once more and gets a real session.
+    const sessionId = (payload as any).sessionId;
+    const sessionEnded = () =>
+      res.status(401).json({
+        success: false,
+        error: { code: 'SESSION_ENDED', message: 'This session has ended. Sign in again.' },
+      });
+    if (typeof sessionId !== 'string' || !sessionId) {
+      sessionEnded();
+      return;
+    }
+    const sessionRes = await query(
+      `SELECT id, last_seen_at FROM user_sessions
+        WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL AND expires_at > NOW()`,
+      [sessionId, user.id]
+    );
+    if (sessionRes.rowCount === 0) {
+      sessionEnded();
+      return;
+    }
+    // Last activity for the sessions list, refreshed at most once a minute so ordinary
+    // requests do not each write a row.
+    if (Date.now() - new Date(sessionRes.rows[0].last_seen_at).getTime() > 60_000) {
+      await query('UPDATE user_sessions SET last_seen_at = NOW() WHERE id = $1 AND revoked_at IS NULL', [sessionId]);
+    }
+    req.sessionId = sessionId;
 
     // Fetch user organization memberships
     const memRes = await query(

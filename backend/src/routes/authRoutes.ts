@@ -8,6 +8,7 @@ import { authProvider } from '../auth/authProvider.js';
 import { patientSessionInfo, profileIsComplete } from '../services/profileIntake.js';
 import { authenticate } from '../middleware/auth.js';
 import { logAuditEvent } from '../services/auditService.js';
+import { issueSessionToken, revokeSession } from '../services/sessions.js';
 
 export const authRouter = Router();
 
@@ -112,13 +113,10 @@ authRouter.post('/login', loginPerIp, loginPerEmail, async (req: Request, res: R
       return;
     }
 
-    const token = authProvider.generateToken(
-      {
-        userId: user.id,
-        email: user.email,
-        systemRole: user.system_role,
-      },
-      { remember: remember === true },
+    const token = await issueSessionToken(
+      { id: user.id, email: user.email, systemRole: user.system_role },
+      req,
+      { remember: remember === true, provider: 'password' },
     );
 
     logAuditEvent({
@@ -176,4 +174,21 @@ authRouter.get('/me', apiLimiter, authenticate, async (req: Request, res: Respon
       },
     },
   });
+});
+
+// POST /api/auth/logout
+// Signing out ends the session on the server too, so the token stops working everywhere,
+// not only in the browser that discarded it.
+authRouter.post('/logout', authenticate, async (req: Request, res: Response): Promise<void> => {
+  if (req.sessionId) await revokeSession(req.user!.id, req.sessionId);
+  logAuditEvent({
+    actorId: req.user!.id,
+    actorEmail: req.user!.email,
+    actorRole: req.user!.system_role,
+    action: 'AUTH_LOGOUT',
+    resourceType: 'auth',
+    resourceId: req.sessionId ?? null,
+    ipAddress: req.ip,
+  });
+  res.json({ success: true, data: { signedOut: true } });
 });

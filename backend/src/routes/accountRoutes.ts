@@ -11,6 +11,7 @@ import { apiError, isIsoDate, serverError, trimmed } from '../services/validatio
 import { BLOOD_TYPES, DOB_EARLIEST_YEAR } from '../services/profileIntake.js';
 import { onPasswordChanged, type NotificationRole } from '../services/notificationService.js';
 import { completeName, hasArabic, hasLatin } from '../services/names/transliterate.js';
+import { describeUserAgent, revokeOtherSessions, revokeSession } from '../services/sessions.js';
 
 /**
  * /api/account: the signed-in person's own account settings.
@@ -343,7 +344,10 @@ accountRouter.post('/password', async (req: Request, res: Response): Promise<voi
     }
     const hash = await authProvider.hashPassword(newPassword);
     await query('UPDATE users SET password_hash = $2, updated_at = NOW() WHERE id = $1', [user.id, hash]);
-    audit(req, 'ACCOUNT_PASSWORD_CHANGED', {});
+    // A new password ends every other session: whoever was signed in elsewhere with the old
+    // password does not stay signed in. This device's session continues.
+    const ended = await revokeOtherSessions(user.id, req.sessionId ?? null);
+    audit(req, 'ACCOUNT_PASSWORD_CHANGED', { otherSessionsEnded: ended });
     await onPasswordChanged(user.id, roleOf(req) as NotificationRole);
     res.json({ success: true, data: { changed: true } });
   } catch (err) {
@@ -509,6 +513,76 @@ accountRouter.post('/google/unlink', async (req: Request, res: Response): Promis
     );
     audit(req, 'ACCOUNT_GOOGLE_UNLINKED', {});
     res.json({ success: true, data: { googleLinked: false } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// GET /api/account/sessions
+// The account's live sign-in sessions for Settings > Security, newest activity first, the current
+// one marked. Device, browser and system are codes read from the user-agent recorded at sign-in;
+// the site names them in its own language. The stored address is never sent to the site.
+accountRouter.get('/sessions', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const rows = (
+      await query(
+        `SELECT id, provider, user_agent, remember, created_at, last_seen_at, expires_at
+           FROM user_sessions
+          WHERE user_id = $1 AND revoked_at IS NULL AND expires_at > NOW()
+          ORDER BY (id = $2) DESC, last_seen_at DESC`,
+        [req.user!.id, req.sessionId ?? null]
+      )
+    ).rows;
+    res.json({
+      success: true,
+      data: {
+        sessions: rows.map((r) => ({
+          id: r.id,
+          current: r.id === req.sessionId,
+          provider: r.provider,
+          ...describeUserAgent(r.user_agent),
+          remember: r.remember,
+          signedInAt: r.created_at,
+          lastSeenAt: r.last_seen_at,
+          expiresAt: r.expires_at,
+        })),
+      },
+    });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// DELETE /api/account/sessions/:id
+// Ends one of the account's own sessions; that device's token stops working at once. A session
+// that is not theirs (or already ended) is simply "not found" — the answer never confirms that
+// another account's session exists. Ending the current session is allowed and signs this device out.
+accountRouter.delete('/sessions/:id', async (req: Request, res: Response): Promise<void> => {
+  const id = String(req.params.id);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    res.status(404).json(apiError('SESSION_NOT_FOUND', 'That session was not found.'));
+    return;
+  }
+  try {
+    const ended = await revokeSession(req.user!.id, id);
+    if (!ended) {
+      res.status(404).json(apiError('SESSION_NOT_FOUND', 'That session was not found.'));
+      return;
+    }
+    audit(req, 'ACCOUNT_SESSION_ENDED', { sessionId: id, current: id === req.sessionId });
+    res.json({ success: true, data: { ended: true, current: id === req.sessionId } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// POST /api/account/sessions/end-others
+// Ends every other live session at once, keeping this device signed in.
+accountRouter.post('/sessions/end-others', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const ended = await revokeOtherSessions(req.user!.id, req.sessionId ?? null);
+    audit(req, 'ACCOUNT_SESSIONS_ENDED_OTHERS', { ended });
+    res.json({ success: true, data: { ended } });
   } catch (err) {
     res.status(500).json(serverError(err));
   }
