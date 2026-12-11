@@ -48,6 +48,13 @@ export const ENV = {
   MAIL_FROM: process.env.MAIL_FROM || 'Marjea <no-reply@marjea.local>',
   // The address of the website, used to build the links in those emails (the token travels in the #fragment, never in a path).
   APP_URL: (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, ''),
+  // Sign-in with Google (OAuth 2.0 authorization code, server-side). Off unless both values are set: the button is
+  // hidden and the endpoints refuse. The redirect URI must be registered in the Google Cloud console exactly as
+  // used; it defaults to the site origin's /api/auth/google/callback (the dev proxy and the production reverse
+  // proxy both forward /api to this service).
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
+  GOOGLE_REDIRECT_URI: process.env.GOOGLE_REDIRECT_URI || '',
   // Patient-only portal: on unless PATIENT_ONLY_MODE=false (the API tests turn it off to log in as staff).
   PATIENT_ONLY_MODE: process.env.PATIENT_ONLY_MODE !== 'false',
 };
