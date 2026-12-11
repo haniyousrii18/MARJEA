@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AppIcon } from '../AppIcons.js';
 import { Button, Drawer, Notice } from '../ui.js';
-import { fill } from '../format.js';
 import { useA } from '../useA.js';
 import { SymptomForm } from './forms.js';
 import { Toast } from './kit.js';
@@ -13,8 +12,8 @@ const OPEN_EVENT = 'marjea:assistant';
 export const openAssistantPanel = (prompt?: string) => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: prompt ?? null }));
 
 /**
- * The floating assistant: a second surface over the same engine as the assistant page (`useAssistantChat`), so the consent
- * gate, the safety path and the endpoints are the page's own. Mounted once in the shell.
+ * The floating assistant: a second surface over the same engine as the assistant page (`useAssistantChat`), so the
+ * safety path and the endpoints are the page's own. Mounted once in the shell.
  */
 export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
   const A = useA();
@@ -84,17 +83,6 @@ export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ na
                 {T.notConnectedBody}
               </Notice>
             )}
-            {c.configured && !c.consented && (
-              <section className="hp-consent" aria-labelledby="ap-consent">
-                <h3 id="ap-consent" className="hp-h2">
-                  {T.consentTitle}
-                </h3>
-                <p>{fill(T.consentBody, { provider: c.st?.provider ?? '' })}</p>
-                <Button variant="primary" onClick={() => void c.setConsent(true)} disabled={c.consent.pending}>
-                  {T.consentOn}
-                </Button>
-              </section>
-            )}
             <ol className="hp-thread" aria-live="polite" aria-label={T.title}>
               {c.msgs.length === 0 && (
                 <li className="hp-msg">
@@ -124,7 +112,7 @@ export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ na
             {c.error && (
               <Notice tone="danger" icon="alert" live>
                 {(T.errors as Record<string, string>)[c.error.code] ?? T.errors.default}{' '}
-                {c.error.code !== 'AI_CONSENT_REQUIRED' && c.error.code !== 'AI_NOT_CONFIGURED' && (
+                {c.error.code !== 'AI_NOT_CONFIGURED' && (
                   <button type="button" className="na-link" onClick={c.retry}>
                     {A.health.common.retry}
                   </button>
@@ -158,7 +146,7 @@ export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ na
             <label className="hp-visually-hidden" htmlFor="ap-input">
               {T.placeholder}
             </label>
-            <input id="ap-input" dir="auto" maxLength={2000} placeholder={c.ready ? T.placeholder : c.configured ? T.consentTitle : T.notConnectedTitle} value={c.input} disabled={!c.ready} onChange={(e) => c.setInput(e.target.value)} />
+            <input id="ap-input" dir="auto" maxLength={2000} placeholder={c.ready ? T.placeholder : T.notConnectedTitle} value={c.input} disabled={!c.ready} onChange={(e) => c.setInput(e.target.value)} />
             <button type="submit" className="hp-ap-send" aria-label={T.send} disabled={!c.ready || c.sending || !c.input.trim()}>
               <AppIcon name="chevron" size={18} />
             </button>

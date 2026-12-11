@@ -71,11 +71,12 @@ Public responses: `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-
 ## Assistant (`/assistant`)
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/status` | `{ configured, provider, model, consent, maxPerHour }` |
-| POST | `/consent` | `{ allowed: boolean }` |
-| POST | `/chat` | `{ messages: [{role, content}], lang }` (≤14 messages, ≤2000 chars). Reply kinds: `urgent`, `refused` (fixed text, no model), `reply` with `intent`, `message`, validated `citations`, `nextQuestion`, `symptomDraft`, `navigateTo`. 403 `AI_CONSENT_REQUIRED`, 503 `AI_NOT_CONFIGURED`, 504 `AI_TIMEOUT`, 429 |
+| GET | `/status` | `{ configured, provider, model, maxPerHour }` |
+| POST | `/chat` | `{ messages: [{role, content}], lang }` (≤14 messages, ≤2000 chars). Reply kinds: `urgent`, `refused` (fixed text, no model), `reply` with `intent`, `message`, validated `citations`, `nextQuestion`, `symptomDraft`, `navigateTo`. 503 `AI_NOT_CONFIGURED`, 504 `AI_TIMEOUT`, 429 |
 | POST | `/overview` | `{ prep_id }` AI wording for the summary overview |
 | POST | `/safety` | `{ text, lang }` fixed emergency check for form text; no AI |
+
+The assistant is always on for every patient (product decision): no enable step and no off switch; only the server-side provider configuration gates it.
 
 The assistant cannot write: a proposed symptom is saved only when the patient posts it to `/record/symptoms`.
 

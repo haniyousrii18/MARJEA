@@ -380,7 +380,6 @@ Additive and reversible (`rollback/005_down.sql`).
 | `share_documents` | documents a share may stream |
 | `share_access_events` | `event` (view / document / denied_expired / denied_revoked), `device`, `ip_hash` (keyed, truncated), `occurred_at` |
 | `ai_interactions` | metadata only: `kind` (assistant / prep_overview), `outcome` (answered / refused / urgent / error / not_configured), `provider`, `model`, `latency_ms` |
-| `patient_profiles` (extended) | `ai_assistant_consent_at` (NULL = never allowed) |
 
 ## 6. Migration 006: content translations
 
