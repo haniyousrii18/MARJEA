@@ -55,6 +55,12 @@ export const ENV = {
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
   GOOGLE_REDIRECT_URI: process.env.GOOGLE_REDIRECT_URI || '',
+  // Sign-in with Google through Clerk (the Google button uses it when set). Secret key from the Clerk dashboard; the publishable key lives in frontend VITE_CLERK_PUBLISHABLE_KEY.
+  CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY || '',
+  // SMS for the mobile verification code (Twilio Messages API). Empty: development prints the code in the API console, production refuses sign-up.
+  TWILIO_ACCOUNT_SID: process.env.TWILIO_ACCOUNT_SID || '',
+  TWILIO_AUTH_TOKEN: process.env.TWILIO_AUTH_TOKEN || '',
+  TWILIO_FROM: process.env.TWILIO_FROM || '',
   // Patient-only portal: on unless PATIENT_ONLY_MODE=false (the API tests turn it off to log in as staff).
   PATIENT_ONLY_MODE: process.env.PATIENT_ONLY_MODE !== 'false',
 };
