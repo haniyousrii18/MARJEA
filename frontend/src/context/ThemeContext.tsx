@@ -1,11 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-export type ThemePreference = 'light' | 'dark';
+export type ThemePreference = 'light' | 'dark' | 'system';
+export type FontSize = 'small' | 'medium' | 'large';
 export type ResolvedTheme = 'light' | 'dark';
 
 // Only the preference word is stored (never user data). The inline script in index.html reads
 // the same key before first paint so the right theme is applied without a flash.
 export const THEME_STORAGE_KEY = 'marjea_theme';
+export const FONT_SIZE_STORAGE_KEY = 'marjea_font_size';
 // One theme everywhere: signing in or out never changes it. An older build kept a separate workspace choice
 // under this key; it is ignored now and cleaned up on load.
 const LEGACY_WORKSPACE_THEME_KEY = 'naseej_ws_theme';
@@ -19,6 +21,9 @@ interface ThemeContextValue {
   toggleTheme: () => void;
   /** Show this theme without saving it (null goes back to the saved choice). */
   setTransient: (theme: ResolvedTheme | null) => void;
+  /** Interface text size on this device (Settings > Appearance & language). */
+  fontSize: FontSize;
+  setFontSize: (size: FontSize) => void;
   workspace: {
     /** What the workspace is showing right now. */
     theme: ResolvedTheme;
@@ -33,7 +38,8 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const isPreference = (v: unknown): v is ThemePreference => v === 'light' || v === 'dark';
+const isPreference = (v: unknown): v is ThemePreference => v === 'light' || v === 'dark' || v === 'system';
+const isFontSize = (v: unknown): v is FontSize => v === 'small' || v === 'medium' || v === 'large';
 
 const systemTheme = (): ResolvedTheme => {
   try {
@@ -46,8 +52,8 @@ const systemTheme = (): ResolvedTheme => {
   return 'light';
 };
 
-// A visitor with no saved choice (or an old "match system" one) starts from what the device prefers once; after that only light or dark.
-const readStored = (key: string, fallback: ThemePreference = systemTheme()): ThemePreference => {
+// A visitor with no saved choice follows the device ('system') until they pick light or dark themselves.
+const readStored = (key: string, fallback: ThemePreference = 'system'): ThemePreference => {
   try {
     const v = localStorage.getItem(key);
     if (isPreference(v)) return v;
@@ -57,7 +63,7 @@ const readStored = (key: string, fallback: ThemePreference = systemTheme()): The
   return fallback;
 };
 
-const store = (key: string, pref: ThemePreference) => {
+const store = (key: string, pref: string) => {
   try {
     localStorage.setItem(key, pref);
   } catch {
@@ -79,10 +85,18 @@ const applyTheme = (theme: ResolvedTheme, animate: boolean) => {
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [preference, setPreferenceState] = useState<ThemePreference>(() => readStored(THEME_STORAGE_KEY));
+  const [deviceTheme, setDeviceTheme] = useState<ResolvedTheme>(() => systemTheme());
+  const [fontSize, setFontSizeState] = useState<FontSize>(() => {
+    try {
+      const v = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
+      if (isFontSize(v)) return v;
+    } catch { /* storage blocked */ }
+    return 'medium';
+  });
   // A theme asked for by a link (the clinician's QR page). It wins while set and is never stored.
   const [transient, setTransient] = useState<ResolvedTheme | null>(null);
 
-  const resolved: ResolvedTheme = preference;
+  const resolved: ResolvedTheme = preference === 'system' ? deviceTheme : preference;
 
   const setPreference = useCallback((pref: ThemePreference) => {
     store(THEME_STORAGE_KEY, pref);
@@ -90,8 +104,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setPreference(preference === 'dark' ? 'light' : 'dark');
-  }, [preference, setPreference]);
+    setPreference(resolved === 'dark' ? 'light' : 'dark');
+  }, [resolved, setPreference]);
+
+  const setFontSize = useCallback((size: FontSize) => {
+    store(FONT_SIZE_STORAGE_KEY, size);
+    setFontSizeState(size);
+  }, []);
 
   // Signing in or out never touches the theme: the workspace shows the same stored preference as the public pages.
   const enter = useCallback(() => {}, []);
@@ -101,6 +120,21 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     applyTheme(transient ?? resolved, true);
   }, [transient, resolved]);
+
+  // 'system' follows the device live, not just at load.
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!mq) return;
+    const on = () => setDeviceTheme(mq.matches ? 'dark' : 'light');
+    on();
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
+  }, []);
+
+  // Text size scales the interface zoom token (theme.css), so every page follows at once.
+  useEffect(() => {
+    document.documentElement.dataset.fontSize = fontSize;
+  }, [fontSize]);
 
   // Drop the retired workspace-specific key so no stale choice lingers.
   useEffect(() => {
@@ -115,6 +149,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === THEME_STORAGE_KEY) setPreferenceState(readStored(THEME_STORAGE_KEY));
+      if (e.key === FONT_SIZE_STORAGE_KEY && isFontSize(e.newValue)) setFontSizeState(e.newValue);
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -127,9 +162,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setPreference,
       toggleTheme,
       setTransient,
+      fontSize,
+      setFontSize,
       workspace: { theme: resolved, preference, setPreference, setTheme: setPreference, enter, leave },
     }),
-    [preference, resolved, setPreference, toggleTheme, enter, leave],
+    [preference, resolved, setPreference, toggleTheme, fontSize, setFontSize, enter, leave],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };

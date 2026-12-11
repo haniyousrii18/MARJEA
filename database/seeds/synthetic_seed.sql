@@ -44,6 +44,8 @@ VALUES
 ('10000000-0000-0000-0000-000000000001', 'procedure', 'استئصال الزائدة الدودية', NULL, NULL, CURRENT_DATE - 4900, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'patient', 'confirmed', NOW()),
 -- measurements
 ('10000000-0000-0000-0000-000000000001', 'measurement', 'ضغط الدم', NULL, NULL, CURRENT_DATE - 5, NULL, NULL, NULL, NULL, '138/88', 'mmHg', NULL, 'قياس في المنزل صباحًا.', 'patient', 'confirmed', NOW()),
+('10000000-0000-0000-0000-000000000001', 'measurement', 'الطول', NULL, NULL, CURRENT_DATE - 30, NULL, NULL, NULL, NULL, '174', 'cm', NULL, NULL, 'patient', 'confirmed', NOW()),
+('10000000-0000-0000-0000-000000000001', 'measurement', 'الوزن', NULL, NULL, CURRENT_DATE - 5, NULL, NULL, NULL, NULL, '78', 'kg', NULL, NULL, 'patient', 'confirmed', NOW()),
 -- a visit the patient keeps
 ('10000000-0000-0000-0000-000000000001', 'visit', 'متابعة ضغط الدم', NULL, NULL, CURRENT_DATE - 14, NULL, NULL, NULL, NULL, NULL, NULL, 'د. فيصل الشمري — مركز النور', 'بدأ أملوديبين وطُلبت تحاليل دم.', 'patient', 'confirmed', NOW()),
 ('10000000-0000-0000-0000-000000000001', 'visit', 'زيارة متابعة القلب', NULL, NULL, CURRENT_DATE + 5, NULL, NULL, NULL, NULL, NULL, NULL, 'د. فيصل الشمري — مركز النور', 'موعد المتابعة بعد أسبوعين من بدء الدواء.', 'patient', 'confirmed', NOW());

@@ -1,4 +1,6 @@
 import { query } from '../config/db.js';
+import { ENV } from '../config/env.js';
+import { sendMail } from './mail/mail.js';
 
 /**
  * In-app notifications.
@@ -57,6 +59,7 @@ export const EVENTS = {
   'account.password_changed': { category: 'account', destination: 'account_security' },
   'reminder.visit': { category: 'reminders', destination: 'home' },
   'reminder.refill': { category: 'reminders', destination: 'home' },
+  'reminder.measurement': { category: 'reminders', destination: 'home' },
 } as const satisfies Record<string, { category: NotificationCategory; destination: DestinationKind }>;
 
 export type EventType = keyof typeof EVENTS;
@@ -409,13 +412,57 @@ export async function onPasswordChanged(userId: string, role: NotificationRole):
 /** How many days ahead a visit or a refill date starts reminding. Kept in step with the home page (health/today.ts). */
 export const REMINDER_DAYS = 7;
 
+/** The reminder choices from Settings > Notifications; a missing row means these defaults. */
+export interface ReminderPreferences {
+  visit: boolean;
+  medication: boolean;
+  measurement: boolean;
+  email: boolean;
+}
+
+export async function reminderPreferences(userId: string): Promise<ReminderPreferences> {
+  const row = (
+    await query('SELECT visit_reminders, medication_reminders, measurement_reminders, email_reminders FROM user_notification_preferences WHERE user_id = $1', [userId])
+  ).rows[0];
+  return {
+    visit: row?.visit_reminders ?? true,
+    medication: row?.medication_reminders ?? true,
+    measurement: row?.measurement_reminders ?? false,
+    email: row?.email_reminders ?? true,
+  };
+}
+
+/**
+ * An emailed copy of a reminder, when the patient asked for one. It carries no clinical content — only that a
+ * reminder is waiting and its date — and a mail failure never breaks the in-app reminder.
+ */
+async function emailReminder(userId: string, date: string): Promise<void> {
+  try {
+    const u = (await query('SELECT email FROM users WHERE id = $1 AND is_active', [userId])).rows[0];
+    if (!u?.email) return;
+    const text = `عندك تذكير في مرجع بتاريخ ${date}. افتح التطبيق عشان تشوف التفاصيل: ${ENV.APP_URL}\n\nYou have a reminder in Marjea dated ${date}. Open the app to see the details: ${ENV.APP_URL}`;
+    await sendMail({
+      to: u.email,
+      subject: 'تذكير من مرجع | Marjea reminder',
+      text,
+      html: `<p dir="rtl" lang="ar">عندك تذكير في مرجع بتاريخ ${date}. افتح التطبيق عشان تشوف التفاصيل.</p><p lang="en">You have a reminder in Marjea dated ${date}. Open the app to see the details.</p><p><a href="${ENV.APP_URL}">${ENV.APP_URL}</a></p>`,
+    });
+  } catch (err) {
+    console.error('[NOTIFICATION ERROR] reminder email', err);
+  }
+}
+
 /**
  * Reminders from the patient's own calendar: visit dates and medicine refill dates they recorded. There is no scheduler;
  * they are created when the patient's app asks for its notifications. The dedupe key holds the date, so a changed date
- * reminds again and an unchanged one never twice.
+ * reminds again and an unchanged one never twice. The Settings > Notifications choices govern each kind: a kind
+ * switched off creates nothing, and the email choice adds an emailed copy of each new reminder. Measurement
+ * reminders, when switched on, nudge once a week while no measurement has been recorded in the last week.
  */
 export async function syncReminders(userId: string, patientId: string): Promise<void> {
   try {
+    const prefs = await reminderPreferences(userId);
+    if (!prefs.visit && !prefs.medication && !prefs.measurement) return;
     const due = await query(
       `SELECT id, kind, to_char(CASE kind WHEN 'visit' THEN event_date ELSE refill_date END, 'YYYY-MM-DD') AS date
          FROM health_entries
@@ -424,12 +471,34 @@ export async function syncReminders(userId: string, patientId: string): Promise<
             OR (kind = 'medication' AND status = 'active' AND refill_date <= CURRENT_DATE + $2::int))`,
       [patientId, REMINDER_DAYS]
     );
-    for (const e of due.rows) {
-      const event: EventType = e.kind === 'visit' ? 'reminder.visit' : 'reminder.refill';
+    const create = async (event: EventType, relatedId: string | null, date: string, dedupe: string) => {
+      const exists = await query('SELECT 1 FROM notifications WHERE recipient_user_id = $1 AND recipient_role = $2 AND dedupe_key = $3', [userId, 'patient', dedupe]);
       await notify({
-        recipients: [{ userId, role: 'patient' }], event, related: { type: 'health_entry', id: e.id },
-        params: { date: e.date }, dedupe: `${event}:${e.id}:${e.date}`,
+        recipients: [{ userId, role: 'patient' }], event,
+        related: relatedId ? { type: 'health_entry', id: relatedId } : undefined,
+        params: { date }, dedupe,
       });
+      if (prefs.email && !exists.rowCount) await emailReminder(userId, date);
+    };
+    for (const e of due.rows) {
+      if (e.kind === 'visit' ? !prefs.visit : !prefs.medication) continue;
+      const event: EventType = e.kind === 'visit' ? 'reminder.visit' : 'reminder.refill';
+      await create(event, e.id, e.date, `${event}:${e.id}:${e.date}`);
+    }
+    if (prefs.measurement) {
+      const last = (
+        await query(
+          `SELECT to_char(MAX(event_date), 'YYYY-MM-DD') AS date FROM health_entries
+            WHERE patient_id = $1 AND kind = 'measurement' AND deleted_at IS NULL`,
+          [patientId]
+        )
+      ).rows[0]?.date as string | null;
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      if (!last || last <= weekAgo) {
+        const today = new Date().toISOString().slice(0, 10);
+        // One nudge per week at most: the dedupe key holds the week, not the day.
+        await create('reminder.measurement', null, today, `reminder.measurement:${patientId}:${Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000))}`);
+      }
     }
   } catch (err) {
     console.error('[NOTIFICATION ERROR] reminders', err);

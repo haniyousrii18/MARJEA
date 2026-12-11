@@ -30,6 +30,15 @@ html {
   zoom: var(--ui-zoom);
 }
 
+/* Settings > Appearance & language: text size on this device. Medium is the standard size above. */
+:root[data-font-size='small'] {
+  --ui-zoom: 0.82;
+}
+
+:root[data-font-size='large'] {
+  --ui-zoom: 1;
+}
+
 :root {
   /* ---- layer 1: light ---- */
   --background: #edf7f9;

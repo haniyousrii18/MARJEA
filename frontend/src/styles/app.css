@@ -2958,6 +2958,10 @@ th[data-today] .na-sched-daybtn {
   gap: 4px;
   position: sticky;
   inset-block-start: 84px;
+  padding: 10px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--na-radius);
 }
 
 .na-set-tab {
@@ -2977,8 +2981,8 @@ th[data-today] .na-sched-daybtn {
 }
 
 .na-set-tab[aria-selected='true'] {
-  background: var(--color-accent);
-  color: var(--on-primary);
+  background: var(--rail-active-surface);
+  color: var(--color-accent-text);
 }
 
 .na-set-tab:focus-visible {
@@ -3032,9 +3036,14 @@ th[data-today] .na-sched-daybtn {
 
 .na-set-panel-title {
   margin: 0;
-  font-size: 17px;
-  font-weight: 640;
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: -0.015em;
+}
+
+.na-set-panel-sub {
+  margin: 4px 0 0;
+  color: var(--color-body-gray);
 }
 
 .na-set-id {
@@ -3171,6 +3180,7 @@ th[data-today] .na-sched-daybtn {
   .na-set-nav {
     position: static;
     display: flex;
+    padding: 6px;
     gap: 6px;
     overflow-x: auto;
     padding-block-end: 4px;
@@ -3204,6 +3214,259 @@ th[data-today] .na-sched-daybtn {
 
   .na-set-id {
     gap: 12px;
+  }
+}
+
+
+/* Settings reorganization: groups, rows, switches, share cards, about text (the approved mockups). */
+.na-set-group {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.na-set-group-h {
+  margin: 10px 0 6px;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+.na-set-group:first-child .na-set-group-h {
+  margin-block-start: 0;
+}
+
+.na-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-block: 14px;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.na-set-row:last-child {
+  border-block-end: none;
+}
+
+.na-set-row-text {
+  min-width: 0;
+}
+
+.na-set-row-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 650;
+}
+
+.na-set-row-help {
+  margin: 3px 0 0;
+  color: var(--color-body-gray);
+  font-size: 0.95em;
+}
+
+.na-set-row-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  max-inline-size: 62%;
+}
+
+.na-set-value {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.na-set-edit {
+  border-radius: 999px;
+}
+
+.na-set-inline-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.na-set-inline-edit .na-input {
+  inline-size: 180px;
+}
+
+.na-set-google-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.na-set-google-g {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: #4285f4;
+  font-weight: 700;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.na-set-dob {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.na-app .na-set-dob .na-select {
+  width: 118px;
+  flex: none;
+}
+
+.na-app .na-set-dob #set-dob-month {
+  width: 148px;
+}
+
+.na-set-age {
+  color: var(--color-body-gray);
+  white-space: nowrap;
+}
+
+.na-set-measure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.na-set-measure .na-input {
+  inline-size: 110px;
+  text-align: center;
+}
+
+.na-set-row-input {
+  inline-size: min(280px, 100%);
+}
+
+.na-set-row-end .na-select {
+  min-inline-size: 150px;
+}
+
+.na-set-pw {
+  display: grid;
+  gap: 4px;
+}
+
+.na-set-pw .na-input {
+  inline-size: min(300px, 100%);
+}
+
+.na-set-switch {
+  position: relative;
+  flex: none;
+  inline-size: 52px;
+  block-size: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-subtle);
+  cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.na-set-switch-knob {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: var(--color-body-gray);
+  transform: translateY(-50%);
+  transition: inset-inline-start 160ms ease-out, background-color 160ms ease-out;
+}
+
+.na-set-switch[aria-checked='true'] {
+  background: var(--primary-fill);
+  border-color: var(--primary-fill);
+}
+
+.na-set-switch[aria-checked='true'] .na-set-switch-knob {
+  inset-inline-start: calc(100% - 25px);
+  background: var(--paper);
+}
+
+.na-set-switch:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.na-set-switch:focus-visible {
+  outline: 2px solid var(--color-focus-ring, var(--color-accent));
+  outline-offset: 2px;
+}
+
+.na-set-shares {
+  display: grid;
+  gap: 12px;
+}
+
+.na-set-share {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: var(--color-bg-subtle);
+}
+
+.na-set-share-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  background: var(--rail-active-surface);
+  color: var(--color-accent-text);
+}
+
+.na-set-share-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.na-set-about {
+  margin: 0;
+  font-size: 1.08em;
+  line-height: 2;
+}
+
+@media (max-width: 720px) {
+  .na-set-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .na-set-row-end {
+    max-inline-size: none;
+    flex-wrap: wrap;
+  }
+
+  .na-set-row-input,
+  .na-set-pw .na-input {
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-set-switch,
+  .na-set-switch-knob {
+    transition: none;
   }
 }
 
