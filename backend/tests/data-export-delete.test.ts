@@ -3,7 +3,7 @@ import request from 'supertest';
 import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { app } from '../src/app.js';
 import { pool } from '../src/config/db.js';
-import { authProvider } from '../src/auth/authProvider.js';
+import { issueSessionToken } from '../src/services/sessions.js';
 import { clearOutbox, outbox } from '../src/services/mail/mail.js';
 import { clearSmsOutbox, smsOutbox } from '../src/services/sms.js';
 import { generateToken, hashToken } from '../src/services/health/shareToken.js';
@@ -225,7 +225,9 @@ describe('account deletion', () => {
        VALUES ($1, $2, 'ليلى حسن', 'Layla Hassan', '1992-03-04', 'female', '+966501112233', $3)`,
       [user.id, `9${Date.now()}`.slice(0, 10), e]
     );
-    const auth = { Authorization: `Bearer ${authProvider.generateToken({ userId: user.id, email: e, systemRole: 'user' })}` };
+    // A real session, as a Google sign-in would issue: tokens without a session are refused.
+    const token = await issueSessionToken({ id: user.id, email: e, systemRole: 'user' }, { ip: '127.0.0.1', headers: {} }, { remember: true, provider: 'google' });
+    const auth = { Authorization: `Bearer ${token}` };
 
     const wrong = await request(app).post('/api/account/delete').set(auth).send({ confirmEmail: 'someone-else@example.test' });
     expect(wrong.status).toBe(403);

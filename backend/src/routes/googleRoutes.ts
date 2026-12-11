@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { authProvider } from '../auth/authProvider.js';
+import { issueSessionToken, type SessionProvider } from '../services/sessions.js';
 import { ENV } from '../config/env.js';
 import { pool, query } from '../config/db.js';
 import { apiLimiter } from '../services/apiLimit.js';
@@ -102,7 +102,7 @@ export async function signInGoogleIdentity(rawEmail: string, sub: string, displa
 }
 
 /** The session payload email login returns, for an active user row. */
-async function sendSession(res: Response, ip: string | undefined, user: any, provider: string): Promise<void> {
+async function sendSession(res: Response, req: Request, user: any, provider: Exclude<SessionProvider, 'password'>): Promise<void> {
   const memRes = await query(
     `SELECT m.*, o.name_ar as organization_name_ar, o.name_en as organization_name_en, o.code as organization_code
      FROM organization_memberships m JOIN organizations o ON m.organization_id = o.id
@@ -110,8 +110,8 @@ async function sendSession(res: Response, ip: string | undefined, user: any, pro
     [user.id],
   );
   const info = await patientSessionInfo(user.id);
-  const token = authProvider.generateToken({ userId: user.id, email: user.email, systemRole: user.system_role }, { remember: true });
-  logAuditEvent({ actorId: user.id, actorEmail: user.email, actorRole: user.system_role, action: 'AUTH_LOGIN_SUCCESS', resourceType: 'auth', ipAddress: ip, details: { provider } });
+  const token = await issueSessionToken({ id: user.id, email: user.email, systemRole: user.system_role }, req, { remember: true, provider });
+  logAuditEvent({ actorId: user.id, actorEmail: user.email, actorRole: user.system_role, action: 'AUTH_LOGIN_SUCCESS', resourceType: 'auth', ipAddress: req.ip, details: { provider } });
   res.json({
     success: true,
     data: {
@@ -166,7 +166,7 @@ googleRouter.post(
       if (!user || !user.is_active) return void res.status(403).json(apiError('ACCOUNT_SUSPENDED', 'Account is deactivated. Contact platform administrator.'));
       await query('UPDATE auth_tokens SET used_at = NOW() WHERE id = $1', [t.id]);
 
-      await sendSession(res, req.ip, user, 'google');
+      await sendSession(res, req, user, 'google');
     } catch (err) {
       res.status(500).json(serverError(err));
     }
@@ -185,7 +185,7 @@ googleRouter.post(
       const r = await signInGoogleIdentity(id.email, id.sub, id.name, req.ip);
       if ('error' in r) return void res.status(403).json(apiError(r.error, r.error === 'ACCOUNT_SUSPENDED' ? 'Account is deactivated. Contact platform administrator.' : 'This portal is for patients only.'));
       const user = (await query('SELECT id, email, full_name_ar, full_name_en, system_role FROM users WHERE id = $1', [r.userId])).rows[0];
-      await sendSession(res, req.ip, user, 'clerk');
+      await sendSession(res, req, user, 'clerk');
     } catch (err) {
       res.status(500).json(serverError(err));
     }
