@@ -78,7 +78,7 @@ body {
   --hero-bg: var(--background);
   --hero-pt-bg: var(--surface-glass);
   --hero-pt-line: var(--glass-line);
-  min-height: min(100dvh, 860px);
+  min-height: min(calc(100 * var(--dvh)), 860px);
 }
 
 :root[data-theme='dark'] .hero {
@@ -361,10 +361,6 @@ body {
   --na-side: 84px;
 }
 
-.na-app[data-peek='true'] {
-  --na-side-w: 248px;
-}
-
 /* the moving background (LivingBackdrop). The holes over the content are cut inside the canvas (WovenField avoidContent): no
    CSS mask or opacity here, which would recomposite this full-screen layer under the frosted surfaces */
 .living-bg {
@@ -509,7 +505,7 @@ body {
 @media (min-width: 1024px) {
   .na-side {
     inset-block-start: 12px;
-    block-size: calc(100dvh - 24px);
+    block-size: calc(calc(100 * var(--dvh)) - 24px);
     inline-size: calc(var(--na-side-w) - 12px);
     margin-inline-start: 12px;
     padding: 18px 12px 14px;
@@ -520,12 +516,6 @@ body {
     backdrop-filter: var(--glass-blur);
     box-shadow: var(--glass-shadow);
     animation: none;
-  }
-
-  .na-app[data-peek='true'] .na-side,
-  [dir='rtl'] .na-app[data-peek='true'] .na-side {
-    background: var(--surface-glass-raised);
-    box-shadow: var(--glass-shadow-raised);
   }
 }
 
@@ -675,7 +665,7 @@ body {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow-raised);
-  max-block-size: min(70dvh, 520px);
+  max-block-size: min(calc(70 * var(--dvh)), 520px);
   overflow-y: auto;
   animation: na-pop 0.24s var(--ease-emphasized) both;
 }

@@ -1,0 +1,475 @@
+/* Patient home (patient/home). Order down the page: the one next step, the four common tasks, then the record.
+   Colour comes from the theme tokens; the only filled button on the page is the next step's. */
+
+.td {
+  container: td / inline-size;
+  display: grid;
+  /* one gap, one corner and one padding for every box on the page */
+  --td-gap: 16px;
+  --td-pad: clamp(16px, 2.4vw, 24px);
+  gap: var(--td-gap);
+}
+
+.td .na-pagehead {
+  margin: 0;
+}
+
+.td ::selection {
+  background: var(--accent-surface);
+  color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- next step */
+
+.td-next {
+  padding: var(--td-pad);
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-radius: var(--na-r-card, 24px);
+  background: color-mix(in srgb, var(--accent-surface) 46%, var(--surface));
+  box-shadow: 0 22px 44px -34px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+.td-next-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px clamp(16px, 2.4vw, 28px);
+}
+
+.td-next-text {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.td-next-title {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.td-next-text p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+.td-next-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.td-next-actions .na-btn {
+  min-block-size: 44px;
+  padding-inline: 24px;
+}
+
+@container td (min-width: 780px) {
+  .td-next-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .td-next-actions {
+    grid-column: auto;
+    justify-content: end;
+  }
+}
+
+.td-mark,
+.td-leaf {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  inline-size: 60px;
+  block-size: 64px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  color: var(--primary);
+}
+
+/* a calendar leaf: a solid month band over the day */
+.td-leaf {
+  align-content: stretch;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.td-leaf-m {
+  justify-self: stretch;
+  padding-block: 4px 3px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 650;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.td-leaf-d {
+  align-self: center;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.td-also {
+  margin-block-start: clamp(18px, 2.4vw, 24px);
+  padding-block-start: 14px;
+  border-block-start: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.td-also h3 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* ---------------------------------------------------------------- common tasks */
+
+.td-tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--td-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container td (min-width: 720px) {
+  .td-tasks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.td-task {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.35;
+  text-align: start;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--na-r-card, 24px);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-emphasized), background-color 160ms var(--ease-emphasized);
+}
+
+.td-task svg {
+  flex: none;
+  color: var(--primary);
+}
+
+.td-task:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--accent-surface) 30%, var(--surface));
+}
+
+.td-task:active {
+  background: color-mix(in srgb, var(--accent-surface) 60%, var(--surface));
+}
+
+.td-task:focus-visible,
+.td-line:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- the record */
+
+.td-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--td-gap);
+}
+
+/* cards in a row share one height; each card's buttons sit on its bottom edge */
+.td-grid > section {
+  display: flex;
+  flex-direction: column;
+}
+
+.td-grid > section > .hp-td-actions {
+  margin-block-start: auto;
+}
+
+.td-grid .hp-section-h {
+  min-block-size: 36px;
+}
+
+@container td (min-width: 860px) {
+  .td-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* the odd one out takes the whole row */
+  .td-grid > .hp-bp {
+    grid-column: 1 / -1;
+  }
+}
+
+/* the chart scales with its width: keep it from growing tall on the full row */
+.td-grid .hp-bp-chart {
+  inline-size: min(100%, 640px);
+  margin-inline: auto;
+}
+
+.td-empty {
+  display: grid;
+  gap: 6px;
+}
+
+.td-empty p {
+  margin: 0;
+}
+
+.td-empty .hp-td-actions {
+  margin-block-start: 8px;
+}
+
+.td-visit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.td-visit p {
+  margin: 0;
+}
+
+.td-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+
+.td-when strong {
+  color: var(--text-primary);
+}
+
+.td-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-list > li + li {
+  border-block-start: 1px solid var(--border);
+}
+
+/* a dashed (unconfirmed) row is its own box: no divider doubling it */
+.td-list > li:has([data-unconfirmed]) {
+  padding-block: 3px;
+  border-block-start: 0;
+}
+
+.td-line {
+  inline-size: 100%;
+  min-block-size: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: start;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.td-line:hover {
+  background: color-mix(in srgb, var(--accent-surface) 35%, transparent);
+}
+
+.td-line > svg {
+  flex: none;
+  color: var(--primary);
+}
+
+.td-line[data-unconfirmed] {
+  border: 1px dashed var(--border-strong);
+}
+
+.td-line-text {
+  flex: 1;
+  min-inline-size: 0;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+
+.td-line-text strong {
+  font-size: 15.5px;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+
+.td-line-text > span:not(.na-pill) {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.td-line-go {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: var(--primary);
+}
+
+[dir='rtl'] .td-line .hp-row-go {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-task {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- assistant capability strip (mockup 20) */
+.td-strip {
+  padding: var(--td-pad);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.td-strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  color: var(--chip-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color 160ms ease-out;
+}
+
+.td-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.td-chip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- priority cards (mockup 20) */
+.td-prio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--td-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-prio-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'ico text chip' 'head head head';
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 160ms ease-out;
+}
+
+.td-prio-card:hover {
+  border-color: var(--border-strong);
+}
+
+.td-prio-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.td-prio-ico {
+  grid-area: ico;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-md);
+  background: var(--accent-surface);
+  color: var(--primary);
+}
+
+.td-prio-text {
+  grid-area: text;
+  display: grid;
+  min-inline-size: 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.td-prio-text strong {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.td-prio-chip {
+  grid-area: chip;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  color: var(--chip-text);
+  font-size: var(--text-xs);
+}
+
+.td-prio-head {
+  grid-area: head;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-prio-card {
+    transition: none;
+  }
+}

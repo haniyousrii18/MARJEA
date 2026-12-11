@@ -4,9 +4,10 @@ export type IconName =
   | 'home' | 'summary' | 'timeline' | 'documents' | 'pill' | 'calendar' | 'message' | 'shield' | 'search' | 'checks'
   | 'folder' | 'link' | 'clock' | 'plus' | 'door' | 'building' | 'chart' | 'users' | 'scroll' | 'inbox' | 'menu'
   | 'close' | 'chevron' | 'logout' | 'globe' | 'collapse' | 'sun' | 'moon' | 'system' | 'user' | 'alert' | 'check'
-  | 'visit' | 'flask' | 'download' | 'external' | 'refresh' | 'lock' | 'pulse' | 'upload' | 'settings' | 'bell' | 'archive' | 'list' | 'grid';
+  | 'visit' | 'flask' | 'download' | 'external' | 'refresh' | 'lock' | 'pulse' | 'upload' | 'settings' | 'bell' | 'archive' | 'list' | 'grid' | 'more';
 
 const paths: Record<IconName, React.ReactNode> = {
+  more: <path d="M5 12h.01M12 12h.01M19 12h.01" />,
   list: <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />,
   grid: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
   archive: <><rect x="3" y="4" width="18" height="5" rx="1.5" /><path d="M5 9v9a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4" /></>,

@@ -93,7 +93,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: min(100dvh, 780px);
+  min-height: min(calc(100 * var(--dvh)), 780px);
   padding-top: var(--bar-h);
   background: var(--hero-bg);
   color: var(--hero-ink);
@@ -927,8 +927,8 @@
   position: sticky;
   top: 0;
   z-index: -1;
-  height: 100dvh;
-  margin-bottom: -100dvh;
+  height: calc(100 * var(--dvh));
+  margin-bottom: calc(-100 * var(--dvh));
   overflow: hidden;
   pointer-events: none;
   /* soften the top edge so the weave appears out of the hero instead of starting on a line */

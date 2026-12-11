@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLang } from '../context/LangContext.js';
+import { cssRect, cssViewport } from '../lib/viewport.js';
 
 /**
  * The one dropdown of the app. It replaces the native <select> so every menu looks and behaves the same:
@@ -75,9 +76,8 @@ export const Select: React.FC<SelectProps> = ({ id, value, onChange, children, c
   const place = useCallback(() => {
     const el = trigger.current;
     if (!el || sheet) return setPos(null);
-    const r = el.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const r = cssRect(el);
+    const { w: vw, h: vh } = cssViewport();
     const width = Math.min(Math.max(r.width, 240), vw - 16);
     let left = isRtl ? r.right - width : r.left;
     left = Math.max(8, Math.min(left, vw - width - 8));

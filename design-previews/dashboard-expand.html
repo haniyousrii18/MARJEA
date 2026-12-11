@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع — لوحة المريض — فتح التفاصيل بحركة انسيابية</title>
+<style>
+:root{--bg:#07161a;--wash:#0c2328;--card:#0e2227;--card2:#12292f;--line:#1d3a41;--text:#e8f3f3;--mut:#8fa9ad;--pri:#2fd0b5;--pri2:#1a8f7d;--warn:#f2b45a;--bad:#ef7b7b;--ok:#5fd49a;--blue:#6aa8ff;--r:20px}
+[data-theme=light]{--bg:#eef5f5;--wash:#e3eeee;--card:#fff;--card2:#f3f8f8;--line:#d6e4e4;--text:#10282c;--mut:#587277;--pri:#0f9d88;--pri2:#0b7a6a;--warn:#b7791f;--bad:#c24b4b;--ok:#2f9e68;--blue:#3b7ad9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Tajawal,Cairo,system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;margin:0 0 0 auto}.tab,.th{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--pri);color:#04221d;border-color:var(--pri);font-weight:700}
+.note{margin:18px 20px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:13.5px}
+.note b{color:var(--text)}.note .miss{color:var(--warn)}
+.sec{display:none;padding:18px 20px 60px;max-width:1280px;margin:auto}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{color:var(--mut);font-weight:400}
+.g{display:grid;gap:14px}.mut{color:var(--mut)}.big{font-size:30px;font-weight:700;line-height:1.1}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--card2);border:1px solid var(--line)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.btn{border:0;background:var(--pri);color:#04221d;font:inherit;font-weight:700;padding:10px 18px;border-radius:99px;cursor:pointer}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri);flex:none;font-size:18px}
+.row{display:flex;align-items:center;gap:12px}.row.sp{justify-content:space-between}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.it{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card2);border-radius:14px}
+li.it strong{display:block;font-size:14px}li.it span.s{font-size:12.5px;color:var(--mut)}
+svg{display:block;max-width:100%}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.cal i{font-style:normal;padding:6px 0;border-radius:99px}.cal i.on{background:var(--pri);color:#04221d;font-weight:700}.cal i.dot{box-shadow:inset 0 -3px 0 var(--pri)}
+.tl{position:relative;display:grid;gap:12px;padding-inline-start:18px}.tl:before{content:"";position:absolute;inset-block:6px;inset-inline-start:4px;width:2px;background:var(--line)}
+.tl>div{position:relative}.tl>div:before{content:"";position:absolute;inset-inline-start:-18px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.ring{--v:75;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--v)*1%),var(--card2) 0);display:grid;place-items:center;flex:none}
+.ring b{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:19px}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.tile{display:grid;gap:8px;justify-items:center;text-align:center;padding:20px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.tile .ico{width:56px;height:56px;border-radius:50%;font-size:22px}
+.hero{background:radial-gradient(90% 140% at 100% 0%,color-mix(in srgb,var(--pri) 20%,transparent),transparent 70%),var(--card)}
+.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.c4{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:1fr}.layout{grid-template-columns:1fr!important}}
+
+.shape-hero{border-radius:36px 36px 36px 10px;padding:26px 28px;position:relative;overflow:hidden}
+.shape-hero:after{content:"";position:absolute;inset-inline-end:-60px;inset-block-start:-60px;width:220px;height:220px;border-radius:50%;border:1px solid color-mix(in srgb,var(--pri) 35%,transparent);box-shadow:0 0 0 30px color-mix(in srgb,var(--pri) 6%,transparent),0 0 0 60px color-mix(in srgb,var(--pri) 4%,transparent);pointer-events:none}
+.shape-flat{background:var(--card2);border:0;border-radius:10px 28px 28px 28px;padding:20px 22px}
+.shape-rail{border-radius:34px;padding:22px 20px;background:linear-gradient(180deg,var(--card),var(--card2))}
+.shape-wide{border-radius:28px;padding:6px 8px}
+.shape-wide .vit{display:grid;grid-template-columns:repeat(3,1fr)}
+.shape-wide .vit>div{padding:16px 20px}.shape-wide .vit>div+div{border-inline-start:1px solid var(--line)}
+.quick{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.quick button{all:unset;display:grid;justify-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mut)}
+.quick .ico{width:58px;height:58px;border-radius:50%;font-size:22px;transition:transform .25s}
+.quick button:hover .ico{transform:translateY(-3px);background:var(--pri);color:#04221d}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12.5px;margin-bottom:16px}
+.week span{display:grid;gap:4px;padding:8px 0;border-radius:99px}.week b{font-weight:600}.week .on{background:var(--pri);color:#04221d}
+.week .on b{font-weight:800}
+
+.stage{position:relative}
+.xc{cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,opacity .45s,filter .45s}
+.xc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.xc:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.stage[data-open] .xc:not([data-isopen]){opacity:0;transform:scale(.94);filter:blur(3px);pointer-events:none}
+.xc[data-isopen]{position:absolute;z-index:6;cursor:default;overflow:auto;transition:left .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1),width .65s cubic-bezier(.22,1,.36,1),height .65s cubic-bezier(.22,1,.36,1),border-radius .65s;background:var(--card)}
+.xc[data-isopen]:hover{transform:none;box-shadow:none}
+.detail{display:none}.xc[data-isopen] .detail{display:block;animation:rise .6s .38s cubic-bezier(.22,1,.36,1) backwards}
+.xc .back{display:none}.xc[data-isopen] .back{display:inline-flex;margin-block-end:14px}
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:14px}
+.back:hover{background:var(--pri);color:#04221d}
+.xc .more{display:inline-block;color:var(--pri);font-size:13px;margin-top:8px}.xc[data-isopen] .more{display:none}
+.rise{animation:rise .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s .3s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.rows li.it{animation:rise .5s backwards;animation-delay:calc(.42s + var(--k,0)*70ms)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+@media(max-width:900px){.layout{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<div class="top"><h1>مرجع · فتح التفاصيل بحركة انسيابية · بيانات تجريبية</h1><button class="th" id="th">☀︎ / ☾</button></div>
+<div class="note"><b>الفكرة من الفيديو:</b> أي بطاقة تضغط عليها تتوسّع في مكانها لتملا اللوحة، وباقي البطاقات تتراجع وتضبّب، وتفاصيلها تطلع بالتتابع. «رجوع» أو Esc أو الضغط خارجها يرجّعها لمكانها بنفس الحركة. <b>جرّب:</b> اضغط أي بطاقة (الزيارة، المؤشرات، الأدوية، جديدك، الجدول). <span class="miss">التنفيذ في الموقع هيستخدم framer-motion الموجودة أصلًا (فيها layoutId)، من غير مكتبة جديدة. المحتوى داخل التفاصيل هنا مثال، وفي الموقع هيكون صفحات وبيانات حقيقية.</span></div>
+<main class="sec on" style="padding-top:14px"><div class="stage" id="stage">
+<div class="layout g" style="grid-template-columns:1fr 310px">
+ <div class="g" style="gap:22px;min-width:0">
+  <div class="card hero shape-hero xc rise" style="--i:0" tabindex="0" role="button" aria-expanded="false" data-x="visit">
+   <div class="row sp"><div><div class="mut">صباح الخير يا سلمى</div><div class="big" style="margin-top:4px">زيارتك بعد ٣ أيام</div><div class="mut" style="margin-top:8px">متابعة القلب · الأحد ١٣ ديسمبر · ١٠:٠٠ ص · د. فيصل الشمري</div></div><span class="btn" style="position:relative;z-index:1">افتح الزيارة</span></div>
+   <div class="detail" style="position:relative;z-index:1;margin-top:22px"><button class="back" type="button">→ رجوع للوحة</button>
+    <div class="g" style="grid-template-columns:1fr 1fr;gap:18px"><div><h3>الموعد</h3><ul class="rows"><li class="it" style="--k:0"><span class="ico">📅</span><div><strong>الأحد ١٣ ديسمبر · ١٠:٠٠ ص</strong><span class="s">بعد ٣ أيام</span></div></li><li class="it" style="--k:1"><span class="ico">📍</span><div><strong>مركز النور الطبي</strong><span class="s">عيادة القلب · الدور الثاني</span></div></li><li class="it" style="--k:2"><span class="ico">👤</span><div><strong>د. فيصل الشمري</strong><span class="s">استشاري قلب</span></div></li></ul></div>
+    <div><h3>ملخصك للزيارة <span class="pill warn">مسودة</span></h3><ul class="rows"><li class="it" style="--k:1"><div><strong>الأعراض</strong><span class="s">صداع بعد الظهر منذ ٣ أيام</span></div></li><li class="it" style="--k:2"><div><strong>الأدوية الحالية</strong><span class="s">حديد ٦٠ مجم، أملوديبين ٥ مجم</span></div></li><li class="it" style="--k:3"><div><strong>أسئلتك للطبيب</strong><span class="s">٢ أسئلة</span></div></li></ul><button class="btn" style="margin-top:14px">راجع واعتمد الملخص</button></div></div></div></div>
+
+  <div class="quick rise" style="--i:1"><button><span class="ico">💬</span>المساعد</button><button><span class="ico">⬆</span>ارفع مستندًا</button><button><span class="ico">💊</span>أدويتي</button><button><span class="ico">🔗</span>شارك</button></div>
+
+  <div class="card shape-wide xc rise" style="--i:2" tabindex="0" role="button" aria-expanded="false" data-x="vitals"><div class="vit">
+   <div><div class="mut">ضغط الدم</div><svg viewBox="0 0 120 34" height="34"><path class="draw" pathLength="1" d="M0 24 L20 17 L40 22 L60 10 L80 15 L100 7 L120 12" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linecap="round"/></svg><div class="row sp"><span class="big" style="font-size:26px">١٢٨/٨٢</span><span class="pill ok">مستقر</span></div></div>
+   <div><div class="mut">سكر صائم</div><svg viewBox="0 0 120 34" height="34"><path class="draw" pathLength="1" d="M0 18 L20 20 L40 16 L60 22 L80 14 L100 17 L120 13" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/></svg><div class="row sp"><span class="big" style="font-size:26px">٩٤</span><span class="pill ok">مستقر</span></div></div>
+   <div><div class="mut">هيموجلوبين</div><svg viewBox="0 0 120 34" height="34"><path class="draw" pathLength="1" d="M0 30 L30 26 L60 21 L90 17 L120 11" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-linecap="round"/></svg><div class="row sp"><span class="big" style="font-size:26px">١٠٫٤</span><span class="pill warn">يرتفع</span></div></div></div>
+   <div class="detail" style="padding:10px 22px 22px"><button class="back" type="button">→ رجوع للوحة</button>
+    <h3>ضغط الدم · آخر ٣٠ يومًا</h3><svg viewBox="0 0 600 160" height="160" style="width:100%"><path class="draw" pathLength="1" d="M0 100 C60 80 90 110 150 90 S250 50 300 80 S420 120 470 70 S560 60 600 50" fill="none" stroke="var(--pri)" stroke-width="3"/></svg>
+    <ul class="rows" style="margin-top:12px"><li class="it" style="--k:0"><strong>١٢٨/٨٢</strong><span class="s" style="margin-inline-start:auto">٨ ديسمبر · ٩:٠٠ ص</span></li><li class="it" style="--k:1"><strong>١٣٢/٨٥</strong><span class="s" style="margin-inline-start:auto">٣ ديسمبر · ٨:٣٠ ص</span></li><li class="it" style="--k:2"><strong>١٢٥/٨٠</strong><span class="s" style="margin-inline-start:auto">٢٨ نوفمبر · ٩:١٠ ص</span></li></ul></div></div>
+
+  <div class="g" style="grid-template-columns:1fr 1fr;gap:22px">
+   <div class="card shape-flat xc rise" style="--i:3" tabindex="0" role="button" aria-expanded="false" data-x="meds"><h3>أدوية اليوم <small>٣ من ٤</small></h3><ul><li class="it" style="background:var(--card)"><span class="ico">●</span><div><strong>أقراص حديد ٦٠ مجم</strong><span class="s">بعد الفطار</span></div></li><li class="it" style="background:var(--card)"><span class="ico">●</span><div><strong>أملوديبين ٥ مجم</strong><span class="s">مساءً</span></div></li></ul><span class="more">كل أدويتي ←</span>
+    <div class="detail"><button class="back" type="button">→ رجوع للوحة</button><h3>كل أدويتي</h3><ul class="rows"><li class="it" style="--k:0"><span class="ico">●</span><div><strong>أقراص حديد ٦٠ مجم</strong><span class="s">مرة يوميًا بعد الفطار · ٣ شهور</span></div><span class="pill ok" style="margin-inline-start:auto">مستمر</span></li><li class="it" style="--k:1"><span class="ico">●</span><div><strong>أملوديبين ٥ مجم</strong><span class="s">مرة يوميًا مساءً</span></div><span class="pill ok" style="margin-inline-start:auto">مستمر</span></li><li class="it" style="--k:2"><span class="ico">●</span><div><strong>مضاد حيوي</strong><span class="s">انتهى ٢٠ نوفمبر</span></div><span class="pill" style="margin-inline-start:auto">متوقف</span></li></ul></div></div>
+   <div class="card xc rise" style="--i:4" tabindex="0" role="button" aria-expanded="false" data-x="news"><h3>جديدك <small>عرض الكل ←</small></h3><ul><li class="it"><span class="ico">⚗</span><div><strong>تحليل دم شامل</strong><span class="s">٨ ديسمبر</span></div><span class="pill warn" style="margin-inline-start:auto">للمراجعة</span></li><li class="it"><span class="ico">✦</span><div><strong>ملخص زيارتك جاهز</strong><span class="s">من المساعد</span></div></li></ul>
+    <div class="detail"><button class="back" type="button">→ رجوع للوحة</button><h3>كل الجديد</h3><ul class="rows"><li class="it" style="--k:0"><span class="ico">⚗</span><div><strong>تحليل دم شامل</strong><span class="s">معمل المختبر · ٨ ديسمبر</span></div></li><li class="it" style="--k:1"><span class="ico">℞</span><div><strong>روشتة الضغط</strong><span class="s">د. هالة فؤاد · ٦ ديسمبر</span></div></li><li class="it" style="--k:2"><span class="ico">✦</span><div><strong>ملخص زيارتك جاهز</strong><span class="s">من المساعد</span></div></li></ul></div></div>
+  </div>
+ </div>
+
+ <div class="card shape-rail xc rise" style="align-self:start;--i:2" tabindex="0" role="button" aria-expanded="false" data-x="cal">
+  <h3>ديسمبر ٢٠٢٦</h3>
+  <div class="week"><span class="mut">س<b>٩</b></span><span class="mut">ح<b>١٠</b></span><span class="mut">ن<b>١١</b></span><span class="mut">ث<b>١٢</b></span><span class="on">ر<b>١٣</b></span><span class="mut">خ<b>١٤</b></span><span class="mut">ج<b>١٥</b></span></div>
+  <div class="tl"><div><strong>الأحد ١٣ · ١٠:٠٠ ص</strong><div class="mut">متابعة القلب — مركز النور</div></div><div><strong>الأربعاء ١٦ · ٤:٣٠ م</strong><div class="mut">تحليل سكر صائم</div></div></div>
+  <div class="detail" style="margin-top:18px"><button class="back" type="button">→ رجوع للوحة</button><h3>الجدول كامل</h3><ul class="rows"><li class="it" style="--k:0"><div><strong>الأحد ١٣ · متابعة القلب</strong><span class="s">١٠:٠٠ ص</span></div></li><li class="it" style="--k:1"><div><strong>الأربعاء ١٦ · تحليل سكر صائم</strong><span class="s">٤:٣٠ م</span></div></li><li class="it" style="--k:2"><div><strong>الثلاثاء ٢٢ · زيارة باطنة</strong><span class="s">١١:٠٠ ص</span></div></li></ul></div>
+ </div>
+</div></div></main>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+th.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+let cur=null,ph=null,from=null;
+const rel=el=>{const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return{left:a.left-b.left,top:a.top-b.top,width:a.width,height:a.height}};
+const put=(el,r)=>{el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px'};
+function open(el){if(cur)return;cur=el;from=rel(el);
+ ph=document.createElement('div');ph.style.cssText='width:'+from.width+'px;height:'+from.height+'px;grid-column:'+getComputedStyle(el).gridColumn+';align-self:'+getComputedStyle(el).alignSelf;el.after(ph);
+ el.style.animation='none';put(el,from);el.dataset.isopen='1';stage.dataset.open='1';el.setAttribute('aria-expanded','true');
+ el.offsetWidth;put(el,{left:0,top:0,width:stage.clientWidth,height:Math.max(stage.clientHeight,520)});
+ el.querySelector('.back').focus({preventScroll:true});stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+function close(){if(!cur)return;const el=cur;put(el,from);delete stage.dataset.open;el.setAttribute('aria-expanded','false');
+ const done=()=>{delete el.dataset.isopen;el.removeAttribute('style');el.style.animation='none';ph&&ph.remove();cur=null;el.focus({preventScroll:true})};
+ reduce?done():setTimeout(done,660)}
+document.querySelectorAll('.xc').forEach(el=>{el.addEventListener('click',e=>{if(e.target.closest('.back'))return close();if(!cur)open(el)});
+ el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!cur&&e.target===el){e.preventDefault();open(el)}})});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+stage.addEventListener('click',e=>{if(cur&&!e.target.closest('.xc[data-isopen]'))close()});
+addEventListener('resize',()=>{if(cur)put(cur,{left:0,top:0,width:stage.clientWidth,height:Math.max(stage.clientHeight,520)})});
+</script></body></html>

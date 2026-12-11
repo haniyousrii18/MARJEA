@@ -4,7 +4,7 @@
   "description": "Marjea Multi-Tenant Healthcare API Service",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx scripts/migrate.ts && tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
     "migrate": "tsx scripts/migrate.ts",

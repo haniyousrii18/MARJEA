@@ -1,3 +1,4 @@
+import { FloatingFilter } from '../health/FloatingFilter.js';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useRequest } from '../api.js';
 import type { ApiFailure } from '../api.js';
@@ -123,24 +124,53 @@ export const NotificationsPage: React.FC<{ role: AppRole; navigate: (route: stri
       />
 
       <div className="na-nt-toolbar">
-        <div className="na-chips" role="group" aria-label={T.filters.status}>
-          {(['all', 'unread', 'archived'] as const).map((s) => (
-            <button key={s} type="button" className="na-chip" aria-pressed={status === s} onClick={() => setStatus(s)}>
-              {T.filters[s]}
-              {count(s)}
-            </button>
-          ))}
-        </div>
+        <FloatingFilter
+          label={A.health.common.filters}
+          resetLabel={A.health.common.clearAll}
+          badge={(status !== 'all' ? 1 : 0) + (category ? 1 : 0)}
+          onReset={() => {
+            setStatus('all');
+            setCategory('');
+          }}
+          groups={[
+            {
+              id: 'status',
+              label: T.filters.status,
+              icon: 'checks',
+              active: status !== 'all',
+              content: (
+                <div className="na-chips">
+                  {(['all', 'unread', 'archived'] as const).map((k) => (
+                    <button key={k} type="button" className="na-chip" aria-pressed={status === k} onClick={() => setStatus(k)}>
+                      {T.filters[k]}
+                      {count(k)}
+                    </button>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              id: 'cat',
+              label: T.filters.category,
+              icon: 'list',
+              active: !!category,
+              content: (
+                <div className="na-chips">
+                  <button type="button" className="na-chip" aria-pressed={!category} onClick={() => setCategory('')}>
+                    {T.allTypes}
+                  </button>
+                  {CATEGORIES.filter((c) => !summary || (summary.byCategory[c]?.total ?? 0) > 0 || category === c).map((c) => (
+                    <button key={c} type="button" className="na-chip" aria-pressed={category === c} onClick={() => setCategory(c)}>
+                      {T.categories[c as keyof typeof T.categories]}
+                      {summary ? ` (${formatNum(A.lang, summary.byCategory[c]?.total ?? 0)})` : ''}
+                    </button>
+                  ))}
+                </div>
+              ),
+            },
+          ]}
+        />
         <div className="na-nt-toolbar-end">
-          <Select className="na-select na-nt-type" aria-label={T.filters.category} value={category} onChange={(e) => setCategory(e.target.value)}>
-            <option value="">{T.allTypes}</option>
-            {CATEGORIES.filter((c) => !summary || (summary.byCategory[c]?.total ?? 0) > 0 || category === c).map((c) => (
-              <option key={c} value={c}>
-                {T.categories[c as keyof typeof T.categories]}
-                {summary ? ` (${formatNum(A.lang, summary.byCategory[c]?.total ?? 0)})` : ''}
-              </option>
-            ))}
-          </Select>
           <SearchField id="nt-q" label={T.search} value={query} onChange={setQuery} />
         </div>
       </div>

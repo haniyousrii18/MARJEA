@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع — لوحة المريض — بنفس تصميم المرجع (معاينة)</title>
+<style>
+:root{--bg:#eef3f3;--card:#fff;--card2:#f3f7f7;--line:#e1eaea;--text:#12292d;--mut:#6a8084;--pri:#0f9d88;--pri-soft:#d7f1ec;--ink:#0b1b1f;--warn:#b77a1a;--warn-soft:#fbeed3;--bad:#c0463d;--ok:#1b8a5a;--r:26px;--shadow:0 1px 0 #fff inset,0 18px 40px -28px rgba(18,41,45,.35)}
+[data-theme=dark]{--bg:#07161a;--card:#0e2227;--card2:#12292f;--line:#1d3a41;--text:#e8f3f3;--mut:#8fa9ad;--pri:#2fd0b5;--pri-soft:#12403f;--ink:#04120f;--warn:#f2b45a;--warn-soft:#3a2d12;--bad:#ff8a80;--ok:#6fe0a4;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Tajawal,Cairo,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bar b{color:var(--text);margin-inline-end:auto;font-size:15px}
+.bar button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 14px;border-radius:99px;cursor:pointer}
+.note{margin:14px 20px 0;padding:10px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:13px}
+.app{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 20px 40px;max-width:1360px;margin:auto}
+.rail{position:sticky;top:64px;align-self:start;height:calc(100vh - 90px);min-height:520px;border-radius:38px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:8px}
+[data-theme=dark] .rail{background:#0c262c;border:1px solid var(--line)}
+.rail a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#9bb3b6;text-decoration:none}
+.rail a.on{background:var(--pri);color:#04221d}
+.rail .sp{flex:1}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.col{display:grid;gap:18px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.head h1{margin:0;font-size:30px;line-height:1.2}.head p{margin:4px 0 0;color:var(--mut);font-size:13.5px}
+.sel{border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;padding:8px 18px;border-radius:99px;box-shadow:var(--shadow)}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h3{margin:0;font-size:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{padding:16px 18px 18px}
+.dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;font-size:18px}
+.stat small{color:var(--mut);font-size:13px;display:block}
+.stat b{font-size:30px;line-height:1.15;font-weight:700}
+.stat b i{font-style:normal;font-size:14px;color:var(--mut);font-weight:500;margin-inline-start:4px}
+.pills{display:flex;gap:6px;background:var(--card2);border-radius:99px;padding:4px}
+.pills span{padding:6px 16px;border-radius:99px;font-size:13px;color:var(--mut)}
+.pills span.on{background:var(--ink);color:#fff}
+[data-theme=dark] .pills span.on{background:var(--pri);color:#04221d}
+.chart{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:stretch}
+.kp{display:grid;gap:10px}
+.kp div{background:var(--card2);border-radius:18px;padding:14px 16px}
+.kp b{font-size:32px;line-height:1.1}.kp small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;margin-inline-start:6px;font-weight:600}
+.tag.up{background:var(--warn-soft);color:var(--warn)}.tag.ok{background:var(--pri-soft);color:var(--pri)}
+svg{display:block;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lst li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card2);border-radius:18px}
+.lst strong{display:block;font-size:14.5px}.lst span{font-size:12.5px;color:var(--mut)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--pri-soft);color:var(--pri);flex:none}
+.lst .end{margin-inline-start:auto;text-align:end;font-size:12.5px;color:var(--mut)}
+.chip{display:inline-block;font-size:11.5px;padding:2px 10px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:600}
+.chip.ok{background:var(--pri-soft);color:var(--pri)}
+.sw{width:42px;height:24px;border-radius:99px;background:var(--pri);position:relative;flex:none}
+.sw:after{content:"";position:absolute;inset-block:3px;inset-inline-end:3px;width:18px;border-radius:50%;background:#fff}
+.sw.off{background:var(--line)}.sw.off:after{inset-inline-end:auto;inset-inline-start:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12.5px;color:var(--mut)}
+.cal i{font-style:normal;display:grid;place-items:center;height:34px;border-radius:50%;background:var(--card2);color:var(--text);font-size:13px}
+.cal i.on{background:var(--pri);color:#04221d;font-weight:700}.cal i.m{background:none;color:var(--mut);opacity:.5}
+.cm{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;font-weight:600}
+.cm span{color:var(--mut);font-weight:400}
+.doc{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card),var(--pri-soft) 140%)}
+.doc .sp{display:inline-block;background:var(--pri-soft);color:var(--pri);font-size:12.5px;padding:4px 12px;border-radius:99px;font-weight:600;margin:6px 0 12px}
+.doc h2{margin:0;font-size:24px}
+.pic{height:170px;margin:10px 0;border-radius:22px;background:radial-gradient(circle at 70% 30%,var(--pri-soft),transparent 65%),var(--card2);display:grid;place-items:center}
+.pic div{width:96px;height:96px;border-radius:50%;background:var(--pri);color:#04221d;display:grid;place-items:center;font-size:34px;font-weight:700}
+.meta{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:14px;flex-wrap:wrap}
+.cta{display:block;width:100%;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;padding:14px;border-radius:99px;cursor:pointer}
+[data-theme=dark] .cta{background:var(--pri);color:#04221d}
+.ghost{margin-top:8px;background:none;border:1px solid var(--line);color:var(--text)}
+.rnk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--mut)}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);padding:12px}.rail{position:fixed;inset:auto 10px 10px 10px;top:auto;height:62px;min-height:0;flex-direction:row;justify-content:space-around;border-radius:99px;z-index:8;padding:8px}.rail .sp{display:none}.two,.chart{grid-template-columns:minmax(0,1fr)}.head{flex-wrap:wrap}.head h1{font-size:24px}.app{padding-bottom:90px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>معاينة: لوحة المريض بتصميم المرجع (لم يُنفَّذ بعد)</b><button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">نهاري / ليلي</button></div>
+<div class="note">الأرقام والأسماء هنا مأخوذة من حساب المريض التجريبي، والرسم البياني توضيحي فقط. <b>غير الموجود في بياناتنا:</b> لا توجد «نسبة تقدّم صحي» ولا صورة للطبيب، لذلك استبدلتهما ببطاقات من بياناتك الفعلية (أدوية، نتائج، مستندات) وبحرف اسم الطبيب.</div>
+<div class="app">
+<nav class="rail" aria-label="التنقل">
+<a class="on" href="#" title="الرئيسية">⌂</a><a href="#" title="ملفي">☺</a><a href="#" title="الخط الزمني">⇅</a><a href="#" title="مستنداتي">▤</a><a href="#" title="الزيارات">▣</a><a href="#" title="المساعد">∿</a><a href="#" title="المشاركة">⌁</a>
+<span class="sp"></span><a href="#" title="الإعدادات">⚙</a><a href="#" title="خروج">⇦</a>
+</nav>
+<div class="main">
+<div class="col">
+<div class="head"><div><h1>صباح الخير يا مروان</h1><p>الجمعة، ١١ ديسمبر · زيارتك القادمة بعد يومين</p></div><span class="sel">هذا الشهر ⌄</span></div>
+
+<div class="stats">
+<div class="card stat"><div class="dot" style="background:#e3e1ff;color:#5b52d6">▣</div><small>الزيارة القادمة</small><b>٢<i>أيام</i></b></div>
+<div class="card stat"><div class="dot" style="background:#ffe0e0;color:#d24b4b">✚</div><small>أدوية حالية</small><b>٢</b></div>
+<div class="card stat"><div class="dot" style="background:#ffe7cc;color:#d9822b">⚗</div><small>نتائج تحتاج مراجعة</small><b>١</b></div>
+<div class="card stat"><div class="dot" style="background:#d9f3e2;color:#2c9a5c">▤</div><small>مستنداتي</small><b>٣</b></div>
+</div>
+
+<section class="card">
+<div class="ch"><h3>قياسات الضغط</h3><div class="pills"><span class="on">الكل</span><span>الانقباضي</span><span>الانبساطي</span></div></div>
+<div class="chart">
+<div class="kp"><div><b>١٣٢<span class="tag up">أعلى</span></b><small>آخر قراءة انقباضي</small></div><div><b>٨٤<span class="tag ok">ضمن</span></b><small>آخر قراءة انبساطي</small></div></div>
+<svg viewBox="0 0 520 220" role="img" aria-label="رسم توضيحي لقياسات الضغط">
+<g stroke="var(--line)"><line x1="40" y1="30" x2="510" y2="30"/><line x1="40" y1="80" x2="510" y2="80"/><line x1="40" y1="130" x2="510" y2="130"/><line x1="40" y1="180" x2="510" y2="180"/></g>
+<g fill="var(--mut)" font-size="11"><text x="8" y="34">140</text><text x="8" y="84">120</text><text x="8" y="134">90</text><text x="8" y="184">70</text></g>
+<path d="M60 120 C110 110 130 90 180 96 S270 60 330 70 S430 50 500 44" fill="none" stroke="#e0584f" stroke-width="2.6"/>
+<path d="M60 170 C110 165 140 150 190 152 S280 140 340 138 S430 130 500 126" fill="none" stroke="#6c6ee0" stroke-width="2.6"/>
+<line x1="330" y1="30" x2="330" y2="180" stroke="#6c6ee0" stroke-dasharray="3 4"/>
+<circle cx="330" cy="70" r="5" fill="#e0584f" stroke="#fff" stroke-width="2"/>
+<rect x="262" y="8" width="136" height="26" rx="13" fill="#12292d"/><text x="330" y="25" fill="#fff" font-size="12" text-anchor="middle">١٣٢ / ٨٤ — ٦ ديسمبر</text>
+<g fill="var(--mut)" font-size="11" text-anchor="middle"><text x="60" y="206">أكتوبر</text><text x="190" y="206">نوفمبر</text><text x="330" y="206">ديسمبر</text><text x="470" y="206">الآن</text></g>
+</svg>
+</div>
+</section>
+
+<div class="two">
+<section class="card"><div class="ch"><h3>أدويتك الحالية</h3><span class="mut" style="color:var(--mut);font-size:13px">٢</span></div>
+<ul class="lst">
+<li><span class="av">أ</span><div><strong>أملوديبين ٥ mg</strong><span>مرة يوميًا صباحًا</span></div><div class="end"><span class="chip">إعادة صرف خلال ٣ أيام</span></div></li>
+<li><span class="av">ب</span><div><strong>باراسيتامول ٥٠٠ mg</strong><span>عند الحاجة</span></div><div class="end"><span class="sw off"></span></div></li>
+</ul></section>
+<section class="card"><div class="ch"><h3>آخر المستندات</h3><span style="color:var(--mut);font-size:13px">عرض الكل ←</span></div>
+<ul class="lst">
+<li><span class="av">⚗</span><div><strong>تقرير تحاليل الدم</strong><span>مختبر النور · ٢٠ نوفمبر</span></div><div class="end"><span class="chip">للمراجعة</span></div></li>
+<li><span class="av">✚</span><div><strong>وصفة أملوديبين</strong><span>د. فيصل الشمري · ٢٤ نوفمبر</span></div><div class="end"><span class="chip ok">مؤكد</span></div></li>
+<li><span class="av">∿</span><div><strong>تقرير أشعة الصدر</strong><span>مركز الأشعة · ٩ سبتمبر</span></div></li>
+</ul></section>
+</div>
+</div>
+
+<aside class="col">
+<section class="card"><div class="ch"><h3>المواعيد</h3><span style="color:var(--mut)">⋮</span></div>
+<div class="cm"><span>›</span>ديسمبر ٢٠٢٦<span>‹</span></div>
+<div class="cal"><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+<i class="m">٢٩</i><i class="m">٣٠</i><i>١</i><i>٢</i><i>٣</i><i>٤</i><i>٥</i>
+<i>٦</i><i>٧</i><i>٨</i><i>٩</i><i>١٠</i><i style="box-shadow:inset 0 0 0 1.5px var(--pri)">١١</i><i>١٢</i>
+<i class="on">١٣</i><i>١٤</i><i>١٥</i><i>١٦</i><i>١٧</i><i>١٨</i><i>١٩</i></div></section>
+
+<section class="card doc">
+<div class="ch"><h3>زيارتك القادمة</h3><span class="rnk">↗</span></div>
+<h2>د. فيصل الشمري</h2><span class="sp">متابعة القلب</span>
+<div class="pic"><div>ف</div></div>
+<div class="meta"><span>▣ ١٣ ديسمبر ٢٠٢٦</span><span>◷ بعد يومين</span><span>⌖ مركز النور</span></div>
+<button class="cta">جهّز ملخص الزيارة</button>
+<button class="cta ghost">غيّر الموعد</button>
+</section>
+</aside>
+</div>
+</div>
+</body>
+</html>

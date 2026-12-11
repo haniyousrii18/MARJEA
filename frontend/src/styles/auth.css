@@ -41,7 +41,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   grid-template-rows: auto 1fr auto;
   grid-template-areas: 'top hero' 'stage hero' 'foot hero';
-  min-height: 100dvh;
+  min-height: calc(100 * var(--dvh));
   background: var(--auth-bg);
   color: var(--auth-ink);
 }
@@ -67,7 +67,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: clamp(14px, 2.5dvh, 26px) clamp(16px, 3.5vw, 56px) 0;
+  padding: clamp(14px, calc(2.5 * var(--dvh)), 26px) clamp(16px, 3.5vw, 56px) 0;
 }
 
 .auth-brand {
@@ -153,14 +153,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2.6dvh, 30px);
-  padding: clamp(16px, 3dvh, 44px) clamp(20px, 4vw, 56px);
+  gap: clamp(12px, calc(2.6 * var(--dvh)), 30px);
+  padding: clamp(16px, calc(3 * var(--dvh)), 44px) clamp(20px, 4vw, 56px);
   text-align: start;
 }
 
 .auth-hero-mark {
   flex: none;
-  width: clamp(190px, min(32vw, 42dvh), 420px);
+  width: clamp(190px, min(32vw, calc(42 * var(--dvh))), 420px);
   aspect-ratio: 1;
   animation: authFloat 7s ease-in-out 1.4s infinite;
 }
@@ -518,7 +518,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(12px, 2.2dvh, 40px) clamp(16px, 4vw, 56px);
+  padding: clamp(12px, calc(2.2 * var(--dvh)), 40px) clamp(16px, 4vw, 56px);
 }
 
 /* ------------------------------------------------------------------ card */
@@ -1166,7 +1166,7 @@
     position: sticky;
     top: 0;
     align-self: start;
-    min-height: 100dvh;
+    min-height: calc(100 * var(--dvh));
   }
 }
 
@@ -1174,19 +1174,19 @@
    125-150% display scaling or a zoomed browser has only 550-850 CSS pixels), so they change together and smoothly.
    Text sizes keep a rem part, so zooming in still enlarges them. */
 .auth {
-  --auth-field-h: clamp(52px, 6.8dvh, 60px);
-  --auth-btn-h: clamp(40px, 5.9dvh, 54px);
-  --auth-btn2-h: clamp(36px, 5.2dvh, 48px);
-  --auth-tool: clamp(34px, 4.6dvh, 42px);
-  --auth-logo: clamp(38px, 5.6dvh, 52px);
-  --auth-gap: clamp(6px, 1.7dvh, 16px);
-  --auth-pad: clamp(12px, 3.4dvh, 34px);
-  --auth-icon-size: clamp(16px, 2.2dvh, 20px);
+  --auth-field-h: clamp(52px, calc(6.8 * var(--dvh)), 60px);
+  --auth-btn-h: clamp(40px, calc(5.9 * var(--dvh)), 54px);
+  --auth-btn2-h: clamp(36px, calc(5.2 * var(--dvh)), 48px);
+  --auth-tool: clamp(34px, calc(4.6 * var(--dvh)), 42px);
+  --auth-logo: clamp(38px, calc(5.6 * var(--dvh)), 52px);
+  --auth-gap: clamp(6px, calc(1.7 * var(--dvh)), 16px);
+  --auth-pad: clamp(12px, calc(3.4 * var(--dvh)), 34px);
+  --auth-icon-size: clamp(16px, calc(2.2 * var(--dvh)), 20px);
   --auth-card-w: clamp(420px, 30vw, 480px);
-  --auth-fs-title: clamp(1.3rem, 0.5rem + 2.1dvh, 2.1rem);
-  --auth-fs-body: clamp(0.8125rem, 0.55rem + 0.65dvh, 0.9375rem);
-  --auth-fs-input: clamp(0.9375rem, 0.7rem + 0.55dvh, 1rem);
-  --auth-fs-small: clamp(0.71875rem, 0.5rem + 0.5dvh, 0.8125rem);
+  --auth-fs-title: clamp(1.3rem, 0.5rem + calc(2.1 * var(--dvh)), 2.1rem);
+  --auth-fs-body: clamp(0.8125rem, 0.55rem + calc(0.65 * var(--dvh)), 0.9375rem);
+  --auth-fs-input: clamp(0.9375rem, 0.7rem + calc(0.55 * var(--dvh)), 1rem);
+  --auth-fs-small: clamp(0.71875rem, 0.5rem + calc(0.5 * var(--dvh)), 0.8125rem);
 }
 
 @media (min-width: 1800px) and (min-height: 1000px) {
@@ -1207,7 +1207,7 @@
   }
 }
 
-.auth-top { padding-top: clamp(8px, 2.4dvh, 26px); }
+.auth-top { padding-top: clamp(8px, calc(2.4 * var(--dvh)), 26px); }
 .auth-brand img { width: var(--auth-logo); height: var(--auth-logo); }
 .auth-brand-text strong { font-size: calc(var(--auth-fs-body) * 1.35); line-height: 1.3; }
 .auth-brand-text span { font-size: var(--auth-fs-small); }
@@ -1215,10 +1215,10 @@
 .auth-tools .site-act { font-size: var(--auth-fs-body); color: var(--text-primary); }
 .auth-tools .site-act svg { width: var(--auth-icon-size); height: var(--auth-icon-size); }
 
-.auth-stage { padding-block: clamp(6px, 2dvh, 40px); }
+.auth-stage { padding-block: clamp(6px, calc(2 * var(--dvh)), 40px); }
 .auth-card { max-width: var(--auth-card-w); gap: var(--auth-gap); padding: var(--auth-pad) clamp(18px, 2.4vw, 36px); }
 .auth-head { gap: calc(var(--auth-gap) * 0.25); }
-.auth-eyebrow { font-size: var(--auth-fs-small); padding-block: clamp(2px, 0.6dvh, 5px); }
+.auth-eyebrow { font-size: var(--auth-fs-small); padding-block: clamp(2px, calc(0.6 * var(--dvh)), 5px); }
 .auth-eyebrow svg,
 .auth-input-icon svg,
 .auth-eye svg,
@@ -1241,7 +1241,7 @@
 .auth-demo { min-height: var(--auth-btn2-h); }
 .auth-hint,
 .auth-foot { font-size: var(--auth-fs-small); }
-.auth-foot { padding-block: 2px clamp(4px, 1.4dvh, 14px); }
+.auth-foot { padding-block: 2px clamp(4px, calc(1.4 * var(--dvh)), 14px); }
 
 /* sign-up is the longest form: wherever height is short (laptops, zoomed browsers, phones) its card and notice
    tighten, the card widens a little, and phones drop the art, so the form fits the screen */
@@ -1300,7 +1300,7 @@
 /* fingers need 44px whatever the height */
 @media (pointer: coarse) {
   .auth {
-    --auth-btn-h: clamp(44px, 5.9dvh, 54px);
+    --auth-btn-h: clamp(44px, calc(5.9 * var(--dvh)), 54px);
     --auth-btn2-h: 44px;
     --auth-tool: 44px;
   }
@@ -1308,13 +1308,13 @@
 
 /* the art column, wherever it is a column: the phone, its orbit and the words scale with the room it has */
 @media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
-  .auth-hero { gap: clamp(8px, 2.6dvh, 30px); padding-block: clamp(10px, 3dvh, 44px); }
-  .auth-hero-mark { width: clamp(120px, min(30vw, 40dvh), 520px); }
-  .auth-hero-copy { gap: clamp(6px, 1.4dvh, 14px); max-width: clamp(20rem, 32vw, 40rem); }
-  .auth-hero-title { font-size: clamp(1.4rem, 0.4rem + min(2.2vw, 3.6dvh), 3rem); }
-  .auth-hero-sub { font-size: clamp(0.875rem, 0.5rem + 0.8dvh, 1.25rem); }
-  .auth-hero-points { gap: clamp(2px, 1.1dvh, 12px); }
-  .auth-hero-points li { font-size: clamp(0.8125rem, 0.48rem + 0.75dvh, 1.15rem); }
+  .auth-hero { gap: clamp(8px, calc(2.6 * var(--dvh)), 30px); padding-block: clamp(10px, calc(3 * var(--dvh)), 44px); }
+  .auth-hero-mark { width: clamp(120px, min(30vw, calc(40 * var(--dvh))), 520px); }
+  .auth-hero-copy { gap: clamp(6px, calc(1.4 * var(--dvh)), 14px); max-width: clamp(20rem, 32vw, 40rem); }
+  .auth-hero-title { font-size: clamp(1.4rem, 0.4rem + min(2.2vw, calc(3.6 * var(--dvh))), 3rem); }
+  .auth-hero-sub { font-size: clamp(0.875rem, 0.5rem + calc(0.8 * var(--dvh)), 1.25rem); }
+  .auth-hero-points { gap: clamp(2px, calc(1.1 * var(--dvh)), 12px); }
+  .auth-hero-points li { font-size: clamp(0.8125rem, 0.48rem + calc(0.75 * var(--dvh)), 1.15rem); }
 }
 
 /* too short even for that (phones on their side, heavy zoom): the extra points give way to the form */
