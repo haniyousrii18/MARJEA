@@ -65,7 +65,7 @@ async function issueHandoff(userId: string): Promise<string> {
 export async function signInGoogleIdentity(rawEmail: string, sub: string, displayName: string, ip: string | undefined): Promise<{ userId: string } | { error: string }> {
   const email = normalizeEmail(rawEmail);
   const providerId = `google_${sub}`;
-  let user = (await query('SELECT id, is_active, email_verified_at FROM users WHERE auth_provider_id = $1 OR LOWER(email) = $2', [providerId, email])).rows[0];
+  let user = (await query('SELECT id, is_active, email_verified_at FROM users WHERE google_sub = $3 OR auth_provider_id = $1 OR LOWER(email) = $2 ORDER BY (google_sub = $3) DESC LIMIT 1', [providerId, email, sub])).rows[0];
   if (user && !user.is_active) return { error: 'ACCOUNT_SUSPENDED' };
   if (!user) {
     const display = displayName || email.split('@')[0];
@@ -75,9 +75,9 @@ export async function signInGoogleIdentity(rawEmail: string, sub: string, displa
     try {
       await client.query('BEGIN');
       const u = await client.query(
-        `INSERT INTO users (auth_provider_id, email, password_hash, full_name_ar, full_name_en, system_role, is_active, email_verified_at)
-         VALUES ($1,$2,NULL,$3,$4,'user',true,NOW()) RETURNING id`,
-        [providerId, email, names.ar, names.en],
+        `INSERT INTO users (auth_provider_id, google_sub, email, password_hash, full_name_ar, full_name_en, system_role, is_active, email_verified_at)
+         VALUES ($1,$2,$3,NULL,$4,$5,'user',true,NOW()) RETURNING id`,
+        [providerId, sub, email, names.ar, names.en],
       );
       userId = u.rows[0].id;
       await client.query(`INSERT INTO patient_profiles (user_id, full_name_ar, full_name_en, email) VALUES ($1,$2,$3,$4)`, [userId, names.ar, names.en, email]);
@@ -90,9 +90,11 @@ export async function signInGoogleIdentity(rawEmail: string, sub: string, displa
     }
     logAuditEvent({ actorId: userId, actorEmail: email, action: 'AUTH_REGISTERED_GOOGLE', resourceType: 'auth', ipAddress: ip });
     user = { id: userId };
-  } else if (!user.email_verified_at) {
-    // Google proved this address belongs to the caller — the very thing the confirmation link proves.
-    await query('UPDATE users SET email_verified_at = NOW(), updated_at = NOW() WHERE id = $1', [user.id]);
+  } else {
+    // Google proved this address belongs to the caller — the very thing the confirmation link proves. The link
+    // is recorded explicitly (google_sub) so Settings can show it and unlink it; signing in with Google again
+    // after unlinking re-links, because Google has just proved the same verified email.
+    await query('UPDATE users SET email_verified_at = COALESCE(email_verified_at, NOW()), google_sub = $2, updated_at = NOW() WHERE id = $1', [user.id, sub]);
   }
   const info = await patientSessionInfo(user.id);
   if (ENV.PATIENT_ONLY_MODE && !info.patientProfileId) return { error: 'PATIENT_ONLY_MODE' };
