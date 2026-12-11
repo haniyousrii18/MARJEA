@@ -3,7 +3,8 @@ import request from 'supertest';
 import { app } from '../src/app.js';
 import { as } from './helpers.js';
 import { chunkText, chunkSections } from '../src/services/rag/chunk.js';
-import { cosineSimilarity, keywordOverlap, rankChunks, type KnowledgeChunkRow } from '../src/services/rag/retrieve.js';
+import { cosineSimilarity, keywordOverlap, normalizeArabic, rankChunks, tokenize, type KnowledgeChunkRow } from '../src/services/rag/retrieve.js';
+import { expandQuery } from '../src/services/rag/synonyms.js';
 import { ENV } from '../src/config/env.js';
 
 // Pure ranking/chunking tests use synthetic vectors — no model, no database — plus route-guard tests.
@@ -126,5 +127,20 @@ describe('knowledge routes: guards', () => {
     } finally {
       ENV.CLINICIAN_SESSION_TOKEN = original;
     }
+  });
+});
+
+describe('Arabic search quality', () => {
+  it('normalizes ة/ه, ى/ي, hamza forms and diacritics', () => {
+    expect(normalizeArabic('الكُلْيَة')).toBe('الكليه');
+    expect(normalizeArabic('إلى')).toBe('الي');
+    expect(tokenize('الكوليسترول')).toContain('كوليسترول');
+    expect(keywordOverlap('وظايف الكليه', 'وظائف الكلى والكرياتينين')).toBeGreaterThan(0);
+  });
+
+  it('expands dialect and abbreviations to library vocabulary', () => {
+    expect(expandQuery('يعني ايه LDL في تحليل الدم', normalizeArabic)).toContain('الكوليسترول الضار');
+    expect(expandQuery('السكر التراكمي عندي عالي', normalizeArabic)).toContain('HbA1c');
+    expect(expandQuery('سؤال عادي تماما', normalizeArabic)).toBe('سؤال عادي تماما');
   });
 });

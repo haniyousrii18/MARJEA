@@ -31,7 +31,7 @@ export const ENV = {
   AI_MODEL: process.env.AI_MODEL || '',
   AI_TIMEOUT_MS: parseInt(process.env.AI_TIMEOUT_MS || '120000', 10),
   // The patient assistant answers interactively, so it gets a much shorter limit than document reading.
-  AI_CHAT_TIMEOUT_MS: parseInt(process.env.AI_CHAT_TIMEOUT_MS || '25000', 10),
+  AI_CHAT_TIMEOUT_MS: parseInt(process.env.AI_CHAT_TIMEOUT_MS || '60000', 10),
   // Messages a patient may send to the assistant per hour (counted from ai_interactions, so it survives restarts).
   ASSISTANT_MAX_PER_HOUR: parseInt(process.env.ASSISTANT_MAX_PER_HOUR || '40', 10),
   // Temporary shares: the longest lifetime a patient may choose, in hours.

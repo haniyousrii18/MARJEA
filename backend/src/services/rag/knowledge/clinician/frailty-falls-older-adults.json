@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "publisher": "NICE guideline CG161",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "التعرف إلى الوهن وخطورة السقوط",
+        "text": "الوهن حالة تراجع الاحتياطي الفسيولوجي تجعل المسن أكثر عرضة للتدهور بعد ضغوط بسيطة كعدوى أو دواء جديد، ويُكشف عنه ببطء المشي وضعف القبضة وفقدان الوزن والإرهاق وقلة النشاط، أو بأدوات معتمدة في السجل الطبي. واسأل كل مسن دورياً عن السقوط خلال العام الماضي وعدد مراته وإصاباته والخوف من السقوط وتقييد النشاط بسببه، ولاحظ المشية والتوازن واختبار النهوض والمشي المؤقت عند الحاجة. وراجع الأدوية المهدئة وخافضات الضغط، وضغط الدم واقفاً وجالساً، والبصر والسمع والقدمين والأحذية، والإدراك والمزاج والتغذية، ومخاطر المنزل كالإضاءة الضعيفة والسجاد المنزلق وغياب مقابض الحمام. ووثّق استخدام وسائل مساعدة على المشي ومدى ملاءمتها لحالة المريض الحالية."
+      },
+      {
+        "heading": "التقييم متعدد العوامل والتدخلات",
+        "text": "يحتاج من سقط أو لديه اضطراب مشية أو توازن إلى تقييم متعدد العوامل يقود إلى تدخلات مصممة فردياً لا نصائح عامة فقط. وتشمل التدخلات الفعالة تمارين قوة وتوازن متدرجة بإشراف علاج طبيعي، وتقييماً وظيفياً للمنزل وتعديلاته، ومراجعة أدوية تهدف إلى إيقاف أو تخفيض المهدئات وما يسبب هبوط الضغط الوضعي، وتصحيح البصر وعلاج إعتام العدسة عند الحاجة، والعناية بالقدمين، ومعالجة نقص فيتامين د عند إثباته، وتقييم صحة العظام وخطورة الكسر وعلاج هشاشة العظام عند الاستطباب. واشرك المريض وأسرته في أهداف واقعية تحفظ الاستقلالية والثقة بدلاً من تقييد الحركة خوفاً. وراجع التقدم بعد أسابيع محددة وعدّل شدة التدخلات بحسب التحمل والاستجابة."
+      },
+      {
+        "heading": "المتابعة والعلامات التحذيرية",
+        "text": "راجع المريض بعد أي سقوط لمعرفة سببه وإصاباته وتعديل الخطة، وتابع الالتزام بالتمارين وتغيرات الأدوية وضغط الدم الوضعي وخطورة الكسر على فترات محددة، مع خطة رعاية مكتوبة تنسق بين الطبيب والتمريض والعلاج الطبيعي والخدمات الاجتماعية عند تعدد الاحتياجات. وتستدعي الإغماءات أو الخفقان أو ألم الصدر تقييماً قلبياً، بينما يستدعي عجز عصبي جديد أو سقوط متكرر غير مفسر تقييماً عصبياً، ويستوجب ألم الورك أو عجز تحمل الوزن استبعاد الكسر، كما يحتاج ضرب الرأس لدى متناولي مضادات التخثر إلى يقظة وتصوير عند الاستطباب. وناقش مبكراً التخطيط المسبق للرعاية وتفضيلات المريض عند تقدم الوهن."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Recognising frailty and falls risk",
+        "text": "Frailty is a state of reduced physiological reserve that makes an older person vulnerable to deterioration after minor stressors such as infection or a new medicine, recognised through slow gait, weak grip, weight loss, exhaustion and low activity, or validated tools in the medical record. Ask every older adult periodically about falls in the past year, their number and injuries, fear of falling and consequent activity restriction, and observe gait and balance, using a timed up-and-go test where helpful. Review sedative and blood-pressure-lowering medicines, lying and standing blood pressure, vision, hearing, feet and footwear, cognition, mood and nutrition, and home hazards such as poor lighting, loose rugs and absent bathroom rails."
+      },
+      {
+        "heading": "Multifactorial assessment and interventions",
+        "text": "Anyone who has fallen or has gait or balance disturbance needs multifactorial assessment leading to individually tailored interventions rather than general advice alone. Effective measures include progressive strength and balance exercise supervised by physiotherapy, occupational-therapy home assessment and modification, medication review aimed at stopping or reducing sedatives and drugs causing postural hypotension, vision correction and cataract treatment where needed, foot care, treatment of proven vitamin D deficiency, and assessment of bone health and fracture risk with osteoporosis treatment where indicated. Involve the patient and family in realistic goals that preserve independence and confidence instead of restricting movement out of fear."
+      },
+      {
+        "heading": "Follow-up and red flags",
+        "text": "Review the patient after any fall to establish its cause and injuries and to adjust the plan, and follow up exercise adherence, medication changes, postural blood pressure and fracture risk at defined intervals, with a written care plan coordinating doctor, nursing, physiotherapy and social services where needs are multiple. Syncope, palpitations or chest pain warrant cardiac assessment, new focal neurology or recurrent unexplained falls warrant neurological assessment, hip pain or inability to bear weight requires exclusion of fracture, and head injury in people taking anticoagulants needs vigilance and imaging where indicated. Discuss advance care planning and patient preferences early as frailty progresses."
+      }
+    ]
+  },
+  "slug": "frailty-falls-older-adults",
+  "title": {
+    "ar": "تقييم الوهن والسقوط لدى كبار السن",
+    "en": "Frailty and falls assessment in older adults"
+  },
+  "url": "https://www.nice.org.uk/guidance/cg161",
+  "version": "Marjea team summary v1 (original wording)"
+}

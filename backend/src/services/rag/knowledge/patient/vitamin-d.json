@@ -1,0 +1,44 @@
+{
+  "slug": "vitamin-d",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "فيتامين د: التحليل والنقص والمكملات عموماً",
+    "en": "Vitamin D: test, deficiency and supplements in general"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "لماذا يهم فيتامين د وكيف نحصل عليه؟",
+        "text": "يساعد فيتامين د الجسم على امتصاص الكالسيوم والحفاظ على صحة العظام والعضلات. يصنع الجلد معظمه عند التعرض لأشعة الشمس، ويوجد بكميات أصغر في أطعمة مثل الأسماك الدهنية والأطعمة المدعّمة، كما يتوفر كمكمل غذائي. ويقيس تحليل الدم عادة صورة التخزين من الفيتامين، ويسمّى 25-هيدروكسي فيتامين د، لمعرفة ما إذا كان مستواك منخفضاً. وقد يطلبه الطبيب عند ألم عظام أو ضعف عضلات أو خطر هشاشة العظام أو قلة التعرض للشمس، وليس بالضرورة ضمن كل فحص دوري. ويزداد خطر النقص أيضاً لدى من يغطون جلدهم معظم الوقت خارج المنزل يومياً."
+      },
+      {
+        "heading": "ماذا يعني النقص؟",
+        "text": "نقص فيتامين د شائع، خاصة مع قلة الشمس أو تغطية الجلد أو البشرة الداكنة أو تقدم العمر أو بعض أمراض الأمعاء والكلى. وقد لا يسبب النقص البسيط أعراضاً واضحة، بينما قد يرتبط النقص الشديد المطوّل بألم العظام وضعف العضلات ولين العظام لدى البالغين وكساح لدى الأطفال. لكن التعب وآلام الجسم أعراض عامة لها أسباب كثيرة، فلا تنسبها إلى فيتامين د وحده دون تقييم. وتختلف حدود «الكفاية» بين المختبرات والإرشادات، لذا يفسّر طبيبك نتيجتك مع عمرك وصحتك العامة، لا برقم منفرد. وإذا استمرت الأعراض رغم تصحيح النقص فينبغي البحث عن أسباب أخرى محتملة لها."
+      },
+      {
+        "heading": "المكملات عموماً ومتى تطلب الرعاية",
+        "text": "إذا أظهر التحليل نقصاً، قد ينصح الطبيب بمكمل فيتامين د بجرعة ومدة تناسبان نتيجتك وحالتك، ثم يعيد التحليل أحياناً للتأكد من التحسن؛ فلا تبدأ جرعات كبيرة ولا تستمر عليها طويلاً من نفسك، لأن الإفراط قد يرفع الكالسيوم ويضر الكلى. واتجاه مستواك عبر الزمن واستجابته للعلاج أبلغ من قراءة واحدة، ولا يحتاج التحليل عادة إلى صيام. واسأل طبيبك إن كان المكمل مناسباً لك أصلاً. واطلب الرعاية بسرعة عند كسر بعد إصابة بسيطة، أو ضعف عضلات متزايد، أو ألم عظام شديد مستمر. وناقش مع طبيبك أيضاً الغذاء الغني بالكالسيوم والنشاط البدني المناسب لصحة عظامك عموماً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Why vitamin D matters and where it comes from",
+        "text": "Vitamin D helps your body absorb calcium and maintain healthy bones and muscles. Your skin makes most of it when exposed to sunlight, smaller amounts come from foods such as oily fish and fortified products, and it is also available as a supplement. A blood test usually measures the storage form of the vitamin, called 25-hydroxyvitamin D, to see whether your level is low. Your doctor may order it for bone pain, muscle weakness, risk of osteoporosis or little sun exposure, rather than as part of every routine check-up. Ask your doctor whether testing would help in your case."
+      },
+      {
+        "heading": "What deficiency means",
+        "text": "Vitamin D deficiency is common, especially with little sun exposure, covered skin, darker skin, older age, or some bowel and kidney conditions. Mild deficiency may cause no clear symptoms, while severe, prolonged deficiency can be linked to bone pain, muscle weakness and softening of the bones in adults, and rickets in children. Tiredness and body aches, however, are general symptoms with many possible causes, so do not attribute them to vitamin D alone without assessment. Thresholds for 'sufficiency' differ between laboratories and guidelines, so your doctor interprets your result together with your age and overall health, not as a single number."
+      },
+      {
+        "heading": "Supplements in general and when to seek care",
+        "text": "If testing shows deficiency, your doctor may advise a vitamin D supplement at a dose and duration suited to your result and situation, sometimes repeating the test to confirm improvement; do not start large doses or continue them long-term on your own, because excess can raise calcium and harm the kidneys. The trend of your level over time and its response to treatment say more than one reading, and the test usually needs no fasting. Ask your doctor whether a supplement is appropriate for you at all. Seek care promptly for a fracture after a minor injury, increasing muscle weakness, or severe persistent bone pain."
+      }
+    ]
+  }
+}

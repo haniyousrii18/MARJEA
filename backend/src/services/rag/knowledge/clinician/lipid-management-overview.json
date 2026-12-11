@@ -1,0 +1,44 @@
+{
+  "slug": "lipid-management-overview",
+  "audience": "clinician",
+  "publisher": "NICE (UK) — cited as reference",
+  "url": "https://www.nice.org.uk/guidance/ng238",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "نظرة عامة على تدبير الدهون",
+    "en": "Lipid management overview"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "التقييم وتقدير الخطر",
+        "text": "يبدأ تدبير الدهون بتقييم شامل لخطر القلب والأوعية: التاريخ المرضي، وضغط الدم، والتدخين، والسكري، ووظائف الكلى، والتاريخ العائلي لمرض القلب المبكر أو ارتفاع الكولسترول العائلي. يُقاس ملف دهون كامل، ويُقدَّر الخطر بأداة معتمدة مع مراعاة عوامل قد تقلل التقدير أو تزيده مثل الأمراض الالتهابية المزمنة والحرمان الاجتماعي. تُستبعد الأسباب الثانوية كقصور الغدة الدرقية والمتلازمة الكلوية وبعض الأدوية. الهدف ليس رقماً منفرداً بل خفض الخطر الكلي، ويُتخذ القرار بمشاركة المريض بعد شرح الفوائد والأعباء. تُعاد قياسات الدهون بتوقيت مناسب بعيداً عن المرض الحاد الذي قد يشوّه النتائج مؤقتاً ويضلل القرار العلاجي."
+      },
+      {
+        "heading": "العلاج ونمط الحياة",
+        "text": "تُبنى الخطة على نمط حياة صحي للقلب: إقلاع عن التدخين، وغذاء متوازن، ونشاط بدني منتظم، وضبط الوزن والضغط والسكري. عند استطباب خافضات الدهون، تُعد الستاتينات عالية الشدة الخيار الأول عادة، مع شرح الأعراض العضلية المحتملة والتفاعلات الدوائية وضرورة الإبلاغ عن ألم عضلي غير مفسر. تُراجع الاستجابة بملف دهون بعد بدء العلاج أو تعديله، وتُضاف أدوية أخرى كالإيزيتيميب أو مثبطات PCSK9 وفق معايير الإرشادات المحلية عند بقاء الخطر مرتفعاً رغم العلاج الأمثل والالتزام الجيد. مناقشة تفضيلات المريض بشأن العلاج اليومي طويل الأمد جزء أصيل من القرار، لا إضافة لاحقة بعد الوصفة."
+      },
+      {
+        "heading": "المتابعة والتنبيهات",
+        "text": "تشمل المتابعة مراجعة الالتزام وتحمل الدواء، وضبط عوامل الخطر الأخرى، وإعادة تقدير الخطر دورياً. لا تُجرى تحاليل إنزيمات الكبد أو العضلات روتينياً بلا سبب، بل عند أعراض أو مخاطر محددة وفق الإرشادات. يُحال المريض إلى اختصاصي الدهون عند اشتباه ارتفاع الكولسترول العائلي، أو دهون ثلاثية شديدة الارتفاع مع خطر التهاب البنكرياس، أو عدم تحمل متكرر للستاتينات. ويُوثَّق القرار المشترك وخطط إعادة القياس، مع تذكير المريض بأن العلاج وقائي طويل الأمد وأن إيقافه دون مشورة يعيد الخطر تدريجياً. توثيق مستوى الخطر الأساسي يسهل تقييم أثر التدخلات اللاحقة ومقارنة الاستجابة عبر زيارات المتابعة المتتالية بموضوعية."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Assessment and risk estimation",
+        "text": "Lipid management starts with overall cardiovascular risk assessment: history, blood pressure, smoking, diabetes, kidney function, and family history of premature heart disease or familial hypercholesterolaemia. Measure a full lipid profile and estimate risk with a validated tool, allowing for factors that may under- or over-estimate it, such as chronic inflammatory disease and social deprivation. Exclude secondary causes such as hypothyroidism, nephrotic syndrome and some medicines. The aim is not a single number but lowering total risk, decided jointly with the patient after explaining benefits and burdens. Repeat lipid measurements at a suitable time, away from acute illness that can temporarily distort results and mislead decisions."
+      },
+      {
+        "heading": "Treatment and lifestyle",
+        "text": "Build the plan on a heart-healthy lifestyle: smoking cessation, balanced diet, regular activity, and control of weight, blood pressure and diabetes. When lipid-lowering therapy is indicated, high-intensity statins are usually first line, with counselling on possible muscle symptoms, drug interactions and reporting unexplained muscle pain. Review response with a lipid profile after starting or changing treatment, and add agents such as ezetimibe or PCSK9 inhibitors per local guideline criteria when risk remains high despite optimal therapy and good adherence. Discussing patient preferences about long-term daily therapy is integral to the decision, not an afterthought following the prescription."
+      },
+      {
+        "heading": "Follow-up and alerts",
+        "text": "Follow-up covers adherence and tolerance, control of other risk factors, and periodic risk re-estimation. Liver or muscle enzyme tests are not routine without cause, but are done for symptoms or specific risks per guidance. Refer to a lipid specialist for suspected familial hypercholesterolaemia, severely raised triglycerides with pancreatitis risk, or repeated statin intolerance. Document the shared decision and re-measurement plan, reminding the patient that treatment is long-term prevention and stopping without advice gradually restores risk. Documenting baseline risk makes it easier to judge later interventions and compare response objectively across successive follow-up visits."
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "imaging-preparation",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/diagnosticimaging.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "الاستعداد لفحوصات التصوير: الأشعة والموجات فوق الصوتية والأشعة المقطعية والرنين",
+    "en": "Preparing for imaging: X-ray, ultrasound, CT and MRI"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا يميز كل فحص؟",
+        "text": "الأشعة السينية سريعة وتُظهر العظام وبعض مشكلات الصدر، وتستخدم جرعة صغيرة من الإشعاع. الموجات فوق الصوتية تستخدم موجات صوتية بلا إشعاع، وتناسب فحص البطن والحوض ومتابعة الحمل. الأشعة المقطعية تلتقط صوراً مقطعية مفصلة بسرعة لكن بإشعاع أعلى، وقد تحتاج صبغة وريدية. أما الرنين المغناطيسي فيستخدم مغناطيساً قوياً بلا إشعاع، ويعطي صوراً دقيقة للأنسجة الرخوة، لكنه أطول زمناً وأعلى صوتاً. يختار الطبيب الفحص الذي يجيب عن السؤال الطبي بأقل عبء ومخاطرة ممكنة. أخبر الفريق أيضاً إذا كنت تعاني رهاب الأماكن المغلقة، فقد تتوفر وسائل تساعدك على إتمام فحص الرنين بهدوء. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "كيف تستعد؟",
+        "text": "اتبع تعليمات مركز الأشعة بدقة: قد يُطلب الصيام ساعات قبل بعض فحوصات البطن أو الصبغة، أو شرب ماء وملء المثانة قبل موجات الحوض فوق الصوتية. أخبر الفريق دائماً باحتمال الحمل، وبأي حساسية سابقة من الصبغة، وبأمراض الكلى أو السكري وأدويتك. قبل الرنين المغناطيسي أزل المعادن والمجوهرات، وأخبرهم بأي غرسات أو منظم ضربات قلب أو شظايا معدنية، لأن المغناطيس القوي قد يؤثر فيها. ارتدِ ملابس مريحة بلا أجزاء معدنية، واحضر تقاريرك وصورك السابقة للمقارنة. الوصول مبكراً قليلاً يمنح وقتاً لاستكمال الأوراق وخلع المعادن والإجابة عن أسئلة السلامة دون استعجال أو توتر."
+      },
+      {
+        "heading": "أثناء الفحص وبعده",
+        "text": "أثناء الفحص ستحتاج غالباً للثبات التام لحظات، وقد يُطلب حبس النفس. الصبغة الوريدية قد تسبب إحساساً عابراً بالدفء أو طعماً معدنياً. بعد الفحص يمكنك عادة العودة لأنشطتك، ويُنصح بشرب الماء بعد الصبغة ما لم يمنع الطبيب ذلك. النتيجة لا تظهر فوراً غالباً؛ إذ يقرأ طبيب الأشعة الصور ويكتب تقريراً لطبيبك المعالج الذي يربط النتيجة بأعراضك وتحاليلك. اسأل متى وكيف ستصلك النتيجة، ولا تفسر الصور وحدك قبل مناقشة التقرير. إذا لم تصلك النتيجة في الموعد المتوقع، فتواصل مع الجهة التي طلبت الفحص للمتابعة وعدم ضياع التقرير. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "How the scans differ",
+        "text": "X-rays are quick, show bones and some chest problems, and use a small dose of radiation. Ultrasound uses sound waves with no radiation and suits the abdomen, pelvis and pregnancy monitoring. CT scans take detailed cross-sectional images quickly but with more radiation, and may need intravenous contrast dye. MRI uses a strong magnet with no radiation and gives detailed soft-tissue images, but takes longer and is noisy. Clinicians choose the test that answers the medical question with the least burden and risk possible. Also tell the team if you have claustrophobia, as measures may be available to help you complete an MRI calmly."
+      },
+      {
+        "heading": "How to prepare",
+        "text": "Follow the imaging centre's instructions exactly: you may need to fast for hours before some abdominal or contrast studies, or drink water and fill your bladder before a pelvic ultrasound. Always tell the team about possible pregnancy, any previous contrast allergy, kidney disease or diabetes, and your medicines. Before MRI, remove metal and jewellery and mention any implants, pacemaker or metal fragments, because the strong magnet can affect them. Wear comfortable clothes without metal parts and bring previous reports and images for comparison. Arriving a little early allows time for paperwork, removing metal, and answering safety questions without rushing or stress."
+      },
+      {
+        "heading": "During and after the scan",
+        "text": "During the scan you will usually need to lie still, and may be asked to hold your breath briefly. Intravenous contrast can cause a passing warm feeling or metallic taste. Afterwards you can usually return to normal activities, and drinking water after contrast is advised unless your clinician says otherwise. Results are rarely instant; a radiologist reads the images and writes a report for your clinician, who links it to your symptoms and tests. Ask when and how you will receive the result, and do not interpret images alone before discussing the report. If the result does not arrive when expected, contact the requesting service so the report is not lost."
+      }
+    ]
+  }
+}

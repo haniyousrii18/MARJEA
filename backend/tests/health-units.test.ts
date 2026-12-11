@@ -4,7 +4,7 @@ import { parseEntry, parseOnset, parseSymptom } from '../src/services/health/inp
 import { generateToken, hashToken, isTokenShape, parseLifetimeHours } from '../src/services/health/shareToken.js';
 import { SlidingWindow } from '../src/services/rateLimit.js';
 import { parsePrepContent } from '../src/services/health/prep.js';
-import { preCheck, shapeReply, validateMessages } from '../src/services/health/assistantService.js';
+import { preCheck, shapeReply, toLibraryContext, validateMessages } from '../src/services/health/assistantService.js';
 import { searchItems, toPromptContext, type RecordItem } from '../src/services/health/context.js';
 import { toGeminiSchema } from '../src/services/ai/chat.js';
 
@@ -201,5 +201,37 @@ describe('provider schema conversion', () => {
     expect(g.type).toBe('OBJECT');
     expect(g.properties.a.items.type).toBe('STRING');
     expect(g.required).toEqual(['a']);
+  });
+});
+
+describe('library-grounded general answers', () => {
+  const { text, aliasToSource } = toLibraryContext([
+    {
+      chunkId: 'c1', heading: 'ما هو LDL؟', content: 'الكوليسترول الضار...', language: 'ar',
+      score: 0.9, vectorScore: 0.9, keywordScore: 0.5,
+      source: { slug: 'lipids-cholesterol-test-ar', title: 'دهون الدم', publisher: 'MedlinePlus', url: 'https://medlineplus.gov/cholesterol.html', audience: 'patient' },
+    },
+  ]);
+
+  it('aliases each library source once and puts passages in the prompt section', () => {
+    expect(text).toContain('L1');
+    expect(aliasToSource.get('L1')?.publisher).toBe('MedlinePlus');
+  });
+
+  it('accepts a general answer grounded only in the library (no record mention needed)', () => {
+    const r = shapeReply(
+      { intent: 'answer', message: 'LDL هو الكوليسترول الضار، حسب مكتبة مرجع الطبية. اسأل طبيبك عما يعنيه لك.', citations: [], library_citations: ['L1', 'L99'] },
+      new Map(), 'ar', aliasToSource,
+    );
+    expect(r.kind).toBe('reply');
+    if (r.kind === 'reply') {
+      expect(r.intent).toBe('answer');
+      expect(r.libraryCitations.map((c) => c.slug)).toEqual(['lipids-cholesterol-test-ar']);
+    }
+  });
+
+  it('still rejects an ungrounded general answer', () => {
+    const r = shapeReply({ intent: 'answer', message: 'LDL is bad cholesterol.', library_citations: ['L42'] }, new Map(), 'en', aliasToSource);
+    expect(r.kind === 'reply' && r.intent).toBe('not_found');
   });
 });

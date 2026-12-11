@@ -1,0 +1,44 @@
+{
+  "slug": "acute-chest-pain-assessment",
+  "audience": "clinician",
+  "publisher": "NICE (UK) — cited as reference",
+  "url": "https://www.nice.org.uk/guidance/ng95",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "نظرة عامة على تقييم ألم الصدر الحاد",
+    "en": "Acute chest pain assessment overview"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "التقييم الفوري والفرز",
+        "text": "يُقيَّم ألم الصدر الحاد أولاً من حيث الاستقرار: مجرى الهواء والتنفس والدورة الدموية والعلامات الحيوية وتشبع الأكسجين، مع تخطيط قلب خلال دقائق عند اشتباه سبب قلبي. تُستكشف طبيعة الألم وانتشاره ومدته ومحفزاته والأعراض المرافقة كضيق النفس والتعرق والغثيان والخفقان، وعوامل خطر القلب والتاريخ السابق. تُبقى في الذهن الأسباب المهددة للحياة: متلازمة الشريان التاجي الحادة، وتسلخ الأبهر، والانصمام الرئوي، واسترواح الصدر التوتري، والتهاب التامور. أي عدم استقرار أو تخطيط قلب إقفاري يستدعي تصعيداً فورياً ومسار رعاية عاجلة. مقارنة تخطيط القلب بتخطيطات سابقة قد تكشف تغيرات جديدة خفية وتغير تصنيف الخطر وخطة التدبير الفورية."
+      },
+      {
+        "heading": "الفحوصات والتصنيف",
+        "text": "يُقاس التروبونين القلبي عالي الحساسية وفق بروتوكولات توقيت معتمدة مع إعادة القياس عند الحاجة، ويُفسَّر ضمن السياق السريري وتخطيط القلب لا منفرداً. تشمل الفحوصات الأساسية تعداد الدم ووظائف الكلى والشوارد، وصورة صدر عند الاستطباب، وفحوصات موجهة كتصوير الأبهر المقطعي عند اشتباه التسلخ أو تصوير الشرايين الرئوية عند اشتباه الانصمام بعد تقدير الاحتمالية. تُستخدم درجات خطر معتمدة لتوجيه الإدخال والمراقبة والتصوير التاجي. الألم العضلي الهيكلي أو الارتجاعي تشخيص استبعاد بعد نفي الأسباب الخطيرة بما يناسب الاحتمالية. توثيق وقت بدء الألم ووقت تخطيط القلب والتروبونين يدعم قرارات البروتوكول واستمرارية الرعاية بين الفرق المعالجة."
+      },
+      {
+        "heading": "التدبير الأولي والمتابعة",
+        "text": "يعتمد التدبير على السبب المرجح: في متلازمة الشريان التاجي الحادة تُعطى مضادات الصفيحات ومضادات التخثر والمسكنات وفق البروتوكولات المحلية، ويُرتَّب إعادة تروية عاجلة عند ارتفاع مقطع ST. يُعطى الأكسجين فقط عند انخفاض التشبع، وتُتجنب النترات عند انخفاض الضغط أو اشتباه احتشاء البطين الأيمن أو استخدام مثبطات PDE5 حديثاً. عند الخروج بعد استبعاد السبب القلبي تُعطى تعليمات عودة واضحة وخطة متابعة لعوامل الخطر وفحوصات لاحقة عند الحاجة. يُوثَّق التقييم والقرار المشترك وأسباب عدم الإدخال إن حدث. معالجة القلق المصاحب وشرح خطوات التقييم للمريض جزء من رعاية آمنة وإنسانية في الوقت نفسه."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Immediate assessment and triage",
+        "text": "Assess acute chest pain first for stability: airway, breathing, circulation, vital signs and oxygen saturation, with an ECG within minutes when a cardiac cause is suspected. Explore pain character, radiation, duration, triggers and associated breathlessness, sweating, nausea and palpitations, plus cardiac risk factors and past history. Keep life-threatening causes in mind: acute coronary syndrome, aortic dissection, pulmonary embolism, tension pneumothorax and pericarditis. Any instability or ischaemic ECG mandates immediate escalation and an urgent care pathway. Comparing the ECG with previous tracings may reveal subtle new changes and alter risk classification and immediate management."
+      },
+      {
+        "heading": "Investigations and stratification",
+        "text": "Measure high-sensitivity cardiac troponin using validated timing protocols with repeat sampling when needed, interpreting it within the clinical and ECG context, not alone. Basic tests include blood count, kidney function and electrolytes, chest imaging when indicated, and directed studies such as CT aortography for suspected dissection or CT pulmonary angiography for suspected embolism after probability assessment. Use validated risk scores to guide admission, monitoring and coronary imaging. Musculoskeletal or reflux pain is a diagnosis of exclusion after appropriately ruling out serious causes. Documenting pain onset and ECG and troponin times supports protocol decisions and continuity between treating teams."
+      },
+      {
+        "heading": "Initial management and follow-up",
+        "text": "Management follows the likely cause: in acute coronary syndrome give antiplatelets, anticoagulation and analgesia per local protocols, arranging urgent reperfusion for ST elevation. Give oxygen only if saturation is low, and avoid nitrates with hypotension, suspected right ventricular infarction, or recent PDE5 inhibitor use. On discharge after excluding a cardiac cause, give clear return advice and a follow-up plan for risk factors and further tests if needed. Document the assessment, shared decision, and reasons for non-admission if applicable. Addressing accompanying anxiety and explaining assessment steps to the patient is part of safe, humane care alike."
+      }
+    ]
+  }
+}

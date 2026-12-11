@@ -1,0 +1,44 @@
+{
+  "slug": "blood-pressure-medicines",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/highbloodpressuremedicines.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "أدوية ضغط الدم: الأنواع الرئيسية",
+    "en": "Blood pressure medicines: the main types"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "لماذا توجد أنواع كثيرة؟",
+        "text": "ارتفاع ضغط الدم غالباً بلا أعراض، لكنه يزيد مع الوقت احتمال أمراض القلب والسكتات والكلى والعينين. تعمل أدوية الضغط بطرق مختلفة: بعضها يرخي الأوعية الدموية، وبعضها يقلل السوائل في الجسم، وبعضها يبطئ ضربات القلب أو يقلل قوتها، وبعضها يتدخل في هرمونات ترفع الضغط. لذلك قد يحتاج الشخص دواءً واحداً أو مزيجاً، ويختار الطبيب بناء على العمر والحالات المصاحبة مثل السكري أو أمراض الكلى أو القلب، والآثار الجانبية المحتملة. الهدف ليس رقماً واحداً للجميع، بل هدف يناسب حالتك. ويساعد فهم طريقة عمل دوائك على معرفة سبب المتابعة المطلوبة وعدم مقارنته بأدوية الأقارب أو الأصدقاء ذوي الحالات المختلفة عنك."
+      },
+      {
+        "heading": "الأنواع الرئيسية باختصار",
+        "text": "تشمل المجموعات الشائعة مثبطات الإنزيم المحول للأنجيوتنسين وحاصرات مستقبلات الأنجيوتنسين، التي تساعد الأوعية على الاسترخاء وتحمي الكلى لدى بعض المرضى؛ وحاصرات قنوات الكالسيوم التي ترخي الأوعية أيضاً؛ ومدرات البول التي تقلل الماء والملح الزائدين؛ وحاصرات بيتا التي تبطئ القلب وتستخدم لحالات معينة. لكل مجموعة احتياطات: فبعضها لا يناسب الحمل، وبعضها يحتاج تحاليل للكلى والأملاح، وبعضها قد يسبب تورم الكاحل أو سعالاً أو دوخة. اسأل طبيبك لماذا اختار دواءك وما المتابعة اللازمة له. وإذا ظهرت آثار جانبية مزعجة فأخبر طبيبك بدلاً من تحملها بصمت أو إيقاف العلاج، فغالباً توجد بدائل أو تعديلات ممكنة بأمان."
+      },
+      {
+        "heading": "الاستخدام الآمن وعلامات الخطر",
+        "text": "تناول أدويتك بانتظام كما وُصفت، حتى لو شعرت بأنك بخير وكانت قياساتك جيدة؛ فهذا غالباً دليل على أن العلاج يعمل، لا على انتهاء الحاجة إليه. لا توقف الدواء أو تغيّر جرعته فجأة بنفسك، فقد يرتفع الضغط أو تحدث مشكلات أخرى. قِس ضغطك بالطريقة الصحيحة وسجّل القراءات مع التاريخ والأعراض. اطلب الرعاية بسرعة عند ألم في الصدر أو ضيق نفس أو ضعف مفاجئ أو صعوبة في الكلام أو تغير مفاجئ في الرؤية، مهما كانت قراءة الضغط، وأخبر الطبيب عن أي دوخة شديدة أو إغماء. واصطحب قراءاتك وقائمة أدويتك إلى المواعيد حتى تُبنى القرارات على الصورة الكاملة لا على الذاكرة وحدها في يوم الزيارة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Why there are many types",
+        "text": "High blood pressure often causes no symptoms, yet over time it raises the chance of heart disease, stroke, and kidney and eye damage. Blood pressure medicines work in different ways: some relax blood vessels, some reduce fluid in the body, some slow the heartbeat or reduce its force, and some block hormones that raise pressure. A person may therefore need one medicine or a combination, chosen according to age and conditions such as diabetes, kidney or heart disease, and possible side effects. The target is not one number for everyone, but one suited to you. Understanding how your medicine works helps explain its monitoring and why it should not be compared with relatives' or friends' treatments."
+      },
+      {
+        "heading": "The main types in brief",
+        "text": "Common groups include ACE inhibitors and angiotensin receptor blockers, which help vessels relax and protect kidneys in some patients; calcium channel blockers, which also relax vessels; diuretics, which reduce extra water and salt; and beta blockers, which slow the heart and are used for certain conditions. Each group has cautions: some are unsuitable in pregnancy, some need kidney and salt blood tests, and some may cause ankle swelling, cough or dizziness. Ask your doctor why your medicine was chosen and what monitoring it needs. Take your readings and medicine list to appointments so decisions are based on the full picture rather than memory alone."
+      },
+      {
+        "heading": "Safe use and warning signs",
+        "text": "Take your medicines regularly as prescribed, even when you feel well and readings look good; that usually means treatment is working, not that it is no longer needed. Do not stop suddenly or change the dose yourself, as pressure may rise or other problems may occur. Measure blood pressure correctly and record readings with dates and symptoms. Seek care promptly for chest pain, breathlessness, sudden weakness, difficulty speaking or sudden vision change, whatever the reading, and tell your doctor about severe dizziness or fainting. Tell your doctor about bothersome side effects instead of suffering silently or stopping treatment, because safer alternatives or adjustments are often possible."
+      }
+    ]
+  }
+}

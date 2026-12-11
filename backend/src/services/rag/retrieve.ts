@@ -1,6 +1,7 @@
 import { query } from '../../config/db.js';
+import { expandQuery } from './synonyms.js';
 import { embedQuery } from './embed.js';
-import { RAG_MIN_KEYWORD, RAG_MIN_SCORE, RAG_STRONG_SCORE, RAG_TOP_K, RAG_VECTOR_WEIGHT, type Audience, type KnowledgeLang } from './config.js';
+import { RAG_MIN_KEYWORD, RAG_MIN_SCORE, RAG_MIN_VECTOR, RAG_STRONG_VECTOR, RAG_TOP_K, RAG_VECTOR_WEIGHT, type Audience, type KnowledgeLang } from './config.js';
 
 /**
  * Hybrid retrieval over the knowledge library:
@@ -53,11 +54,30 @@ export function cosineSimilarity(a: number[], b: number[]): number {
 
 const STOP = new Set([
   'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'is', 'are', 'how', 'what', 'when', 'should', 'i', 'do', 'does', 'can',
-  'في', 'من', 'إلى', 'على', 'ما', 'كيف', 'هل', 'أن', 'إن', 'هو', 'هي', 'لا', 'لم', 'ما', 'عند', 'بعد', 'قبل', 'عن', 'مع',
+  'في', 'من', 'الي', 'علي', 'ما', 'كيف', 'هل', 'ان', 'هو', 'هي', 'لا', 'لم', 'عند', 'بعد', 'قبل', 'عن', 'مع', 'ايه', 'يعني', 'عاوز', 'عايز', 'ازاي', 'ليه', 'امتي', 'فين', 'مين', 'اعمل', 'اكتب', 'لازم', 'كده', 'ده', 'دي',
 ]);
 
+/**
+ * Arabic normalization for keyword matching: diacritics/tatweel removed, ة→ه, ى→ي, hamza carriers folded
+ * (إ أ آ→ا, ؤ→و, ئ→ي). Patients type "الكليه" and "الكلى" and "الكُلْيَة" for the same word; the library
+ * should match all of them. Latin text is only lower-cased.
+ */
+export function normalizeArabic(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[إأآ]/g, 'ا')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي');
+}
+
 export function tokenize(text: string): string[] {
-  return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((t) => t.length > 1 && !STOP.has(t));
+  return (normalizeArabic(text).match(/[\p{L}\p{N}]+/gu) ?? [])
+    // Strip the definite article ال from longer Arabic words so "الكوليسترول" matches "كوليسترول".
+    .map((t) => (t.length > 4 && t.startsWith('ال') ? t.slice(2) : t))
+    .filter((t) => t.length > 1 && !STOP.has(t));
 }
 
 /** Share of distinct question tokens that appear in the passage (0..1). */
@@ -89,9 +109,9 @@ export function rankChunks(
     const vectorScore = cosineSimilarity(questionEmbedding, r.embedding);
     const keywordScore = keywordOverlap(question, r.content);
     const score = RAG_VECTOR_WEIGHT * vectorScore + (1 - RAG_VECTOR_WEIGHT) * keywordScore;
-    // Acceptance rule (see config.ts): floor + (shared vocabulary OR a very strong vector match alone).
-    if (score < minScore) continue;
-    if (keywordScore < RAG_MIN_KEYWORD && score < RAG_STRONG_SCORE) continue;
+    // Acceptance rule (see config.ts): strong semantic match alone, or solid combined match with vocabulary.
+    const accepted = vectorScore >= RAG_STRONG_VECTOR || (score >= minScore && keywordScore >= RAG_MIN_KEYWORD && vectorScore >= RAG_MIN_VECTOR);
+    if (!accepted) continue;
     scored.push({
       chunkId: r.chunk_id,
       heading: r.heading,
@@ -106,7 +126,18 @@ export function rankChunks(
   return scored.sort((x, y) => y.score - x.score).slice(0, topK);
 }
 
+// The library is small and changes only on ingest, so chunks are cached in memory briefly instead of
+// re-reading every embedding from the database on each question.
+const CHUNK_CACHE_TTL_MS = 60_000;
+const chunkCache = new Map<string, { at: number; rows: KnowledgeChunkRow[] }>();
+export function clearChunkCache(): void {
+  chunkCache.clear();
+}
+
 async function loadChunks(audience: Audience, language?: KnowledgeLang): Promise<KnowledgeChunkRow[]> {
+  const cacheKey = `${audience}:${language ?? 'all'}`;
+  const hit = chunkCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < CHUNK_CACHE_TTL_MS) return hit.rows;
   const res = await query(
     `SELECT c.id AS chunk_id, c.heading, c.content, c.embedding, c.language,
             s.slug AS source_slug, s.title, s.publisher, s.url, s.audience
@@ -115,7 +146,9 @@ async function loadChunks(audience: Audience, language?: KnowledgeLang): Promise
       WHERE s.audience = $1 ${language ? 'AND c.language = $2' : ''}`,
     language ? [audience, language] : [audience],
   );
-  return res.rows as KnowledgeChunkRow[];
+  const rows = res.rows as KnowledgeChunkRow[];
+  chunkCache.set(cacheKey, { at: Date.now(), rows });
+  return rows;
 }
 
 export interface KnowledgeSearchResult {
@@ -131,7 +164,9 @@ export async function searchKnowledge(
 ): Promise<KnowledgeSearchResult> {
   const q = question.trim();
   if (!q) return { passages: [], notFound: true };
-  const [embedding, rows] = await Promise.all([embedQuery(q), loadChunks(opts.audience, opts.language)]);
-  const passages = rankChunks(rows, q, embedding, opts);
+  // Dialect/abbreviation expansion (LDL, السكر التراكمي, صايم…) before both embedding and keyword scoring.
+  const expanded = expandQuery(q, normalizeArabic);
+  const [embedding, rows] = await Promise.all([embedQuery(expanded), loadChunks(opts.audience, opts.language)]);
+  const passages = rankChunks(rows, expanded, embedding, opts);
   return { passages, notFound: passages.length === 0 };
 }
