@@ -3,6 +3,7 @@ import { ENV } from '../src/config/env.js';
 import { GeminiProvider, pickFlashModel } from '../src/services/ai/geminiProvider.js';
 import { aiStatus } from '../src/services/ai/index.js';
 import { sanitizeAnalysis } from '../src/services/ai/sanitize.js';
+import { geminiBody, getChatProvider } from '../src/services/ai/chat.js';
 import { ProviderError } from '../src/services/ai/types.js';
 
 // Pure unit tests: no database, no network. The Gemini HTTP call is replaced by a stub.
@@ -181,5 +182,40 @@ describe('sanitizer', () => {
     expect(out.documentType).toBe('other');
     expect(out.facts.length).toBe(60);
     expect(out.facts[0].passage!.length).toBe(600);
+  });
+});
+
+describe('Gemini chat latency behaviour', () => {
+  const req = {
+    system: 'sys', messages: [{ role: 'user' as const, content: 'hi' }],
+    schemaName: 'r', schemaDescription: 'd',
+    schema: { type: 'object' as const, properties: { message: { type: 'string' } }, required: ['message'] },
+    maxTokens: 700,
+  };
+
+  it('sends thinkingBudget 0 so replies are not slowed by prolonged thinking', () => {
+    const body: any = geminiBody('gemini-2.5-flash-lite', req);
+    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
+  });
+
+  it('retries once automatically on rate limit instead of failing the patient', async () => {
+    ENV.AI_PROVIDER = 'gemini';
+    ENV.GEMINI_API_KEY = 'test-key';
+    const fetchStub = vi.fn()
+      .mockResolvedValueOnce(reply(429, {}))
+      .mockResolvedValueOnce(reply(200, geminiText({ intent: 'answer', message: 'ok' })));
+    vi.stubGlobal('fetch', fetchStub);
+    const out: any = await getChatProvider()!.complete(req);
+    expect(out.message).toBe('ok');
+    expect(fetchStub).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not retry auth failures', async () => {
+    ENV.AI_PROVIDER = 'gemini';
+    ENV.GEMINI_API_KEY = 'test-key';
+    const fetchStub = vi.fn().mockResolvedValue(reply(401, {}));
+    vi.stubGlobal('fetch', fetchStub);
+    await expect(getChatProvider()!.complete(req)).rejects.toMatchObject({ code: 'AUTH' });
+    expect(fetchStub).toHaveBeenCalledTimes(1);
   });
 });

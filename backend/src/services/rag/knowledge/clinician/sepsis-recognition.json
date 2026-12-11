@@ -1,0 +1,44 @@
+{
+  "slug": "sepsis-recognition",
+  "audience": "clinician",
+  "publisher": "NICE (UK) — cited as reference",
+  "url": "https://www.nice.org.uk/guidance/ng51",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "التعرف على الإنتان في الرعاية الأولية",
+    "en": "Sepsis recognition in primary care"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "متى نشتبه بالإنتان؟",
+        "text": "الإنتان استجابة مهددة للحياة تجاه عدوى، وقد يبدأ بأعراض غير نوعية: حمى أو انخفاض حرارة، وتسارع نبض أو تنفس، وتشوش أو نعاس جديد، وقلة بول، وطفح لا يزول بالضغط، وألم شديد. يزداد الخطر عند كبار السن والرضع وضعف المناعة والسكري والأمراض المزمنة وبعد الجراحة أو مع القثاطر والجروح. غياب الحمى لا ينفي الإنتان، خاصة عند كبار السن ومثبطي المناعة. السؤال المحوري في كل عدوى: هل توجد علامات خلل عضو أو تدهور عام يستدعي تصعيداً فورياً بدل المتابعة الروتينية؟ توثيق وقت الاشتباه والعلامات الحيوية ووقت التصعيد يدعم استمرارية الرعاية وتقييم جودة الاستجابة لاحقاً بموضوعية ووضوح."
+      },
+      {
+        "heading": "التقييم والتصعيد",
+        "text": "يشمل التقييم العلامات الحيوية كاملة: الحرارة والنبض وضغط الدم ومعدل التنفس وتشبع الأكسجين ومستوى الوعي وإخراج البول، مع البحث عن مصدر العدوى. تُستخدم أنظمة إنذار مبكر معتمدة محلياً لدعم القرار لا لاستبداله. عند اشتباه إنتان عالي الخطورة يُرتَّب نقل عاجل للمستشفى دون تأخير بفحوصات غير ضرورية، ويُبلَّغ فريق الاستقبال بالاشتباه والعلامات الحيوية والوقت. في المستشفى تُعطى حزمة الإنتان: أكسجين عند الحاجة، ومزارع دم قبل المضادات دون تأخيرها، ومضادات وريدية واسعة الطيف مبكراً، وسوائل وقياس لاكتات وبول. الانتباه لتغير سلوك كبار السن أو هذيانهم الجديد قد يكون العلامة الأبكر لعدوى خطيرة متطورة لديهم."
+      },
+      {
+        "heading": "الوقاية والمتابعة",
+        "text": "تشمل الوقاية التطعيمات الموصى بها، وضبط السكري والأمراض المزمنة، والعناية بالجروح والقثاطر، واستخدام المضادات بحكمة دون تأخيرها عند الاشتباه الجدي. يُعلَّم المرضى عالي الخطورة وأسرهم علامات التدهور وخطة طلب مساعدة عاجلة، وتُوثَّق في خطة الرعاية. بعد نوبة إنتان يحتاج كثيرون متابعة للضعف الجسدي والمعرفي والنفسي ومراجعة الأدوية واللقاحات وخطة الوقاية من التكرار. تُراجع كل حالة تأخر تشخيصها ضمن تحسين الجودة، لأن التعرف المبكر والعلاج السريع هما العاملان الأكثر تأثيراً في النجاة. إعادة تقييم المريض الذي لم يتحسن كما هو متوقع أهم من الاطمئنان لتشخيص أولي بسيط سابق. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "When to suspect sepsis",
+        "text": "Sepsis is a life-threatening response to infection and may start non-specifically: fever or low temperature, fast pulse or breathing, new confusion or drowsiness, reduced urine, a non-blanching rash, or severe pain. Risk rises in older adults, infants, immunocompromise, diabetes, chronic disease, after surgery, and with catheters or wounds. Absence of fever does not exclude sepsis, especially in older or immunosuppressed patients. The key question in every infection: are there signs of organ dysfunction or general deterioration needing immediate escalation rather than routine follow-up? Documenting suspicion time, vital signs and escalation time supports continuity of care and objective later quality assessment."
+      },
+      {
+        "heading": "Assessment and escalation",
+        "text": "Assess full vital signs: temperature, pulse, blood pressure, respiratory rate, oxygen saturation, consciousness level and urine output, while seeking the infection source. Use locally validated early-warning scores to support, not replace, judgement. With suspected high-risk sepsis, arrange urgent hospital transfer without delay from unnecessary tests, and alert the receiving team to the suspicion, vital signs and timing. In hospital the sepsis bundle applies: oxygen if needed, blood cultures before antibiotics without delaying them, early broad-spectrum intravenous antibiotics, fluids, and lactate and urine measurement. Noticing behaviour change or new delirium in older adults may be the earliest sign of developing serious infection."
+      },
+      {
+        "heading": "Prevention and follow-up",
+        "text": "Prevention includes recommended vaccinations, control of diabetes and chronic disease, wound and catheter care, and wise antibiotic use without delaying them when suspicion is serious. Teach high-risk patients and families deterioration signs and an urgent help plan, documented in the care plan. After sepsis many people need follow-up for physical, cognitive and psychological weakness, medication and vaccine review, and recurrence prevention. Review every delayed diagnosis for quality improvement, because early recognition and rapid treatment most influence survival. Reassessing a patient who is not improving as expected matters more than reassurance from an earlier simple diagnosis."
+      }
+    ]
+  }
+}

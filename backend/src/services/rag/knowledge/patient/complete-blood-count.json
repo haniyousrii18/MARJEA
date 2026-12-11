@@ -1,0 +1,44 @@
+{
+  "slug": "complete-blood-count",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "صورة الدم الكاملة: الهيموغلوبين وكريات الدم البيضاء والصفائح",
+    "en": "Complete blood count (CBC): haemoglobin, white cells and platelets"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا تقيس صورة الدم الكاملة؟",
+        "text": "صورة الدم الكاملة تحليل شائع يعدّ مكونات الدم الرئيسة ويصفها. الهيموغلوبين هو البروتين داخل كريات الدم الحمراء الذي يحمل الأكسجين، وانخفاضه يسمّى فقر الدم وقد يسبب تعباً وشحوباً وضيق نفس. وكريات الدم البيضاء جزء من جهاز المناعة، وقد ترتفع مع العدوى أو الالتهاب وتنخفض لأسباب متعددة. أما الصفائح فهي أجزاء خلوية صغيرة تساعد الدم على التجلط وإيقاف النزيف. ويعرض التقرير أيضاً عدد كريات الدم الحمراء وحجمها ومؤشرات أخرى تساعد الطبيب على تضييق أسباب أي قيمة غير طبيعية. وقد يطلب الطبيب فحصاً مجهرياً لشريحة دم إذا احتاج تفاصيل إضافية عن الخلايا."
+      },
+      {
+        "heading": "لماذا تُطلب وكيف تستعد لها؟",
+        "text": "يطلب الأطباء صورة الدم للتحقق من فقر الدم أو العدوى أو مشكلات النزيف، وللمتابعة قبل العمليات أو أثناء علاجات قد تؤثر في الدم، وضمن فحوصات دورية كثيرة. ولا تحتاج عادة إلى صيام، ما لم تُطلب تحاليل أخرى صائمة في العينة نفسها، فاسأل مختبرك عند الشك. وقد تتأثر القيم بالمرض الحديث والحمل والتدخين والرياضة الشديدة وبعض الأدوية، كما تختلف النطاقات المرجعية حسب العمر والجنس والمختبر. لذا تُفسَّر نتيجتك دائماً مع أعراضك وتاريخك، لا بمقارنتها بنطاقات وجدتها في مكان آخر. وإذا شعرت بدوار أثناء سحب الدم فأخبر الفني واجلس قليلاً قبل المغادرة بأمان."
+      },
+      {
+        "heading": "قراءة النتيجة وعلامات تستدعي الرعاية",
+        "text": "قيمة واحدة خارج النطاق قليلاً شائعة ولا تعني وحدها مرضاً خطيراً؛ فقد يعيد الطبيب التحليل بعد فترة أو يطلب فحوصات إضافية مثل مخزون الحديد لمعرفة السبب. واتجاه قيمك عبر الزمن، كالهيموغلوبين المتناقص تدريجياً، أبلغ غالباً من قراءة منفردة. لا تبدأ مكملات حديد أو غيرها بناءً على التقرير وحده، لأن علاج فقر الدم يعتمد على سببه. واطلب الرعاية بسرعة عند نزيف لا يتوقف، أو كدمات واسعة غير مفسرة، أو حمى مع تدهور سريع، أو شحوب شديد مع ضيق نفس أو ألم صدر، واسأل طبيبك عن تفسير نتيجتك. واسأل طبيبك أيضاً عن موعد إعادة التحليل وما إذا كنت تحتاج متابعة قريبة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What a complete blood count measures",
+        "text": "A complete blood count is a common test that counts and describes the main components of your blood. Haemoglobin is the protein inside red blood cells that carries oxygen; when it is low this is called anaemia and can cause tiredness, paleness and breathlessness. White blood cells are part of the immune system and may rise with infection or inflammation and fall for various reasons. Platelets are small cell fragments that help blood clot and stop bleeding. The report also shows the number and size of red cells and other indices that help your doctor narrow down the cause of any abnormal value."
+      },
+      {
+        "heading": "Why it is ordered and how to prepare",
+        "text": "Doctors order a blood count to check for anaemia, infection or bleeding problems, to monitor you before operations or during treatments that can affect the blood, and as part of many routine check-ups. It usually needs no fasting, unless other fasting tests are requested from the same sample, so ask your laboratory if unsure. Values can be affected by recent illness, pregnancy, smoking, strenuous exercise and some medicines, and reference ranges differ by age, sex and laboratory. Your result is therefore always interpreted with your symptoms and history, not by comparing it with ranges found elsewhere."
+      },
+      {
+        "heading": "Reading the result and warning signs",
+        "text": "One value slightly outside the range is common and does not by itself mean serious disease; your doctor may repeat the test after a while or order further tests, such as iron stores, to find the cause. The trend of your values over time, such as a gradually falling haemoglobin, often says more than a single reading. Do not start iron or other supplements based on the report alone, because treating anaemia depends on its cause. Seek care promptly for bleeding that will not stop, widespread unexplained bruising, fever with rapid deterioration, or severe paleness with breathlessness or chest pain, and ask your doctor to explain your result."
+      }
+    ]
+  }
+}

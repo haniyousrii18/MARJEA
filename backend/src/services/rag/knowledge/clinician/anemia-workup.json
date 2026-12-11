@@ -1,0 +1,44 @@
+{
+  "slug": "anemia-workup",
+  "audience": "clinician",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/anemia.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "نظرة عامة على تقييم فقر الدم",
+    "en": "Anaemia workup overview"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "التأكيد والتوصيف الأولي",
+        "text": "يبدأ التقييم بتأكيد انخفاض الهيموغلوبين عن النطاق المرجعي للعمر والجنس والحمل، ومراجعة الحجم الكريوي الوسطي وعدد الشبكيات ومسحة الدم. تُقسم الأسباب عملياً إلى نقص إنتاج، أو فقد دم، أو انحلال، ويوجّه حجم الكريات البحث: صغر الكريات يوجه لنقص الحديد أو الثلاسيميا، وكبرها لنقص فيتامين ب١٢ أو الفولات أو الكحول أو قصور الدرقية. تُراجع الأعراض والأدوية والغذاء والدورة الشهرية وفقد الدم الهضمي والتاريخ العائلي، مع فحص سريري يبحث عن الشحوب واليرقان وتضخم الطحال وعلامات النزيف. مقارنة الهيموغلوبين بنتائج سابقة تميز الانخفاض الحاد من المزمن وتوجه سرعة البحث والعلاج بصورة أفضل. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "الفحوصات الموجهة",
+        "text": "تشمل الفحوصات الأساسية الفيريتين ودراسات الحديد عند صغر الكريات، مع الحذر أن الفيريتين يرتفع مع الالتهاب. يُقاس فيتامين ب١٢ والفولات عند كبر الكريات أو عوامل خطر غذائية أو عصبية، ووظائف الكلى والغدة الدرقية والكبد حسب السياق، وعلامات الانحلال كالبيليروبين وإنزيم LDH والهابتوغلوبين عند الاشتباه. نقص الحديد عند الرجال والنساء بعد انقطاع الطمث يستدعي بحث مصدر فقد دم هضمي وفق الإرشادات، ولا يُكتفى بتعويض الحديد. تُطلب فحوصات إضافية كرحلان الهيموغلوبين أو تقييم نخاع العظم عند مؤشرات محددة وبمشورة اختصاصي. سؤال المريض عن التبرع بالدم والحمية النباتية واستخدام مضادات الالتهاب يكشف أسباباً شائعة قد تفوت بسهولة."
+      },
+      {
+        "heading": "التدبير والمتابعة",
+        "text": "يعالج السبب أولاً: تعويض الحديد أو الفيتامينات الناقصة، ومعالجة مصدر النزيف، وضبط الأمراض المزمنة. يُعطى الحديد فموياً عادة مع شرح الامتصاص والآثار الهضمية، ويُستخدم الوريدي عند عدم التحمل أو سوء الامتصاص أو الحاجة السريعة وفق المعايير. يُتابع الهيموغلوبين والفيريتين للتأكد من الاستجابة واستكمال مخزون الحديد، وغياب الاستجابة يستدعي إعادة التقييم لا الاستمرار الأعمى. نقل الدم قرار سريري يعتمد على الأعراض والاستقرار والديناميكية الدموية والأمراض المرافقة، لا على رقم وحده، مع توثيق الموافقة وبدائل العلاج. توثيق خطة إعادة القياس وموعدها يمنع بقاء فقر دم غير مفسر دون متابعة بعد بدء التعويض العلاجي."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Confirmation and initial characterisation",
+        "text": "Start by confirming haemoglobin below the reference range for age, sex and pregnancy, and review mean cell volume, reticulocyte count and blood film. Causes divide practically into underproduction, blood loss or haemolysis, with cell size guiding the search: microcytosis points to iron deficiency or thalassaemia, macrocytosis to vitamin B12 or folate deficiency, alcohol or hypothyroidism. Review symptoms, medicines, diet, menstrual and gastrointestinal blood loss and family history, examining for pallor, jaundice, splenomegaly and bleeding signs. Comparing haemoglobin with previous results distinguishes acute from chronic falls and better directs investigation speed and treatment."
+      },
+      {
+        "heading": "Directed investigations",
+        "text": "Core tests include ferritin and iron studies in microcytosis, remembering ferritin rises with inflammation. Measure vitamin B12 and folate with macrocytosis or dietary or neurological risk factors, and kidney, thyroid and liver function as context requires, plus haemolysis markers such as bilirubin, LDH and haptoglobin when suspected. Iron deficiency in men and postmenopausal women warrants gastrointestinal blood-loss investigation per guidance, not iron replacement alone. Further tests such as haemoglobin electrophoresis or bone marrow assessment are for specific indications with specialist advice. Asking about blood donation, vegetarian diet and anti-inflammatory use uncovers common causes that are easily missed."
+      },
+      {
+        "heading": "Management and follow-up",
+        "text": "Treat the cause first: replace iron or vitamin deficiencies, address the bleeding source, and control chronic disease. Oral iron is usual, with counselling on absorption and gastrointestinal effects; intravenous iron suits intolerance, malabsorption or need for rapid repletion per criteria. Follow haemoglobin and ferritin to confirm response and replenish stores; absent response mandates reassessment, not blind continuation. Transfusion is a clinical decision based on symptoms, stability, haemodynamics and comorbidity, not a number alone, with consent and alternatives documented. Documenting the re-measurement plan and date prevents unexplained anaemia remaining unfollowed after starting replacement therapy."
+      }
+    ]
+  }
+}

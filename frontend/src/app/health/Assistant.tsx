@@ -11,6 +11,13 @@ import { WovenField } from '../../components/WovenField.js';
 import { MicButton, OriginPill, SeverityPicker, SpeakButton, Toast, UrgentNotice, routeForRef, useOnline, useSafetyCheck, useSpeech, useToast, type Origin } from './kit.js';
 import { DatePicker } from '../DatePicker.js';
 
+interface LibraryCitation {
+  ref: string;
+  slug: string;
+  title: string;
+  publisher: string;
+  url: string;
+}
 interface Citation {
   ref: string;
   type: string;
@@ -22,7 +29,7 @@ interface Citation {
 type Reply =
   | { kind: 'urgent'; message: string }
   | { kind: 'refused'; message: string }
-  | { kind: 'reply'; intent: string; message: string; citations: Citation[]; nextQuestion: string | null; symptomDraft: Record<string, any> | null; navigateTo: string | null };
+  | { kind: 'reply'; intent: string; message: string; citations: Citation[]; libraryCitations?: LibraryCitation[]; nextQuestion: string | null; symptomDraft: Record<string, any> | null; navigateTo: string | null };
 
 interface Msg {
   id: number;
@@ -96,6 +103,9 @@ const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = (
   const seen = new Map<string, Extract<Reply, { kind: 'reply' }>['citations'][number]>();
   for (const m of msgs) if (m.reply?.kind === 'reply') for (const c of m.reply.citations) if (!seen.has(c.ref)) seen.set(c.ref, c);
   const cites = [...seen.values()];
+  const seenLib = new Map<string, LibraryCitation>();
+  for (const m of msgs) if (m.reply?.kind === 'reply') for (const c of m.reply.libraryCitations ?? []) if (!seenLib.has(c.slug)) seenLib.set(c.slug, c);
+  const libCites = [...seenLib.values()];
   return (
     <aside className="hp-as-sources" aria-labelledby="as-sources-t">
       <h2 id="as-sources-t" className="hp-h2">
@@ -104,9 +114,11 @@ const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = (
         </span>
         {T.sources}
       </h2>
-      {cites.length === 0 ? (
+      {cites.length === 0 && libCites.length === 0 ? (
         <p className="na-muted">{T.sourcesEmpty}</p>
       ) : (
+        <>
+        {cites.length > 0 && (
         <ol className="hp-as-source-list">
           {cites.map((c, i) => (
             <li key={c.ref}>
@@ -127,6 +139,26 @@ const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = (
             </li>
           ))}
         </ol>
+        )}
+        {libCites.length > 0 && (
+          <>
+            <h3 className="na-label">{T.librarySources}</h3>
+            <ol className="hp-as-source-list">
+              {libCites.map((c) => (
+                <li key={c.slug}>
+                  <a className="hp-as-source" href={c.url} target="_blank" rel="noreferrer">
+                    <span className="hp-as-source-text">
+                      <strong dir="auto">{c.title}</strong>
+                      <span>{c.publisher}</span>
+                    </span>
+                    <AppIcon name="chevron" size={16} className="hp-row-go" />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+        </>
       )}
     </aside>
   );
@@ -180,6 +212,23 @@ export const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: 
                 <button type="button" className="na-link" onClick={() => navigate(routeForRef(c.ref, c.documentId))}>
                   {A.health.common.open}
                 </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {r?.kind === 'reply' && (r.libraryCitations?.length ?? 0) > 0 && (
+        <div className="hp-cites">
+          <span className="na-label">{T.librarySources}</span>
+          <ul>
+            {r.libraryCitations!.map((c) => (
+              <li key={c.slug}>
+                <span dir="auto">
+                  {c.title} · {c.publisher}
+                </span>
+                <a className="na-link" href={c.url} target="_blank" rel="noreferrer">
+                  {A.health.common.open}
+                </a>
               </li>
             ))}
           </ul>

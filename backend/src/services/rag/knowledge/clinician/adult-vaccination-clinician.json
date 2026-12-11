@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary grounded in WHO (CC BY-NC-SA); pending clinical review",
+  "publisher": "WHO — Vaccines and immunization",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "المراجعة عند التشخيص وسنوياً",
+        "text": "اجعل مراجعة حالة التطعيم جزءاً ثابتاً من تقييم أي بالغ مصاب بمرض مزمن، عند التشخيص ثم في المراجعة السنوية، لأن العدوى التي يمكن الوقاية منها قد تفاقم السكري وأمراض القلب والرئة والكلى والكبد وتؤدي إلى دخول المستشفى. تحقق من لقاح الإنفلونزا السنوي، ولقاح المكورات الرئوية عند الاستطباب، ولقاحات كوفيد بحسب الجدول المحلي الحالي، ولقاح الحزام الناري بحسب العمر أو نقص المناعة، ولقاح التهاب الكبد ب لدى مرضى السكري والكلى والكبد، ولقاح الفيروس المخلوي التنفسي لكبار السن عند اعتماده محلياً، إضافة إلى استكمال الكزاز والدفتيريا. وطبّق دائماً الجدول الوطني المعتمد في بلد الممارسة لا جداول بلدان أخرى."
+      },
+      {
+        "heading": "تقييم الموانع والتوقيت",
+        "text": "قبل الإعطاء، اسأل عن حساسية شديدة سابقة لأي لقاح أو مكوّن من مكوناته، وعن نقص المناعة أو العلاج المثبط لها، والحمل، والأمراض الحادة الحالية، ومواعيد العلاجات المخططة مثل العلاج الكيميائي أو الأدوية البيولوجية أو استئصال الطحال، إذ يغيّر التوقيت الاستجابة المناعية وسلامة اللقاحات الحية. وتُتجنب اللقاحات الحية عادة في نقص المناعة الشديد والحمل، بينما لا تُعد الأمراض البسيطة أو المضادات الحيوية سبباً لتأجيل التطعيم غالباً. وعند غياب سجل موثوق، اعتبر المريض غير مطعّم وابدأ جدول الاستدراك المناسب بدلاً من تأجيل الحماية. ووثّق الموافقة، واسم اللقاح ورقم التشغيلة وموضع الحقن وتاريخه."
+      },
+      {
+        "heading": "التوثيق والمتابعة والسلامة",
+        "text": "سجّل كل جرعة في ملف المريض وسجل التطعيم الوطني إن وجد، وفعّل أنظمة الاستدعاء والتذكير حتى لا تعتمد الحماية على ذاكرة المريض وحده، واغتنم الزيارات الانتهازية لمراجعة الحالة. واشرح للمريض الآثار المتوقعة كألم موضع الحقن وحمى خفيفة ليوم أو يومين، ومتى يطلب الرعاية، مثل صعوبة التنفس أو تورم الوجه أو حمى مرتفعة مستمرة. وأبلغ عن أي حدث ضار مشتبه به عبر نظام التيقظ الدوائي المحلي. وشجّع أيضاً تطعيم المخالطين في المنزل ومقدمي الرعاية عند الاستطباب، وراجع احتياجات السفر والمهنة، وحدّث الخطة عند تغيّر العمر أو التشخيص أو العلاج المثبط للمناعة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Review at diagnosis and annually",
+        "text": "Make vaccination status a fixed part of assessing any adult with chronic disease, at diagnosis and then at annual review, because vaccine-preventable infections can destabilise diabetes and heart, lung, kidney and liver disease and lead to hospital admission. Check annual influenza vaccination, pneumococcal vaccination where indicated, COVID vaccination under the current local schedule, shingles vaccination by age or immunosuppression, hepatitis B vaccination in diabetes, kidney and liver disease, and respiratory syncytial virus vaccination for older adults where locally adopted, alongside tetanus and diphtheria catch-up. Always apply the approved national schedule of your country of practice rather than schedules from elsewhere."
+      },
+      {
+        "heading": "Contraindications and timing",
+        "text": "Before administering, ask about previous severe allergy to any vaccine or component, immunodeficiency or immunosuppressive treatment, pregnancy, current acute illness, and planned treatments such as chemotherapy, biologic medicines or splenectomy, because timing affects both immune response and the safety of live vaccines. Live vaccines are usually avoided in severe immunodeficiency and pregnancy, whereas minor illness or antibiotics are generally not reasons to defer. Where no reliable record exists, regard the patient as unvaccinated and start an appropriate catch-up schedule rather than postponing protection. Document consent, vaccine name, batch number, injection site and date."
+      },
+      {
+        "heading": "Documentation, follow-up and safety",
+        "text": "Record every dose in the patient record and the national immunisation register where one exists, and use recall and reminder systems so protection does not depend on patient memory alone, reviewing status opportunistically at other visits. Explain expected effects such as injection-site soreness and mild fever for a day or two, and when to seek care, for example breathing difficulty, facial swelling or persistent high fever. Report any suspected adverse event through the local pharmacovigilance system. Also encourage vaccination of household contacts and carers where indicated, review travel and occupational needs, and update the plan when age, diagnosis or immunosuppressive treatment changes."
+      }
+    ]
+  },
+  "slug": "adult-vaccination-clinician",
+  "title": {
+    "ar": "مراجعة تطعيم البالغين في الأمراض المزمنة",
+    "en": "Adult vaccination review in chronic disease"
+  },
+  "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+  "version": "Marjea team summary v1 (original wording)"
+}

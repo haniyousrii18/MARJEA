@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary grounded in MedlinePlus (public domain); pending clinical review",
+  "publisher": "MedlinePlus — Laboratory tests",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "مبادئ التحقق الأولى",
+        "text": "القيمة الحرجة هي نتيجة قد تدل على حالة مهددة للحياة وتتطلب إبلاغاً فورياً وإجراءً عاجلاً، وتحدد كل مؤسسة حدودها المحلية المعتمدة. وعند تلقيها، تحقق أولاً من هوية المريض والعينة ووقت السحب، وفكّر في أسباب زائفة مثل انحلال الدم الذي يرفع البوتاسيوم كذباً، أو التلوث بمحلول وريدي، أو تأخر وصول العينة، أو أخذها من ذراع فيها تسريب. لكن لا تؤخر إنعاش مريض غير مستقر بانتظار إعادة التحليل؛ قيّم المريض سريرياً بالتوازي، وأعد القياس عند الحاجة بجهاز نقطة الرعاية أو عينة جديدة، واربط النتيجة بالأعراض والفحص والأدوية الحالية قبل اتخاذ قرارات لا رجعة فيها."
+      },
+      {
+        "heading": "أمثلة وتقييم مصاحب",
+        "text": "تشمل الأمثلة الشائعة ارتفاع البوتاسيوم أو انخفاضه الشديد، واضطراب الصوديوم الحاد، وهبوط سكر الدم أو ارتفاعه مع الكيتونات، واضطراب الكالسيوم، والانخفاض الحاد في الهيموغلوبين أو الصفيحات، وتدهور وظائف الكلى السريع، مع بقاء الحدود الدقيقة خاضعة لبروتوكول المؤسسة المحلي. ووجّه التقييم المصاحب بحسب النتيجة: تخطيط قلب عند اضطراب البوتاسيوم، وقياس غازات الدم والكيتونات عند اشتباه الحماض الكيتوني، وفحص النزف وعلامات الصدمة عند هبوط الهيموغلوبين، ومراجعة الأدوية المسببة مثل مدرات البول ومثبطات الإنزيم المحول ومضادات التخثر. وعالج السبب الكامن لا الرقم وحده، وراقب الاستجابة بإعادة القياس في توقيت موثق. وأعد تقييم العلامات الحيوية والحالة السريرية بعد كل تدخل تصحيحي تتخذه مباشرة."
+      },
+      {
+        "heading": "التواصل والتوثيق والتصعيد",
+        "text": "أغلق حلقة التواصل: أكّد استلام النتيجة بإعادة قراءتها على المُبلِّغ، وسجّل الوقت واسم المُبلِّغ ومن استلمها والإجراء المتخذ، وتأكد من وصولها إلى الطبيب المسؤول فعلياً عن المريض لا إلى صندوق بريد عام. وعند تعذر الوصول إلى المسؤول أو تدهور حالة المريض، صعّد عبر سلسلة القيادة السريرية المحلية دون انتظار، خاصة خارج أوقات العمل. وأخبر المريض أو أسرته بما وجد وما سيحدث بلغة واضحة، ووثّق خطة إعادة التحليل والمتابعة ومن يتابع النتائج المعلقة بعد انتهاء المناوبة. وراجع المؤسسة زمن الاستجابة دورياً بوصفه مؤشر سلامة، وحقّق في أي تأخير بوصفه فرصة تعلم لا لوماً فردياً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "First verification principles",
+        "text": "A critical value is a result that may indicate a life-threatening condition and requires immediate notification and urgent action, with thresholds defined by each institution's approved local limits. On receiving one, first verify patient and sample identity and collection time, and consider spurious causes such as haemolysis falsely raising potassium, contamination from intravenous fluid, delayed sample transport, or sampling from an arm with an infusion running. But never delay resuscitation of an unstable patient while awaiting a repeat test; assess the patient clinically in parallel, repeat measurement by point-of-care device or fresh sample where needed, and correlate the result with symptoms, examination and current medicines before irreversible decisions."
+      },
+      {
+        "heading": "Examples and accompanying assessment",
+        "text": "Common examples include severely high or low potassium, acute sodium disturbance, hypoglycaemia or hyperglycaemia with ketones, calcium disturbance, an acute fall in haemoglobin or platelets, and rapidly deteriorating renal function, while exact thresholds remain subject to the local institutional protocol. Direct accompanying assessment by the result: an electrocardiogram for potassium disturbance, blood gases and ketones where ketoacidosis is suspected, examination for bleeding and shock signs when haemoglobin falls, and review of culprit medicines such as diuretics, ACE inhibitors and anticoagulants. Treat the underlying cause rather than the number alone, and monitor response by repeating measurement at a documented time."
+      },
+      {
+        "heading": "Communication, documentation and escalation",
+        "text": "Close the communication loop: confirm receipt by reading the result back to the reporter, record the time, who reported it, who received it and what action followed, and ensure it reaches the clinician actually responsible for the patient rather than a general inbox. If that clinician cannot be reached or the patient is deteriorating, escalate through the local clinical chain of command without waiting, especially out of hours. Tell the patient or family what was found and what happens next in clear language, and document the repeat-testing and follow-up plan and who owns pending results after the shift ends. Audit response times as a safety indicator and review delays as learning opportunities rather than individual blame."
+      }
+    ]
+  },
+  "slug": "critical-lab-values",
+  "title": {
+    "ar": "القيم المخبرية الحرجة: مبادئ الاستجابة",
+    "en": "Critical laboratory values: response principles"
+  },
+  "url": "https://medlineplus.gov/laboratorytests.html",
+  "version": "Marjea team summary v1 (original wording)"
+}

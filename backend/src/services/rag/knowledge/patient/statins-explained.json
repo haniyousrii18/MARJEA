@@ -1,0 +1,44 @@
+{
+  "slug": "statins-explained",
+  "audience": "patient",
+  "publisher": "NHS (UK)",
+  "url": "https://www.nhs.uk/medicines/statins/",
+  "license": "Original team summary grounded in NHS content (Open Government Licence); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "شرح الستاتينات: أدوية خفض الكوليسترول",
+    "en": "Statins explained: cholesterol-lowering medicines"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا تفعل الستاتينات؟",
+        "text": "الستاتينات مجموعة أدوية تقلل إنتاج الكبد للكوليسترول، فتنخفض مستويات الكوليسترول الضار في الدم عادة. يصفها الأطباء لتقليل احتمال الإصابة بالنوبات القلبية والسكتات لدى الأشخاص الأكثر عرضة، أو بعد حدوثها، وليس لمجرد رقم مرتفع وحده دائماً. فائدتها تتراكم مع الاستخدام المنتظم عبر السنوات، وهي جزء من خطة أوسع تشمل عدم التدخين وضبط ضغط الدم والسكر والحركة والغذاء المتوازن. لا تشعر عادة بتأثيرها مباشرة، لذلك قد يبدو الاستمرار عليها غير ضروري، لكن قرار إيقافها يجب أن يكون مع الطبيب. ويساعد الاحتفاظ بنتائج الكوليسترول عبر السنوات على رؤية أثر العلاج ونمط الحياة معاً بدلاً من الحكم من قياس منفرد واحد."
+      },
+      {
+        "heading": "الاستخدام والاحتياطات العامة",
+        "text": "تؤخذ الستاتينات بحسب تعليمات الطبيب ونشرة الدواء، وقد تختلف التوقيتات بين الأنواع. أخبر طبيبك وصيدليك عن كل أدويتك ومكملاتك، لأن بعض الأدوية وعصير الجريب فروت بكميات كبيرة قد يتداخلان مع بعض الستاتينات. غالباً تُجرى تحاليل للكوليسترول ووظائف الكبد قبل البدء وبعده بفترة بحسب خطة الطبيب. لا تبدأ الستاتين أو توقفه أو تغيّر جرعته بنفسك، ولا تأخذ دواء شخص آخر. إذا نسيت جرعة، اتبع نشرة دوائك أو اسأل الصيدلي بدلاً من مضاعفة الجرعة من تلقاء نفسك. وإذا صعب عليك تذكر الموعد اليومي، فاربط الدواء بعاده ثابتة أو استخدم منبهاً، وأخبر صيدليك إذا استمر النسيان رغم ذلك."
+      },
+      {
+        "heading": "الآثار الجانبية وعلامات الخطر",
+        "text": "يتحمل معظم الناس الستاتينات جيداً. قد يعاني بعضهم آلاماً عضلية أو صداعاً أو اضطراباً في المعدة، وغالباً تكون خفيفة، لكن أخبر طبيبك إذا استمرت أو أزعجتك؛ فقد يراجع النوع أو الجرعة أو يبحث عن سبب آخر. اطلب الرعاية بسرعة عند ألم عضلي شديد غير مفسر مع ضعف أو حمى أو بول داكن، أو اصفرار الجلد أو العينين، أو علامات حساسية مثل تورم الشفاه وصعوبة التنفس. لا تتوقف عن الدواء بسبب قلق تقرأه على الإنترنت قبل مناقشة فوائده ومخاطره في حالتك مع طبيبك. ويمكنك سؤال طبيبك عن حجم الفائدة المتوقعة لك شخصياً، حتى توازن بينها وبين أي إزعاج تشعر به بوضوح واطمئنان."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What statins do",
+        "text": "Statins are a group of medicines that reduce how much cholesterol the liver makes, so levels of harmful cholesterol in the blood usually fall. Doctors prescribe them to lower the chance of heart attacks and strokes in people at higher risk, or after one has happened, not always for a high number alone. Their benefit builds up with regular use over years, as part of a wider plan including not smoking, controlling blood pressure and blood sugar, activity and balanced eating. You usually cannot feel them working, but stopping should be a decision made with your doctor."
+      },
+      {
+        "heading": "General use and cautions",
+        "text": "Take a statin exactly as your doctor and the medicine leaflet direct; timing can differ between types. Tell your doctor and pharmacist about all your medicines and supplements, because some medicines, and large amounts of grapefruit juice, can interact with certain statins. Cholesterol and liver blood tests are often done before starting and again later, following your doctor's plan. Never start, stop or change the dose yourself, and do not take someone else's medicine. If you miss a dose, follow your leaflet or ask a pharmacist rather than doubling up on your own."
+      },
+      {
+        "heading": "Side effects and warning signs",
+        "text": "Most people tolerate statins well. Some notice muscle aches, headache or stomach upset, usually mild, but tell your doctor if these persist or bother you; they may review the type or dose or look for another cause. Seek care promptly for severe unexplained muscle pain with weakness, fever or dark urine, yellowing of skin or eyes, or allergy signs such as swollen lips and difficulty breathing. Do not stop the medicine because of something worrying you read online before discussing its benefits and risks in your own case with your doctor."
+      }
+    ]
+  }
+}

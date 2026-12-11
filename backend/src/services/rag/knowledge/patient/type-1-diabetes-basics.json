@@ -1,0 +1,44 @@
+{
+  "slug": "type-1-diabetes-basics",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/diabetestype1.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "أساسيات داء السكري من النوع الأول",
+    "en": "Type 1 diabetes basics"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ما النوع الأول؟",
+        "text": "في داء السكري من النوع الأول يهاجم جهاز المناعة الخلايا المنتجة للإنسولين في البنكرياس، فيقل الإنسولين بشدة أو يتوقف إنتاجه. الإنسولين هرمون يساعد الجلوكوز على الدخول إلى خلايا الجسم لاستخدامه في الطاقة. من دون إنسولين كافٍ يرتفع سكر الدم، وقد تظهر أعراض مثل العطش الشديد وكثرة التبول وفقدان الوزن والتعب وتشوش الرؤية. يمكن أن يبدأ في أي عمر، وإن كان شائعاً في الأطفال والشباب. التشخيص يحتاج فحوصات وتقييماً طبياً، ولا يعتمد على الأعراض وحدها. وهذا يختلف عن النوع الثاني الذي ترتبط فيه المشكلة غالباً بمقاومة الجسم للإنسولين مع نقص تدريجي في إنتاجه بمرور الوقت."
+      },
+      {
+        "heading": "العلاج اليومي والمتابعة",
+        "text": "يحتاج الأشخاص المصابون بالنوع الأول إلى الإنسولين للبقاء بصحة جيدة، ويحدد الفريق الطبي الطريقة والخطة المناسبة لكل شخص. تشمل الرعاية عادة مراقبة سكر الدم، وحساب الكربوهيدرات في الطعام، والنشاط البدني، ومتابعة العينين والكليتين والقدمين وضغط الدم والدهون. تتغير الاحتياجات مع النمو والمرض والرياضة والتوتر، لذلك لا تغيّر خطتك أو جرعاتك بناء على نصيحة عامة. احتفظ بسجل للقياسات والوجبات والنشاط والأعراض؛ فهذا يساعدك أنت وفريقك على ملاحظة الأنماط واتخاذ قرارات أكثر أماناً. كما أن التثقيف المستمر والدعم النفسي جزء مهم من الرعاية، لأن إدارة السكري اليومية قد تكون مرهقة أحياناً للمريض وأسرته."
+      },
+      {
+        "heading": "علامات الخطر",
+        "text": "انخفاض سكر الدم وارتفاعه الشديد كلاهما يحتاج انتباهاً. اطلب الرعاية بسرعة عند قيء أو ألم في البطن أو تنفس سريع أو رائحة نفس تشبه الفاكهة أو ارتباك أو نعاس شديد، فقد تكون علامات لحالة خطيرة تسمى الحماض الكيتوني. كذلك اطلب المساعدة فوراً إذا لم يستطع الشخص البلع أو فقد الوعي أثناء انخفاض السكر. اتفق مع طبيبك مسبقاً على خطة مكتوبة لأيام المرض، وما يجب فعله عند القياسات غير المعتادة، ومتى تتواصل مع الفريق الطبي أو تذهب إلى الطوارئ. واحمل دائماً وسيلة سريعة لعلاج انخفاض السكر بحسب خطة طبيبك، خاصة عند الخروج أو ممارسة الرياضة أو السفر لمسافات طويلة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What type 1 diabetes is",
+        "text": "In type 1 diabetes, the immune system attacks the insulin-making cells in the pancreas, so insulin production falls sharply or stops. Insulin is a hormone that helps glucose move from the blood into body cells for energy. Without enough insulin, blood sugar rises and symptoms such as great thirst, frequent urination, weight loss, tiredness and blurred vision may appear. It can begin at any age, although it is common in children and young people. Diagnosis requires tests and medical assessment, not symptoms alone. This differs from type 2 diabetes, where the body usually resists insulin and production falls gradually over time."
+      },
+      {
+        "heading": "Daily treatment and monitoring",
+        "text": "People with type 1 diabetes need insulin to stay well, and their care team sets the method and plan that suit each person. Care usually includes checking blood sugar, counting carbohydrate in food, physical activity, and regular checks of eyes, kidneys, feet, blood pressure and cholesterol. Needs change with growth, illness, exercise and stress, so never change your plan or doses based on general advice. Keep records of readings, meals, activity and symptoms; this helps you and your team spot patterns and make safer decisions together. Ongoing education and emotional support are also important parts of care, because daily diabetes management can sometimes feel exhausting for patients and families."
+      },
+      {
+        "heading": "Warning signs",
+        "text": "Both low blood sugar and very high blood sugar need attention. Seek care promptly for vomiting, stomach pain, fast breathing, fruity-smelling breath, confusion or severe sleepiness, as these can signal a serious condition called diabetic ketoacidosis. Also get help immediately if a person with low blood sugar cannot swallow or loses consciousness. Agree a written sick-day plan with your doctor in advance, including what to do for unusual readings and when to contact the care team or go to emergency care. Always carry a fast treatment for low blood sugar according to your doctor's plan, especially when going out, exercising or travelling."
+      }
+    ]
+  }
+}

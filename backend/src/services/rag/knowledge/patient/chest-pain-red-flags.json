@@ -1,0 +1,44 @@
+{
+  "slug": "chest-pain-red-flags",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/chestpain.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "ألم الصدر: علامات تحذيرية تحتاج رعاية عاجلة",
+    "en": "Chest pain: warning signs that need urgent care"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "لماذا يُؤخذ ألم الصدر بجدية؟",
+        "text": "لألم الصدر أسباب كثيرة، منها شد عضلي وارتجاع المريء والقلق، لكنه قد يكون أيضاً علامة على مشكلة في القلب أو الرئة تحتاج علاجاً فورياً. لا يمكن التمييز بين الأسباب الخطيرة والبسيطة من وصف الألم وحده، ولا ينبغي أن تحاول تشخيص نفسك. القاعدة الآمنة: ألم صدر جديد أو شديد أو غير معتاد يستحق تقييماً طبياً سريعاً، خاصة إذا كان ضاغطاً أو عاصراً أو مصحوباً بضيق نفس أو تعرق أو غثيان أو انتشار الألم إلى الذراع أو الفك أو الظهر. حتى الألم الخفيف المتكرر مع الجهد ويزول بالراحة يستحق مناقشة قريبة مع الطبيب، لا الانتظار الطويل."
+      },
+      {
+        "heading": "متى تتصل بالإسعاف فوراً؟",
+        "text": "اتصل بالإسعاف فوراً إذا استمر ألم أو ضغط الصدر أكثر من بضع دقائق، أو عاد على نوبات، أو صاحبه ضيق نفس أو تعرق بارد أو دوخة أو إغماء أو خفقان شديد أو سعال دموي أو ألم حاد مفاجئ يزداد مع التنفس. لا تقد السيارة بنفسك إلى المستشفى، واجلس واسترح وافتح الباب إن كنت وحدك إن استطعت. لا تتناول أدوية قلب شخص آخر، ولا تأخذ أسبرين إلا إذا نصحك به المسعف أو الطبيب وأنت غير حساس له. معرفة أقرب قسم طوارئ ورقم الإسعاف المحلي مسبقاً تختصر وقتاً ثميناً عند حدوث ألم مفاجئ في الصدر."
+      },
+      {
+        "heading": "ماذا يحدث في الطوارئ؟",
+        "text": "في قسم الطوارئ سيُجرى عادة تخطيط قلب سريع وقياس للضغط والنبض والأكسجين وتحاليل دم، وقد تُعاد الفحوصات بعد فترة لأن بعض النتائج تتغير مع الوقت. أخبر الفريق بوقت بدء الألم وطبيعته وما يزيده أو يخففه، وبأدويتك وأمراضك السابقة مثل السكري وارتفاع الضغط والتدخين. وحتى لو تبين أن السبب بسيط، فالفحص لم يكن مبالغة؛ فالهدف استبعاد الأسباب الخطيرة مبكراً. بعد الخروج، التزم بمواعيد المتابعة واعرف متى تعود فوراً. احتفظ بقائمة أدويتك وتقارير القلب السابقة في ملفك، فهي تساعد فريق الطوارئ على اتخاذ قرارات أسرع وأدق. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Why chest pain is taken seriously",
+        "text": "Chest pain has many causes, including muscle strain, acid reflux and anxiety, but it can also signal a heart or lung problem needing immediate treatment. Serious and minor causes cannot be told apart from the description of pain alone, and you should not try to diagnose yourself. The safe rule: new, severe or unusual chest pain deserves prompt medical assessment, especially if it feels like pressure or squeezing, or comes with breathlessness, sweating, nausea, or pain spreading to the arm, jaw or back. Even mild pain that recurs with exertion and settles with rest deserves prompt discussion with a clinician, not long waiting."
+      },
+      {
+        "heading": "When to call an ambulance now",
+        "text": "Call an ambulance immediately if chest pain or pressure lasts more than a few minutes, keeps coming back, or occurs with breathlessness, cold sweating, dizziness, fainting, severe palpitations, coughing blood, or sudden sharp pain that worsens with breathing. Do not drive yourself to hospital; sit down, rest, and unlock the door if you are alone and able. Do not take someone else's heart medicine, and take aspirin only if the call handler or a clinician advises it and you are not allergic to it. Knowing your nearest emergency department and local ambulance number in advance saves precious time during sudden chest pain."
+      },
+      {
+        "heading": "What happens in emergency care",
+        "text": "In the emergency department you will usually have a quick ECG, blood pressure, pulse and oxygen checks, and blood tests, which may be repeated because some results change over time. Tell the team when the pain started, what it feels like, what makes it better or worse, and about your medicines and conditions such as diabetes, high blood pressure and smoking. Even if the cause turns out minor, being checked was not an overreaction; the aim is to rule out serious causes early. After discharge, keep follow-up appointments and know when to return immediately. Keep your medicine list and previous heart reports in your record; they help the emergency team decide faster and more accurately."
+      }
+    ]
+  }
+}
