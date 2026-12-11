@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
+import { ExpandCard } from './ExpandCard.js';
 import { UserText } from '../translate/UserText.js';
 import { useAuth } from '../../context/AuthContext.js';
 import { useApiData } from '../api.js';
-import { fill, formatDate, localeOf } from '../format.js';
+import { fill, formatDate, formatNum, localeOf } from '../format.js';
 import { AppIcon, type IconName } from '../AppIcons.js';
 import { Button, Drawer, ErrorState, PageHead, Pill } from '../ui.js';
 import { useA } from '../useA.js';
 import { Toast, routeForRef, useToast } from './kit.js';
 import { EntryForm, type Entry, type EntryKind } from './forms.js';
 import { BP_TITLE, BpCard } from './BpCard.js';
+import { MonthCard, ProfileCard, StatTile, type CalEvent } from './HomeParts.js';
 import { REFILL_SOON_DAYS, daysUntil, isoDay, waitingSteps, type HomeFacts, type Step } from './today.js';
 
 interface HomeData extends HomeFacts {
@@ -57,18 +59,6 @@ const Leaf: React.FC<{ iso: string }> = ({ iso }) => {
   );
 };
 
-const Section: React.FC<{ id: string; i: number; title: string; action?: React.ReactNode; children: React.ReactNode }> = ({ id, i, title, action, children }) => (
-  <section className="hp-td-block" aria-labelledby={id} style={{ '--i': i } as React.CSSProperties}>
-    <div className="hp-section-h">
-      <h2 id={id} className="hp-h2">
-        {title}
-      </h2>
-      {action}
-    </div>
-    {children}
-  </section>
-);
-
 const Empty: React.FC<{ title: string; body: string; action?: React.ReactNode }> = ({ title, body, action }) => (
   <div className="td-empty">
     <p className="hp-td-lead">{title}</p>
@@ -102,6 +92,12 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
   const when = (days: number) => (days <= 0 ? H.today : days === 1 ? H.tomorrow : fill(H.inDays, { n: days }));
   const upcoming = home.state.status === 'ready' ? home.state.data.upcoming : null;
   const visit = upcoming?.kind === 'visit' && visits.state.status === 'ready' ? visits.state.data.find((v) => v.id === upcoming.id) : undefined;
+
+  // everything dated that belongs on the calendar: the recorded visits, plus the next appointment when it is one
+  const calEvents: CalEvent[] = [
+    ...(visits.state.status === 'ready' ? visits.state.data : []).filter((v) => !v.deletedAt && v.eventDate).map((v) => ({ id: v.id, date: v.eventDate!, kind: 'visit' as const, title: v.title, place: v.providerName, time: null, notes: v.notes })),
+    ...(upcoming?.kind === 'appointment' ? [{ id: upcoming.id, date: upcoming.date, kind: 'appointment' as const, title: fill(H.appointment, { time: upcoming.time }), place: null, time: upcoming.time, notes: null }] : []),
+  ];
 
   const saved = (kind: EntryKind) => {
     setEditing(null);
@@ -147,7 +143,7 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
     }
   };
 
-  const nextStep = () => {
+  const nextStep = (full: boolean) => {
     if (home.state.status === 'error') return <ErrorState error={home.state.error} onRetry={home.reload} />;
     if (meds.state.status === 'error') return <ErrorState error={meds.state.error} onRetry={meds.reload} />;
     if (home.state.status === 'loading' || meds.state.status === 'loading') return <Skeleton lines={2} />;
@@ -183,7 +179,7 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
             </div>
           )}
         </div>
-        {rest.length > 0 && (
+        {full && rest.length > 0 && (
           <div className="td-also">
             <h3>{H.also}</h3>
             <ul className="td-list">
@@ -257,7 +253,7 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
   };
 
   // ------------------------------------------------------------ medicines
-  const medicines = () => {
+  const medicines = (all: boolean) => {
     if (meds.state.status === 'loading') return <Skeleton />;
     if (meds.state.status === 'error') return <ErrorState error={meds.state.error} onRetry={meds.reload} />;
     const list = meds.state.data;
@@ -279,7 +275,7 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
     return (
       <>
         <ul className="td-list">
-          {sorted.slice(0, MEDS_SHOWN).map((m) => (
+          {(all ? sorted : sorted.slice(0, MEDS_SHOWN)).map((m) => (
             <MedRow key={m.id} med={m} today={today} when={when} onOpen={() => setEditing({ kind: 'medication', initial: m })} />
           ))}
         </ul>
@@ -296,12 +292,12 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
   };
 
   // ------------------------------------------------------------ test results
-  const results = () => {
+  const results = (all: boolean) => {
     if (events.state.status === 'loading') return <Skeleton />;
     if (events.state.status === 'error') return <ErrorState error={events.state.error} onRetry={events.reload} />;
     const now = isoDay(today);
     // blood pressure has its own chart below, so its readings are not listed twice
-    const list = events.state.data.events.filter((e) => e.category === 'test' && !BP_TITLE.test(e.title) && (!e.date || e.date <= now)).slice(0, RESULTS_SHOWN);
+    const list = events.state.data.events.filter((e) => e.category === 'test' && !BP_TITLE.test(e.title) && (!e.date || e.date <= now)).slice(0, all ? 20 : RESULTS_SHOWN);
     if (!list.length) {
       return (
         <Empty
@@ -371,45 +367,73 @@ export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navi
     <div className="td">
       <PageHead title={fill(H.greeting, { name: first })} subtitle={todayLine} />
 
-      <section className="td-next">
-        {nextStep()}
-      </section>
+      <div className="tm-layout">
+        <div className="tm-col">
+          <div className="tm-stats">
+            <StatTile icon="calendar" tone="violet" label={H.stat.visit} value={upcoming ? when(daysUntil(upcoming.date, today)) : H.stat.none} onClick={() => navigate('patient/visits')} />
+            <StatTile icon="pill" tone="rose" label={H.stat.meds} value={meds.state.status === 'ready' ? formatNum(A.lang, meds.state.data.length) : '…'} onClick={() => navigate('patient/profile/meds')} />
+            <StatTile icon="flask" tone="amber" label={H.stat.review} value={home.state.status === 'ready' ? formatNum(A.lang, home.state.data.documentsWithSuggestions) : '…'} onClick={() => navigate('patient/documents')} />
+            <StatTile icon="documents" tone="green" label={H.stat.documents} value={home.state.status === 'ready' ? formatNum(A.lang, home.state.data.counts.documents) : '…'} onClick={() => navigate('patient/documents')} />
+          </div>
 
-      <ul className="td-tasks" aria-label={H.quick}>
-        {tasks.map((t) => (
-          <li key={t.label}>
-            <button type="button" className="td-task" onClick={t.run}>
-              <AppIcon name={t.icon} size={22} />
-              <span>{t.label}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+          <BpCard navigate={navigate} />
 
-      <div className="td-grid">
-        {/* paired by size, so each row of two lines up: the two short cards, then the two lists */}
-        <Section id="td-visit" i={0} title={H.visitTitle}>
-          {nextVisit()}
-        </Section>
-        <Section id="td-prep" i={1} title={H.prepTitle}>
-          {summary()}
-        </Section>
-        <Section id="td-meds" i={2} title={H.medsTitle}>
-          {medicines()}
-        </Section>
-        <Section
-          id="td-results"
-          i={3}
-          title={H.resultsTitle}
-          action={
-            <Button small variant="quiet" onClick={() => navigate('patient/timeline')}>
-              {H.timeline}
-            </Button>
-          }
-        >
-          {results()}
-        </Section>
-        <BpCard navigate={navigate} />
+          <ul className="td-tasks" aria-label={H.quick}>
+            {tasks.map((t) => (
+              <li key={t.label}>
+                <button type="button" className="td-task" onClick={t.run}>
+                  <AppIcon name={t.icon} size={22} />
+                  <span>{t.label}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="td-grid">
+            <ExpandCard shape="flat" title={H.medsTitle} label={H.medsTitle} summary={medicines(false)} detail={medicines(true)} />
+            <ProfileCard navigate={navigate} />
+          </div>
+
+          <ExpandCard
+            shape="plain"
+            title={H.resultsTitle}
+            label={H.resultsTitle}
+            summary={results(false)}
+            detail={
+              <>
+                {results(true)}
+                <div className="hp-td-actions">
+                  <Button variant="quiet" onClick={() => navigate('patient/timeline')}>
+                    {H.timeline}
+                  </Button>
+                </div>
+              </>
+            }
+          />
+        </div>
+
+        <aside className="tm-side">
+          <MonthCard events={calEvents} navigate={navigate} />
+          <ExpandCard
+            shape="hero"
+            className="td-next"
+            label={H.visitTitle}
+            summary={nextStep(false)}
+            detail={
+              <div className="td-xc-cols">
+                <div>{nextStep(true)}</div>
+                <section aria-label={H.visitTitle}>
+                  <h3 className="hp-h2">{H.visitTitle}</h3>
+                  {nextVisit()}
+                </section>
+                <section aria-label={H.prepTitle}>
+                  <h3 className="hp-h2">{H.prepTitle}</h3>
+                  {summary()}
+                </section>
+              </div>
+            }
+          />
+        </aside>
       </div>
 
       {editing && (

@@ -536,7 +536,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  max-block-size: min(58dvh, 560px);
+  max-block-size: min(calc(58 * var(--dvh)), 560px);
   min-block-size: 140px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -3078,7 +3078,7 @@
   z-index: 30;
   inset-inline: 0;
   inset-block-start: calc(100% + 6px);
-  max-block-size: min(60vh, 440px);
+  max-block-size: min(calc(60 * var(--vh)), 440px);
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--color-border-strong);
@@ -3198,3 +3198,1722 @@
     animation-duration: 2s;
   }
   }
+
+/* ================================================================== redesign: timeline (mockups 01-06)
+   redesign.css and marja.css give these cards glass, glow and a hover lift with `.na-app` selectors; `:root .na-app`
+   outranks them. The amber dashed state of an unconfirmed reading is kept: it carries meaning. */
+:root .na-app .hp-tl-list .hp-tl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  transform: none;
+}
+
+:root .na-app .hp-tl-list .hp-tl-item[data-review='pending'] .hp-tl-card {
+  border: 1.5px dashed color-mix(in srgb, var(--review-amber) 70%, transparent);
+  background: var(--surface);
+}
+
+@media (hover: hover) {
+  :root .na-app .hp-tl-list .hp-tl-item:hover .hp-tl-card {
+    transform: none;
+    background: var(--surface);
+    border-color: var(--border-strong);
+    box-shadow: none;
+  }
+}
+
+:root .na-app .hp-tl-list .hp-tl-item:focus-within .hp-tl-card,
+:root .na-app .hp-tl-list .hp-tl-item[data-open] .hp-tl-card,
+:root .na-app .hp-tl-list .hp-tl-item[data-chosen] .hp-tl-card {
+  background: var(--surface);
+  border: 1.5px solid var(--primary-fill);
+  box-shadow: none;
+}
+
+:root .na-app .hp-tl-list .hp-tl-item[data-review='settled'] .hp-tl-dot {
+  background: var(--surface);
+  color: var(--primary);
+  border: 2px solid var(--primary-fill);
+  box-shadow: none;
+}
+
+:root .na-app .hp-tl-list .hp-tl-item[data-open] .hp-tl-dot,
+:root .na-app .hp-tl-list .hp-tl-item[data-chosen] .hp-tl-dot {
+  background: var(--primary-fill);
+  color: var(--on-primary);
+}
+
+:root .na-app .hp-tl-list .hp-tl-item[data-review='pending'] .hp-tl-dot {
+  box-shadow: none;
+}
+
+:root .na-app .hp-tl-year {
+  text-shadow: none;
+}
+
+:root .na-app .hp-tl-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--panel-shadow);
+}
+
+/* ================================================================== redesign: «⋯» menu and document cards (mockups 10-15) */
+.hp-menu {
+  position: relative;
+}
+
+.hp-menu-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.hp-menu-btn:hover {
+  background: var(--surface-hover);
+}
+
+.hp-menu-btn:focus-visible,
+.hp-menu-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hp-menu-list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  z-index: 30;
+  min-inline-size: 200px;
+  margin: 4px 0 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--panel-shadow);
+}
+
+.hp-menu-item {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hp-menu-item:hover {
+  background: var(--surface-hover);
+}
+
+.hp-menu-item[data-danger] {
+  color: var(--danger-text);
+}
+
+.hp-docs .hp-doc {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.hp-docs .hp-doc:hover {
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-menu-btn,
+  .hp-menu-item {
+    transition: none;
+  }
+}
+
+/* ================================================================== redesign: floating filter (mockups 09, 11, 14) */
+.hp-ff {
+  position: fixed;
+  inset-block-end: var(--space-6);
+  inset-inline-start: var(--space-6);
+  z-index: 60;
+}
+
+.hp-ff-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  opacity: 0.45;
+}
+
+.hp-ff-fab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fab-surface);
+  color: var(--on-primary);
+  box-shadow: var(--fab-shadow);
+  cursor: pointer;
+}
+
+.hp-ff-fab:focus-visible,
+.hp-ff-pill:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.hp-ff-badge {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.hp-ff-fan {
+  position: absolute;
+  inset-block-end: 68px;
+  inset-inline-start: 0;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.hp-ff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--chip-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  animation: hp-ff-in 220ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+.hp-ff-pill[data-on],
+.hp-ff-pill[aria-expanded='true'] {
+  border-color: var(--primary-fill);
+  color: var(--primary);
+}
+
+.hp-ff-panel {
+  inline-size: min(340px, calc(100vw - 48px));
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  box-shadow: var(--panel-shadow);
+}
+
+@keyframes hp-ff-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-ff-pill {
+    animation: none;
+  }
+}
+
+/* ================================================================== redesign: patient file (mockups 07-08) */
+.hp-pf-list .hp-pf-card {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.hp-pf-list .hp-pf-card:hover {
+  border-color: var(--border-strong);
+}
+
+:root .na-app .hp-pf-tabs .na-tab[aria-current='page'] {
+  background: var(--rail-active-surface);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+/* ================================================================== redesign: visits, three stacked blocks (mockups 16-17) */
+@media (min-width: 1040px) {
+  .hp-vx {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hp-vx-card {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+/* ================================================================== redesign: doctor summary paper (mockups 18-19)
+   White sheet in both themes. The paper tokens are fixed so a print or a shared view never inverts; the theme tokens the
+   sheet's rules read are pinned to them here. Sections are numbered by CSS only. */
+.hp-sv {
+  counter-reset: sv;
+  --text-primary: var(--paper-ink);
+  --text-secondary: var(--paper-muted);
+  --text-muted: var(--paper-muted);
+  --color-ink: var(--paper-ink);
+  --surface: var(--paper);
+  --surface-muted: var(--paper-wash);
+  --color-bg-elevated: var(--paper);
+  --border: var(--paper-line);
+  --primary: var(--paper-accent);
+  --accent-surface: var(--paper-accent-wash);
+  --color-accent: var(--paper-accent);
+  --color-accent-surface: var(--paper-accent-wash);
+  --warning-bg: var(--paper-warn-bg);
+  --warning-text: var(--paper-warn-ink);
+  --warning-border: var(--paper-warn-line);
+  --color-status-draft-bg: var(--paper-warn-bg);
+  --color-status-draft-text: var(--paper-warn-ink);
+  --color-status-draft-border: var(--paper-warn-line);
+  --sv-edge: var(--paper-line);
+  max-inline-size: 780px;
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 40px);
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-card);
+}
+
+.hp-sv-sec > h2::before {
+  counter-increment: sv;
+  content: counter(sv) '.';
+  margin-inline-end: var(--space-2);
+  color: var(--paper-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .hp-sv {
+    border: 0;
+    max-inline-size: none;
+    padding: 0;
+  }
+}
+
+/* ================================================================== redesign: floating assistant panel (mockup 21) */
+.hp-ap-launch {
+  position: fixed;
+  inset-block-end: var(--space-6);
+  inset-inline-end: var(--space-6);
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fab-surface);
+  color: var(--on-primary);
+  box-shadow: var(--fab-shadow);
+  cursor: pointer;
+}
+
+.hp-ap {
+  position: fixed;
+  inset-block-end: var(--space-6);
+  inset-inline-start: var(--space-6);
+  z-index: 70;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  inline-size: min(400px, calc(100vw - 32px));
+  block-size: min(640px, calc(calc(100 * var(--dvh)) - 48px));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--assistant-surface);
+  box-shadow: var(--panel-shadow);
+  overflow: hidden;
+  animation: hp-ap-in 240ms ease-out;
+}
+
+.hp-ap-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-block-end: 1px solid var(--border);
+}
+
+.hp-ap-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.hp-ap-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radius-md);
+  background: var(--fab-surface);
+  color: var(--on-primary);
+}
+
+.hp-ap-close,
+.hp-ap-send {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.hp-ap-send {
+  background: var(--fab-surface);
+  color: var(--on-primary);
+}
+
+.hp-ap-send:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  cursor: default;
+}
+
+.hp-ap-body {
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.hp-ap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.hp-ap-chip {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  color: var(--chip-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.hp-ap-composer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-block-start: 1px solid var(--border);
+}
+
+.hp-ap-composer input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.hp-ap-launch:focus-visible,
+.hp-ap-close:focus-visible,
+.hp-ap-chip:focus-visible,
+.hp-ap-send:focus-visible,
+.hp-ap-composer input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes hp-ap-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-ap {
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    border-radius: 0;
+  }
+}
+
+@media print {
+  .hp-ap,
+  .hp-ap-launch,
+  .hp-ff {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-ap {
+    animation: none;
+  }
+}
+
+/* patient file: identity card (mockup 07) */
+.hp-pf-id {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.hp-pf-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: var(--radius-card);
+  background: var(--accent-surface);
+  color: var(--primary);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.hp-pf-who h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.hp-pf-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.hp-pf-facts dt {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.hp-pf-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .hp-pf-id {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .hp-pf-facts {
+    grid-column: 1 / -1;
+  }
+}
+
+.hp-menu-sep {
+  margin-block-start: var(--space-1);
+  padding-block-start: var(--space-1);
+  border-block-start: 1px solid var(--border);
+}
+
+.hp-docs:not(.hp-docs--trash) .hp-doc {
+  cursor: pointer;
+}
+
+/* ================================================================== redesign: timeline period picker, filter bar, side panel (mockups 01-06) */
+.hp-tp {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  margin-block-start: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-hero);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+
+.hp-tp-head,
+.hp-tp-calhead,
+.hp-tp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.hp-tp-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.hp-tp-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.hp-tp-tab,
+.hp-tp-month,
+.hp-tp-day,
+.hp-tp-chip,
+.hp-tp-step {
+  font: inherit;
+  cursor: pointer;
+  color: var(--chip-text);
+}
+
+.hp-tp-tab {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.hp-tp-tab[aria-selected='true'],
+.hp-tp-month[aria-pressed='true'],
+.hp-tp-chip[aria-pressed='true'] {
+  border-color: var(--primary-fill);
+  background: var(--rail-active-surface);
+  color: var(--primary);
+}
+
+.hp-tp-year,
+.hp-tp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.hp-tp-yearnum {
+  min-inline-size: 4ch;
+  text-align: center;
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.hp-tp-step {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-sm);
+  background: var(--chip-surface);
+}
+
+/* the chevron points right; "previous" reads toward the right in Arabic and toward the left in English */
+:dir(ltr) .hp-tp-prev svg,
+:dir(rtl) .hp-tp-next svg {
+  transform: scaleX(-1);
+}
+
+.hp-tp-months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.hp-tp-month,
+.hp-tp-day {
+  position: relative;
+  min-block-size: 48px;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-md);
+  background: var(--chip-surface);
+}
+
+.hp-tp-month[data-dot]::after,
+.hp-tp-day[data-dot]::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-start: 50%;
+  inline-size: 5px;
+  block-size: 5px;
+  margin-inline-start: -2.5px;
+  border-radius: 50%;
+  background: var(--primary-fill);
+}
+
+.hp-tp-cal {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
+}
+
+.hp-tp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hp-tp-wd {
+  padding-block: var(--space-1);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.hp-tp-day {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.hp-tp-day[data-in] {
+  background: var(--rail-active-surface);
+}
+
+.hp-tp-day[data-end] {
+  background: var(--primary-fill);
+  color: var(--on-primary);
+}
+
+.hp-tp-day[data-end]::after {
+  background: var(--on-primary);
+}
+
+.hp-tp-range,
+.hp-tp-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hp-tp-box {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 150px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-md);
+  background: var(--chip-surface);
+  font-size: var(--text-sm);
+}
+
+.hp-tp-box span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.hp-tp-chip {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  font-size: var(--text-sm);
+}
+
+.hp-tp-foot > .na-btn {
+  margin-inline-start: auto;
+}
+
+.hp-tp :is(button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .hp-tp {
+    padding: var(--space-4);
+  }
+  .hp-tp-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* the filter bar: period, kinds and count in one row */
+.hp-tl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.hp-tl-bar-period {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.hp-tl-bar-label {
+  color: var(--text-muted);
+}
+
+.hp-tl-bar-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+:dir(rtl) .hp-tl-bar-edit svg {
+  transform: scaleX(-1);
+}
+
+:root .hp-tl-bar .hp-tl-kinds {
+  flex: 1 1 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root .na-app .hp-tl-bar .hp-tl-kind {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  color: var(--chip-text);
+  box-shadow: none;
+}
+
+:root .na-app .hp-tl-bar .hp-tl-kind[aria-pressed='true'] {
+  border-color: var(--primary-fill);
+  background: var(--rail-active-surface);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.hp-tl-bar-count {
+  margin-inline-start: auto;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.hp-tl-layout[data-panel] {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 32%);
+}
+
+:root .na-app .hp-tl-panel--empty {
+  align-content: center;
+  min-block-size: 320px;
+  gap: var(--space-3);
+  border: 1.5px dashed var(--border-strong);
+  background: transparent;
+  box-shadow: none;
+}
+
+.hp-tl-panel-emptytitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.hp-tl-panel-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hp-tl-panel-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-tp *,
+  .hp-tl-bar * {
+    transition: none;
+  }
+}
+
+.hp-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ================================================================== floating filter, second pass: beside the sidebar, with motion */
+/* Fixed to the viewport, so it is pushed past the sidebar column instead of sitting on it. */
+.hp-ff {
+  inset-inline-start: var(--space-4);
+  inset-block-end: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .hp-ff {
+    inset-inline-start: calc(var(--na-side, 248px) + var(--space-6));
+    inset-block-end: var(--space-6);
+  }
+}
+
+.hp-ff-scrim {
+  opacity: 0;
+  animation: hp-ff-fade 200ms ease-out forwards;
+}
+
+.hp-ff-fab {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease-out;
+}
+
+.hp-ff-fab:hover {
+  transform: scale(1.06);
+}
+
+.hp-ff-fab:active {
+  transform: scale(0.94);
+}
+
+.hp-ff[data-open] .hp-ff-fab {
+  transform: rotate(90deg);
+}
+
+.hp-ff-ico {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 180ms ease-out, transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hp-ff-ico--close,
+.hp-ff[data-open] .hp-ff-ico--open {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.hp-ff[data-open] .hp-ff-ico--close {
+  opacity: 1;
+  transform: none;
+}
+
+/* a quiet ring while a filter is on, so the button says the list is narrowed */
+.hp-ff-fab:has(.hp-ff-badge)::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--primary-fill);
+  border-radius: inherit;
+  opacity: 0;
+  animation: hp-ff-ring 2.4s ease-out infinite;
+}
+
+.hp-ff-badge {
+  animation: hp-ff-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hp-ff-fan {
+  transform-origin: bottom left;
+}
+
+:dir(rtl) .hp-ff-fan {
+  transform-origin: bottom right;
+}
+
+.hp-ff-pill {
+  margin-inline-start: var(--dx, 0px);
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, transform 160ms ease-out;
+  animation: hp-ff-spring 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc((var(--n, 1) - var(--i, 0)) * 35ms);
+}
+
+.hp-ff-pill:hover {
+  transform: translateX(calc(var(--dir, 1) * 3px));
+  background: var(--rail-active-surface);
+}
+
+.hp-ff-panel {
+  transform-origin: bottom left;
+  animation: hp-ff-panel 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:dir(rtl) .hp-ff-panel {
+  transform-origin: bottom right;
+}
+
+@keyframes hp-ff-fade {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes hp-ff-spring {
+  from {
+    opacity: 0;
+    transform: translateY(calc((var(--n, 1) - var(--i, 0)) * 22px)) scale(0.5);
+  }
+}
+
+@keyframes hp-ff-panel {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+}
+
+@keyframes hp-ff-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes hp-ff-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-ff *,
+  .hp-ff-fab,
+  .hp-ff-fab::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hp-ff-scrim {
+    opacity: 0.45;
+  }
+}
+
+/* ================================================================== redesign: settings, same surfaces and tokens as the rest of the workspace */
+:root .na-app .na-set-tab {
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+:root .na-app .na-set-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+/* the selected tab wears the same soft pill as the sidebar's current page */
+:root .na-app .na-set-tab[aria-selected='true'] {
+  background: var(--rail-active-surface);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+:root .na-app .na-set-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--panel-shadow);
+}
+
+:root .na-app .na-set-panel-h {
+  border-block-end-color: var(--border);
+}
+
+:root .na-app .na-set-panel-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+:root .na-app .na-set-avatar {
+  border-radius: var(--radius-card);
+  background: var(--rail-active-surface);
+  border: 1px solid var(--chip-border);
+  color: var(--primary);
+}
+
+:root .na-app .na-set-block + .na-set-block {
+  border-block-start-color: var(--border);
+}
+
+:root .na-app .na-set-panel .na-input,
+:root .na-app .na-set-panel .na-select {
+  min-block-size: 44px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  border-color: var(--chip-border);
+}
+
+.na-set-choice {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.na-set-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.na-set-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  color: var(--chip-text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.na-set-opt[aria-pressed='true'] {
+  border-color: var(--primary-fill);
+  background: var(--rail-active-surface);
+  color: var(--primary);
+}
+
+.na-set-opt:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-set-opt {
+    transition: none;
+  }
+}
+
+/* ================================================================== period picker, second pass: calmer, with motion */
+.hp-tp {
+  gap: var(--space-6);
+  padding: clamp(var(--space-5), 3vw, 40px);
+  animation: hp-tp-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  background:
+    radial-gradient(90% 60% at 100% 0%, color-mix(in srgb, var(--primary-fill) 10%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.hp-tp-title {
+  font-size: var(--text-2xl, 1.5rem);
+  letter-spacing: -0.01em;
+}
+
+/* the segmented switch: one indicator slides between the three options */
+.hp-tp-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  --s: 1;
+}
+
+:dir(rtl) .hp-tp-seg {
+  --s: -1;
+}
+
+.hp-tp-ind {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  inline-size: calc((100% - 8px) / 3);
+  border: 1px solid var(--primary-fill);
+  border-radius: var(--radius-sm);
+  background: var(--rail-active-surface);
+  transform: translateX(calc(var(--k, 0) * 100% * var(--s)));
+  transition: transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.hp-tp-tab {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--space-5);
+  transition: color 200ms ease-out;
+}
+
+.hp-tp-tab[aria-selected='true'] {
+  border-color: transparent;
+  background: transparent;
+}
+
+.hp-tp-yearnum {
+  font-size: var(--text-2xl, 1.5rem);
+  animation: hp-tp-slide 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-tp-step {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease-out;
+}
+
+.hp-tp-step:hover {
+  background: var(--rail-active-surface);
+  transform: scale(1.08);
+}
+
+.hp-tp-step:active {
+  transform: scale(0.92);
+}
+
+.hp-tp-months {
+  gap: var(--space-4);
+}
+
+.hp-tp-month {
+  min-block-size: 64px;
+  font-size: var(--text-base);
+  animation: hp-tp-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--d, 0) * 28ms);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 220ms ease-out;
+}
+
+.hp-tp-month:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-fill);
+  box-shadow: var(--panel-shadow);
+}
+
+.hp-tp-month[aria-pressed='true'] {
+  font-weight: 700;
+  box-shadow: 0 8px 22px -12px var(--primary-fill);
+}
+
+.hp-tp-month[data-dot]::after,
+.hp-tp-day[data-dot]::after {
+  inset-block-end: 9px;
+  animation: hp-tp-dot 2.8s ease-in-out infinite;
+}
+
+.hp-tp-cal {
+  animation: hp-tp-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-tp-day {
+  transition: background-color 140ms ease-out, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hp-tp-day:hover {
+  background: var(--rail-active-surface);
+  transform: scale(1.08);
+}
+
+.hp-tp-day[data-end] {
+  animation: hp-tp-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* footer: the range, the shortcuts and the button each get their own breathing room */
+.hp-tp-foot {
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--border);
+  gap: var(--space-4) var(--space-5);
+}
+
+.hp-tp-range {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.hp-tp-arrow {
+  display: grid;
+  color: var(--text-muted);
+}
+
+:dir(rtl) .hp-tp-arrow svg {
+  transform: scaleX(-1);
+}
+
+.hp-tp-box {
+  min-inline-size: 130px;
+  background: transparent;
+}
+
+.hp-tp-quick {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.hp-tp-chip {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.hp-tp-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-fill);
+}
+
+.hp-tp-foot > .na-btn {
+  min-block-size: 52px;
+  padding-inline: var(--space-8, 40px);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease-out;
+}
+
+.hp-tp-foot > .na-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px var(--primary-fill);
+}
+
+.hp-tp-foot > .na-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes hp-tp-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+@keyframes hp-tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes hp-tp-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes hp-tp-pop {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes hp-tp-dot {
+  50% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 720px) {
+  .hp-tp-range {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-tp,
+  .hp-tp * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ================================================================== floating filter, third pass: the far side, pills hung on ropes */
+.hp-ff {
+  inset-inline-start: auto;
+  inset-inline-end: var(--space-5);
+  inset-block-end: calc(88px + env(safe-area-inset-bottom, 0px));
+  inline-size: 58px;
+  block-size: 58px;
+}
+
+@media (min-width: 1024px) {
+  .hp-ff {
+    inset-inline-start: auto;
+    inset-inline-end: var(--space-6);
+    inset-block-end: var(--space-6);
+  }
+}
+
+.hp-ff .hp-ff-fab {
+  inline-size: 58px;
+  block-size: 58px;
+}
+
+.hp-ff .hp-ff-fan {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.hp-ff .hp-ff-fan > * {
+  pointer-events: auto;
+}
+
+.hp-ff-ropes {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hp-ff-rope {
+  fill: none;
+  stroke: var(--primary-fill);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.55;
+  animation: hp-ff-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.hp-ff-node {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  translate: var(--x) var(--y);
+}
+
+.hp-ff-bob {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  translate: -50% -50%;
+  animation: hp-ff-bob 3.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.9s);
+}
+
+.hp-ff .hp-ff-pill {
+  margin: 0;
+  white-space: nowrap;
+  transform: none;
+  animation: hp-ff-hang 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 160ms);
+}
+
+.hp-ff .hp-ff-pill:hover {
+  transform: none;
+  scale: 1.06;
+}
+
+.hp-ff .hp-ff-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(50% + var(--top, 200px) + 24px);
+  transform-origin: bottom center;
+}
+
+@keyframes hp-ff-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes hp-ff-hang {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -8deg;
+  }
+}
+
+@keyframes hp-ff-bob {
+  50% {
+    translate: -50% calc(-50% + 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-ff-bob,
+  .hp-ff-rope,
+  .hp-ff .hp-ff-pill {
+    animation: none !important;
+  }
+}
+
+.hp-pf-doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+
+.hp-pf-doc > div {
+  display: grid;
+  gap: 2px;
+}
+
+/* ================================================================== floating filter, fourth pass: one tidy column on ropes */
+/* The pill's near edge sits on the rope end and it grows toward the middle of the page. */
+.hp-ff-bob {
+  inset-inline-start: auto;
+  translate: 0 -50%;
+  animation-name: hp-ff-bob2;
+}
+
+.hp-ff-bob[data-dir='1'] {
+  left: 0;
+  right: auto;
+}
+
+.hp-ff-bob[data-dir='-1'] {
+  right: 0;
+  left: auto;
+}
+
+.hp-ff .hp-ff-pill {
+  max-inline-size: min(240px, calc(100vw - 150px));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hp-ff .hp-ff-panel {
+  max-block-size: calc(calc(100 * var(--dvh)) - var(--top, 200px) - 150px);
+  overflow-y: auto;
+}
+
+@keyframes hp-ff-bob2 {
+  50% {
+    translate: 0 calc(-50% + 3px);
+  }
+}
+
+@media (max-width: 720px) {
+  /* phones: the panel becomes a sheet from the bottom, the pills stay in their column */
+  .hp-ff .hp-ff-panel {
+    position: fixed;
+    inset-inline: var(--space-3);
+    inset-block-end: var(--space-3);
+    inline-size: auto;
+    max-block-size: calc(60 * var(--dvh));
+    z-index: 70;
+    animation: hp-ff-sheet 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes hp-ff-sheet {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+/* ================================================================== patient file: front page (identity card and section doors) */
+.hp-pf-card-id {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-hero);
+  background:
+    radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--primary-fill) 9%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow: var(--panel-shadow);
+  animation: hp-tp-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-pf-ident {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  justify-items: start;
+  padding-inline-end: var(--space-6);
+  border-inline-end: 1px solid var(--border);
+}
+
+.hp-pf-ident h2 {
+  margin: 0;
+  font-size: var(--text-2xl, 1.5rem);
+}
+
+.hp-pf-ident p {
+  margin: 0;
+}
+
+.hp-pf-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: 0;
+  align-content: center;
+}
+
+.hp-pf-cell {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.hp-pf-cell dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.hp-pf-cell dd {
+  margin: 0;
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}
+
+.hp-pf-cell dd[data-strong] {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.hp-pf-cell[data-empty] dd {
+  color: var(--text-muted);
+}
+
+.hp-pf-sections-h {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.hp-pf-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-pf-door {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  inline-size: 100%;
+  min-block-size: 88px;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease-out, box-shadow 240ms ease-out;
+}
+
+.hp-pf-door:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-fill);
+  box-shadow: var(--panel-shadow);
+}
+
+.hp-pf-door:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hp-pf-door-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--radius-md);
+  background: var(--rail-active-surface);
+  color: var(--primary);
+}
+
+.hp-pf-door-text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.hp-pf-door-n {
+  min-inline-size: 28px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--chip-surface);
+  border: 1px solid var(--chip-border);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+:dir(rtl) .hp-pf-door-go {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 860px) {
+  .hp-pf-card-id {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hp-pf-ident {
+    padding-inline-end: 0;
+    padding-block-end: var(--space-4);
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--border);
+  }
+  .hp-pf-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-pf-card-id,
+  .hp-pf-door {
+    animation: none;
+    transition: none;
+  }
+}

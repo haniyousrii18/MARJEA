@@ -4,7 +4,7 @@ import { AppIcon, type IconName } from '../AppIcons.js';
 import { useDownload, useRequest, type ApiFailure } from '../api.js';
 import { fill, formatBytes, formatDate, nameOf } from '../format.js';
 import { Button, EmptyState, ErrorState, Field, Loading, Notice, Pill, Select } from '../ui.js';
-import { FilterBar } from '../health/filters.js';
+import { FloatingFilter } from '../health/FloatingFilter.js';
 import { useA } from '../useA.js';
 import { useMsgState } from '../useMsg.js';
 import { ReviewPill } from './badges.js';
@@ -74,7 +74,6 @@ export const Timeline: React.FC<Props> = ({ endpoint, audience, types, pageSize 
   const [status, setStatus] = useState<'loading' | 'ready' | 'more' | 'error'>('loading');
   const [error, setError] = useState<ApiFailure | null>(null);
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
-  const [showFilters, setShowFilters] = useState(false);
   const [notice, setNotice] = useMsgState();
   const [fresh, setFresh] = useState<string | null>(null);
   const focusPages = useRef(0);
@@ -164,51 +163,67 @@ export const Timeline: React.FC<Props> = ({ endpoint, audience, types, pageSize 
   return (
     <div className="na-stack">
 
-      <FilterBar
-        open={showFilters}
-        onToggle={() => setShowFilters((v) => !v)}
+      <FloatingFilter
+        label={A.health.common.filters}
+        resetLabel={A.health.common.clearAll}
+        badge={selected.length + (org ? 1 : 0) + (from ? 1 : 0) + (to ? 1 : 0)}
         onReset={reset}
-        active={[
-          ...selected.map((t) => ({ key: `t-${t}`, label: A.common.recordType[t as TimelineItem['type']], onRemove: () => toggleType(t) })),
-          ...(org ? [{ key: 'org', label: nameOf(A.lang, centers.current.get(org)), onRemove: () => setOrg('') }] : []),
-          ...(from ? [{ key: 'from', label: `${A.common.filters.from}: ${formatDate(A.lang, from)}`, onRemove: () => setFrom('') }] : []),
-          ...(to ? [{ key: 'to', label: `${A.common.filters.to}: ${formatDate(A.lang, to)}`, onRemove: () => setTo('') }] : []),
+        groups={[
+          {
+            id: 'type',
+            label: A.common.filters.type,
+            icon: 'list',
+            active: selected.length > 0,
+            content: (
+              <div className="na-chips">
+                {allowedTypes.map((t) => (
+                  <button key={t} type="button" className="na-chip" aria-pressed={selected.includes(t)} onClick={() => toggleType(t)}>
+                    {A.common.recordType[t]}
+                  </button>
+                ))}
+              </div>
+            ),
+          },
+          {
+            id: 'date',
+            label: A.health.common.dateRange,
+            icon: 'calendar',
+            active: !!(from || to),
+            content: (
+              <div className="hp-pair">
+                <Field label={A.common.filters.from} htmlFor="tl-from">
+                  <DatePicker id="tl-from" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+                </Field>
+                <Field label={A.common.filters.to} htmlFor="tl-to">
+                  <DatePicker id="tl-to" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+                </Field>
+              </div>
+            ),
+          },
+          ...(centers.current.size > 1
+            ? [
+                {
+                  id: 'center',
+                  label: A.common.filters.center,
+                  icon: 'building' as const,
+                  active: !!org,
+                  content: (
+                    <Field label={A.common.filters.center} htmlFor="tl-center">
+                      <Select id="tl-center" className="na-select" value={org} onChange={(e) => setOrg(e.target.value)}>
+                        <option value="">{A.common.filters.allCenters}</option>
+                        {[...centers.current.values()].map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {nameOf(A.lang, c)}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+                  ),
+                },
+              ]
+            : []),
         ]}
-      >
-        <fieldset className="hp-fieldset">
-          <legend>{A.common.filters.type}</legend>
-          <div className="na-chips">
-            {allowedTypes.map((t) => (
-              <button key={t} type="button" className="na-chip" aria-pressed={selected.includes(t)} onClick={() => toggleType(t)}>
-                {A.common.recordType[t]}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="hp-fieldset">
-          <legend>{A.health.common.dateRange}</legend>
-          <div className="hp-pair">
-            <Field label={A.common.filters.from} htmlFor="tl-from">
-              <DatePicker id="tl-from" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
-            </Field>
-            <Field label={A.common.filters.to} htmlFor="tl-to">
-              <DatePicker id="tl-to" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
-            </Field>
-          </div>
-        </fieldset>
-        {centers.current.size > 1 && (
-          <Field label={A.common.filters.center} htmlFor="tl-center">
-            <Select id="tl-center" className="na-select" value={org} onChange={(e) => setOrg(e.target.value)}>
-              <option value="">{A.common.filters.allCenters}</option>
-              {[...centers.current.values()].map((c) => (
-                <option key={c.id} value={c.id}>
-                  {nameOf(A.lang, c)}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        )}
-      </FilterBar>
+      />
 
       {notice && (
         <Notice tone="danger" icon="alert" live>

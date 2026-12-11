@@ -15,9 +15,24 @@
 
 /* Every surface follows the theme, including the in-app preview of the clinician summary. The sheet that stays on
    paper in both themes is the printed copy and the QR code: those pin --paper / --paper-ink themselves. */
+/* The standard size of the interface: what the design looks like at 90% browser zoom. Everything is drawn at this zoom, so a
+   viewport-height unit (which the zoom would shrink) is written as `N * var(--dvh)`; floating panels positioned from
+   measurements go through lib/viewport.ts. Change --ui-zoom here and in nowhere else. */
+:root {
+  --ui-zoom: 0.9;
+  --vh: calc(1vh / var(--ui-zoom));
+  --dvh: calc(1dvh / var(--ui-zoom));
+  --svh: calc(1svh / var(--ui-zoom));
+  --lvh: calc(1lvh / var(--ui-zoom));
+}
+
+html {
+  zoom: var(--ui-zoom);
+}
+
 :root {
   /* ---- layer 1: light ---- */
-  --background: #f7f9f8;
+  --background: #edf7f9;
   --surface: #ffffff;
   --surface-muted: #eff4f2;
   --surface-raised: #ffffff; /* menus, dialogs, popovers */
@@ -44,6 +59,14 @@
   --shadow-color: 24, 43, 54;
   --paper: #ffffff; /* printed sheet and QR code: fixed in both themes so a scan or a print never inverts */
   --paper-ink: #182b36;
+  --paper-muted: #5a6f78;
+  --paper-line: #d9e5e8;
+  --paper-wash: #f4f9fa;
+  --paper-accent: #137c72;
+  --paper-accent-wash: #dcf3f1;
+  --paper-warn-bg: #fbf1df;
+  --paper-warn-ink: #8a5a12;
+  --paper-warn-line: #e6cf9d;
 
   /* Status. Each one is shown with a word or glyph as well; colour never carries meaning alone.
      warning = amber (draft, needs review), success = green (confirmed), danger = red,
@@ -77,12 +100,12 @@
 
 :root[data-theme='dark'] {
   /* ---- layer 1: dark. Surfaces separate by value (background < surface < raised), not by shadow. ---- */
-  --background: #101b22;
-  --surface: #182830;
-  --surface-muted: #131f26;
-  --surface-raised: #1f3540;
-  --surface-hover: #20353e;
-  --surface-inverse: #1f3540;
+  --background: #071820;
+  --surface: #0c242e;
+  --surface-muted: #0a1e27;
+  --surface-raised: #123240;
+  --surface-hover: #14303b;
+  --surface-inverse: #123240;
   --text-inverse: #f0f5f3;
   --primary: #59c3b2;
   --primary-hover: #79d4c5;
@@ -409,8 +432,8 @@ html[lang="en"] {
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100 * var(--vh));
+  min-height: calc(100 * var(--dvh));
   font-family: inherit;
   background-color: var(--color-paper-white);
   color: var(--color-ink);
@@ -813,7 +836,7 @@ strong, b {
   box-shadow: var(--shadow-modal);
   width: 100%;
   max-width: 600px;
-  max-height: 90vh;
+  max-height: calc(90 * var(--vh));
   overflow-y: auto;
   padding: 32px;
   animation: modalContentEnter var(--motion-duration-normal) var(--motion-ease-out) both;
@@ -1026,8 +1049,8 @@ strong, b {
 }
 
 .app-shell {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100 * var(--vh));
+  min-height: calc(100 * var(--dvh));
   font-family: inherit;
 }
 
@@ -1073,7 +1096,7 @@ svg {
 }
 
 .modal-content {
-  max-height: min(90vh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2rem));
+  max-height: min(calc(90 * var(--vh)), calc(calc(100 * var(--dvh)) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2rem));
   overscroll-behavior: contain;
 }
 
@@ -1344,10 +1367,10 @@ svg {
 }
 
 :root[data-theme='dark'] {
-  --surface-glass: rgba(24, 40, 48, 0.66);
-  --surface-glass-raised: rgba(31, 53, 64, 0.8);
-  --surface-card: rgba(24, 40, 48, 0.86);
-  --surface-card-raised: rgba(31, 53, 64, 0.94);
+  --surface-glass: rgba(12, 36, 46, 0.66);
+  --surface-glass-raised: rgba(18, 50, 64, 0.8);
+  --surface-card: rgba(12, 36, 46, 0.86);
+  --surface-card-raised: rgba(18, 50, 64, 0.94);
   --glass-edge: rgba(255, 255, 255, 0.07);
   --glass-line: rgba(121, 212, 197, 0.14);
   --capsule-fill: color-mix(in srgb, var(--surface-glass-raised) 60%, transparent);
@@ -1366,4 +1389,55 @@ svg {
   --canvas-wash:
     radial-gradient(70% 55% at 100% 0%, rgba(89, 195, 178, 0.1), transparent 70%),
     radial-gradient(60% 50% at 0% 100%, rgba(42, 166, 151, 0.08), transparent 70%);
+}
+
+
+/* ---- layer 4: redesign tokens (Marjea redesign brief 4.3). Added, never repurposed; both themes. ---- */
+:root {
+  --sidebar-surface: #ffffff;
+  --rail-active-surface: #dcf3f1;
+  --primary-fill: #137c72;
+  --assistant-surface: #ffffff;
+  --assistant-bubble-user: #dcf3f1;
+  --assistant-bubble-agent: #f4fafb;
+  --chip-surface: #f4fafb;
+  --chip-border: #d2e5e9;
+  --chip-text: #3e6169;
+  --ring-track: #d6e9ec;
+  --ring-value: #137c72;
+  --fab-surface: #137c72;
+  --fab-shadow: 0 8px 24px rgba(19, 124, 114, 0.35);
+  --panel-shadow: 0 12px 32px rgba(7, 24, 32, 0.14);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+}
+
+:root[data-theme='dark'] {
+  --sidebar-surface: #0b1f28;
+  --rail-active-surface: #0f3a3c;
+  --primary-fill: #24b0a7;
+  --assistant-surface: #0d2833;
+  --assistant-bubble-user: #123a3c;
+  --assistant-bubble-agent: #0a1e27;
+  --chip-surface: #0a1e27;
+  --chip-border: #1e3f4a;
+  --chip-text: #a9c6cc;
+  --ring-track: #16323c;
+  --ring-value: #29b9af;
+  --fab-surface: #24b0a7;
+  --fab-shadow: 0 8px 24px rgba(36, 176, 167, 0.3);
+  --panel-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }

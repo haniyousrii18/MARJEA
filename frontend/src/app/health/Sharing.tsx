@@ -1,3 +1,4 @@
+import { FloatingFilter } from './FloatingFilter.js';
 import React, { useEffect, useMemo, useState } from 'react';
 import { UserText } from '../translate/UserText.js';
 import { useApiData, useMutation } from '../api.js';
@@ -360,13 +361,10 @@ const ShareRow: React.FC<{ s: Share; index: number; onRevoke: (s: Share) => void
       <div className="hp-sh-body">
         <div className="hp-sh-top">
           <strong dir="auto">{s.label ? <UserText text={s.label} /> : formatDate(A.lang, s.createdAt, true)}</strong>
-          <Pill tone={active ? 'ok' : 'neutral'}>
-            <span aria-hidden="true">{active ? '●' : '○'}</span> {S.states[s.state]}
-          </Pill>
         </div>
         <span className="hp-sh-sub" data-live={active || undefined} data-soon={(active && new Date(s.expiresAt).getTime() - Date.now() < 12 * 3_600_000) || undefined}>
           {active && <AppIcon name="clock" size={14} />}
-          {active ? `${timeLeft(s.expiresAt, S)} · ${fill(S.expiresAt, { date: formatDate(A.lang, s.expiresAt, true) })}` : ended}
+          {active ? `${S.states[s.state]} · ${timeLeft(s.expiresAt, S)} · ${fill(S.expiresAt, { date: formatDate(A.lang, s.expiresAt, true) })}` : ended}
         </span>
         <span className="hp-sh-facts">
           <span>{s.viewCount > 0 ? fill(S.opens, { n: s.viewCount }) : S.neverOpened}</span>
@@ -491,11 +489,29 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                     ))}
                   </div>
                   {list.length > 1 && (
-                    <Select className="na-select hp-vx-sort" value={order} aria-label={S.sortLabel} onChange={(e) => setOrder(e.target.value as Order)}>
-                      <option value="newest">{S.sortNewest}</option>
-                      <option value="expiring">{S.sortExpiring}</option>
-                      <option value="opened">{S.sortOpened}</option>
-                    </Select>
+                    <FloatingFilter
+                      label={A.health.common.filters}
+                      resetLabel={A.health.common.clearAll}
+                      badge={order !== 'newest' ? 1 : 0}
+                      onReset={() => setOrder('newest')}
+                      groups={[
+                        {
+                          id: 'sort',
+                          label: S.sortLabel,
+                          icon: 'list',
+                          active: order !== 'newest',
+                          content: (
+                            <div className="na-chips">
+                              {([['newest', S.sortNewest], ['expiring', S.sortExpiring], ['opened', S.sortOpened]] as [Order, string][]).map(([k, t]) => (
+                                <button key={k} type="button" className="na-chip" aria-pressed={order === k} onClick={() => setOrder(k)}>
+                                  {t}
+                                </button>
+                              ))}
+                            </div>
+                          ),
+                        },
+                      ]}
+                    />
                   )}
                 </div>
 

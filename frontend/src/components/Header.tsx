@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.js';
 import { ThemeToggle } from './ThemeToggle.js';
 import { DownloadIcon } from './LineIcon.js';
 import { useInstall } from '../pwa/InstallContext.js';
+import { cssRect } from '../lib/viewport.js';
 
 interface HeaderProps {
   currentView: string;
@@ -40,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView }) =
     const el = barRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const root = document.documentElement;
-    const ro = new ResizeObserver(() => root.style.setProperty('--site-bar-h', `${Math.ceil(el.getBoundingClientRect().height)}px`));
+    const ro = new ResizeObserver(() => root.style.setProperty('--site-bar-h', `${Math.ceil(cssRect(el).height)}px`));
     ro.observe(el);
     return () => {
       ro.disconnect();

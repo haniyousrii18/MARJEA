@@ -4,7 +4,7 @@
  * Built for a phone held in one hand between patients: large type, one column, the identity first, every section a tap away.
  */
 .sv-page {
-  min-block-size: 100dvh;
+  min-block-size: calc(100 * var(--dvh));
   background: var(--color-bg-canvas);
   color: var(--color-ink);
   font-family: var(--font-arabic);

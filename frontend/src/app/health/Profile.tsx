@@ -10,7 +10,11 @@ import { Reveal } from '../../components/motion.js';
 import { useA } from '../useA.js';
 import { cleanQuery } from '../search/normalize.js';
 import { useSearch } from '../search/useSearch.js';
+import { FloatingFilter, type FilterGroup } from './FloatingFilter.js';
+import { docGroup, type DocGroup } from './docGroups.js';
+import type { VaultDoc } from './Vault.js';
 import { ENTRY_KINDS, EntryForm, type Entry, type EntryKind } from './forms.js';
+import { MenuButton } from './MenuButton.js';
 import { ConfirmDialog, SourceLine, Toast, useToast } from './kit.js';
 
 type Tab = EntryKind | 'clinicians';
@@ -33,6 +37,8 @@ const EntryRow: React.FC<{ e: Entry; index: number; onEdit: () => void; onDelete
     e.reaction && <UserText key="reaction" text={e.reaction} />,
     e.value ? <bdi key="value" dir="ltr">{`${e.value}${e.unit ? ` ${e.unit}` : ''}`}</bdi> : null,
     e.providerName && <UserText key="provider" text={e.providerName} />,
+    e.severity && H.fields.sev[e.severity],
+    status,
   ].filter(Boolean);
   return (
     <Reveal as="li" y={10} i={index % 4} className="hp-entry hp-pf-card" data-kind={e.kind} data-past={e.status === 'past' || undefined}>
@@ -58,27 +64,22 @@ const EntryRow: React.FC<{ e: Entry; index: number; onEdit: () => void; onDelete
             <UserText text={e.notes} />
           </span>
         )}
-        <span className="hp-pf-tags">
-          {e.severity && <Pill tone={SEV_TONE[e.severity]}>{H.fields.sev[e.severity]}</Pill>}
-          {status && <Pill tone={e.status === 'past' ? 'neutral' : 'ok'}>{status}</Pill>}
-        </span>
         <SourceLine origin={e.source} confirmed={e.reviewStatus === 'confirmed'} date={date ? (e.kind === 'condition' ? fill(H.since, { date: formatDate(A.lang, date) }) : formatDate(A.lang, date)) : undefined} />
       </div>
-      <div className="hp-entry-actions">
-        <Button small variant="quiet" onClick={onEdit} aria-label={`${A.health.common.edit}: ${titleText}`}>
-          {A.health.common.edit}
-        </Button>
-        <Button small variant="quiet" onClick={onDelete} aria-label={`${A.health.common.remove}: ${titleText}`}>
-          {A.health.common.remove}
-        </Button>
-      </div>
+      <MenuButton
+        label={`${H.entryMenu}: ${titleText}`}
+        items={[
+          { label: A.health.common.edit, onSelect: onEdit },
+          { label: A.health.common.remove, onSelect: onDelete, danger: true },
+        ]}
+      />
     </Reveal>
   );
 };
 
 type EntrySort = 'newest' | 'oldest' | 'name' | 'best';
 
-export const EntryList: React.FC<{ kind: EntryKind; version: number; adding: boolean; onAddClose: () => void; onAdd: () => void; onChanged: () => void; toast: ReturnType<typeof useToast>['show'] }> = ({ kind, version, adding, onAddClose, onAdd, onChanged, toast }) => {
+export const EntryList: React.FC<{ kind: EntryKind; lead?: { groups: FilterGroup[]; badge: number; onReset: () => void }; version: number; adding: boolean; onAddClose: () => void; onAdd: () => void; onChanged: () => void; toast: ReturnType<typeof useToast>['show'] }> = ({ kind, lead, version, adding, onAddClose, onAdd, onChanged, toast }) => {
   const A = useA();
   const H = A.health.profile;
   const list = useApiData<Entry[]>(`/api/record/entries?kind=${kind}&v=${version}`);
@@ -155,23 +156,54 @@ export const EntryList: React.FC<{ kind: EntryKind; version: number; adding: boo
                       </button>
                     )}
                   </div>
-                  <Select className="na-select hp-vx-sort" value={sort} aria-label={L.sortLabel} onChange={(e) => setPicked(e.target.value as EntrySort)}>
-                    {ranked && <option value="best">{L.best}</option>}
-                    <option value="newest">{L.newest}</option>
-                    <option value="oldest">{L.oldest}</option>
-                    <option value="name">{L.name}</option>
-                  </Select>
                 </div>
               )}
-              {hasStatus && items.length > 1 && (
-                <div className="hp-lib-types" role="group" aria-label={H.fields.status}>
-                  {(['all', 'active', 'past'] as const).map((k) => (
-                    <button key={k} type="button" className="hp-lib-chip" aria-pressed={scope === k} onClick={() => setScope(k)}>
-                      {k === 'all' ? L.all : H.fields[k][kind as 'condition' | 'medication']}
-                      <b>{formatNum(A.lang, k === 'all' ? items.length : items.filter((e) => (e.status ?? 'active') === k).length)}</b>
-                    </button>
-                  ))}
-                </div>
+              {(items.length > 1 || lead) && (
+                <FloatingFilter
+                  label={A.health.common.filters}
+                  resetLabel={A.health.common.clearAll}
+                  badge={(scope !== 'all' ? 1 : 0) + (picked ? 1 : 0) + (lead?.badge ?? 0)}
+                  onReset={() => { setScope('all'); setPicked(null); lead?.onReset(); }}
+                  groups={[
+                    ...(lead?.groups ?? []),
+                    ...(hasStatus && items.length > 1
+                      ? [
+                          {
+                            id: 'status',
+                            label: H.fields.status,
+                            icon: 'checks' as const,
+                            active: scope !== 'all',
+                            content: (
+                              <div className="na-chips">
+                                {(['all', 'active', 'past'] as const).map((k) => (
+                                  <button key={k} type="button" className="na-chip" aria-pressed={scope === k} onClick={() => setScope(k)}>
+                                    {k === 'all' ? L.all : H.fields[k][kind as 'condition' | 'medication']}
+                                    {' '}
+                                    <b>{formatNum(A.lang, k === 'all' ? items.length : items.filter((e) => (e.status ?? 'active') === k).length)}</b>
+                                  </button>
+                                ))}
+                              </div>
+                            ),
+                          },
+                        ]
+                      : []),
+                    ...(items.length > 1 ? [{
+                      id: 'sort',
+                      label: L.sortLabel,
+                      icon: 'list' as const,
+                      active: !!picked,
+                      content: (
+                        <div className="na-chips">
+                          {([...(ranked ? (['best'] as const) : []), 'newest', 'oldest', 'name'] as EntrySort[]).map((k) => (
+                            <button key={k} type="button" className="na-chip" aria-pressed={sort === k} onClick={() => setPicked(k)}>
+                              {L[k]}
+                            </button>
+                          ))}
+                        </div>
+                      ),
+                    }] : []),
+                  ]}
+                />
               )}
               <p className="hp-lib-count" role="status">
                 <span>{filtered ? fill(L.countOf, { n: shown.length, total: items.length }) : fill(L.count, { n: shown.length })}</span>
@@ -214,40 +246,105 @@ export const EntryList: React.FC<{ kind: EntryKind; version: number; adding: boo
   );
 };
 
-export const PatientProfile: React.FC<{ navigate: (r: string) => void }> = () => {
+type Group = 'meds' | 'tests' | 'reports' | 'other';
+type Src = EntryKind | 'clinicians' | 'docs';
+// The file is four groups; each one gathers the stored kinds (and, where it fits, documents) that belong to it.
+const GROUPS: Record<Group, Src[]> = { meds: ['medication', 'visit'], tests: ['measurement', 'docs'], reports: ['docs'], other: ['condition', 'allergy', 'procedure', 'clinicians', 'docs'] };
+const GROUP_ICON: Record<Group, IconName> = { meds: 'pill', tests: 'flask', reports: 'scroll', other: 'list' };
+const DOC_OF: Record<Group, DocGroup> = { meds: 'other', tests: 'tests', reports: 'reports', other: 'other' };
+
+const DocRows: React.FC<{ group: Group; lead: FilterGroup[]; onReset: () => void; badge: number; navigate: (r: string) => void }> = ({ group, lead, onReset, badge, navigate }) => {
   const A = useA();
   const H = A.health.profile;
-  // Opening the page with ?tab=visit&new=1 or ?tab=measurement&new=1 (from Home) lands on that tab with the add form open.
-  const deepTab = (/[?&]tab=(visit|measurement)/.exec(window.location.hash)?.[1] ?? null) as Tab | null;
-  const [tab, setTab] = useState<Tab>(() => deepTab ?? 'condition');
+  const docs = useApiData<VaultDoc[]>('/api/vault/documents?limit=100');
+  return (
+    <div className="hp-pf">
+      {lead.length > 0 && <FloatingFilter label={A.health.common.filters} resetLabel={A.health.common.clearAll} badge={badge} onReset={onReset} groups={lead} />}
+      <Async state={docs.state} onRetry={docs.reload}>
+        {(all) => {
+          const list = all.filter((d) => docGroup(d.docType) === DOC_OF[group]);
+          return list.length === 0 ? (
+            <EmptyState title={H.docsEmpty} />
+          ) : (
+            <ul className="hp-entries hp-pf-list">
+              {list.map((d) => (
+                <li key={d.id} className="hp-entry hp-pf-card hp-pf-doc">
+                  <div>
+                    <strong dir="auto">{d.title}</strong>
+                    <span className="na-muted">
+                      {(A.health.vault.types as Record<string, string>)[d.docType ?? 'other']} · {formatDate(A.lang, d.documentDate ?? d.createdAt.slice(0, 10))}
+                    </span>
+                  </div>
+                  <Button small variant="quiet" onClick={() => navigate('patient/documents')}>
+                    {H.openInDocs}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          );
+        }}
+      </Async>
+    </div>
+  );
+};
+
+// `fromLink`: opened from a link elsewhere (the home page's «all measurements»), so Back returns to where the person came from.
+const ProfileSection: React.FC<{ navigate: (r: string) => void; group: Group; initialSrc?: EntryKind | null; openAdd?: boolean; fromLink?: boolean }> = ({ navigate, group, initialSrc, openAdd, fromLink }) => {
+  const A = useA();
+  const H = A.health.profile;
+  const [src, setSrc] = useState<Src>(() => initialSrc ?? GROUPS[group][0]);
   const [version, setVersion] = useState(0);
-  const [adding, setAdding] = useState(() => deepTab !== null && /[?&]new=1/.test(window.location.hash));
+  const [adding, setAdding] = useState(() => !!openAdd);
   const { toast, show, hide } = useToast();
-  const summary = useApiData<PortalSummary>(tab === 'clinicians' ? '/api/portal/summary' : null);
+  const summary = useApiData<PortalSummary>(src === 'clinicians' ? '/api/portal/summary' : null);
+
+  const sources = GROUPS[group];
+  const srcName = (x: Src) => (x === 'docs' ? H.fromDocs : H.tabs[x]);
+  const leadGroups: FilterGroup[] =
+    sources.length > 1
+      ? [
+          {
+            id: 'src',
+            label: A.common.filters.type,
+            icon: 'list',
+            active: src !== sources[0],
+            content: (
+              <div className="na-chips">
+                {sources.map((x) => (
+                  <button key={x} type="button" className="na-chip" aria-pressed={src === x} onClick={() => { setSrc(x); setAdding(false); }}>
+                    {srcName(x)}
+                  </button>
+                ))}
+              </div>
+            ),
+          },
+        ]
+      : [];
+  const leadBadge = src !== sources[0] ? 1 : 0;
+  const resetLead = () => setSrc(sources[0]);
+  const entryKind = src !== 'docs' && src !== 'clinicians' ? src : null;
 
   return (
     <>
       <PageHead
-        title={H.title}
-        subtitle={H.subtitle}
+        title={H.groups[group]}
+        subtitle={H.groupHint[group]}
+        back={{ label: A.health.common.back, onClick: () => (fromLink && window.history.length > 1 ? window.history.back() : navigate('patient/profile')) }}
         actions={
-          tab !== 'clinicians' && (
+          entryKind ? (
             <Button variant="primary" icon="plus" onClick={() => setAdding(true)}>
-              {H.add[tab]}
+              {H.add[entryKind]}
             </Button>
-          )
+          ) : src === 'docs' ? (
+            <Button variant="primary" icon="plus" onClick={() => navigate('patient/documents?new=1')}>
+              {A.health.home.addDocument}
+            </Button>
+          ) : undefined
         }
       />
-      <nav className="na-tabs hp-pf-tabs" aria-label={H.title}>
-        {[...ENTRY_KINDS, 'clinicians' as const].map((t) => (
-          <button key={t} type="button" className="na-tab" aria-current={tab === t ? 'page' : undefined} onClick={() => { setTab(t); setAdding(false); }}>
-            <AppIcon name={KIND_ICON[t]} size={17} />
-            {H.tabs[t]}
-          </button>
-        ))}
-      </nav>
-      {tab === 'clinicians' ? (
+      {src === 'clinicians' ? (
         <div className="hp-stack">
+          <FloatingFilter label={A.health.common.filters} resetLabel={A.health.common.clearAll} badge={leadBadge} onReset={resetLead} groups={leadGroups} />
           <p className="na-muted">{H.clinicianNote}</p>
           <Async state={summary.state} onRetry={summary.reload}>
             {(s) => <SummaryView s={s} />}
@@ -256,10 +353,124 @@ export const PatientProfile: React.FC<{ navigate: (r: string) => void }> = () =>
             <Timeline endpoint="/api/portal/timeline" audience="patient" types={['prescription']} pageSize={10} />
           </Card>
         </div>
+      ) : src === 'docs' ? (
+        <DocRows group={group} lead={leadGroups} badge={leadBadge} onReset={resetLead} navigate={navigate} />
       ) : (
-        <EntryList key={tab} kind={tab} version={version} adding={adding} onAdd={() => setAdding(true)} onAddClose={() => setAdding(false)} onChanged={() => setVersion((v) => v + 1)} toast={show} />
+        <EntryList key={src} kind={src} lead={{ groups: leadGroups, badge: leadBadge, onReset: resetLead }} version={version} adding={adding} onAdd={() => setAdding(true)} onAddClose={() => setAdding(false)} onChanged={() => setVersion((v) => v + 1)} toast={show} />
       )}
       <Toast toast={toast} onClose={hide} />
+    </>
+  );
+};
+
+const useCount = (kind: EntryKind) => {
+  const r = useApiData<Entry[]>(`/api/record/entries?kind=${kind}`);
+  return r.state.status === 'ready' ? r.state.data.length : null;
+};
+
+interface AccountContact {
+  patient?: { phone: string | null; email: string | null; emergency_contact_name: string | null; emergency_contact_phone: string | null } | null;
+}
+
+/** The identity card: who the file belongs to, from the portal summary and the account's contact details. Fields the API does not hold read "not recorded". */
+const PatientCard: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
+  const A = useA();
+  const H = A.health.profile;
+  const C = H.card;
+  const summary = useApiData<PortalSummary>('/api/portal/summary');
+  const account = useApiData<AccountContact>('/api/account');
+  if (summary.state.status !== 'ready') return null;
+  const p = summary.state.data.profile;
+  const c = account.state.status === 'ready' ? account.state.data.patient : null;
+  const name = (A.lang === 'ar' ? p.full_name_ar || p.full_name_en : p.full_name_en || p.full_name_ar) ?? '';
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join(' ');
+  const age = p.date_of_birth ? Math.max(0, Math.floor((Date.now() - new Date(p.date_of_birth).getTime()) / 31557600000)) : null;
+  const none = A.common.states.notRecorded;
+  const cells: Array<{ key: string; icon: IconName; label: string; value: React.ReactNode; strong?: boolean }> = [
+    { key: 'address', icon: 'building', label: C.address, value: none },
+    { key: 'phones', icon: 'message', label: C.phones, value: c?.phone ? <bdi className="na-ltr">{c.phone}</bdi> : none },
+    { key: 'blood', icon: 'pulse', label: C.blood, value: p.blood_type ? <bdi className="na-ltr">{p.blood_type}</bdi> : none, strong: true },
+    { key: 'emergency', icon: 'alert', label: C.emergency, value: c?.emergency_contact_name ? <>{c.emergency_contact_name}{c.emergency_contact_phone ? <> · <bdi className="na-ltr">{c.emergency_contact_phone}</bdi></> : null}</> : none },
+    { key: 'insurance', icon: 'shield', label: C.insurance, value: none },
+    { key: 'weight', icon: 'chart', label: C.weight, value: none },
+  ];
+  return (
+    <section className="hp-pf-card-id" aria-label={name}>
+      <div className="hp-pf-ident">
+        <span className="hp-pf-avatar" aria-hidden="true">{initials}</span>
+        <h2 dir="auto">{name}</h2>
+        <p className="na-muted">
+          {age !== null ? fill(C.age, { n: age }) : ''}
+          {p.date_of_birth ? `${age !== null ? ' · ' : ''}${formatDate(A.lang, p.date_of_birth)}` : ''}
+        </p>
+        <Button small variant="quiet" onClick={() => navigate('patient/settings?tab=contact')}>
+          {C.edit}
+        </Button>
+      </div>
+      <dl className="hp-pf-cells">
+        {cells.map((x) => (
+          <div key={x.key} className="hp-pf-cell" data-empty={x.value === none || undefined}>
+            <dt>
+              <AppIcon name={x.icon} size={15} />
+              {x.label}
+            </dt>
+            <dd data-strong={x.strong || undefined}>{x.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+};
+
+/** The file's front page: the identity card, then the four sections as doors into their own pages. */
+export const PatientProfile: React.FC<{ navigate: (r: string) => void; group?: Group }> = ({ navigate, group }) => {
+  const A = useA();
+  const H = A.health.profile;
+  const hash = window.location.hash;
+  // Links from Home (?tab=visit|measurement|medication, optionally &new=1) open the section that holds that kind.
+  const deep = (/[?&]tab=(visit|measurement|medication)/.exec(hash)?.[1] ?? null) as EntryKind | null;
+  const med = useCount('medication');
+  const visit = useCount('visit');
+  const meas = useCount('measurement');
+  const cond = useCount('condition');
+  const alg = useCount('allergy');
+  const proc = useCount('procedure');
+  const docs = useApiData<VaultDoc[]>('/api/vault/documents?limit=100');
+  if (group) return <ProfileSection key={group} navigate={navigate} group={group} />;
+  if (deep) return <ProfileSection navigate={navigate} group={deep === 'measurement' ? 'tests' : 'meds'} initialSrc={deep} openAdd={/[?&]new=1/.test(hash)} fromLink />;
+  const d = (g: DocGroup) => (docs.state.status === 'ready' ? docs.state.data.filter((x) => docGroup(x.docType) === g).length : 0);
+  const sum = (...n: Array<number | null>) => n.reduce<number>((a, b) => a + (b ?? 0), 0);
+  const counts: Record<Group, number> = { meds: sum(med, visit), tests: sum(meas) + d('tests'), reports: d('reports'), other: sum(cond, alg, proc) + d('other') };
+  return (
+    <>
+      <PageHead
+        title={H.title}
+        subtitle={H.subtitle}
+        actions={
+          <Button variant="primary" icon="plus" onClick={() => navigate('patient/documents?new=1')}>
+            {A.health.home.addDocument}
+          </Button>
+        }
+      />
+      <PatientCard navigate={navigate} />
+      <h2 className="hp-pf-sections-h">{H.card.sections}</h2>
+      <ul className="hp-pf-doors">
+        {(Object.keys(GROUPS) as Group[]).map((g, i) => (
+          <Reveal as="li" key={g} y={12} i={i}>
+            <button type="button" className="hp-pf-door" onClick={() => navigate(`patient/profile/${g}`)}>
+              <span className="hp-pf-door-ico" aria-hidden="true">
+                <AppIcon name={GROUP_ICON[g]} size={22} />
+              </span>
+              <span className="hp-pf-door-text">
+                <strong>{H.groups[g]}</strong>
+                <span className="na-muted">{H.groupHint[g]}</span>
+              </span>
+              <span className="hp-pf-door-n">{formatNum(A.lang, counts[g])}</span>
+              <AppIcon name="chevron" size={16} className="hp-pf-door-go" />
+            </button>
+          </Reveal>
+        ))}
+      </ul>
     </>
   );
 };

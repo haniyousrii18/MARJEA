@@ -345,3 +345,792 @@
     transition: none;
   }
 }
+
+/* ================================================================== cards that open in place (ExpandCard)
+   Three shapes, so the page is not a wall of identical boxes: a hero with one sharp corner, a flat tinted card with the
+   opposite corner sharp, and a plain card. Radii are set inline (four longhands) so the layout animation can correct them. */
+.td {
+  position: relative;
+}
+
+.td-xc {
+  position: relative;
+  cursor: pointer;
+}
+
+.td-xc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.td-xc-bar .hp-h2 {
+  margin: 0;
+}
+
+.td-xc-open {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.td-xc:hover .td-xc-open,
+.td-xc-open:focus-visible {
+  background: var(--primary-fill);
+  color: var(--on-primary, #04221d);
+  transform: scale(1.08);
+}
+
+.td-xc-open:focus-visible,
+.td-xc-back:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+:dir(rtl) .td-xc-open svg {
+  transform: scaleX(-1);
+}
+
+:dir(ltr) .td-xc-back-ico {
+  transform: scaleX(-1);
+}
+
+/* the hero has no title, so its open button sits in the corner instead of taking a row */
+.td-next.td-xc {
+  padding-inline-end: calc(var(--td-pad) + 28px);
+}
+
+.td-next .td-xc-bar {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+}
+
+.td-next.td-xc--open {
+  padding-inline-end: var(--td-pad);
+}
+
+.td-next.td-xc--open .td-xc-bar {
+  position: static;
+}
+
+.td-xc--flat {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent-surface) 22%, var(--surface));
+  box-shadow: none;
+}
+
+.td-xc-hold {
+  inline-size: 100%;
+}
+
+/* ------------------------------------------------------------------ an opened card: a centred panel on the screen
+   It is fixed to the screen, so it is always where you are looking, whatever the page scroll is. Only the panel scrolls. */
+.td-xc-layer {
+  --td-gap: 16px;
+  --td-pad: clamp(16px, 2.4vw, 24px);
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 4vw, 40px);
+  pointer-events: none;
+}
+
+.td-xc-scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--background) 40%, transparent), color-mix(in srgb, var(--background) 78%, transparent));
+}
+
+.td-xc--open {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  inline-size: min(760px, 100%);
+  max-block-size: min(calc(86 * var(--dvh)), 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  cursor: default;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+/* a soft light that sweeps across the panel once as it lands */
+.td-xc--open::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--primary) 16%, transparent) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: xc-sheen 1100ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.td-xc--open > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* the details rise in one after another */
+.td-xc--open .td-xc-cols > *,
+.td-xc--open .td-xc-detail > ul,
+.td-xc--open .td-xc-detail > .hp-td-actions {
+  animation: xc-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.td-xc--open .td-xc-cols > :nth-child(1) { animation-delay: 220ms; }
+.td-xc--open .td-xc-cols > :nth-child(2) { animation-delay: 300ms; }
+.td-xc--open .td-xc-cols > :nth-child(3) { animation-delay: 380ms; }
+.td-xc--open .td-xc-detail > ul { animation-delay: 240ms; }
+.td-xc--open .td-xc-detail > .hp-td-actions { animation-delay: 340ms; }
+
+.td-xc--open .td-xc-detail li {
+  animation: xc-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.td-xc--open .td-xc-detail li:nth-child(1) { animation-delay: 240ms; }
+.td-xc--open .td-xc-detail li:nth-child(2) { animation-delay: 300ms; }
+.td-xc--open .td-xc-detail li:nth-child(3) { animation-delay: 360ms; }
+.td-xc--open .td-xc-detail li:nth-child(n + 4) { animation-delay: 420ms; }
+
+@keyframes xc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@keyframes xc-sheen {
+  from {
+    background-position: 130% 0;
+    opacity: 1;
+  }
+  to {
+    background-position: -30% 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-xc--open::before,
+  .td-xc--open .td-xc-cols > *,
+  .td-xc--open .td-xc-detail > ul,
+  .td-xc--open .td-xc-detail > .hp-td-actions,
+  .td-xc--open .td-xc-detail li {
+    animation: none;
+  }
+}
+
+.td-xc--open .td-xc-bar {
+  justify-content: flex-start;
+  gap: var(--space-4);
+}
+
+.td-xc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+.td-xc-back:hover {
+  background: var(--accent-surface);
+}
+
+.td-xc-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-6);
+}
+
+.td-xc-cols h3 {
+  margin: 0 0 var(--space-3);
+}
+
+/* the four common tasks: round buttons with no box around them */
+.td-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.td-task {
+  inline-size: auto;
+  block-size: auto;
+  min-block-size: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 560;
+  text-align: center;
+}
+
+.td-task svg {
+  box-sizing: content-box;
+  padding: 17px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary-fill) 16%, transparent);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.td-task:hover {
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.td-task:hover svg {
+  transform: translateY(-3px);
+  background: var(--primary-fill);
+  color: var(--on-primary, #04221d);
+}
+
+.td-task:active {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-xc-open,
+  .td-task svg {
+    transition: none;
+  }
+}
+
+/* inside an opened card the step sits in one column of several, so it stays two-column whatever the page width is */
+.td-xc-cols .td-next-row {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.td-xc-cols .td-next-actions {
+  grid-column: 1 / -1;
+  justify-content: start;
+}
+
+.td-xc-cols .td-visit {
+  flex-wrap: wrap;
+}
+
+/* the buttons inside an opened card read as one set: same height and padding, quiet ones outlined instead of bare text */
+:root .td-xc--open .na-btn {
+  min-block-size: 44px;
+  padding-inline: 22px;
+  font-size: 14.5px;
+}
+
+:root .td-xc--open .na-btn:not(.na-btn--primary):not(.na-btn--danger) {
+  border: 1px solid var(--border-strong, var(--border));
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--text-primary);
+}
+
+:root .td-xc--open .na-btn:not(.na-btn--primary):not(.na-btn--danger):hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--accent-surface);
+}
+
+.td-xc--open .td-next-actions,
+.td-xc--open .hp-td-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+/* ================================================================== dashboard in the reference layout
+   A wide column (numbers, blood pressure, quick actions, medicines + profile, results) beside a narrow one (month, next
+   visit). Opened cards still grow in place over the whole page, so the layout here never moves them. */
+.tm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--td-gap);
+  align-items: start;
+}
+
+.tm-col,
+.tm-side {
+  display: grid;
+  gap: var(--td-gap);
+  min-inline-size: 0;
+}
+
+@container td (min-width: 980px) {
+  .tm-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .tm-side {
+    position: sticky;
+    inset-block-start: 96px;
+  }
+}
+
+/* on narrow screens the month and next visit come first */
+@container td (max-width: 979px) {
+  .tm-side {
+    order: -1;
+  }
+}
+
+.tm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@container td (min-width: 640px) {
+  .tm-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tm-stat {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  min-inline-size: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.tm-stat:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.tm-stat:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tm-stat small {
+  color: var(--text-secondary, var(--text-muted));
+  font-size: 13px;
+  line-height: 1.35;
+  min-block-size: 2.7em;
+}
+
+.tm-stat b {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tm-dot {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  margin-block-end: 12px;
+  border-radius: 50%;
+}
+
+.tm-dot[data-tone='violet'] { background: #e5e3ff; color: #5b52d6; }
+.tm-dot[data-tone='rose'] { background: #ffe1e1; color: #d24b4b; }
+.tm-dot[data-tone='amber'] { background: #ffe9cf; color: #c9761f; }
+.tm-dot[data-tone='green'] { background: #daf3e4; color: #2a8f57; }
+
+:root[data-theme='dark'] .tm-dot[data-tone='violet'] { background: #2b2a52; color: #b3aefc; }
+:root[data-theme='dark'] .tm-dot[data-tone='rose'] { background: #4a2429; color: #ff9c9c; }
+:root[data-theme='dark'] .tm-dot[data-tone='amber'] { background: #47331a; color: #ffc27a; }
+:root[data-theme='dark'] .tm-dot[data-tone='green'] { background: #173a2a; color: #7fe0a8; }
+
+.tm-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--surface);
+  min-inline-size: 0;
+}
+
+.tm-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 14px;
+}
+
+.tm-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.tm-cal > header span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.tm-cal-wd {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.tm-cal-grid > i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-block-size: 38px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 13px;
+}
+
+.tm-cal-grid > i[role='gridcell'] {
+  background: var(--surface-2, color-mix(in srgb, var(--primary) 6%, transparent));
+}
+
+.tm-cal-grid > i[data-today] {
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+
+.tm-cal-grid > i[data-visit] {
+  background: var(--primary);
+  color: var(--on-primary, #fff);
+  font-weight: 700;
+}
+
+.tm-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tm-profile > header {
+  margin-block-end: 0;
+}
+
+.tm-profile-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.tm-profile-id > div {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.tm-profile-id strong,
+.tm-profile-id span {
+  overflow-wrap: anywhere;
+}
+
+.tm-profile-id span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tm-av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.tm-profile-rows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.tm-profile-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.tm-profile-rows dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  flex: none;
+}
+
+.tm-profile-rows dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: end;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tm-profile-rows [data-empty] dd {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.tm-profile > .na-btn {
+  margin-block-start: auto;
+  align-self: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-stat {
+    transition: none;
+  }
+
+  .tm-stat:hover {
+    transform: none;
+  }
+}
+
+/* the next-step card lives in the narrow column: leaf above the text, actions under it, whatever the page width is */
+.tm-side .td-next-row,
+:root .tm-side .td-next-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tm-side .td-next-actions {
+  grid-column: 1 / -1;
+  justify-content: start;
+}
+
+.tm-side .td-next-actions .na-btn {
+  padding-inline: 18px;
+}
+
+/* the old stacking order (--i) belongs to the single-column page; the dashboard columns follow the source order */
+.tm-layout .hp-td-block {
+  order: 0;
+}
+
+/* phones: the next-visit card already names the date, so the month grid waits for a wider screen */
+@container td (max-width: 639px) {
+  .tm-cal {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ calendar: months, marked days, appointment details */
+.tm-cal > header {
+  flex-wrap: wrap;
+}
+
+.tm-cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tm-cal-nav button {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tm-cal-nav button:hover {
+  background: var(--accent-surface);
+  color: var(--primary);
+}
+
+.tm-cal-nav button:focus-visible,
+.tm-cal-day:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+:dir(rtl) .tm-cal-next,
+:dir(ltr) .tm-cal-prev {
+  transform: scaleX(-1);
+}
+
+.tm-cal-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-block-size: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--primary) 70%, transparent);
+  transition: transform 160ms ease;
+}
+
+.tm-cal-day::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  animation: tm-ping 2.4s ease-out infinite;
+}
+
+.tm-cal-day:hover {
+  transform: scale(1.08);
+}
+
+.tm-cal-day[data-today] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+@keyframes tm-ping {
+  from {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-cal-day::after {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .tm-cal-day:hover {
+    transform: none;
+  }
+}
+
+.tm-ev-list {
+  display: grid;
+  gap: 18px;
+}
+
+.tm-ev {
+  display: grid;
+  gap: 14px;
+  padding-block-end: 18px;
+}
+
+.tm-ev + .tm-ev {
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--border);
+}
+
+.tm-ev h4 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.tm-ev dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.tm-ev dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.tm-ev dt {
+  color: var(--text-muted);
+  font-size: 13px;
+  flex: none;
+}
+
+.tm-ev dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tm-ev-req {
+  padding: 14px;
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: 16px;
+}
+
+.tm-ev-req h5 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.tm-ev-req p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.tm-ev-req ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.tm-ev > .na-btn {
+  justify-self: start;
+}

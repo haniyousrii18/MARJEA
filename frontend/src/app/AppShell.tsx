@@ -8,6 +8,7 @@ import { AppIcon } from './AppIcons.js';
 import { UNAUTHORIZED_EVENT } from './api.js';
 import { NAV, ROLE_BASE, appRoleOf, belongsToRole, currentItem, homeRoute, isActive } from './nav.js';
 import { resolvePage } from './routes.js';
+import { AssistantPanel } from './health/AssistantPanel.js';
 import { EMPHASIZED, WorkspaceMotion } from '../components/motion.js';
 import { LivingBackdrop } from '../components/LivingBackdrop.js';
 import { m } from 'motion/react';
@@ -21,11 +22,8 @@ import { fill, formatNum } from './format.js';
 import { EmptyState } from './ui.js';
 import { lockScroll, trapTab, useMediaQuery } from '../lib/overlay.js';
 
-const PEEK_OPEN_DELAY = 80; // ms of hover before a collapsed sidebar opens, so a pointer passing by does not trigger it
-const PEEK_CLOSE_DELAY = 220; // ms of grace after leaving, so crossing gaps between items does not flicker
 
 const COLLAPSE_KEY = 'marjea_app_sidebar'; // a single UI preference: no identifiers, no clinical data
-const LOCK_KEY = 'marjea_app_sidebar_lock'; // collapsed rail stays icons-only on hover (UI preference only)
 
 const readFlag = (key: string) => {
   try {
@@ -77,28 +75,14 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
 
   const role = appRoleOf(currentRole);
   const [collapsed, setCollapsed] = useState(() => readFlag(COLLAPSE_KEY));
-  // Two ways to use the collapsed rail: it opens over the page on hover (default), or it is locked to icons only,
-  // so each icon can be picked directly without the full menu sliding open.
-  const [railLocked, setRailLocked] = useState(() => readFlag(LOCK_KEY));
   const [drawer, setDrawer] = useState(false);
   const drawerBtnRef = useRef<HTMLButtonElement>(null);
   const sideRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
 
-  // A collapsed sidebar opens over the page while the pointer (mouse or pen on a hover-capable device) or keyboard
-  // focus is inside it. Touch has no reliable hover, so there the toggle button is the way to expand it.
+  // The sidebar has two states, chosen with the arrow in the top bar and remembered: full, or an icon rail. It never
+  // opens by itself on hover or focus.
   const isDesktop = useMediaQuery('(min-width: 1024px)');
-  const canHover = useMediaQuery('(hover: hover) and (pointer: fine)');
-  // Between 1024 and 1279px the sidebar is always the 84px icon rail (it still opens over the page on hover or focus).
-  const narrowDesktop = useMediaQuery('(min-width: 1024px) and (max-width: 1279px)');
-  const [hoverPeek, setHoverPeek] = useState(false);
-  const [focusPeek, setFocusPeek] = useState(false);
-  const peekTimer = useRef<number | undefined>(undefined);
-  const schedulePeek = (on: boolean) => {
-    window.clearTimeout(peekTimer.current);
-    peekTimer.current = window.setTimeout(() => setHoverPeek(on), on ? PEEK_OPEN_DELAY : PEEK_CLOSE_DELAY);
-  };
-  useEffect(() => () => window.clearTimeout(peekTimer.current), []);
 
   const allowed = useCallback((r: string) => (role ? belongsToRole(r, role) : false), [role]);
   const { route, navigate } = useAppRoute(allowed, role ? homeRoute(role) : '');
@@ -175,16 +159,6 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
     });
   };
 
-  const toggleRailLock = () => {
-    setRailLocked((l) => {
-      saveFlag(LOCK_KEY, !l);
-      return !l;
-    });
-    window.clearTimeout(peekTimer.current);
-    setHoverPeek(false);
-    setFocusPeek(false);
-  };
-
   const displayName = (isRtl ? user?.fullNameAr : user?.fullNameEn) || user?.fullNameEn || '';
   const roleLabel = role ? A.common.roles[role] : '';
   // A hash that only changes its query ("?appointment=...") keeps the same route, but the page still has to see it.
@@ -199,16 +173,15 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
 
   if (!user) return null;
 
-  const compact = collapsed || narrowDesktop;
-  const peeking = compact && isDesktop && !railLocked && ((canHover && hoverPeek) || focusPeek);
-  const rail = compact && isDesktop && !peeking;
+  const compact = collapsed;
+  const rail = compact && isDesktop;
 
   const otherLang = lang === 'ar' ? 'en' : 'ar';
   const otherLangName = lang === 'ar' ? 'English' : 'العربية';
   const themeLabel = wsTheme === 'dark' ? A.care.theme.toLight : A.care.theme.toDark;
 
   return (
-    <div className="na-app" data-collapsed={compact} data-rail-locked={compact && isDesktop && railLocked} data-peek={peeking} data-rail={rail} data-drawer={drawer ? 'open' : 'closed'} data-role={role ?? 'none'} data-ws-theme={wsTheme}>
+    <div className="na-app" data-collapsed={compact} data-rail={rail} data-drawer={drawer ? 'open' : 'closed'} data-role={role ?? 'none'} data-ws-theme={wsTheme}>
       <LivingBackdrop />
       <a className="na-skip" href="#na-main">
         {A.common.shell.skip}
@@ -221,18 +194,6 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
         aria-label={A.common.shell.primaryNav}
         aria-modal={drawer ? 'true' : undefined}
         role={drawer ? 'dialog' : 'complementary'}
-        onPointerEnter={(e) => {
-          if (canHover && compact && e.pointerType !== 'touch') schedulePeek(true);
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType !== 'touch') schedulePeek(false);
-        }}
-        onFocus={(e) => {
-          if (compact && (e.target as HTMLElement).matches(':focus-visible')) setFocusPeek(true);
-        }}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusPeek(false);
-        }}
       >
         <div className="na-side-head">
           <div className="na-brand">
@@ -350,7 +311,7 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
             <AppIcon name={drawer ? 'close' : 'menu'} />
           </button>
 
-          {isDesktop && !narrowDesktop && (
+          {isDesktop && (
             <button
               type="button"
               className="na-icon-btn na-collapse-btn"
@@ -361,20 +322,6 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
               title={collapsed ? A.common.shell.expand : A.common.shell.collapse}
             >
               <AppIcon name="collapse" className="na-collapse-icon" />
-            </button>
-          )}
-
-          {isDesktop && compact && (
-            <button
-              type="button"
-              className="na-icon-btn na-lock-btn"
-              onClick={toggleRailLock}
-              aria-pressed={railLocked}
-              aria-controls="na-sidebar"
-              aria-label={railLocked ? A.common.shell.unlockRail : A.common.shell.lockRail}
-              title={railLocked ? A.common.shell.unlockRail : A.common.shell.lockRail}
-            >
-              <AppIcon name="lock" size={18} />
             </button>
           )}
 
@@ -426,7 +373,7 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
         <main id="na-main" className="na-content" tabIndex={-1}>
           {role ? (
             <m.div className="na-page" key={route} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: EMPHASIZED }}>
-              {page}
+              <React.Suspense fallback={null}>{page}</React.Suspense>
             </m.div>
           ) : (
             <EmptyState
@@ -441,6 +388,8 @@ const AppShellInner: React.FC<Props> = ({ setCurrentView }) => {
           )}
         </main>
       </div>
+
+      {role && route !== 'patient/assistant' && <AssistantPanel navigate={navigate} />}
 
       {role && (
         <nav className="hp-tabbar" aria-label={A.common.shell.primaryNav}>
