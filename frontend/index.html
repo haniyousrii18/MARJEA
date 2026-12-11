@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>
-      // Apply the saved theme (light / dark; no saved choice follows the device once) before first paint to avoid a flash.
+      // Apply the saved theme (light / dark / system; no saved choice follows the device) and text size before first paint to avoid a flash.
       // Keep in sync with src/context/ThemeContext.tsx.
       (function () {
         try {
@@ -23,6 +23,8 @@
           var st = /^#\/share\/[A-Za-z0-9_-]+\?(?:[^#]*&)?t=(d|l)(?:&|$)/.exec(location.hash);
           if (st) dark = st[1] === 'd';
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var fs = localStorage.getItem('marjea_font_size');
+          if (fs === 'small' || fs === 'medium' || fs === 'large') document.documentElement.dataset.fontSize = fs;
           var m = document.querySelector('meta[name="theme-color"]');
           if (m && dark) m.setAttribute('content', '#101b22');
         } catch (e) {}

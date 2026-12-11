@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { phoneTaken } from '../services/verificationCodes.js';
 import { Router, Request, Response } from 'express';
 import { isStrongPassword } from '../services/passwordPolicy.js';
@@ -6,9 +7,11 @@ import { authProvider } from '../auth/authProvider.js';
 import { authenticate } from '../middleware/auth.js';
 import { requirePatient } from '../middleware/rbac.js';
 import { logAuditEvent } from '../services/auditService.js';
-import { apiError, serverError, trimmed } from '../services/validation.js';
+import { apiError, isIsoDate, serverError, trimmed } from '../services/validation.js';
+import { BLOOD_TYPES, DOB_EARLIEST_YEAR } from '../services/profileIntake.js';
 import { onPasswordChanged, type NotificationRole } from '../services/notificationService.js';
 import { completeName, hasArabic, hasLatin } from '../services/names/transliterate.js';
+import { describeUserAgent, revokeOtherSessions, revokeSession } from '../services/sessions.js';
 
 /**
  * /api/account: the signed-in person's own account settings.
@@ -79,12 +82,38 @@ accountRouter.get('/', async (req: Request, res: Response): Promise<void> => {
     let patient: Record<string, unknown> | null = null;
     if (user.patientProfileId) {
       const p = await query(
-        'SELECT phone, email, emergency_contact_name, emergency_contact_phone FROM patient_profiles WHERE id = $1',
+        `SELECT phone, email, emergency_contact_name, emergency_contact_phone,
+                to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth, blood_type
+           FROM patient_profiles WHERE id = $1`,
         [user.patientProfileId]
       );
       patient = p.rows[0] ?? null;
+      if (patient) {
+        // Height and weight are measurements in the record; settings shows (and edits) the latest of each.
+        const measures = await query(
+          `SELECT title, value FROM health_entries WHERE patient_id = $1 AND kind = 'measurement' AND deleted_at IS NULL
+             AND title IN ('الطول', 'الوزن', 'Height', 'Weight') ORDER BY event_date DESC, created_at DESC`,
+          [user.patientProfileId]
+        );
+        const latest = (titles: string[]) => {
+          const row = measures.rows.find((m) => titles.includes(m.title));
+          return row ? Number(row.value) : null;
+        };
+        patient = { ...patient, height_cm: latest(['الطول', 'Height']), weight_kg: latest(['الوزن', 'Weight']) };
+      }
     }
-    const changed = (await query('SELECT name_changed_at FROM users WHERE id = $1', [user.id])).rows[0]?.name_changed_at ?? null;
+    const account = (
+      await query(
+        `SELECT name_changed_at, email_verified_at, google_sub, password_hash IS NOT NULL AS has_password
+           FROM users WHERE id = $1`,
+        [user.id]
+      )
+    ).rows[0];
+    const changed = account?.name_changed_at ?? null;
+    // The latest successful sign-in on record (the audit log is append-only; no address or device is shown).
+    const lastSignIn =
+      (await query(`SELECT MAX(created_at) AS at FROM audit_logs WHERE actor_id = $1 AND action = 'AUTH_LOGIN_SUCCESS'`, [user.id])).rows[0]?.at ?? null;
+    const prefs = (await query('SELECT visit_reminders, medication_reminders, measurement_reminders, email_reminders FROM user_notification_preferences WHERE user_id = $1', [user.id])).rows[0];
 
     res.json({
       success: true,
@@ -101,6 +130,16 @@ accountRouter.get('/', async (req: Request, res: Response): Promise<void> => {
         nameChangedAt: changed,
         nameLockedUntil: nameLockedUntil(changed),
         nameLockDays: NAME_LOCK_DAYS,
+        emailVerified: !!account?.email_verified_at,
+        googleLinked: !!account?.google_sub,
+        hasPassword: !!account?.has_password,
+        lastSignInAt: lastSignIn,
+        notificationPreferences: {
+          visitReminders: prefs?.visit_reminders ?? true,
+          medicationReminders: prefs?.medication_reminders ?? true,
+          measurementReminders: prefs?.measurement_reminders ?? false,
+          emailReminders: prefs?.email_reminders ?? true,
+        },
         centers,
         patient,
       },
@@ -305,9 +344,245 @@ accountRouter.post('/password', async (req: Request, res: Response): Promise<voi
     }
     const hash = await authProvider.hashPassword(newPassword);
     await query('UPDATE users SET password_hash = $2, updated_at = NOW() WHERE id = $1', [user.id, hash]);
-    audit(req, 'ACCOUNT_PASSWORD_CHANGED', {});
+    // A new password ends every other session: whoever was signed in elsewhere with the old
+    // password does not stay signed in. This device's session continues.
+    const ended = await revokeOtherSessions(user.id, req.sessionId ?? null);
+    audit(req, 'ACCOUNT_PASSWORD_CHANGED', { otherSessionsEnded: ended });
     await onPasswordChanged(user.id, roleOf(req) as NotificationRole);
     res.json({ success: true, data: { changed: true } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// PATCH /api/account/health-data  { dateOfBirth?, bloodType?, heightCm?, weightKg?, emergencyContactName?,
+// emergencyContactPhone?, lang? }   (patients only)
+// The basic health details the settings page regroups. Date of birth and blood type live on the patient profile
+// (the age is always computed from the date, never stored). Height and weight are measurements: saving a new
+// value adds a measurement entry dated today, exactly as adding one by hand would — the old entries stay in the
+// record's history. Sending the current height/weight again adds nothing.
+accountRouter.patch('/health-data', requirePatient, async (req: Request, res: Response): Promise<void> => {
+  const user = req.user!;
+  const body = req.body || {};
+  const changes: Record<string, string | null> = {};
+  const bad = (field: string, message: string) => res.status(400).json(apiError('VALIDATION_ERROR', message, { field }));
+
+  if (body.dateOfBirth !== undefined) {
+    const dob = body.dateOfBirth;
+    const today = new Date().toISOString().slice(0, 10);
+    if (!isIsoDate(dob) || Number(dob.slice(0, 4)) < DOB_EARLIEST_YEAR || dob > today) return void bad('dateOfBirth', 'Enter a valid date of birth.');
+    changes.date_of_birth = dob;
+  }
+  if (body.bloodType !== undefined) {
+    if (body.bloodType !== null && body.bloodType !== '' && !(BLOOD_TYPES as readonly string[]).includes(body.bloodType)) {
+      return void bad('bloodType', 'Choose a blood type from the list.');
+    }
+    changes.blood_type = body.bloodType || null;
+  }
+  if (body.emergencyContactName !== undefined) {
+    const v = body.emergencyContactName === null || body.emergencyContactName === '' ? null : trimmed(body.emergencyContactName, 255);
+    if (body.emergencyContactName !== '' && body.emergencyContactName !== null && v === null) return void bad('emergencyContactName', 'The emergency contact name is too long.');
+    changes.emergency_contact_name = v;
+  }
+  if (body.emergencyContactPhone !== undefined) {
+    const v = body.emergencyContactPhone === null || body.emergencyContactPhone === '' ? null : trimmed(body.emergencyContactPhone, 20);
+    if (v !== null && !PHONE_RE.test(v)) return void bad('emergencyContactPhone', 'Enter a valid emergency contact phone number.');
+    changes.emergency_contact_phone = v;
+  }
+  const measure = (value: unknown, min: number, max: number): number | null | false => {
+    if (value === undefined) return null;
+    const n = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value.trim()) : NaN;
+    return Number.isFinite(n) && n >= min && n <= max ? n : false;
+  };
+  const heightCm = measure(body.heightCm, 30, 300);
+  if (heightCm === false) return void bad('heightCm', 'Enter the height in centimetres (30 to 300).');
+  const weightKg = measure(body.weightKg, 1, 500);
+  if (weightKg === false) return void bad('weightKg', 'Enter the weight in kilograms (1 to 500).');
+  if (Object.keys(changes).length === 0 && heightCm === null && weightKg === null) {
+    return void res.status(400).json(apiError('VALIDATION_ERROR', 'Nothing to update.'));
+  }
+
+  try {
+    if (Object.keys(changes).length) {
+      const cols = Object.keys(changes);
+      const set = cols.map((c, i) => `${c} = $${i + 2}`).join(', ');
+      await query(`UPDATE patient_profiles SET ${set}, updated_at = NOW() WHERE id = $1`, [user.patientProfileId, ...cols.map((c) => changes[c])]);
+    }
+    const lang = body.lang === 'en' ? 'en' : 'ar';
+    const today = new Date().toISOString().slice(0, 10);
+    const added: string[] = [];
+    for (const [titles, value, unit] of [
+      [['الطول', 'Height'], heightCm, 'cm'],
+      [['الوزن', 'Weight'], weightKg, 'kg'],
+    ] as Array<[string[], number | null, string]>) {
+      if (value === null) continue;
+      const current = (
+        await query(
+          `SELECT value FROM health_entries WHERE patient_id = $1 AND kind = 'measurement' AND deleted_at IS NULL
+             AND title = ANY($2::text[]) ORDER BY event_date DESC, created_at DESC LIMIT 1`,
+          [user.patientProfileId, titles]
+        )
+      ).rows[0];
+      if (current && Number(current.value) === value) continue;
+      await query(
+        `INSERT INTO health_entries (patient_id, kind, title, value, unit, event_date, source, review_status, confirmed_at)
+         VALUES ($1, 'measurement', $2, $3, $4, $5, 'patient', 'confirmed', NOW())`,
+        [user.patientProfileId, lang === 'ar' ? titles[0] : titles[1], String(value), unit, today]
+      );
+      added.push(unit === 'cm' ? 'heightCm' : 'weightKg');
+    }
+    audit(req, 'ACCOUNT_HEALTH_DATA_UPDATED', { fields: [...Object.keys(changes), ...added], patientId: user.patientProfileId });
+    res.json({ success: true, data: { updated: true } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// PATCH /api/account/notification-preferences  { visitReminders?, medicationReminders?, measurementReminders?, emailReminders? }
+// The reminder choices from Settings > Notifications. They govern the in-app reminders the server creates
+// (see syncReminders) and whether a copy is emailed. Push has no preference: it does not exist yet.
+accountRouter.patch('/notification-preferences', async (req: Request, res: Response): Promise<void> => {
+  const user = req.user!;
+  const body = req.body || {};
+  const fields: Record<string, string> = {
+    visitReminders: 'visit_reminders',
+    medicationReminders: 'medication_reminders',
+    measurementReminders: 'measurement_reminders',
+    emailReminders: 'email_reminders',
+  };
+  const changes: Record<string, boolean> = {};
+  for (const [key, column] of Object.entries(fields)) {
+    if (body[key] === undefined) continue;
+    if (typeof body[key] !== 'boolean') {
+      res.status(400).json(apiError('VALIDATION_ERROR', `${key} must be true or false.`, { field: key }));
+      return;
+    }
+    changes[column] = body[key];
+  }
+  if (Object.keys(changes).length === 0) {
+    res.status(400).json(apiError('VALIDATION_ERROR', 'Nothing to update.'));
+    return;
+  }
+  try {
+    const cols = Object.keys(changes);
+    const row = (
+      await query(
+        `INSERT INTO user_notification_preferences (user_id, ${cols.join(', ')})
+         VALUES ($1, ${cols.map((_, i) => `$${i + 2}`).join(', ')})
+         ON CONFLICT (user_id) DO UPDATE SET ${cols.map((c) => `${c} = EXCLUDED.${c}`).join(', ')}, updated_at = NOW()
+         RETURNING visit_reminders, medication_reminders, measurement_reminders, email_reminders`,
+        [user.id, ...cols.map((c) => changes[c])]
+      )
+    ).rows[0];
+    audit(req, 'ACCOUNT_NOTIFICATION_PREFERENCES_UPDATED', { fields: cols });
+    res.json({
+      success: true,
+      data: {
+        visitReminders: row.visit_reminders,
+        medicationReminders: row.medication_reminders,
+        measurementReminders: row.measurement_reminders,
+        emailReminders: row.email_reminders,
+      },
+    });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// POST /api/account/google/unlink
+// Removes the linked Google account. Only when the account also has a password: a Google-only account would
+// otherwise be locked out. Signing in with Google again (Google proves the same verified email) re-links it.
+accountRouter.post('/google/unlink', async (req: Request, res: Response): Promise<void> => {
+  const user = req.user!;
+  try {
+    const row = (await query('SELECT google_sub, password_hash IS NOT NULL AS has_password FROM users WHERE id = $1', [user.id])).rows[0];
+    if (!row?.google_sub) {
+      res.status(409).json(apiError('GOOGLE_NOT_LINKED', 'No Google account is linked to this account.'));
+      return;
+    }
+    if (!row.has_password) {
+      res.status(409).json(apiError('GOOGLE_UNLINK_NEEDS_PASSWORD', 'Set a password first, so you can still sign in after unlinking Google.'));
+      return;
+    }
+    await query(
+      `UPDATE users SET google_sub = NULL,
+              auth_provider_id = CASE WHEN auth_provider_id LIKE 'google_%' THEN $2 ELSE auth_provider_id END,
+              updated_at = NOW()
+        WHERE id = $1`,
+      [user.id, `local_${randomUUID()}`]
+    );
+    audit(req, 'ACCOUNT_GOOGLE_UNLINKED', {});
+    res.json({ success: true, data: { googleLinked: false } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// GET /api/account/sessions
+// The account's live sign-in sessions for Settings > Security, newest activity first, the current
+// one marked. Device, browser and system are codes read from the user-agent recorded at sign-in;
+// the site names them in its own language. The stored address is never sent to the site.
+accountRouter.get('/sessions', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const rows = (
+      await query(
+        `SELECT id, provider, user_agent, remember, created_at, last_seen_at, expires_at
+           FROM user_sessions
+          WHERE user_id = $1 AND revoked_at IS NULL AND expires_at > NOW()
+          ORDER BY (id = $2) DESC, last_seen_at DESC`,
+        [req.user!.id, req.sessionId ?? null]
+      )
+    ).rows;
+    res.json({
+      success: true,
+      data: {
+        sessions: rows.map((r) => ({
+          id: r.id,
+          current: r.id === req.sessionId,
+          provider: r.provider,
+          ...describeUserAgent(r.user_agent),
+          remember: r.remember,
+          signedInAt: r.created_at,
+          lastSeenAt: r.last_seen_at,
+          expiresAt: r.expires_at,
+        })),
+      },
+    });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// DELETE /api/account/sessions/:id
+// Ends one of the account's own sessions; that device's token stops working at once. A session
+// that is not theirs (or already ended) is simply "not found" — the answer never confirms that
+// another account's session exists. Ending the current session is allowed and signs this device out.
+accountRouter.delete('/sessions/:id', async (req: Request, res: Response): Promise<void> => {
+  const id = String(req.params.id);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    res.status(404).json(apiError('SESSION_NOT_FOUND', 'That session was not found.'));
+    return;
+  }
+  try {
+    const ended = await revokeSession(req.user!.id, id);
+    if (!ended) {
+      res.status(404).json(apiError('SESSION_NOT_FOUND', 'That session was not found.'));
+      return;
+    }
+    audit(req, 'ACCOUNT_SESSION_ENDED', { sessionId: id, current: id === req.sessionId });
+    res.json({ success: true, data: { ended: true, current: id === req.sessionId } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// POST /api/account/sessions/end-others
+// Ends every other live session at once, keeping this device signed in.
+accountRouter.post('/sessions/end-others', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const ended = await revokeOtherSessions(req.user!.id, req.sessionId ?? null);
+    audit(req, 'ACCOUNT_SESSIONS_ENDED_OTHERS', { ended });
+    res.json({ success: true, data: { ended } });
   } catch (err) {
     res.status(500).json(serverError(err));
   }
