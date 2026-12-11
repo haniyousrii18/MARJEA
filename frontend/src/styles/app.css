@@ -3445,6 +3445,69 @@ th[data-today] .na-sched-daybtn {
   line-height: 2;
 }
 
+/* Settings > Security: the sessions & devices cards (the approved mockup). */
+.na-set-sessions-help {
+  margin: 0 0 8px;
+}
+
+.na-set-sessions {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.na-set-session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+}
+
+.na-set-session-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 12px;
+  background: var(--rail-active-surface);
+  color: var(--color-accent-text);
+}
+
+.na-set-session-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin-inline-end: auto;
+}
+
+.na-set-session-title {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.na-set-session-meta {
+  color: var(--color-body-gray);
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+.na-set-session .na-btn,
+.na-set-session .na-pill {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .na-set-session {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 720px) {
   .na-set-row {
     flex-direction: column;

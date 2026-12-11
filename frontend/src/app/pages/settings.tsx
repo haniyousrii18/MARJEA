@@ -17,7 +17,7 @@ import pkg from '../../../package.json';
  * Settings, reorganized into seven tabs: account, my health data, privacy & sharing, security, notifications,
  * appearance & language, and about the app. Every control either saves to the server (the API acts on the
  * signed-in account only) or is labelled "this device". Nothing is shown that does not work: the emergency
- * card and the sessions list arrive in later changes, so they are not here yet, and push notifications are
+ * card arrives in a later change, so it is not here yet, and push notifications are
  * marked "coming soon" because there is no push infrastructure.
  */
 
@@ -615,7 +615,138 @@ const HealthTab: React.FC<{ data: AccountData; onSaved: () => void }> = ({ data,
 };
 
 /* ------------------------------------------------------------------ Security */
-const SecurityTab: React.FC<{ data: AccountData }> = ({ data }) => {
+interface SessionInfo {
+  id: string;
+  current: boolean;
+  provider: 'password' | 'google' | 'clerk';
+  device: 'mobile' | 'tablet' | 'desktop' | 'other';
+  browser: 'chrome' | 'edge' | 'firefox' | 'safari' | 'opera' | 'other';
+  os: 'android' | 'ios' | 'windows' | 'macos' | 'linux' | 'other';
+  remember: boolean;
+  signedInAt: string;
+  lastSeenAt: string;
+  expiresAt: string;
+}
+
+/**
+ * The live sign-in sessions, as cards like the approved mockup: this device first and marked,
+ * every other device with its own "end session", and one button that ends all the others.
+ * Ending a session is real — the server revokes it and that device's token stops working at once.
+ * The list loads only when the security tab is first opened.
+ */
+const SessionsGroup: React.FC<{ active: boolean }> = ({ active }) => {
+  const A = useA();
+  const S = A.settings;
+  const T = S.securityTab;
+  const say = useMsg();
+  const [opened, setOpened] = useState(active);
+  useEffect(() => {
+    if (active) setOpened(true);
+  }, [active]);
+  const list = useApiData<{ sessions: SessionInfo[] }>(opened ? '/api/account/sessions' : null);
+  const act = useMutation();
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [flash, setFlash] = useState<Flash>(null);
+
+  const endOne = async (id: string) => {
+    setBusyId(id);
+    setFlash(null);
+    const res = await act.run(`/api/account/sessions/${id}`, 'DELETE');
+    setBusyId(null);
+    if (res.ok) {
+      setFlash({ tone: 'ok', text: (X) => X.settings.securityTab.sessionEnded });
+      await list.reload();
+    } else {
+      setFlash({ tone: 'danger', text: (X) => X.settings.securityTab.sessionEndFailed });
+    }
+  };
+
+  const endOthers = async () => {
+    setBusyId('others');
+    setFlash(null);
+    const res = await act.run('/api/account/sessions/end-others', 'POST', {});
+    setBusyId(null);
+    if (res.ok) {
+      setFlash({ tone: 'ok', text: (X) => X.settings.securityTab.sessionsEndedOthers });
+      await list.reload();
+    } else {
+      setFlash({ tone: 'danger', text: (X) => X.settings.securityTab.sessionEndFailed });
+    }
+  };
+
+  const title = (s: SessionInfo) => {
+    const browser = T.browsers[s.browser];
+    if (s.current) return `${T.thisDevice} — ${browser}`;
+    const device = [T.devices[s.device], T.systems[s.os]].filter(Boolean).join(' ');
+    return `${device} — ${browser}`;
+  };
+
+  return (
+    <Group heading={T.sessionsGroup}>
+      <p className="na-muted na-set-sessions-help">{T.sessionsHelp}</p>
+      {list.state.status === 'loading' && <p className="na-muted">{A.common.states.loading}</p>}
+      {list.state.status === 'error' && (
+        <Notice tone="danger" live>
+          {T.sessionsLoadError}{' '}
+          <Button small variant="quiet" onClick={() => void list.reload()}>
+            {T.retry}
+          </Button>
+        </Notice>
+      )}
+      {list.state.status === 'ready' &&
+        (() => {
+          const sessions = list.state.data.sessions;
+          const others = sessions.filter((s) => !s.current);
+          return (
+            <>
+              <ul className="na-set-sessions">
+                {sessions.map((s) => (
+                  <li key={s.id} className="na-set-session">
+                    <span className="na-set-session-icon" aria-hidden="true">
+                      <AppIcon name={s.device === 'mobile' || s.device === 'tablet' ? 'phone' : 'system'} size={20} />
+                    </span>
+                    <span className="na-set-session-text">
+                      <span className="na-set-session-title">{title(s)}</span>
+                      <span className="na-set-session-meta">
+                        {s.current ? T.activeNow : fill(T.lastSeen, { date: formatDate(A.lang, s.lastSeenAt, true) })}
+                        {' · '}
+                        {fill(T.signedInAt, { date: formatDate(A.lang, s.signedInAt, true) })}
+                        {' · '}
+                        {s.provider === 'password' ? T.viaPassword : T.viaGoogle}
+                      </span>
+                    </span>
+                    {s.current ? (
+                      <Pill tone="ok">{T.currentSession}</Pill>
+                    ) : (
+                      <Button small variant="danger" disabled={busyId !== null} onClick={() => void endOne(s.id)}>
+                        {busyId === s.id ? T.ending : T.endSession}
+                      </Button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {others.length === 0 ? (
+                <p className="na-muted">{T.onlyCurrent}</p>
+              ) : (
+                <div className="na-set-actions">
+                  <Button small variant="danger" disabled={busyId !== null} onClick={() => void endOthers()}>
+                    {busyId === 'others' ? T.ending : T.endOthers}
+                  </Button>
+                </div>
+              )}
+            </>
+          );
+        })()}
+      {flash && (
+        <Notice tone={flash.tone} live>
+          {say(flash.text)}
+        </Notice>
+      )}
+    </Group>
+  );
+};
+
+const SecurityTab: React.FC<{ data: AccountData; active: boolean }> = ({ data, active }) => {
   const A = useA();
   const S = A.settings;
   const say = useMsg();
@@ -686,6 +817,7 @@ const SecurityTab: React.FC<{ data: AccountData }> = ({ data }) => {
           <p className="na-muted">{S.securityTab.googleOnly}</p>
         )}
       </Group>
+      <SessionsGroup active={active} />
       <Group heading={S.securityTab.lastSignInGroup}>
         <p className="na-muted">
           {data.lastSignInAt ? fill(S.securityTab.lastSignIn, { date: formatDate(A.lang, data.lastSignInAt, true) }) : S.securityTab.lastSignInNone}
@@ -889,7 +1021,7 @@ export const Settings: React.FC<{ role: AppRole; navigate: (route: string) => vo
             account: <AccountTab data={data} onSaved={reload} />,
             health: <HealthTab data={data} onSaved={reload} />,
             privacy: <PrivacySection navigate={navigate} account={{ email: data.email, isPatient: data.isPatient, hasPassword: data.hasPassword }} />,
-            security: <SecurityTab data={data} />,
+            security: <SecurityTab data={data} active={tab === 'security'} />,
             notifications: <NotificationsTab data={data} />,
             appearance: <AppearanceTab />,
             about: <AboutTab />,

@@ -4,7 +4,7 @@ export type IconName =
   | 'home' | 'summary' | 'timeline' | 'documents' | 'pill' | 'calendar' | 'message' | 'shield' | 'search' | 'checks'
   | 'folder' | 'link' | 'clock' | 'plus' | 'door' | 'building' | 'chart' | 'users' | 'scroll' | 'inbox' | 'menu'
   | 'close' | 'chevron' | 'logout' | 'globe' | 'collapse' | 'sun' | 'moon' | 'system' | 'user' | 'alert' | 'check'
-  | 'visit' | 'heart' | 'info' | 'flask' | 'download' | 'external' | 'refresh' | 'lock' | 'pulse' | 'upload' | 'settings' | 'bell' | 'archive' | 'list' | 'grid' | 'more';
+  | 'visit' | 'heart' | 'phone' | 'info' | 'flask' | 'download' | 'external' | 'refresh' | 'lock' | 'pulse' | 'upload' | 'settings' | 'bell' | 'archive' | 'list' | 'grid' | 'more';
 
 const paths: Record<IconName, React.ReactNode> = {
   heart: <path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z" />,
@@ -55,6 +55,7 @@ const paths: Record<IconName, React.ReactNode> = {
   lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>,
   pulse: <path d="M3 12h4l2-6 4 12 2-6h6" />,
   upload: <path d="M12 20V9M7 13l5-5 5 5M5 4h14" />,
+  phone: <><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></>,
 };
 
 interface Props {
