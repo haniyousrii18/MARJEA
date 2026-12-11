@@ -3476,6 +3476,118 @@ th[data-today] .na-sched-daybtn {
   font-weight: 400;
 }
 
+/* Settings > Privacy: data export cards and the delete-account danger zone (the approved mockups). */
+.na-dialog:has(.na-set-export-cards) {
+  width: min(880px, 100%);
+}
+
+.na-set-export-intro {
+  margin-block-start: 0;
+  color: var(--color-body-gray);
+}
+
+.na-set-export-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-block: 16px;
+}
+
+.na-set-export-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  background: var(--color-bg-subtle);
+}
+
+.na-set-export-title {
+  margin: 6px 0 0;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.na-set-export-meta {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-weight: 650;
+  font-size: 0.95em;
+}
+
+.na-set-export-body {
+  margin: 0;
+  color: var(--color-body-gray);
+}
+
+.na-set-export-points {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.na-set-export-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.na-set-export-points .na-icon,
+.na-set-export-points svg {
+  flex: none;
+  color: var(--color-accent-text);
+}
+
+.na-set-export-when {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--rail-active-surface);
+}
+
+.na-set-export-btn {
+  inline-size: 100%;
+  margin-block-start: auto;
+}
+
+.na-set-export-note {
+  margin: 0;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--color-border-subtle);
+  color: var(--color-body-gray);
+  font-size: 0.95em;
+}
+
+.na-set-danger {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 18px;
+  border: 1px solid var(--color-status-danger-border);
+  border-radius: 16px;
+  background: var(--color-status-danger-bg);
+}
+
+.na-set-danger-title {
+  color: var(--color-status-danger-text);
+}
+
+.na-set-delete-points {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+@media (max-width: 720px) {
+  .na-set-export-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ------------------------------------------------------------------ notifications (workspace only) */
 .na-nt-wrap {
   position: relative;
