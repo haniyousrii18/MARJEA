@@ -299,6 +299,13 @@ describe('when email is not configured', () => {
     const created = await pool.query(`SELECT 1 FROM users WHERE email LIKE 'access-test-%@example.test'`);
     expect(created.rowCount).toBe(0);
   });
+  it('names the text-message setup when only SMS is missing (SMTP set, production)', async () => {
+    ENV.NODE_ENV = 'production';
+    ENV.SMTP_HOST = 'smtp.example.test';
+    const res = await api('/register').send({ email: email(), password: PW, ...INTAKE });
+    expect(res.status).toBe(503);
+    expect(res.body.error.code).toBe('SMS_NOT_CONFIGURED');
+  });
   it('reports the mode, and uses SMTP only when it is configured', async () => {
     ENV.SMTP_HOST = '';
     expect((await request(app).get('/api/auth/access-status')).body.data.mail).toBe('dev');

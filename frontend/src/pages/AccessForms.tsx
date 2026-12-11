@@ -51,6 +51,8 @@ export function authErrorText(A: AuthStrings, r: Pick<AuthResult, 'status' | 'co
   switch (r.code) {
     case 'EMAIL_NOT_CONFIGURED':
       return E.mailOff;
+    case 'SMS_NOT_CONFIGURED':
+      return E.smsOff;
     case 'EMAIL_SEND_FAILED':
       return E.sendFailed;
     case 'EMAIL_NOT_VERIFIED':

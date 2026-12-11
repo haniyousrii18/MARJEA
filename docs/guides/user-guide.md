@@ -3,7 +3,7 @@
 Demo patient: `patient@marjea.health` / `Password123!` (synthetic). Language and theme switch from the top bar.
 
 ## 0. Creating an account
-Choose "Create an account", enter your email, name and a password (at least 8 characters, with a letter and a number). Open the confirmation link in your email (valid 24 hours, one use), then sign in. If you forget the password, choose "Forgot password?": the link is valid for 1 hour, and after you choose a new password every other device is signed out. If the site says email is not set up, no message was sent (see [accounts.md](../features/accounts.md)).
+Choose "Create an account", enter your email, name and a password (at least 8 characters, with a letter and a number). Give your mobile number too; names take letters only and the number takes digits only. We send a 6-digit code to your email and another by text message: enter both (valid 15 minutes) and then sign in. A mobile number and an email can belong to one account only. If you forget the password, choose "Forgot password?": the link is valid for 1 hour, and after you choose a new password every other device is signed out. If the site says email is not set up, no message was sent (see [accounts.md](../features/accounts.md)).
 
 ## 1. Today
 Four actions: record a symptom, add a document, ask the assistant, prepare for a visit. Below: your next visit, a draft summary you have not approved, document suggestions waiting for you, and active share links.

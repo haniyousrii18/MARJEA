@@ -1,7 +1,8 @@
-# Accounts: sign-up, email confirmation, forgot password, Google sign-in
+# Accounts: sign-up with email and mobile codes, forgot password, Google sign-in
 
-A person can create their own account with an email address and a password, confirm that address from a mailed link, and reset a
-forgotten password the same way. They can also sign up and sign in with Google. The demo account and any account made by an
+A person can create their own account with an email address and a password, confirm the address and the mobile number with a 6-digit
+code each (one by email, one by text message), and reset a forgotten password from a mailed link. They can also sign up and sign in
+with Google, through Clerk when it is configured. The demo account and any account made by an
 administrator keep working unchanged.
 
 At sign-up the person also gives the personal details the record needs — first name and family name, mobile number, date of
@@ -15,20 +16,24 @@ data" screen, because Google provides only a name and a verified email.
 | Step | Screen / address | API |
 |---|---|---|
 | Create an account | Login card, "Create an account" | `POST /api/auth/register` `{ email, password, firstName, familyName, phone, dateOfBirth, emergencyContactName, emergencyContactPhone, bloodType?, heightCm?, weightKg?, lang }` |
-| Confirm the email | link `/#/verify-email/<token>` | `POST /api/auth/verify-email` `{ token }` |
-| Mail the confirmation again | "Send it again", or on a sign-in refused with `EMAIL_NOT_VERIFIED` | `POST /api/auth/resend-verification` |
+| Confirm email and mobile | after sign-up the card asks for both codes (email code and text-message code) | `POST /api/auth/verify-code` `{ email, emailCode, phoneCode }` |
+| Send the codes again | "Resend", or on a sign-in refused with `EMAIL_NOT_VERIFIED` | `POST /api/auth/resend-verification` |
 | Forgot password | Login card, "Forgot password?", or `/#/forgot-password` | `POST /api/auth/forgot-password` `{ email, lang }` |
 | Choose a new password | link `/#/reset-password/<token>` | `POST /api/auth/reset-password` `{ token, newPassword, lang }` |
-| Sign up / sign in with Google | "Sign up with Google" / "Sign in with Google" (under the main button, only when configured) | `GET /api/auth/google/start` → Google → `GET /api/auth/google/callback` → link `/#/google/<code>` → `POST /api/auth/google/exchange` `{ token }` |
+| Sign up / sign in with Google through Clerk | same buttons, when `VITE_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` are set | Clerk redirect → `/sso-callback` → `/#/clerk` → `POST /api/auth/clerk/exchange` `{ token }` |
+| Sign up / sign in with Google (server flow, fallback) | "Sign up with Google" / "Sign in with Google" (under the main button, only when configured) | `GET /api/auth/google/start` → Google → `GET /api/auth/google/callback` → link `/#/google/<code>` → `POST /api/auth/google/exchange` `{ token }` |
 | Complete your data | Shown once, while the profile misses the sign-up answers | `GET` / `POST /api/auth/complete-profile` (signed in) |
 
-Sign-in is refused (`EMAIL_NOT_VERIFIED`) until the address is confirmed. A reset link also proves the address, so it confirms it too.
+Sign-in is refused (`EMAIL_NOT_VERIFIED`) until BOTH codes are entered. A reset link does not confirm the account: the mobile number still has to be proven.
 
 ## Rules that matter
 
 - **No account enumeration.** `register`, `resend-verification` and `forgot-password` answer `202` the same way whether or not the
   address has an account. Someone who registers an address that already has an account changes nothing; the owner gets an email.
-- **Links are single-use and expire:** 24 hours to confirm, 1 hour to reset. A newer email cancels the older link. The token is 256
+- **Codes** (`verification_codes`, `backend/src/services/verificationCodes.ts`): 6 digits per channel, stored as a hash, valid 15 minutes, dead after 5 wrong tries (ask for new ones); a newer pair replaces the older. The SMS goes out through Twilio when `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` are set, is printed in the API console in development, and sign-up answers `503 SMS_NOT_CONFIGURED` in production without them.
+- **Names and numbers:** a name takes letters only (any script, with spaces, `- ' .`), a mobile number only digits, a leading `+`, spaces and `-`. The site filters while typing and the server enforces it.
+- **One account per email, one per mobile number.** A confirmed number is refused for anyone else (`409 PHONE_TAKEN`) at sign-up, in Settings and on the Google "complete your data" screen; an unconfirmed sign-up does not hold a number, and the first to confirm keeps it. Numbers compare as digits only (a leading `00` is ignored; `+20…` and `0…` are not unified).
+- **Reset links are single-use and expire:** 1 hour. A newer email cancels the older link. The token is 256
   random bits in the `#fragment` (never in a server log or a Referer header); only its SHA-256 is stored (`auth_tokens`).
 - **A reset signs out every other device** (`users.password_changed_at`; `authenticate` rejects older session tokens) and emails
   the owner a notice.
@@ -134,6 +139,8 @@ confirmed), `users.password_changed_at`, `auth_tokens`, and makes `patient_profi
 optional. Its rollback removes email-registered accounts (they cannot exist under the older schema) before restoring those constraints.
 
 `008_name_changes.sql` adds `users.name_changed_at`, empty until the first change made in Settings.
+
+`013_verification_codes.sql` adds `verification_codes` and `users.phone_verified_at`.
 
 `010_google_signin.sql` widens the `auth_tokens` purpose list with `oauth_handoff` (the Google sign-in handoff code). Its
 rollback deletes any stored handoff codes and restores the two-purpose list.

@@ -46,6 +46,7 @@ const perIp = (windowMs: number, max: number) => rateLimit({ windowMs, max: ENV.
 const perEmail = (name: string, windowMs: number, max: number) => rateLimit({ windowMs, max, key: (req) => `${name}:${emailOf(req)}`, code: 'RATE_LIMITED', message: 'Too many attempts for this address. Please wait a while and try again.' });
 
 const accepted = (res: Response) => res.status(202).json({ success: true, data: { accepted: true } });
+const smsOff = (res: Response) => res.status(503).json(apiError('SMS_NOT_CONFIGURED', 'Text messages are not set up on this server, so sign-up cannot be done right now.'));
 const mailOff = (res: Response) => res.status(503).json(apiError('EMAIL_NOT_CONFIGURED', 'Email is not set up on this server, so this cannot be done right now.'));
 
 const audit = (req: Request, action: string, actorId?: string) => logAuditEvent({ actorId, action, resourceType: 'auth', ipAddress: req.ip });
@@ -87,7 +88,8 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
   if (!isStrongPassword(password)) return void res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter, a number and a symbol.', { field: 'password' }));
   const intake = parseProfileIntake(req.body);
   if (!intake.ok) return void res.status(400).json(apiError('VALIDATION_ERROR', intake.message, { field: intake.field }));
-  if (mailMode() === 'off' || smsMode() === 'off') return void mailOff(res);
+  if (mailMode() === 'off') return void mailOff(res);
+  if (smsMode() === 'off') return void smsOff(res);
   if (await phoneTaken(intake.value.phone)) return void res.status(409).json(apiError('PHONE_TAKEN', 'This mobile number is already used by another account.', { field: 'phone' }));
 
   const v = intake.value;
@@ -161,7 +163,8 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
       if (toVerify) await sendSignupCodes(toVerify.id, email, v.phone, lang, name);
       else await sendMail(mail!);
     } catch (err) {
-      if (err instanceof MailNotConfiguredError || err instanceof SmsNotConfiguredError) return void mailOff(res);
+      if (err instanceof MailNotConfiguredError) return void mailOff(res);
+      if (err instanceof SmsNotConfiguredError) return void smsOff(res);
       console.error('[Mail/SMS] could not send the registration codes:', (err as Error)?.message);
       return void res.status(502).json(apiError('EMAIL_SEND_FAILED', 'We could not send the email right now. Please try again in a few minutes.'));
     }
