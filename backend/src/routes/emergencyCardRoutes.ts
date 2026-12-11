@@ -22,7 +22,7 @@ import { apiLimiter } from '../services/apiLimit.js';
  * token and a revoked one identically, so a dead card reveals nothing, not even that it existed.
  */
 export const patientEmergencyCardRouter = Router();
-patientEmergencyCardRouter.use(authenticate, requirePatient);
+patientEmergencyCardRouter.use(apiLimiter, authenticate, requirePatient);
 
 const pid = (req: Request) => req.user!.patientProfileId!;
 const audit = (req: Request, action: string, id?: string, details?: Record<string, unknown>) =>

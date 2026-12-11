@@ -179,7 +179,7 @@ authRouter.get('/me', apiLimiter, authenticate, async (req: Request, res: Respon
 // POST /api/auth/logout
 // Signing out ends the session on the server too, so the token stops working everywhere,
 // not only in the browser that discarded it.
-authRouter.post('/logout', authenticate, async (req: Request, res: Response): Promise<void> => {
+authRouter.post('/logout', apiLimiter, authenticate, async (req: Request, res: Response): Promise<void> => {
   if (req.sessionId) await revokeSession(req.user!.id, req.sessionId);
   logAuditEvent({
     actorId: req.user!.id,

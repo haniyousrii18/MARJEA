@@ -7,6 +7,7 @@ import { requirePatient } from '../middleware/rbac.js';
 import { logAuditEvent } from '../services/auditService.js';
 import { apiError, serverError } from '../services/validation.js';
 import { rateLimit } from '../services/rateLimit.js';
+import { apiLimiter } from '../services/apiLimit.js';
 import { resolveStoredPath } from '../services/storageService.js';
 import { buildFhirBundle, buildSummaryPdf, collectPatientExport, type ExportLang } from '../services/dataExport.js';
 
@@ -17,7 +18,7 @@ import { buildFhirBundle, buildSummaryPdf, collectPatientExport, type ExportLang
  * log records that an export or a deletion happened, never its contents.
  */
 export const accountDataRouter = Router();
-accountDataRouter.use(authenticate, requirePatient);
+accountDataRouter.use(apiLimiter, authenticate, requirePatient);
 
 // An export is the whole record in one file, and deletion is irreversible: both are rare, deliberate acts.
 const exportLimit = rateLimit({
