@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { fill } from '../app/format.js';
-import { AlertIcon, CheckIcon, EyeIcon, LockIcon, MailIcon, UserIcon } from '../components/LineIcon.js';
+import { fill, formatNum, localeOf } from '../app/format.js';
+import { Select } from '../app/Select.js';
+import { AlertIcon, CheckIcon, EyeIcon, LockIcon, MailIcon, PhoneIcon, UserIcon } from '../components/LineIcon.js';
 import { useLang } from '../context/LangContext.js';
 import type { translations } from '../i18n/translations.js';
 import { useSiteMsg, useSiteMsgState, type Msg, type SiteStrings } from '../app/useMsg.js';
@@ -62,34 +63,70 @@ export function authErrorText(A: AuthStrings, r: Pick<AuthResult, 'status' | 'co
       return E.patientsOnly;
     case 'WEAK_PASSWORD':
       return E.weakPassword;
+    case 'LINK_INVALID':
+      return E.linkInvalid;
+    case 'GOOGLE_FAILED':
+    case 'GOOGLE_NOT_CONFIGURED':
+      return E.googleFailed;
     case 'VALIDATION_ERROR':
-      return r.field === 'email' ? E.emailInvalid : r.field === 'fullName' ? E.nameInvalid : E.generic;
+      switch (r.field) {
+        case 'email':
+          return E.emailInvalid;
+        case 'fullName':
+        case 'firstName':
+        case 'familyName':
+          return E.nameInvalid;
+        case 'phone':
+          return E.phoneInvalid;
+        case 'dateOfBirth':
+          return E.dobInvalid;
+        case 'emergencyContactName':
+          return E.emergencyNameInvalid;
+        case 'emergencyContactPhone':
+          return E.emergencyPhoneInvalid;
+        case 'bloodType':
+          return E.bloodInvalid;
+        case 'heightCm':
+          return E.heightInvalid;
+        case 'weightKg':
+          return E.weightInvalid;
+        default:
+          return E.generic;
+      }
     default:
       return E.generic;
   }
 }
 
-const strongEnough = (p: string) => p.length >= 8 && new TextEncoder().encode(p).length <= 72 && /[A-Za-z؀-ۿ]/.test(p) && /\d/.test(p);
+/** The one password rule, mirrored from the server: 8+ characters with a letter, a number and a symbol. */
+export const passwordStrong = (p: string) =>
+  p.length >= 8 && new TextEncoder().encode(p).length <= 72 && /[A-Za-z؀-ۿ]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9؀-ۿ\s]/.test(p);
+const strongEnough = passwordStrong;
 
 // ------------------------------------------------------------------------------------------------------- field
 
 export const AuthField: React.FC<{
   id: string;
   label: string;
-  icon: 'mail' | 'lock' | 'user';
+  icon: 'mail' | 'lock' | 'user' | 'phone';
   value: string;
   onChange: (v: string) => void;
-  type?: 'text' | 'email' | 'password';
+  type?: 'text' | 'email' | 'password' | 'tel';
   autoComplete?: string;
   hint?: string;
   error?: string;
   maxLength?: number;
   autoFocus?: boolean;
-}> = ({ id, label, icon, value, onChange, type = 'text', autoComplete, hint, error, maxLength, autoFocus }) => {
+  /** A unit shown inside the field beside the value, e.g. "cm" or "kg". */
+  unit?: string;
+  inputMode?: 'tel' | 'decimal' | 'numeric';
+  /** Optional fields are not marked required (the floating label still shows). */
+  optional?: boolean;
+}> = ({ id, label, icon, value, onChange, type = 'text', autoComplete, hint, error, maxLength, autoFocus, unit, inputMode, optional }) => {
   const { t } = useLang();
   const [shown, setShown] = useState(false);
   const [caps, setCaps] = useState(false);
-  const Icon = icon === 'mail' ? MailIcon : icon === 'lock' ? LockIcon : UserIcon;
+  const Icon = icon === 'mail' ? MailIcon : icon === 'lock' ? LockIcon : icon === 'phone' ? PhoneIcon : UserIcon;
   const describedBy = [error ? `${id}-err` : '', hint ? `${id}-hint` : ''].filter(Boolean).join(' ') || undefined;
   const watchCaps = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (type === 'password') setCaps(e.getModifierState('CapsLock'));
@@ -106,11 +143,13 @@ export const AuthField: React.FC<{
           className={`auth-input${type === 'password' ? ' auth-input--toggle' : ''}`}
           type={type === 'password' && shown ? 'text' : type}
           value={value}
-          required
+          required={!optional}
           autoComplete={autoComplete}
           placeholder=" "
           maxLength={maxLength}
           autoFocus={autoFocus}
+          inputMode={inputMode}
+          style={unit ? { paddingInlineEnd: 46 } : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           onChange={(e) => onChange(e.target.value)}
@@ -121,6 +160,11 @@ export const AuthField: React.FC<{
         <label className="auth-label" htmlFor={id}>
           {label}
         </label>
+        {unit && (
+          <span className="auth-unit" aria-hidden="true">
+            {unit}
+          </span>
+        )}
         {type === 'password' && (
           <button type="button" className="auth-eye" aria-label={shown ? t.auth.hidePassword : t.auth.showPassword} aria-pressed={shown} onClick={() => setShown((v) => !v)}>
             <EyeIcon off={shown} />
@@ -146,6 +190,275 @@ export const AuthField: React.FC<{
     </div>
   );
 };
+
+/** The app's one dropdown (app/Select) wearing an auth label, so account screens choose exactly like the rest of the app. */
+export const AuthSelectField: React.FC<{
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  children: React.ReactNode;
+}> = ({ id, label, value, onChange, error, children }) => (
+  <div className="auth-field">
+    <label className="auth-select-label" htmlFor={id}>
+      {label}
+    </label>
+    <Select id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-err` : undefined}>
+      {children}
+    </Select>
+    {error && (
+      <p id={`${id}-err`} className="auth-hint" role="alert" style={{ color: 'var(--auth-danger-ink)' }}>
+        {error}
+      </p>
+    )}
+  </div>
+);
+
+// ------------------------------------------------------------------------------------------------------- date of birth
+
+export const DOB_FIRST_YEAR = 1920;
+
+/** Days in a month of a year (leap years included) — the day list is built from this, so an impossible date cannot be picked. */
+export const daysInMonth = (year: number, month: number) => new Date(year, month, 0).getDate();
+
+/** The month's name in the page language (يناير… / January…), from the platform's own calendar names. */
+export const monthName = (lang: 'ar' | 'en', month: number) => new Intl.DateTimeFormat(localeOf(lang), { month: 'long' }).format(new Date(2021, month - 1, 1));
+
+export interface DobParts {
+  day: string;
+  month: string;
+  year: string;
+}
+export const emptyDob: DobParts = { day: '', month: '', year: '' };
+export const dobIso = (d: DobParts): string =>
+  d.day && d.month && d.year ? `${d.year}-${d.month.padStart(2, '0')}-${d.day.padStart(2, '0')}` : '';
+export const dobPartsOf = (iso: string | null | undefined): DobParts => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? '');
+  return m ? { year: m[1], month: String(Number(m[2])), day: String(Number(m[3])) } : emptyDob;
+};
+
+/** Three dropdowns — day, month by name, year — never a typed date. The day list follows the chosen month and year. */
+export const DobFields: React.FC<{ value: DobParts; onChange: (d: DobParts) => void; error?: string }> = ({ value, onChange, error }) => {
+  const { t, lang } = useLang();
+  const A = t.auth;
+  const thisYear = new Date().getFullYear();
+  const month = Number(value.month) || 1;
+  const year = Number(value.year) || thisYear;
+  const days = daysInMonth(year, month);
+  const set = (patch: Partial<DobParts>) => {
+    const next = { ...value, ...patch };
+    const max = daysInMonth(Number(next.year) || thisYear, Number(next.month) || 1);
+    if (Number(next.day) > max) next.day = String(max);
+    onChange(next);
+  };
+  return (
+    <div className="auth-field auth-span2">
+      <span className="auth-select-label">{A.dateOfBirth}</span>
+      <div className="auth-dob-row">
+        <Select id="dob-day" value={value.day} onChange={(e) => set({ day: e.target.value })} aria-label={A.dayLabel} aria-invalid={error ? true : undefined}>
+          <option value="">{A.dayLabel}</option>
+          {Array.from({ length: days }, (_, i) => i + 1).map((d) => (
+            <option key={d} value={String(d)}>
+              {formatNum(lang, d)}
+            </option>
+          ))}
+        </Select>
+        <Select id="dob-month" value={value.month} onChange={(e) => set({ month: e.target.value })} aria-label={A.monthLabel} aria-invalid={error ? true : undefined}>
+          <option value="">{A.monthLabel}</option>
+          {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+            <option key={m} value={String(m)}>
+              {monthName(lang, m)}
+            </option>
+          ))}
+        </Select>
+        <Select id="dob-year" value={value.year} onChange={(e) => set({ year: e.target.value })} aria-label={A.yearLabel} aria-invalid={error ? true : undefined}>
+          <option value="">{A.yearLabel}</option>
+          {Array.from({ length: thisYear - DOB_FIRST_YEAR + 1 }, (_, i) => thisYear - i).map((y) => (
+            <option key={y} value={String(y)}>
+              {formatNum(lang, y)}
+            </option>
+          ))}
+        </Select>
+      </div>
+      {error && (
+        <p className="auth-hint" role="alert" style={{ color: 'var(--auth-danger-ink)' }}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------------- intake
+
+export const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
+export const PHONE_RE = /^\+?[0-9][0-9\s-]{5,18}[0-9]$/;
+
+export interface IntakeState {
+  firstName: string;
+  familyName: string;
+  phone: string;
+  dob: DobParts;
+  ecName: string;
+  ecPhone: string;
+  blood: string;
+  height: string;
+  weight: string;
+}
+export const emptyIntake: IntakeState = { firstName: '', familyName: '', phone: '', dob: emptyDob, ecName: '', ecPhone: '', blood: '', height: '', weight: '' };
+
+export type IntakeErrors = Partial<Record<'firstName' | 'familyName' | 'phone' | 'dob' | 'ecName' | 'ecPhone' | 'blood' | 'height' | 'weight', Msg<SiteStrings>>>;
+
+/** Client-side wording of the same rules the server enforces (services/profileIntake.ts). */
+export function validateIntake(v: IntakeState): IntakeErrors {
+  const next: IntakeErrors = {};
+  if (v.firstName.trim().length < 1) next.firstName = (X) => X.auth.errors.nameInvalid;
+  if (v.familyName.trim().length < 1) next.familyName = (X) => X.auth.errors.nameInvalid;
+  if (!PHONE_RE.test(v.phone.trim())) next.phone = (X) => X.auth.errors.phoneInvalid;
+  if (!dobIso(v.dob)) next.dob = (X) => X.auth.errors.dobInvalid;
+  if (v.ecName.trim().length < 2) next.ecName = (X) => X.auth.errors.emergencyNameInvalid;
+  if (!PHONE_RE.test(v.ecPhone.trim())) next.ecPhone = (X) => X.auth.errors.emergencyPhoneInvalid;
+  if (v.height.trim() && !(Number(v.height) >= 30 && Number(v.height) <= 300)) next.height = (X) => X.auth.errors.heightInvalid;
+  if (v.weight.trim() && !(Number(v.weight) >= 1 && Number(v.weight) <= 500)) next.weight = (X) => X.auth.errors.weightInvalid;
+  return next;
+}
+
+/** The request body both doors send: registration, and completing a Google profile. */
+export const intakeBody = (v: IntakeState, lang: string) => ({
+  firstName: v.firstName.trim(),
+  familyName: v.familyName.trim(),
+  phone: v.phone.trim(),
+  dateOfBirth: dobIso(v.dob),
+  emergencyContactName: v.ecName.trim(),
+  emergencyContactPhone: v.ecPhone.trim(),
+  bloodType: v.blood || null,
+  heightCm: v.height.trim() ? Number(v.height) : null,
+  weightKg: v.weight.trim() ? Number(v.weight) : null,
+  lang,
+});
+
+/** Maps a failed request's server field back onto the matching intake box. */
+export const intakeFieldOf = (field?: string): keyof IntakeErrors | null => {
+  switch (field) {
+    case 'firstName':
+      return 'firstName';
+    case 'familyName':
+      return 'familyName';
+    case 'phone':
+      return 'phone';
+    case 'dateOfBirth':
+      return 'dob';
+    case 'emergencyContactName':
+      return 'ecName';
+    case 'emergencyContactPhone':
+      return 'ecPhone';
+    case 'bloodType':
+      return 'blood';
+    case 'heightCm':
+      return 'height';
+    case 'weightKg':
+      return 'weight';
+    default:
+      return null;
+  }
+};
+
+/**
+ * The personal-data fields, shared by registration and by the Google completion screen so the two are one form:
+ * name (two fields), mobile, date of birth, emergency contact, and the optional blood type, height and weight.
+ */
+export const IntakeFields: React.FC<{
+  v: IntakeState;
+  set: (v: IntakeState) => void;
+  errors: IntakeErrors;
+  say: (m: Msg<SiteStrings> | undefined) => string;
+  /** Registration interleaves email and password between the name and the rest; the completion screen shows all at once. */
+  part?: 'names' | 'rest' | 'all';
+  idPrefix: string;
+}> = ({ v, set, errors, say, part = 'all', idPrefix }) => {
+  const { t } = useLang();
+  const A = t.auth;
+  const up = (patch: Partial<IntakeState>) => set({ ...v, ...patch });
+  const opt = (label: string) => `${label} (${A.optional})`;
+  if (part === 'names') {
+    return (
+      <>
+        <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: x })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} autoFocus />
+        <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: x })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
+      </>
+    );
+  }
+  return (
+    <>
+      {part === 'all' && (
+        <>
+          <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: x })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} />
+          <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: x })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
+        </>
+      )}
+      <AuthField id={`${idPrefix}-phone`} label={A.mobile} icon="phone" type="tel" value={v.phone} onChange={(x) => up({ phone: x })} autoComplete="tel" inputMode="tel" maxLength={20} error={say(errors.phone) || undefined} />
+      <DobFields value={v.dob} onChange={(d) => up({ dob: d })} error={say(errors.dob) || undefined} />
+      <AuthField id={`${idPrefix}-ecname`} label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: x })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} />
+      <AuthField id={`${idPrefix}-ecphone`} label={A.emergencyContactPhone} icon="phone" type="tel" value={v.ecPhone} onChange={(x) => up({ ecPhone: x })} autoComplete="off" inputMode="tel" maxLength={20} error={say(errors.ecPhone) || undefined} />
+      <div className="auth-field auth-span2">
+        <div className="auth-trio">
+          <AuthSelectField id={`${idPrefix}-blood`} label={opt(A.bloodType)} value={v.blood} onChange={(x) => up({ blood: x })} error={say(errors.blood) || undefined}>
+            <option value="">{A.selectPlaceholder}</option>
+            {BLOOD_TYPES.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </AuthSelectField>
+          <AuthField id={`${idPrefix}-height`} label={opt(A.height)} icon="user" value={v.height} onChange={(x) => up({ height: x })} inputMode="decimal" unit="cm" optional maxLength={6} error={say(errors.height) || undefined} />
+          <AuthField id={`${idPrefix}-weight`} label={opt(A.weight)} icon="user" value={v.weight} onChange={(x) => up({ weight: x })} inputMode="decimal" unit="kg" optional maxLength={6} error={say(errors.weight) || undefined} />
+        </div>
+      </div>
+    </>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------------- google
+
+/** Whether this server has Google sign-in configured; the button exists only then (access-status says so). */
+export function useGoogleEnabled(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    void fetch('/api/auth/access-status')
+      .then((r) => r.json())
+      .then((j) => setOn(j?.data?.google === true))
+      .catch(() => undefined);
+  }, []);
+  return on;
+}
+
+const GoogleMark: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ flex: 'none' }}>
+    <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5a5.6 5.6 0 0 1-2.4 3.3v2.7h3.9c2.3-2.1 3.5-5.2 3.5-9.1z" />
+    <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-2.7c-1 .7-2.4 1.2-4 1.2a6.6 6.6 0 0 1-6.2-4.6H1.7v3A12 12 0 0 0 12 24z" />
+    <path fill="#FBBC05" d="M5.8 14.9a7.2 7.2 0 0 1 0-5.8V6h-4a12 12 0 0 0 0 12.1l4-3.2z" />
+    <path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.7 6l4.1 3.1C6.8 6.5 9.2 4.7 12 4.7z" />
+  </svg>
+);
+
+/** The Google button: a plain link into the server-run OAuth flow (the secret and the exchange stay server-side). */
+export const GoogleButton: React.FC<{ label: string }> = ({ label }) => {
+  const { lang } = useLang();
+  return (
+    <a className="auth-google" href={`/api/auth/google/start?lang=${lang}`}>
+      <GoogleMark />
+      {label}
+    </a>
+  );
+};
+
+/** What the site says when Google sends the person back with an error code in the address. */
+export function googleErrorMsg(A: AuthStrings, code: string): string {
+  if (code === 'ACCOUNT_SUSPENDED') return A.errors.suspended;
+  if (code === 'PATIENT_ONLY_MODE') return A.errors.patientsOnly;
+  return A.errors.googleFailed;
+}
 
 /** What the server can really do about email: shown before anyone submits, so no one waits for a message that will not come. */
 function useMailMode(): 'smtp' | 'dev' | 'off' | null {
@@ -187,18 +500,18 @@ export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: 
   const { t, lang } = useLang();
   const A = t.auth;
   const say = useSiteMsg();
-  const [name, setName] = useState('');
+  const google = useGoogleEnabled();
+  const [v, setV] = useState<IntakeState>(emptyIntake);
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [pw2, setPw2] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useSiteMsgState();
-  const [fields, setFields] = useState<{ name?: Msg<SiteStrings>; email?: Msg<SiteStrings>; pw?: Msg<SiteStrings>; pw2?: Msg<SiteStrings> }>({});
+  const [fields, setFields] = useState<IntakeErrors & { email?: Msg<SiteStrings>; pw?: Msg<SiteStrings>; pw2?: Msg<SiteStrings> }>({});
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const next: typeof fields = {};
-    if (name.trim().length < 2) next.name = (X) => X.auth.errors.nameInvalid;
+    const next: typeof fields = { ...validateIntake(v) };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) next.email = (X) => X.auth.errors.emailInvalid;
     if (!strongEnough(pw)) next.pw = (X) => X.auth.errors.weakPassword;
     else if (pw !== pw2) next.pw2 = (X) => X.auth.errors.mismatch;
@@ -206,12 +519,13 @@ export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: 
     setError('');
     if (Object.keys(next).length) return;
     setBusy(true);
-    const r = await authPost('/register', { email: email.trim(), password: pw, fullName: name.trim(), lang });
+    const r = await authPost('/register', { email: email.trim(), password: pw, ...intakeBody(v, lang) });
     setBusy(false);
     if (r.ok) return onSent(email.trim());
+    const key = intakeFieldOf(r.field);
     if (r.field === 'email') setFields({ email: authErrorMsg(r) });
-    else if (r.field === 'fullName') setFields({ name: authErrorMsg(r) });
     else if (r.field === 'password') setFields({ pw: authErrorMsg(r) });
+    else if (key) setFields({ [key]: authErrorMsg(r) });
     else setError(authErrorMsg(r));
   };
 
@@ -220,19 +534,131 @@ export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: 
       <MailBanner />
       <ErrorBox message={error} />
       <form className="auth-form auth-form--pairs" onSubmit={submit} noValidate>
-        <AuthField id="reg-name" label={A.fullName} icon="user" value={name} onChange={setName} autoComplete="name" maxLength={120} error={say(fields.name) || undefined} autoFocus />
+        <IntakeFields v={v} set={setV} errors={fields} say={say} part="names" idPrefix="reg" />
         <AuthField id="reg-email" label={A.email} icon="mail" type="email" value={email} onChange={setEmail} autoComplete="email" error={say(fields.email) || undefined} />
         <AuthField id="reg-pw" label={A.password} icon="lock" type="password" value={pw} onChange={setPw} autoComplete="new-password" hint={A.passwordRule} error={say(fields.pw) || undefined} />
         <AuthField id="reg-pw2" label={A.confirmPassword} icon="lock" type="password" value={pw2} onChange={setPw2} autoComplete="new-password" error={say(fields.pw2) || undefined} />
+        <IntakeFields v={v} set={setV} errors={fields} say={say} part="rest" idPrefix="reg" />
         <button type="submit" disabled={busy} className="auth-submit">
           {busy ? t.common.loading : A.registerBtn}
         </button>
       </form>
+      {google && (
+        <>
+          <div className="auth-or">{A.orLabel}</div>
+          <GoogleButton label={A.googleSignup} />
+        </>
+      )}
       <div className="auth-switch">
         <button type="button" className="auth-linkbtn" onClick={onLogin}>
           {A.haveAccount}
         </button>
       </div>
+    </>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------------- complete (Google)
+
+/** The session token, wherever "keep me signed in" put it — the completion screen runs inside a session. */
+const savedToken = () => {
+  try {
+    return localStorage.getItem('marjea_token') ?? sessionStorage.getItem('marjea_token') ?? '';
+  } catch {
+    return '';
+  }
+};
+
+async function authGet(path: string): Promise<AuthResult> {
+  try {
+    const res = await fetch(`/api/auth${path}`, { headers: { Accept: 'application/json', Authorization: `Bearer ${savedToken()}` }, cache: 'no-store' });
+    const json = await res.json().catch(() => null);
+    if (!json) return { ok: false, status: res.status, code: 'NETWORK' };
+    const ok = res.ok && json?.success !== false;
+    return { ok, status: res.status, code: ok ? '' : json?.error?.code ?? 'ERROR', field: json?.error?.details?.field, data: json?.data };
+  } catch {
+    return { ok: false, status: 0, code: 'NETWORK' };
+  }
+}
+
+async function authPostAuthed(path: string, body: unknown): Promise<AuthResult> {
+  try {
+    const res = await fetch(`/api/auth${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${savedToken()}` },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+    });
+    const json = await res.json().catch(() => null);
+    if (!json) return { ok: false, status: res.status, code: 'NETWORK' };
+    const ok = res.ok && json?.success !== false;
+    return { ok, status: res.status, code: ok ? '' : json?.error?.code ?? 'ERROR', field: json?.error?.details?.field, data: json?.data };
+  } catch {
+    return { ok: false, status: 0, code: 'NETWORK' };
+  }
+}
+
+/**
+ * "Complete your data": shown once to a person who signed in with Google, whose profile still misses the
+ * answers registration asks for. The name arrives from Google (first name and family name, split here) and
+ * stays editable; there is no password and no confirmation email — Google already proved the address.
+ */
+export const CompleteProfileForm: React.FC<{ onDone: (patch: { fullNameAr: string; fullNameEn: string }) => void }> = ({ onDone }) => {
+  const { t, lang } = useLang();
+  const A = t.auth;
+  const say = useSiteMsg();
+  const [v, setV] = useState<IntakeState>(emptyIntake);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useSiteMsgState();
+  const [fields, setFields] = useState<IntakeErrors>({});
+  const loaded = useRef(false);
+
+  useEffect(() => {
+    if (loaded.current) return;
+    loaded.current = true;
+    void authGet('/complete-profile').then((r) => {
+      if (!r.ok || !r.data) return;
+      const d = r.data;
+      const full = (lang === 'ar' ? d.fullNameAr : d.fullNameEn) || d.fullNameEn || d.fullNameAr || '';
+      const [first, ...rest] = full.trim().split(/\s+/);
+      setV({
+        firstName: first ?? '',
+        familyName: rest.join(' '),
+        phone: d.phone ?? '',
+        dob: dobPartsOf(d.dateOfBirth),
+        ecName: d.emergencyContactName ?? '',
+        ecPhone: d.emergencyContactPhone ?? '',
+        blood: d.bloodType ?? '',
+        height: d.heightCm != null ? String(d.heightCm) : '',
+        weight: d.weightKg != null ? String(d.weightKg) : '',
+      });
+    });
+  }, [lang]);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const next = validateIntake(v);
+    setFields(next);
+    setError('');
+    if (Object.keys(next).length) return;
+    setBusy(true);
+    const r = await authPostAuthed('/complete-profile', intakeBody(v, lang));
+    setBusy(false);
+    if (r.ok) return onDone({ fullNameAr: r.data.fullNameAr, fullNameEn: r.data.fullNameEn });
+    const key = intakeFieldOf(r.field);
+    if (key) setFields({ [key]: authErrorMsg(r) });
+    else setError(authErrorMsg(r));
+  };
+
+  return (
+    <>
+      <ErrorBox message={error} />
+      <form className="auth-form auth-form--pairs" onSubmit={submit} noValidate>
+        <IntakeFields v={v} set={setV} errors={fields} say={say} idPrefix="cmp" />
+        <button type="submit" disabled={busy} className="auth-submit">
+          {busy ? t.common.loading : A.completeBtn}
+        </button>
+      </form>
     </>
   );
 };
