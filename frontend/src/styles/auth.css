@@ -1558,10 +1558,15 @@
 }
 
 /* on phone widths the Latin wording is the long one: its size follows the width there, so the line still
-   fits the card instead of wrapping or spilling (the Arabic wording is shorter and fits either way) */
+   fits the card instead of wrapping or spilling (the Arabic wording is shorter and fits either way).
+   The Latin cap is tighter since the symbol examples joined the line: measured to fit at 320px. */
 @media (max-width: 480px) {
   .auth-pw-hint {
     font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.88), 2.35vw);
+  }
+
+  [dir='ltr'] .auth-pw-hint {
+    font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.85), 2.2vw);
   }
 }
 
@@ -1593,4 +1598,55 @@
 .auth-google:hover {
   border-color: var(--auth-link);
   background: var(--auth-chip-bg);
+}
+
+/* the two-step forms (register, complete): where the person stands, in the card's own colours */
+.auth-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-step-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.auth-step-dot {
+  width: 26px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--auth-card-border);
+  transition: background-color 0.25s ease;
+}
+
+.auth-step-dot[data-on='true'] {
+  background: var(--auth-link);
+}
+
+.auth-step-text {
+  font-size: var(--auth-fs-small, 12.5px);
+  font-weight: 600;
+  color: var(--auth-muted);
+}
+
+/* back to step 1, under the step-2 submit: the arrow points the way back in each direction */
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.auth-back-arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir='rtl'] .auth-back-arrow {
+  transform: scaleX(-1);
 }

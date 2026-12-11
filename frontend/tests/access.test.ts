@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authErrorText, daysInMonth, dobIso, dobPartsOf, monthName, passwordStrong } from '../src/pages/AccessForms.js';
+import { authErrorText, daysInMonth, dobIso, dobPartsOf, emptyIntake, intakeStepOf, monthName, passwordStrong, validateIntakeStep, type IntakeState } from '../src/pages/AccessForms.js';
 import { translations } from '../src/i18n/translations.js';
 
 const AR = translations.ar.auth;
@@ -101,5 +101,48 @@ describe('date of birth is picked, never typed', () => {
     expect(dobIso({ day: '', month: '3', year: '1992' })).toBe('');
     expect(dobPartsOf('1992-03-04')).toEqual({ day: '4', month: '3', year: '1992' });
     expect(dobPartsOf(null)).toEqual({ day: '', month: '', year: '' });
+  });
+});
+
+describe('the form is two steps, each validating only its own fields', () => {
+  const step1Done: IntakeState = { ...emptyIntake, firstName: 'محمد', familyName: 'أحمد', phone: '01001234567', dob: { day: '12', month: '5', year: '1995' } };
+  const allDone: IntakeState = { ...step1Done, ecName: 'سارة أحمد', ecPhone: '01007654321', blood: 'O+', height: '175', weight: '70' };
+
+  it('step 1 passes with the basics done, even while step 2 is still empty', () => {
+    expect(validateIntakeStep(step1Done, 1)).toEqual({});
+    expect(Object.keys(validateIntakeStep(step1Done, 2)).sort()).toEqual(['ecName', 'ecPhone']);
+  });
+
+  it('step 1 blocks on its own missing answers and says nothing about step 2', () => {
+    expect(Object.keys(validateIntakeStep(emptyIntake, 1)).sort()).toEqual(['dob', 'familyName', 'firstName', 'phone']);
+  });
+
+  it('step 2 passes once the emergency contact is in; the optional fields may stay empty', () => {
+    expect(validateIntakeStep(allDone, 2)).toEqual({});
+    expect(validateIntakeStep({ ...allDone, blood: '', height: '', weight: '' }, 2)).toEqual({});
+    expect(Object.keys(validateIntakeStep({ ...allDone, height: '999' }, 2))).toEqual(['height']);
+  });
+
+  it('every intake field belongs to exactly one step, so a server error can send the person back to it', () => {
+    expect(intakeStepOf('firstName')).toBe(1);
+    expect(intakeStepOf('familyName')).toBe(1);
+    expect(intakeStepOf('phone')).toBe(1);
+    expect(intakeStepOf('dob')).toBe(1);
+    expect(intakeStepOf('ecName')).toBe(2);
+    expect(intakeStepOf('ecPhone')).toBe(2);
+    expect(intakeStepOf('blood')).toBe(2);
+    expect(intakeStepOf('height')).toBe(2);
+    expect(intakeStepOf('weight')).toBe(2);
+  });
+
+  it('the step wording exists in both languages, with its slots kept', () => {
+    for (const key of ['registerFinishBtn', 'backStep', 'step2Welcome'] as const) {
+      expect(hasArabic(AR[key]), key).toBe(true);
+      expect(hasArabic(EN[key]), key).toBe(false);
+    }
+    expect(AR.stepOf).toContain('{step}');
+    expect(AR.stepOf).toContain('{total}');
+    expect(EN.stepOf).toContain('{step}');
+    expect(EN.stepOf).toContain('{total}');
   });
 });

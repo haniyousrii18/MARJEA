@@ -332,6 +332,21 @@ export function validateIntake(v: IntakeState): IntakeErrors {
   return next;
 }
 
+/**
+ * The form is two steps so each screen fits without scrolling: step 1 is the basics up to the date of birth,
+ * step 2 is the emergency contact and the optional section. These say which answers belong to which step, so
+ * each step validates (and is sent back to) only its own fields.
+ */
+export const INTAKE_STEP1_KEYS = ['firstName', 'familyName', 'phone', 'dob'] as const;
+export const INTAKE_STEP2_KEYS = ['ecName', 'ecPhone', 'blood', 'height', 'weight'] as const;
+export const intakeStepOf = (key: keyof IntakeErrors): 1 | 2 => ((INTAKE_STEP1_KEYS as readonly string[]).includes(key) ? 1 : 2);
+
+/** The client-side errors of one step only, from the same rules validateIntake enforces for the whole form. */
+export function validateIntakeStep(v: IntakeState, step: 1 | 2): IntakeErrors {
+  const keys: readonly string[] = step === 1 ? INTAKE_STEP1_KEYS : INTAKE_STEP2_KEYS;
+  return Object.fromEntries(Object.entries(validateIntake(v)).filter(([k]) => keys.includes(k))) as IntakeErrors;
+}
+
 /** The request body both doors send: registration, and completing a Google profile. */
 export const intakeBody = (v: IntakeState, lang: string) => ({
   firstName: v.firstName.trim(),
@@ -374,20 +389,24 @@ export const intakeFieldOf = (field?: string): keyof IntakeErrors | null => {
 
 /**
  * The personal-data fields, shared by registration and by the Google completion screen so the two are one form.
- * The arrangement is the calm one asked for: the two name fields share a row, then the mobile on its own,
- * then (registration interleaves the email and the two password fields, sharing a row) the date of birth,
- * the emergency contact, and an "optional" section last of all — blood type (the closed picker itself says
- * what it is, so it wears no label), then height and weight side by side.
+ * Registration shows them in two steps so neither screen scrolls (the basics up to the date of birth, then the
+ * emergency contact and the optional section); the completion screen shows them all on its one page. The two
+ * name fields share a row, then the mobile on its own, then (registration interleaves the email and the two
+ * password fields, sharing a row) the date of birth, the emergency contact, and an "optional" section last of
+ * all — blood type (the closed picker itself says what it is, so it wears no label), then height and weight
+ * side by side.
  */
 export const IntakeFields: React.FC<{
   v: IntakeState;
   set: (v: IntakeState) => void;
   errors: IntakeErrors;
   say: (m: Msg<SiteStrings> | undefined) => string;
-  /** Registration interleaves email and password between the mobile and the rest; the completion screen shows all at once. */
-  part?: 'names' | 'phone' | 'rest' | 'all';
+  /** Which slice of the form to render; registration interleaves email and password between the mobile and the date of birth. */
+  part?: 'names' | 'phone' | 'dob' | 'rest' | 'all';
+  /** Focus the first field of the step-2 slice when it appears (the name pair focuses itself on step 1). */
+  autoFocusFirst?: boolean;
   idPrefix: string;
-}> = ({ v, set, errors, say, part = 'all', idPrefix }) => {
+}> = ({ v, set, errors, say, part = 'all', autoFocusFirst, idPrefix }) => {
   const { t } = useLang();
   const A = t.auth;
   const up = (patch: Partial<IntakeState>) => set({ ...v, ...patch });
@@ -401,10 +420,11 @@ export const IntakeFields: React.FC<{
 
   const phone = <AuthField id={`${idPrefix}-phone`} label={A.mobile} icon="phone" type="tel" value={v.phone} onChange={(x) => up({ phone: x })} autoComplete="tel" inputMode="tel" maxLength={20} error={say(errors.phone) || undefined} />;
 
+  const dob = <DobFields value={v.dob} onChange={(d) => up({ dob: d })} error={say(errors.dob) || undefined} />;
+
   const rest = (
     <>
-      <DobFields value={v.dob} onChange={(d) => up({ dob: d })} error={say(errors.dob) || undefined} />
-      <AuthField id={`${idPrefix}-ecname`} label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: x })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} />
+      <AuthField id={`${idPrefix}-ecname`} label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: x })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} autoFocus={autoFocusFirst} />
       <AuthField id={`${idPrefix}-ecphone`} label={A.emergencyContactPhone} icon="phone" type="tel" value={v.ecPhone} onChange={(x) => up({ ecPhone: x })} autoComplete="off" inputMode="tel" maxLength={20} error={say(errors.ecPhone) || undefined} />
       <div className="auth-field auth-span2 auth-optional auth-group-start">
         <div className="auth-section-head">{A.optionalSection}</div>
@@ -426,11 +446,13 @@ export const IntakeFields: React.FC<{
 
   if (part === 'names') return names;
   if (part === 'phone') return phone;
+  if (part === 'dob') return dob;
   if (part === 'rest') return rest;
   return (
     <>
       {names}
       {phone}
+      {dob}
       {rest}
     </>
   );
@@ -511,13 +533,48 @@ const ErrorBox: React.FC<{ message: string }> = ({ message }) =>
     </div>
   ) : null;
 
+/** Where the two-step form stands: two dots and "step 1 of 2" in the page language's own digits. */
+export const StepProgress: React.FC<{ step: 1 | 2 }> = ({ step }) => {
+  const { t } = useLang();
+  const label = fill(t.auth.stepOf, { step, total: 2 });
+  return (
+    <div className="auth-steps" role="status" aria-label={label}>
+      <span className="auth-step-dots" aria-hidden="true">
+        <span className="auth-step-dot" data-on="true" />
+        <span className="auth-step-dot" data-on={step === 2 ? 'true' : undefined} />
+      </span>
+      <span className="auth-step-text">{label}</span>
+    </div>
+  );
+};
+
+/** Back to step 1; everything typed on either step stays exactly as it was. */
+const BackButton: React.FC<{ onClick: () => void }> = ({ onClick }) => {
+  const { t } = useLang();
+  return (
+    <button type="button" className="auth-linkbtn auth-back" onClick={onClick}>
+      <svg className="auth-back-arrow" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+      {t.auth.backStep}
+    </button>
+  );
+};
+
 // ------------------------------------------------------------------------------------------------------- register
 
-export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: () => void }> = ({ onSent, onLogin }) => {
+/**
+ * Create an account, in two steps so neither screen scrolls: the basics up to the date of birth first (with
+ * the Google door under them), then the emergency contact and the optional section. One register call at the
+ * very end carries the whole intake; a server error naming a step-1 field sends the person back to step 1
+ * with the error on that field, never stranding them on step 2.
+ */
+export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: () => void; onStepChange?: (step: 1 | 2) => void }> = ({ onSent, onLogin, onStepChange }) => {
   const { t, lang } = useLang();
   const A = t.auth;
   const say = useSiteMsg();
   const google = useGoogleEnabled();
+  const [step, setStep] = useState<1 | 2>(1);
   const [v, setV] = useState<IntakeState>(emptyIntake);
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
@@ -526,58 +583,109 @@ export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: 
   const [error, setError] = useSiteMsgState();
   const [fields, setFields] = useState<IntakeErrors & { email?: Msg<SiteStrings>; pw?: Msg<SiteStrings>; pw2?: Msg<SiteStrings> }>({});
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const next: typeof fields = { ...validateIntake(v) };
+  const goStep = (s: 1 | 2) => {
+    setStep(s);
+    onStepChange?.(s);
+  };
+
+  /** Step 1's own answers, checked before the person may move on (the same rules the server enforces). */
+  const step1Errors = (): typeof fields => {
+    const next: typeof fields = { ...validateIntakeStep(v, 1) };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) next.email = (X) => X.auth.errors.emailInvalid;
     if (!strongEnough(pw)) next.pw = (X) => X.auth.errors.weakPassword;
     else if (pw !== pw2) next.pw2 = (X) => X.auth.errors.mismatch;
-    setFields(next);
+    return next;
+  };
+
+  const advance = () => {
+    const next = step1Errors();
+    // step-2 errors from an earlier final attempt stay put; step-1's are replaced by this check
+    setFields((prev) => ({ ...Object.fromEntries(INTAKE_STEP2_KEYS.filter((k) => prev[k]).map((k) => [k, prev[k]])), ...next }));
     setError('');
     if (Object.keys(next).length) return;
+    goStep(2);
+  };
+
+  const back = () => {
+    setError('');
+    goStep(1);
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (step === 1) return advance();
+    const first = step1Errors();
+    const next: typeof fields = { ...first, ...validateIntakeStep(v, 2) };
+    setFields(next);
+    setError('');
+    if (Object.keys(next).length) {
+      // a step-1 answer gone wrong is fixed on step 1, with its error waiting there
+      if (Object.keys(first).length) goStep(1);
+      return;
+    }
     setBusy(true);
     const r = await authPost('/register', { email: email.trim(), password: pw, ...intakeBody(v, lang) });
     setBusy(false);
     if (r.ok) return onSent(email.trim());
     const key = intakeFieldOf(r.field);
-    if (r.field === 'email') setFields({ email: authErrorMsg(r) });
-    else if (r.field === 'password') setFields({ pw: authErrorMsg(r) });
-    else if (key) setFields({ [key]: authErrorMsg(r) });
-    else setError(authErrorMsg(r));
+    if (r.field === 'email') {
+      setFields({ email: authErrorMsg(r) });
+      goStep(1);
+    } else if (r.field === 'password') {
+      setFields({ pw: authErrorMsg(r) });
+      goStep(1);
+    } else if (key) {
+      setFields({ [key]: authErrorMsg(r) });
+      goStep(intakeStepOf(key));
+    } else setError(authErrorMsg(r));
   };
 
   return (
     <>
-      <MailBanner />
+      {step === 1 && <MailBanner />}
       <ErrorBox message={error} />
       <form className="auth-form auth-form--pairs" onSubmit={submit} noValidate>
-        <IntakeFields v={v} set={setV} errors={fields} say={say} part="names" idPrefix="reg" />
-        <IntakeFields v={v} set={setV} errors={fields} say={say} part="phone" idPrefix="reg" />
-        <AuthField id="reg-email" label={A.email} icon="mail" type="email" value={email} onChange={setEmail} autoComplete="email" error={say(fields.email) || undefined} />
-        <div className="auth-row2">
-          <AuthField id="reg-pw" label={A.password} icon="lock" type="password" value={pw} onChange={setPw} autoComplete="new-password" ariaDescribedBy="reg-pw-hint" error={say(fields.pw) || undefined} />
-          <AuthField id="reg-pw2" label={A.confirmPassword} icon="lock" type="password" value={pw2} onChange={setPw2} autoComplete="new-password" error={say(fields.pw2) || undefined} />
-        </div>
-        {/* the rule belongs to both halves of the row, so it sits under the row at full width, on one line */}
-        <p id="reg-pw-hint" className="auth-hint auth-pw-hint">
-          {A.passwordRule}
-        </p>
-        <IntakeFields v={v} set={setV} errors={fields} say={say} part="rest" idPrefix="reg" />
+        <StepProgress step={step} />
+        {step === 1 ? (
+          <>
+            <IntakeFields v={v} set={setV} errors={fields} say={say} part="names" idPrefix="reg" />
+            <IntakeFields v={v} set={setV} errors={fields} say={say} part="phone" idPrefix="reg" />
+            <AuthField id="reg-email" label={A.email} icon="mail" type="email" value={email} onChange={setEmail} autoComplete="email" error={say(fields.email) || undefined} />
+            <div className="auth-row2">
+              <AuthField id="reg-pw" label={A.password} icon="lock" type="password" value={pw} onChange={setPw} autoComplete="new-password" ariaDescribedBy="reg-pw-hint" error={say(fields.pw) || undefined} />
+              <AuthField id="reg-pw2" label={A.confirmPassword} icon="lock" type="password" value={pw2} onChange={setPw2} autoComplete="new-password" error={say(fields.pw2) || undefined} />
+            </div>
+            {/* the rule belongs to both halves of the row, so it sits under the row at full width, on one line */}
+            <p id="reg-pw-hint" className="auth-hint auth-pw-hint">
+              {A.passwordRule}
+            </p>
+            <IntakeFields v={v} set={setV} errors={fields} say={say} part="dob" idPrefix="reg" />
+          </>
+        ) : (
+          <IntakeFields v={v} set={setV} errors={fields} say={say} part="rest" autoFocusFirst idPrefix="reg" />
+        )}
         <button type="submit" disabled={busy} className="auth-submit">
-          {busy ? t.common.loading : A.registerBtn}
+          {busy ? t.common.loading : step === 1 ? A.registerBtn : A.registerFinishBtn}
         </button>
+        {step === 2 && (
+          <div className="auth-switch">
+            <BackButton onClick={back} />
+          </div>
+        )}
       </form>
-      {google && (
+      {step === 1 && google && (
         <>
           <div className="auth-or">{A.orLabel}</div>
           <GoogleButton label={A.googleSignup} />
         </>
       )}
-      <div className="auth-switch">
-        <button type="button" className="auth-linkbtn" onClick={onLogin}>
-          {A.haveAccount}
-        </button>
-      </div>
+      {step === 1 && (
+        <div className="auth-switch">
+          <button type="button" className="auth-linkbtn" onClick={onLogin}>
+            {A.haveAccount}
+          </button>
+        </div>
+      )}
     </>
   );
 };
@@ -626,6 +734,7 @@ async function authPostAuthed(path: string, body: unknown): Promise<AuthResult> 
  * "Complete your data": shown once to a person who signed in with Google, whose profile still misses the
  * answers registration asks for. The name arrives from Google (first name and family name, split here) and
  * stays editable; there is no password and no confirmation email — Google already proved the address.
+ * Unlike registration this stays one page: it is short enough already.
  */
 export const CompleteProfileForm: React.FC<{ onDone: (patch: { fullNameAr: string; fullNameEn: string }) => void }> = ({ onDone }) => {
   const { t, lang } = useLang();

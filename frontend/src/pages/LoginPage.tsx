@@ -33,6 +33,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
   const google = useGoogleEnabled();
 
   const [mode, setMode] = useState<AccessMode>(initialMode === 'google-error' ? 'login' : initialMode);
+  /** Which step of the two-step registration form is showing, so the subtitle can follow it. */
+  const [authStep, setAuthStep] = useState<1 | 2>(1);
   const [sentTo, setSentTo] = useState('');
   const [flash, setFlash] = useSiteMsgState();
   const [email, setEmail] = useState('');
@@ -49,6 +51,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
 
   const go = (next: AccessMode) => {
     setMode(next);
+    setAuthStep(1);
     setErrorMsg('');
     setFlash('');
     setUnverified(false);
@@ -129,7 +132,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
 
   const heading: Record<AccessMode, { title: string; sub: string }> = {
     login: { title: A.cardTitle, sub: A.cardWelcome },
-    register: { title: A.registerTitle, sub: A.registerWelcome },
+    register: { title: A.registerTitle, sub: authStep === 2 ? A.step2Welcome : A.registerWelcome },
     forgot: { title: A.forgotTitle, sub: A.forgotWelcome },
     reset: { title: A.resetTitle, sub: A.resetWelcome },
     verify: { title: A.verifiedTitle, sub: '' },
@@ -240,6 +243,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
                 go('inbox-register');
               }}
               onLogin={() => go('login')}
+              onStepChange={setAuthStep}
             />
           )}
 
