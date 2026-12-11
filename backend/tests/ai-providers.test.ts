@@ -194,9 +194,10 @@ describe('Gemini chat latency behaviour', () => {
   };
 
   it('asks for the least thinking, in the shape each model generation accepts', () => {
-    // Gemini 3+ / -latest aliases reject thinkingBudget 0 on Flash-Lite; they take thinkingLevel.
+    // Flash-Lite defaults to minimal thinking already; sending it a thinkingConfig can
+    // itself 400, so Lite requests carry none.
     expect((geminiBody('gemini-flash-lite-latest', req) as any).generationConfig.thinkingConfig)
-      .toEqual({ thinkingLevel: 'MINIMAL' });
+      .toBeUndefined();
     expect((geminiBody('gemini-flash-latest', req) as any).generationConfig.thinkingConfig)
       .toEqual({ thinkingLevel: 'LOW' });
     // Gemini 2.x only accepts the budget form.
@@ -214,6 +215,19 @@ describe('Gemini chat latency behaviour', () => {
     const out: any = await getChatProvider()!.complete(req);
     expect(out.message).toBe('ok');
     expect(fetchStub).toHaveBeenCalledTimes(2);
+  });
+
+  it('logs the provider error message server-side on a 400, without changing the user-facing error', async () => {
+    ENV.AI_PROVIDER = 'gemini';
+    ENV.GEMINI_API_KEY = 'test-key';
+    const fetchStub = vi.fn().mockResolvedValue(reply(400, { error: { code: 400, message: 'Invalid JSON payload received. Unknown name "x".', status: 'INVALID_ARGUMENT' } }));
+    vi.stubGlobal('fetch', fetchStub);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(getChatProvider()!.complete(req)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(log.mock.calls.flat().join(' ')).toContain('INVALID_ARGUMENT');
+    expect(log.mock.calls.flat().join(' ')).toContain('Unknown name');
+    expect(log.mock.calls.flat().join(' ')).not.toContain('test-key');
+    log.mockRestore();
   });
 
   it('does not retry auth failures', async () => {
