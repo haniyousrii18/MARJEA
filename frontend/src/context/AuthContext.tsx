@@ -95,6 +95,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = () => {
+    // End the session on the server too, so the token stops working everywhere — not only in
+    // this browser. Best effort: signing out locally never waits on the network.
+    if (token) {
+      void fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: `Bearer ${token}` } }).catch(() => undefined);
+    }
     setToken(null);
     setUser(null);
     setCurrentOrgIdState(null);
