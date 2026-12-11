@@ -5,6 +5,7 @@ import { apiLimiter } from '../services/apiLimit.js';
 import { query } from '../config/db.js';
 import { ENV } from '../config/env.js';
 import { authProvider } from '../auth/authProvider.js';
+import { patientSessionInfo, profileIsComplete } from '../services/profileIntake.js';
 import { authenticate } from '../middleware/auth.js';
 import { logAuditEvent } from '../services/auditService.js';
 
@@ -94,7 +95,7 @@ authRouter.post('/login', loginPerIp, loginPerEmail, async (req: Request, res: R
 
     // Fetch patient profile
     const patientRes = await query(
-      'SELECT id FROM patient_profiles WHERE user_id = $1',
+      'SELECT id, phone, date_of_birth, emergency_contact_name, emergency_contact_phone FROM patient_profiles WHERE user_id = $1',
       [user.id]
     );
 
@@ -141,6 +142,7 @@ authRouter.post('/login', loginPerIp, loginPerEmail, async (req: Request, res: R
           fullNameEn: user.full_name_en,
           systemRole: user.system_role,
           patientProfileId: patientRes.rowCount && patientRes.rowCount > 0 ? patientRes.rows[0].id : null,
+          profileComplete: patientRes.rowCount && patientRes.rowCount > 0 ? profileIsComplete(patientRes.rows[0]) : true,
           memberships: memRes.rows,
         },
       },
@@ -156,6 +158,7 @@ authRouter.post('/login', loginPerIp, loginPerEmail, async (req: Request, res: R
 
 // GET /api/auth/me
 authRouter.get('/me', apiLimiter, authenticate, async (req: Request, res: Response): Promise<void> => {
+  const info = req.user!.patientProfileId ? await patientSessionInfo(req.user!.id) : { patientProfileId: null, profileComplete: true };
   res.json({
     success: true,
     data: {
@@ -168,6 +171,7 @@ authRouter.get('/me', apiLimiter, authenticate, async (req: Request, res: Respon
         nationalId: req.user!.national_id,
         systemRole: req.user!.system_role,
         patientProfileId: req.user!.patientProfileId || null,
+        profileComplete: info.profileComplete,
         memberships: req.user!.memberships,
       },
     },

@@ -1,17 +1,26 @@
-# Accounts: sign-up, email confirmation, forgot password
+# Accounts: sign-up, email confirmation, forgot password, Google sign-in
 
 A person can create their own account with an email address and a password, confirm that address from a mailed link, and reset a
-forgotten password the same way. The demo account and any account made by an administrator keep working unchanged.
+forgotten password the same way. They can also sign up and sign in with Google. The demo account and any account made by an
+administrator keep working unchanged.
+
+At sign-up the person also gives the personal details the record needs — first name and family name, mobile number, date of
+birth (picked from day / month-by-name / year dropdowns, never typed), an emergency contact, and optionally a blood type,
+height and weight — once. They land on the patient profile (and, for height and weight, as its first measurements) instead of
+being asked again later. The same details are asked once from a person whose account came from Google, on a "complete your
+data" screen, because Google provides only a name and a verified email.
 
 ## Flow
 
 | Step | Screen / address | API |
 |---|---|---|
-| Create an account | Login card, "Create an account" | `POST /api/auth/register` `{ email, password, fullName, lang }` |
+| Create an account | Login card, "Create an account" | `POST /api/auth/register` `{ email, password, firstName, familyName, phone, dateOfBirth, emergencyContactName, emergencyContactPhone, bloodType?, heightCm?, weightKg?, lang }` |
 | Confirm the email | link `/#/verify-email/<token>` | `POST /api/auth/verify-email` `{ token }` |
 | Mail the confirmation again | "Send it again", or on a sign-in refused with `EMAIL_NOT_VERIFIED` | `POST /api/auth/resend-verification` |
 | Forgot password | Login card, "Forgot password?", or `/#/forgot-password` | `POST /api/auth/forgot-password` `{ email, lang }` |
 | Choose a new password | link `/#/reset-password/<token>` | `POST /api/auth/reset-password` `{ token, newPassword, lang }` |
+| Sign up / sign in with Google | "Sign up with Google" / "Sign in with Google" (under the main button, only when configured) | `GET /api/auth/google/start` → Google → `GET /api/auth/google/callback` → link `/#/google/<code>` → `POST /api/auth/google/exchange` `{ token }` |
+| Complete your data | Shown once, while the profile misses the sign-up answers | `GET` / `POST /api/auth/complete-profile` (signed in) |
 
 Sign-in is refused (`EMAIL_NOT_VERIFIED`) until the address is confirmed. A reset link also proves the address, so it confirms it too.
 
@@ -25,10 +34,15 @@ Sign-in is refused (`EMAIL_NOT_VERIFIED`) until the address is confirmed. A rese
   the owner a notice.
 - **Squatting:** an unconfirmed registration is replaced by the latest one for that address, so nobody can hold someone else's email.
 - **Rate limits** per address and per client address on every one of these endpoints.
-- **Passwords:** at least 8 characters with a letter and a number, at most 72 bytes (what bcrypt reads). One rule, in
+- **Passwords:** at least 8 characters with a letter, a number and a symbol, at most 72 bytes (what bcrypt reads). One rule, in
   `services/passwordPolicy.ts`, shared by sign-up, reset and the account password change.
-- **Profile fields are never invented.** A self-registered patient has no national id, birth date, gender or phone; those columns
-  are now optional, and screens show "not recorded" or leave the row out.
+- **Profile fields are never invented.** What a person types at sign-up is stored; what they did not give stays empty. A
+  self-registered patient still has no national id or gender (never asked), and screens show "not recorded" or leave the row out.
+  The age is always computed from the date of birth, never stored.
+- **One intake, two doors.** `services/profileIntake.ts` validates the sign-up details and is shared by registration and by
+  the completion screen, so the two can never drift. A profile counts as complete when the required answers are on it;
+  `profileComplete` rides in the sign-in and `/me` payloads, and the app holds an incomplete patient on the completion
+  screen instead of the workspace.
 - All screens and error messages are in Arabic and English. The server's English `message` is never shown, only its `code`.
 
 ## Names
@@ -83,6 +97,31 @@ set the same `SMTP_*` values.
 
 Until this is done the sign-up and forgot-password screens show a notice that email is not switched on, and no real message is sent.
 
+## Google sign-in
+
+OAuth 2.0 authorization-code flow, run entirely on the server (`backend/src/services/googleAuth.ts`,
+`backend/src/routes/googleRoutes.ts`):
+
+- The button appears only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are both set; `GET /api/auth/access-status`
+  reports `google: true/false` and the start endpoint answers `503 GOOGLE_NOT_CONFIGURED` otherwise.
+- The server exchanges the code itself (the secret never reaches the browser) and verifies the ID token with Google's
+  tokeninfo endpoint: signature, expiry, audience, issuer, and `email_verified`. The `state` is a short-lived HMAC-signed
+  value carrying only the page language.
+- A Google account's email is verified by definition: `email_verified_at` is set at creation and there is no password
+  (`password_hash` is NULL; email sign-in with any password fails). An address that already has an account signs into that
+  account — Google proved the caller owns the address, which is also what a confirmation link would have proved.
+- The callback does not put a session in the address. It stores a one-time handoff code (`auth_tokens`, purpose
+  `oauth_handoff`, SHA-256 only, single-use, 10 minutes) and redirects to `/#/google/<code>`; the site exchanges it for the
+  usual sign-in payload. Failures redirect to `/#/google-error/<CODE>` and the sign-in screen words the code.
+- A first Google sign-in creates a patient profile with only a name and an email, so its session reports
+  `profileComplete: false` and the person lands on "complete your data" (above). The name arrives from Google, split into
+  first name and family name, and stays editable there.
+
+To switch it on: in Google Cloud Console create an OAuth 2.0 client (Web application) and register the authorized redirect
+URI — by default `<APP_URL>/api/auth/google/callback` (the dev proxy and the production reverse proxy both forward `/api`
+to the API), or set `GOOGLE_REDIRECT_URI` explicitly. Put the client id and secret in `.env` (never committed) and restart
+the backend.
+
 ## Before real people use it
 
 Email sign-up stores real email addresses and names. PRODUCT.md still limits the project to synthetic data; a privacy notice, an
@@ -95,3 +134,6 @@ confirmed), `users.password_changed_at`, `auth_tokens`, and makes `patient_profi
 optional. Its rollback removes email-registered accounts (they cannot exist under the older schema) before restoring those constraints.
 
 `008_name_changes.sql` adds `users.name_changed_at`, empty until the first change made in Settings.
+
+`010_google_signin.sql` widens the `auth_tokens` purpose list with `oauth_handoff` (the Google sign-in handoff code). Its
+rollback deletes any stored handoff codes and restores the two-purpose list.

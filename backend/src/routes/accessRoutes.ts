@@ -8,6 +8,9 @@ import { generateToken, hashToken, isTokenShape } from '../services/health/share
 import { MailNotConfiguredError, mailMode, sendMail } from '../services/mail/mail.js';
 import { alreadyRegisteredMail, mailLang, passwordChangedMail, resetPasswordMail, verifyEmailMail, type MailLang } from '../services/mail/templates.js';
 import { isEmailAddress, isStrongPassword, normalizeEmail } from '../services/passwordPolicy.js';
+import { clearIntakeMeasurements, fullNameOf, insertIntakeMeasurements, parseProfileIntake, patientSessionInfo } from '../services/profileIntake.js';
+import { googleConfigured } from '../services/googleAuth.js';
+import { authenticate } from '../middleware/auth.js';
 import { rateLimit } from '../services/rateLimit.js';
 import { apiError, serverError } from '../services/validation.js';
 import { completeName, hasArabic } from '../services/names/transliterate.js';
@@ -61,19 +64,21 @@ async function findToken(raw: unknown, purpose: 'verify_email' | 'reset_password
   return r.rows[0] ?? null;
 }
 
-const validName = (v: unknown): v is string => typeof v === 'string' && v.trim().length >= 2 && v.trim().length <= 120;
-
-// POST /api/auth/register  { email, password, fullName, lang }
+// POST /api/auth/register  { email, password, firstName, familyName, phone, dateOfBirth, emergencyContactName,
+// emergencyContactPhone, bloodType?, heightCm?, weightKg?, lang }
+// The personal details are asked once, here, and land on the patient profile (see services/profileIntake.ts).
 accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 * 60_000, 5), async (req: Request, res: Response): Promise<void> => {
-  const { password, fullName } = req.body ?? {};
+  const { password } = req.body ?? {};
   const email = typeof req.body?.email === 'string' ? normalizeEmail(req.body.email) : '';
   const lang = mailLang(req.body?.lang);
   if (!isEmailAddress(email)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Enter a valid email address.', { field: 'email' }));
-  if (!validName(fullName)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Enter your name (2 to 120 characters).', { field: 'fullName' }));
-  if (!isStrongPassword(password)) return void res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter and a number.', { field: 'password' }));
+  if (!isStrongPassword(password)) return void res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter, a number and a symbol.', { field: 'password' }));
+  const intake = parseProfileIntake(req.body);
+  if (!intake.ok) return void res.status(400).json(apiError('VALIDATION_ERROR', intake.message, { field: intake.field }));
   if (mailMode() === 'off') return void mailOff(res);
 
-  const name = fullName.trim();
+  const v = intake.value;
+  const name = fullNameOf(v);
   // One name is typed at sign-up; the other script is written from it so the workspace shows it in either language.
   const names = completeName(hasArabic(name) ? { ar: name } : { en: name });
   try {
@@ -86,8 +91,26 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
     } else if (row && String(row.auth_provider_id).startsWith('local_signup_')) {
       // Registered earlier and never confirmed: the latest registration wins, so nobody can squat on someone else's address.
       const hash = await authProvider.hashPassword(password);
-      await query('UPDATE users SET password_hash = $2, full_name_ar = $3, full_name_en = $4, updated_at = NOW() WHERE id = $1', [row.id, hash, names.ar, names.en]);
-      await query('UPDATE patient_profiles SET full_name_ar = $2, full_name_en = $3, updated_at = NOW() WHERE user_id = $1', [row.id, names.ar, names.en]);
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query('UPDATE users SET password_hash = $2, full_name_ar = $3, full_name_en = $4, phone = $5, updated_at = NOW() WHERE id = $1', [row.id, hash, names.ar, names.en, v.phone]);
+        const p = await client.query(
+          `UPDATE patient_profiles SET full_name_ar = $2, full_name_en = $3, phone = $4, date_of_birth = $5, blood_type = $6,
+             emergency_contact_name = $7, emergency_contact_phone = $8, updated_at = NOW() WHERE user_id = $1 RETURNING id`,
+          [row.id, names.ar, names.en, v.phone, v.dateOfBirth, v.bloodType, v.emergencyContactName, v.emergencyContactPhone],
+        );
+        if (p.rows[0]) {
+          await clearIntakeMeasurements((t, pr) => client.query(t, pr as any), p.rows[0].id);
+          await insertIntakeMeasurements((t, pr) => client.query(t, pr as any), p.rows[0].id, v, lang);
+        }
+        await client.query('COMMIT');
+      } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+      } finally {
+        client.release();
+      }
       mail = verifyEmailMail(email, lang, name, await issueToken(row.id, 'verify_email', VERIFY_HOURS));
     } else if (row) {
       // An account made by an administrator or the seed: not ours to change.
@@ -99,12 +122,17 @@ accessRouter.post('/register', perIp(60 * 60_000, 20), perEmail('register', 60 *
       try {
         await client.query('BEGIN');
         const u = await client.query(
-          `INSERT INTO users (auth_provider_id, email, password_hash, full_name_ar, full_name_en, system_role, is_active, email_verified_at)
-           VALUES ($1,$2,$3,$4,$5,'user',true,NULL) RETURNING id`,
-          [`local_signup_${randomUUID()}`, email, hash, names.ar, names.en],
+          `INSERT INTO users (auth_provider_id, email, password_hash, full_name_ar, full_name_en, phone, system_role, is_active, email_verified_at)
+           VALUES ($1,$2,$3,$4,$5,$6,'user',true,NULL) RETURNING id`,
+          [`local_signup_${randomUUID()}`, email, hash, names.ar, names.en, v.phone],
         );
         userId = u.rows[0].id;
-        await client.query(`INSERT INTO patient_profiles (user_id, full_name_ar, full_name_en, email) VALUES ($1,$2,$3,$4)`, [userId, names.ar, names.en, email]);
+        const p = await client.query(
+          `INSERT INTO patient_profiles (user_id, full_name_ar, full_name_en, email, phone, date_of_birth, blood_type, emergency_contact_name, emergency_contact_phone)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+          [userId, names.ar, names.en, email, v.phone, v.dateOfBirth, v.bloodType, v.emergencyContactName, v.emergencyContactPhone],
+        );
+        await insertIntakeMeasurements((t, pr) => client.query(t, pr as any), p.rows[0].id, v, lang);
         await client.query('COMMIT');
       } catch (err) {
         await client.query('ROLLBACK');
@@ -191,7 +219,7 @@ accessRouter.post('/forgot-password', perIp(15 * 60_000, 20), perEmail('forgot',
 // POST /api/auth/reset-password  { token, newPassword, lang }
 accessRouter.post('/reset-password', perIp(15 * 60_000, 30), async (req: Request, res: Response): Promise<void> => {
   const { newPassword } = req.body ?? {};
-  if (!isStrongPassword(newPassword)) return void res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter and a number.', { field: 'newPassword' }));
+  if (!isStrongPassword(newPassword)) return void res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter, a number and a symbol.', { field: 'newPassword' }));
   try {
     const t = await findToken(req.body?.token, 'reset_password');
     if (!t || !t.is_active) return void res.status(400).json(apiError('LINK_INVALID', 'This link is not valid any more. Ask for a new one.'));
@@ -222,7 +250,91 @@ accessRouter.post('/reset-password', perIp(15 * 60_000, 30), async (req: Request
   }
 });
 
-/** What the site needs to know to explain things honestly: whether email can actually be sent right now. */
+// -------------------------------------------------------------------------------------------------------
+// Profile completion: the same intake as registration, asked after a first Google sign-in (Google gives a name
+// and a verified email, never a mobile, a date of birth or an emergency contact). Shown once: a profile counts
+// as complete when the required answers are on it, and the app keeps the person here until they are.
+// -------------------------------------------------------------------------------------------------------
+
+// GET /api/auth/complete-profile — what is already known, so the screen can prefill it.
+accessRouter.get('/complete-profile', authenticate, async (req: Request, res: Response): Promise<void> => {
+  try {
+    const info = await patientSessionInfo(req.user!.id);
+    if (!info.patientProfileId) return void res.status(403).json(apiError('PATIENT_ONLY', 'Only a patient account has a profile to complete.'));
+    const p = (
+      await query(
+        `SELECT full_name_ar, full_name_en, phone, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth, blood_type,
+                emergency_contact_name, emergency_contact_phone FROM patient_profiles WHERE id = $1`,
+        [info.patientProfileId],
+      )
+    ).rows[0];
+    const measures = await query(
+      `SELECT title, value FROM health_entries WHERE patient_id = $1 AND kind = 'measurement' AND deleted_at IS NULL
+         AND title IN ('الطول', 'الوزن', 'Height', 'Weight') ORDER BY created_at DESC`,
+      [info.patientProfileId],
+    );
+    const latest = (titles: string[]) => {
+      const row = measures.rows.find((m) => titles.includes(m.title));
+      return row ? Number(row.value) : null;
+    };
+    res.json({
+      success: true,
+      data: {
+        fullNameAr: p.full_name_ar,
+        fullNameEn: p.full_name_en,
+        phone: p.phone,
+        dateOfBirth: p.date_of_birth,
+        bloodType: p.blood_type,
+        emergencyContactName: p.emergency_contact_name,
+        emergencyContactPhone: p.emergency_contact_phone,
+        heightCm: latest(['الطول', 'Height']),
+        weightKg: latest(['الوزن', 'Weight']),
+        profileComplete: info.profileComplete,
+      },
+    });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+// POST /api/auth/complete-profile  { firstName, familyName, phone, dateOfBirth, emergencyContactName,
+// emergencyContactPhone, bloodType?, heightCm?, weightKg?, lang }
+accessRouter.post('/complete-profile', authenticate, async (req: Request, res: Response): Promise<void> => {
+  const intake = parseProfileIntake(req.body);
+  if (!intake.ok) return void res.status(400).json(apiError('VALIDATION_ERROR', intake.message, { field: intake.field }));
+  const v = intake.value;
+  const lang = mailLang(req.body?.lang);
+  const name = fullNameOf(v);
+  const names = completeName(hasArabic(name) ? { ar: name } : { en: name });
+  try {
+    const info = await patientSessionInfo(req.user!.id);
+    if (!info.patientProfileId) return void res.status(403).json(apiError('PATIENT_ONLY', 'Only a patient account has a profile to complete.'));
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('UPDATE users SET full_name_ar = $2, full_name_en = $3, phone = $4, updated_at = NOW() WHERE id = $1', [req.user!.id, names.ar, names.en, v.phone]);
+      await client.query(
+        `UPDATE patient_profiles SET full_name_ar = $2, full_name_en = $3, phone = $4, date_of_birth = $5, blood_type = $6,
+           emergency_contact_name = $7, emergency_contact_phone = $8, updated_at = NOW() WHERE id = $1`,
+        [info.patientProfileId, names.ar, names.en, v.phone, v.dateOfBirth, v.bloodType, v.emergencyContactName, v.emergencyContactPhone],
+      );
+      await clearIntakeMeasurements((t, pr) => client.query(t, pr as any), info.patientProfileId);
+      await insertIntakeMeasurements((t, pr) => client.query(t, pr as any), info.patientProfileId, v, lang);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK');
+      throw err;
+    } finally {
+      client.release();
+    }
+    audit(req, 'AUTH_PROFILE_COMPLETED', req.user!.id);
+    res.json({ success: true, data: { profileComplete: true, patientProfileId: info.patientProfileId, fullNameAr: names.ar, fullNameEn: names.en } });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
+/** What the site needs to know to explain things honestly: whether email can actually be sent right now, and whether Google sign-in is configured. */
 accessRouter.get('/access-status', (_req: Request, res: Response): void => {
-  res.json({ success: true, data: { mail: mailMode() } });
+  res.json({ success: true, data: { mail: mailMode(), google: googleConfigured() } });
 });

@@ -595,6 +595,8 @@
   color: var(--auth-muted);
 }
 
+
+
 .auth-error {
   padding: 10px 14px;
   border-radius: 12px;
@@ -1242,7 +1244,7 @@
 .auth-foot { padding-block: 2px clamp(4px, calc(1.4 * var(--dvh)), 14px); }
 
 /* sign-up is the longest form: wherever height is short (laptops, zoomed browsers, phones) its card and notice
-   tighten, the fields pair up when there is width, and phones drop the art, so the form fits the screen */
+   tighten, the card widens a little, and phones drop the art, so the form fits the screen */
 @media (max-width: 899px), (max-height: 900px) {
   .auth-card:has(.auth-form--pairs) {
     gap: calc(var(--auth-gap) * 0.7);
@@ -1265,9 +1267,10 @@
     max-width: 580px;
   }
 
+  /* the pairs live inside their own rows (.auth-row2) now, so the form itself stays one calm column */
   .auth-form--pairs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
 
@@ -1404,4 +1407,366 @@
   .auth:has(.auth-form--pairs) .auth-hero {
     display: none;
   }
+}
+
+/* --------------------------------------------------------------------------------------------------------
+   Registration intake (2026-12): selects wear the app's one dropdown; units sit inside the field;
+   the Google button mirrors the demo button's shape, in the card's own colours.
+   -------------------------------------------------------------------------------------------------------- */
+.auth-unit {
+  position: absolute;
+  inset-inline-end: 14px;
+  bottom: 12px;
+  font-size: var(--auth-fs-small, 12.5px);
+  color: var(--auth-muted);
+  pointer-events: none;
+}
+
+.auth-select-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--auth-fs-small, 12.5px);
+  font-weight: 600;
+  color: var(--auth-link);
+}
+
+/* On the account screens the app's one dropdown wears the auth field's clothes. ui-kit.css scopes the select's
+   own styling (border, background and the drawn chevron) to .na-app, which these screens are not inside — so
+   without this block a picker here renders with no arrow and does not read as a picker at all. The chevron is
+   the same drawn one the app select carries, at the field's end in both directions, in both themes. */
+.auth .sel-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--auth-field-h, 52px);
+  padding-inline: 14px 44px;
+  font-family: inherit;
+  font-size: var(--auth-fs-input, 16px);
+  text-align: start;
+  color: var(--auth-ink);
+  background-color: var(--auth-field-bg);
+  border: 1px solid var(--auth-field-border);
+  border-radius: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2361717a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+[dir='rtl'] .auth .sel-trigger {
+  background-position: left 14px center;
+}
+
+:root[data-theme='dark'] .auth .sel-trigger {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a8b7b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.auth .sel-trigger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--auth-link) 55%, var(--auth-field-border));
+}
+
+.auth .sel-trigger:focus-visible {
+  outline: none;
+  border-color: var(--auth-link);
+  background-color: var(--auth-card-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--auth-link) 20%, transparent);
+}
+
+.auth .sel-trigger[data-open='true'] {
+  border-color: var(--auth-link);
+}
+
+.auth .sel-trigger[aria-invalid='true'] {
+  border-color: var(--auth-danger-ink);
+}
+
+.auth .sel-value {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth .sel-value[data-empty='true'] {
+  color: var(--auth-muted);
+}
+
+/* The dropdown's open list is portalled to <body> on these screens (there is no .na-app to hold it), and
+   ui-kit.css scopes every .sel-pop rule to .na-app — so without this block the list rendered unstyled and
+   in-flow at the foot of the page instead of under its field. Same look as the app list, in theme tokens
+   (the --auth-* and --na-* tokens do not reach <body>). */
+body > .sel-catch,
+body > .sel-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 390;
+}
+
+body > .sel-scrim {
+  background: var(--color-overlay);
+}
+
+body > .sel-pop {
+  position: fixed;
+  z-index: 400;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  background: var(--color-bg-elevated);
+  box-shadow: 0 14px 34px -10px rgba(var(--shadow-color), 0.28), 0 0 0 1px var(--color-border-subtle);
+  outline: none;
+  animation: naPop var(--motion-duration-fast, 160ms) var(--motion-ease-out, ease) both;
+}
+
+:root[data-theme='dark'] body > .sel-pop {
+  box-shadow: 0 14px 34px -10px rgba(var(--shadow-color), 0.6), 0 0 0 1px var(--color-border-subtle);
+}
+
+body > .sel-pop .sel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 52px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 50%, var(--color-bg-elevated));
+  border-radius: 14px;
+  background: var(--color-bg-canvas);
+  color: var(--color-ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+body > .sel-pop .sel-opt-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+body > .sel-pop .sel-opt[data-active='true'] {
+  border-color: color-mix(in srgb, var(--color-ink) 68%, var(--color-bg-elevated));
+  background: var(--color-bg-subtle);
+}
+
+body > .sel-pop:focus-visible .sel-opt[data-active='true'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+body > .sel-pop .sel-opt[data-selected='true'] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg-elevated));
+}
+
+body > .sel-pop .sel-opt[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body > .sel-pop .sel-radio {
+  position: relative;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 2px solid color-mix(in srgb, var(--color-ink) 50%, var(--color-bg-elevated));
+  border-radius: 999px;
+}
+
+body > .sel-pop .sel-opt[data-selected='true'] .sel-radio {
+  border-color: var(--color-accent);
+}
+
+body > .sel-pop .sel-opt[data-selected='true'] .sel-radio::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+/* phones: the list is a bottom sheet over the scrim, with room for the safe area */
+body > .sel-pop.sel-sheet {
+  inset: auto 0 0 0;
+  inline-size: auto;
+  max-block-size: min(calc(72 * var(--dvh, 1dvh)), 560px);
+  padding: 12px 12px max(16px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  border-inline: 0;
+  border-block-end: 0;
+  animation: naRise var(--motion-duration-normal, 240ms) var(--motion-ease-out, ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > .sel-pop,
+  body > .sel-pop .sel-opt {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* the date of birth: three pickers of exactly the same width in one row */
+.auth-dob-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+/* two fields sharing one row (the name pair, the password pair, height and weight) */
+.auth-row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--auth-gap, 14px);
+  align-items: start;
+}
+
+/* the optional section: a quiet heading with a hairline, then its fields with the form's own breathing room */
+.auth-optional {
+  gap: var(--auth-gap, 14px);
+}
+
+.auth-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: calc(var(--auth-gap, 14px) * 0.5);
+  font-size: var(--auth-fs-body, 15px);
+  font-weight: 650;
+  color: var(--auth-link);
+}
+
+.auth-section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--auth-card-border);
+}
+
+/* a little air before a new group (the optional section follows the emergency contact) */
+.auth-group-start {
+  margin-top: calc(var(--auth-gap, 14px) * 0.75);
+}
+
+/* the password rule, full-width under the password row: inside either half of the row it wrapped onto two
+   lines, so it lives outside the row, on a single line at a touch under the hint size */
+.auth-pw-hint {
+  margin-top: calc(var(--auth-gap, 14px) * -0.45);
+  white-space: nowrap;
+  font-size: calc(var(--auth-fs-small, 12.5px) * 0.85);
+}
+
+/* the register subtitle stays on a single line: its size follows the width on narrow screens
+   (the Latin wording is the long one, so it scales a touch harder) instead of wrapping */
+.auth-sub--oneline {
+  white-space: nowrap;
+  max-width: 100%;
+  font-size: min(13.4px, 2.9vw);
+}
+
+[dir='ltr'] .auth-sub--oneline {
+  font-size: min(10.8px, 2.3vw);
+}
+
+/* on phone widths the Latin wording is the long one: its size follows the width there, so the line still
+   fits the card instead of wrapping or spilling (the Arabic wording is shorter and fits either way).
+   The Latin cap is tighter since the symbol examples joined the line: measured to fit at 320px. */
+@media (max-width: 480px) {
+  .auth-pw-hint {
+    font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.88), 2.35vw);
+  }
+
+  [dir='ltr'] .auth-pw-hint {
+    font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.85), 2.2vw);
+  }
+}
+
+@media (min-width: 600px) and (max-height: 900px), (min-width: 600px) and (max-width: 899px) {
+  .auth-form--pairs > .auth-span2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--auth-ink);
+  background: transparent;
+  border: 1px solid var(--auth-card-border);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.auth-google:hover {
+  border-color: var(--auth-link);
+  background: var(--auth-chip-bg);
+}
+
+/* the two-step forms (register, complete): where the person stands, in the card's own colours */
+.auth-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-step-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.auth-step-dot {
+  width: 26px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--auth-card-border);
+  transition: background-color 0.25s ease;
+}
+
+.auth-step-dot[data-on='true'] {
+  background: var(--auth-link);
+}
+
+.auth-step-text {
+  font-size: var(--auth-fs-small, 12.5px);
+  font-weight: 600;
+  color: var(--auth-muted);
+}
+
+/* back to step 1, under the step-2 submit: the arrow points the way back in each direction */
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.auth-back-arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir='rtl'] .auth-back-arrow {
+  transform: scaleX(-1);
 }

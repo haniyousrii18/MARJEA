@@ -18,6 +18,8 @@ export interface UserProfile {
   fullNameEn: string;
   systemRole: 'platform_admin' | 'user';
   patientProfileId?: string | null;
+  /** False only while a patient still owes the one-time profile completion (asked after a first Google sign-in). */
+  profileComplete?: boolean;
   memberships: UserMembership[];
 }
 

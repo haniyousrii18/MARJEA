@@ -35,6 +35,10 @@ import { AUTHENTICATED_VIEWS } from './app/nav.js';
 function parseAccessRoute(): { mode: AccessMode; token: string } | null {
   const m = /^#\/(verify-email|reset-password)\/([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
   if (m) return { mode: m[1] === 'verify-email' ? 'verify' : 'reset', token: m[2] };
+  const g = /^#\/google\/([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
+  if (g) return { mode: 'google', token: g[1] };
+  const ge = /^#\/google-error\/([A-Z_]+)$/.exec(window.location.hash);
+  if (ge) return { mode: 'google-error', token: ge[1] };
   if (window.location.hash === '#/forgot-password') return { mode: 'forgot', token: '' };
   return null;
 }
@@ -85,6 +89,12 @@ const MainContent: React.FC = () => {
   if (sharing) return <ShareView />;
 
   const isAuthView = AUTHENTICATED_VIEWS.has(currentView);
+
+  // A patient who still owes the one-time profile completion (after a first Google sign-in) is held on that
+  // screen: the workspace opens only once the profile is complete.
+  if (isAuthView && user?.patientProfileId && user.profileComplete === false) {
+    return <LoginPage setCurrentView={setCurrentView} initialMode="complete" />;
+  }
 
   // Authenticated workspace uses the dedicated authenticated AppShell with responsive sidebar drawer
   if (isAuthView && user) {

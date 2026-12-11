@@ -52,6 +52,12 @@ export const EyeIcon: React.FC<{ off?: boolean }> = ({ off }) => (
   </svg>
 );
 
+export const PhoneIcon: React.FC = () => (
+  <svg {...base} width={18} height={18}>
+    <path d="M5 3h4l2 5-2.5 1.5a11.5 11.5 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5a2 2 0 0 1 2-2z" />
+  </svg>
+);
+
 export const DownloadIcon: React.FC = () => (
   <svg {...base}>
     <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />

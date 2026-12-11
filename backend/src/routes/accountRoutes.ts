@@ -278,7 +278,7 @@ accountRouter.post('/password', async (req: Request, res: Response): Promise<voi
     return;
   }
   if (!isStrongPassword(newPassword)) {
-    res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter and a number.', { field: 'newPassword' }));
+    res.status(400).json(apiError('WEAK_PASSWORD', 'Use at least 8 characters, including a letter, a number and a symbol.', { field: 'newPassword' }));
     return;
   }
   if (newPassword === currentPassword) {
