@@ -1,0 +1,10 @@
+{
+  "model": "distilbert-base-multilingual-cased",
+  "epochs": 3.0,
+  "train": 468,
+  "val": 90,
+  "test": 90,
+  "accuracy": 0.9,
+  "macro_f1": 0.9088723612050185,
+  "report": "                    precision    recall  f1-score   support\n\n        lab_report     0.5263    1.0000    0.6897        10\n    imaging_report     1.0000    1.0000    1.0000        10\n      prescription     1.0000    1.0000    1.0000        10\n discharge_summary     1.0000    0.8000    0.8889        10\n     clinical_note     1.0000    0.8000    0.8889        10\n          referral     1.0000    0.8000    0.8889        10\nvaccination_record     1.0000    1.0000    1.0000        10\n    administrative     1.0000    1.0000    1.0000        10\n             other     1.0000    0.7000    0.8235        10\n\n          accuracy                         0.9000        90\n         macro avg     0.9474    0.9000    0.9089        90\n      weighted avg     0.9474    0.9000    0.9089        90\n"
+}

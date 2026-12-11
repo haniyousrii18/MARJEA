@@ -33,7 +33,7 @@ def load_jsonl(path):
 
 
 class Docs(Dataset):
-    def __init__(self, rows, tokenizer, max_len=192):
+    def __init__(self, rows, tokenizer, max_len=128):
         self.rows = rows
         self.tok = tokenizer
         self.max_len = max_len
@@ -77,7 +77,7 @@ def main():
         per_device_train_batch_size=args.batch,
         per_device_eval_batch_size=32,
         learning_rate=2e-5,
-        warmup_ratio=0.1,
+        warmup_steps=10,
         eval_strategy="epoch",
         save_strategy="no",
         logging_steps=20,

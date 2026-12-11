@@ -30,7 +30,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForSequenceClassification.from_pretrained(args.model)
     model.eval()
-    enc = tok(text, truncation=True, max_length=192, return_tensors="pt")
+    enc = tok(text, truncation=True, max_length=128, return_tensors="pt")
     with torch.no_grad():
         logits = model(**enc).logits
     probs = torch.softmax(logits, dim=-1)[0]
