@@ -151,7 +151,7 @@ describe('Gemini model selection', () => {
     const fetchStub = vi
       .fn()
       .mockResolvedValueOnce(reply(404, { error: { status: 'NOT_FOUND' } }))
-      .mockResolvedValueOnce(reply(200, { models: [m('gemini-3.8-flash'), m('gemini-2.5-flash-lite')] }))
+      .mockResolvedValueOnce(reply(200, { models: [m('gemini-3.8-flash'), m('gemini-3.5-flash-lite')] }))
       .mockResolvedValueOnce(reply(200, ok));
     vi.stubGlobal('fetch', fetchStub);
 
@@ -193,9 +193,15 @@ describe('Gemini chat latency behaviour', () => {
     maxTokens: 700,
   };
 
-  it('sends thinkingBudget 0 so replies are not slowed by prolonged thinking', () => {
-    const body: any = geminiBody('gemini-2.5-flash-lite', req);
-    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
+  it('asks for the least thinking, in the shape each model generation accepts', () => {
+    // Gemini 3+ / -latest aliases reject thinkingBudget 0 on Flash-Lite; they take thinkingLevel.
+    expect((geminiBody('gemini-flash-lite-latest', req) as any).generationConfig.thinkingConfig)
+      .toEqual({ thinkingLevel: 'MINIMAL' });
+    expect((geminiBody('gemini-flash-latest', req) as any).generationConfig.thinkingConfig)
+      .toEqual({ thinkingLevel: 'LOW' });
+    // Gemini 2.x only accepts the budget form.
+    expect((geminiBody('gemini-2.5-flash', req) as any).generationConfig.thinkingConfig)
+      .toEqual({ thinkingBudget: 0 });
   });
 
   it('retries once automatically on rate limit instead of failing the patient', async () => {
