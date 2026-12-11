@@ -73,7 +73,7 @@ Each requirement lists its acceptance criterion and the evidence (tests in `back
 | NFR-07 Portability | provider-agnostic AI behind environment variables; additive reversible migrations | CI database job |
 
 ## 7. Data model (summary)
-`health_entries`, `symptom_reports`, `documents` (+ `document_links`, `document_facts`), `visit_preps`, `record_shares` (+ `share_documents`, `share_access_events`), `ai_interactions`, `patient_profiles.ai_assistant_consent_at`. Also `content_translations`, `auth_tokens`, `users.email_verified_at`, `users.name_changed_at`. Details: `docs/reference/database-erd.md`.
+`health_entries`, `symptom_reports`, `documents` (+ `document_links`, `document_facts`), `visit_preps`, `record_shares` (+ `share_documents`, `share_access_events`), `ai_interactions`. Also `content_translations`, `auth_tokens`, `users.email_verified_at`, `users.name_changed_at`. Details: `docs/reference/database-erd.md`.
 
 ## 8. AI and safety requirements
 - The assistant is an organizational and informational aid, not a doctor.

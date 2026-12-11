@@ -409,13 +409,12 @@ describe('patient-owned record', () => {
       expect(Object.keys(rows.rows[0]).sort()).toEqual(['created_at', 'id', 'kind', 'latency_ms', 'model', 'outcome', 'patient_id', 'provider']);
     });
 
-    it('needs the patient’s own switch before any record text could be sent to a provider', async () => {
-      const on = await call('post', '/api/assistant/consent', patient).send({ allowed: true });
-      expect(on.body.data.consent).toBe(true);
-      expect((await call('get', '/api/assistant/status', patient)).body.data.consent).toBe(true);
-      const off = await call('post', '/api/assistant/consent', patient).send({ allowed: false });
-      expect(off.body.data.consent).toBe(false);
-      expect((await call('post', '/api/assistant/consent', patient).send({ allowed: 'yes' })).status).toBe(400);
+    it('is always on: no consent state and no switch endpoint', async () => {
+      const status = await call('get', '/api/assistant/status', patient);
+      expect(status.status).toBe(200);
+      expect(status.body.data).not.toHaveProperty('consent');
+      // There is no way to turn it off (or on): the consent endpoint is gone.
+      expect((await call('post', '/api/assistant/consent', patient).send({ allowed: false })).status).toBe(404);
     });
   });
 

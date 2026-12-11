@@ -1049,19 +1049,6 @@
   color: var(--color-accent-text, var(--color-accent));
 }
 
-.hp-consent {
-  display: grid;
-  gap: 10px;
-  padding: 18px 20px;
-  border: 1px solid var(--color-accent);
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg-elevated));
-}
-
-.hp-consent p {
-  margin: 0;
-}
-
 .hp-composer-row {
   display: flex;
   align-items: center;
