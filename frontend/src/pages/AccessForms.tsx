@@ -117,12 +117,14 @@ export const AuthField: React.FC<{
   error?: string;
   maxLength?: number;
   autoFocus?: boolean;
-  /** A unit shown inside the field beside the value, e.g. "cm" or "kg". */
+  /** A unit shown inside the field beside the typed value, e.g. "cm" or "kg" — only once there is a value; an empty field shows none. */
   unit?: string;
   inputMode?: 'tel' | 'decimal' | 'numeric';
   /** Optional fields are not marked required (the floating label still shows). */
   optional?: boolean;
-}> = ({ id, label, icon, value, onChange, type = 'text', autoComplete, hint, error, maxLength, autoFocus, unit, inputMode, optional }) => {
+  /** Extra class on the field's root, for spacing a new group off from the one above it. */
+  className?: string;
+}> = ({ id, label, icon, value, onChange, type = 'text', autoComplete, hint, error, maxLength, autoFocus, unit, inputMode, optional, className }) => {
   const { t } = useLang();
   const [shown, setShown] = useState(false);
   const [caps, setCaps] = useState(false);
@@ -132,7 +134,7 @@ export const AuthField: React.FC<{
     if (type === 'password') setCaps(e.getModifierState('CapsLock'));
   };
   return (
-    <div className="auth-field">
+    <div className={`auth-field${className ? ` ${className}` : ''}`}>
       <div className="auth-input-wrap">
         <span className="auth-input-icon">
           <Icon />
@@ -149,7 +151,7 @@ export const AuthField: React.FC<{
           maxLength={maxLength}
           autoFocus={autoFocus}
           inputMode={inputMode}
-          style={unit ? { paddingInlineEnd: 46 } : undefined}
+          style={unit && value ? { paddingInlineEnd: 46 } : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           onChange={(e) => onChange(e.target.value)}
@@ -160,7 +162,7 @@ export const AuthField: React.FC<{
         <label className="auth-label" htmlFor={id}>
           {label}
         </label>
-        {unit && (
+        {unit && value && (
           <span className="auth-unit" aria-hidden="true">
             {unit}
           </span>
@@ -365,56 +367,68 @@ export const intakeFieldOf = (field?: string): keyof IntakeErrors | null => {
 };
 
 /**
- * The personal-data fields, shared by registration and by the Google completion screen so the two are one form:
- * name (two fields), mobile, date of birth, emergency contact, and the optional blood type, height and weight.
+ * The personal-data fields, shared by registration and by the Google completion screen so the two are one form.
+ * The arrangement is the calm one asked for: the two name fields share a row, then the mobile on its own,
+ * then (registration interleaves the email and the two password fields, sharing a row) the date of birth,
+ * an "optional" section — blood type, then height and weight side by side under a small figure — and the
+ * emergency contact last of all.
  */
 export const IntakeFields: React.FC<{
   v: IntakeState;
   set: (v: IntakeState) => void;
   errors: IntakeErrors;
   say: (m: Msg<SiteStrings> | undefined) => string;
-  /** Registration interleaves email and password between the name and the rest; the completion screen shows all at once. */
-  part?: 'names' | 'rest' | 'all';
+  /** Registration interleaves email and password between the mobile and the rest; the completion screen shows all at once. */
+  part?: 'names' | 'phone' | 'rest' | 'all';
   idPrefix: string;
 }> = ({ v, set, errors, say, part = 'all', idPrefix }) => {
   const { t } = useLang();
   const A = t.auth;
   const up = (patch: Partial<IntakeState>) => set({ ...v, ...patch });
-  const opt = (label: string) => `${label} (${A.optional})`;
-  if (part === 'names') {
-    return (
-      <>
-        <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: x })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} autoFocus />
-        <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: x })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
-      </>
-    );
-  }
-  return (
+
+  const names = (
+    <div className="auth-row2">
+      <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: x })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} autoFocus={part === 'names'} />
+      <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: x })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
+    </div>
+  );
+
+  const phone = <AuthField id={`${idPrefix}-phone`} label={A.mobile} icon="phone" type="tel" value={v.phone} onChange={(x) => up({ phone: x })} autoComplete="tel" inputMode="tel" maxLength={20} error={say(errors.phone) || undefined} />;
+
+  const rest = (
     <>
-      {part === 'all' && (
-        <>
-          <AuthField id={`${idPrefix}-first`} label={A.firstName} icon="user" value={v.firstName} onChange={(x) => up({ firstName: x })} autoComplete="given-name" maxLength={60} error={say(errors.firstName) || undefined} />
-          <AuthField id={`${idPrefix}-family`} label={A.familyName} icon="user" value={v.familyName} onChange={(x) => up({ familyName: x })} autoComplete="family-name" maxLength={60} error={say(errors.familyName) || undefined} />
-        </>
-      )}
-      <AuthField id={`${idPrefix}-phone`} label={A.mobile} icon="phone" type="tel" value={v.phone} onChange={(x) => up({ phone: x })} autoComplete="tel" inputMode="tel" maxLength={20} error={say(errors.phone) || undefined} />
       <DobFields value={v.dob} onChange={(d) => up({ dob: d })} error={say(errors.dob) || undefined} />
-      <AuthField id={`${idPrefix}-ecname`} label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: x })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} />
-      <AuthField id={`${idPrefix}-ecphone`} label={A.emergencyContactPhone} icon="phone" type="tel" value={v.ecPhone} onChange={(x) => up({ ecPhone: x })} autoComplete="off" inputMode="tel" maxLength={20} error={say(errors.ecPhone) || undefined} />
-      <div className="auth-field auth-span2">
-        <div className="auth-trio">
-          <AuthSelectField id={`${idPrefix}-blood`} label={opt(A.bloodType)} value={v.blood} onChange={(x) => up({ blood: x })} error={say(errors.blood) || undefined}>
-            <option value="">{A.selectPlaceholder}</option>
-            {BLOOD_TYPES.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </AuthSelectField>
-          <AuthField id={`${idPrefix}-height`} label={opt(A.height)} icon="user" value={v.height} onChange={(x) => up({ height: x })} inputMode="decimal" unit="cm" optional maxLength={6} error={say(errors.height) || undefined} />
-          <AuthField id={`${idPrefix}-weight`} label={opt(A.weight)} icon="user" value={v.weight} onChange={(x) => up({ weight: x })} inputMode="decimal" unit="kg" optional maxLength={6} error={say(errors.weight) || undefined} />
+      <div className="auth-field auth-span2 auth-optional">
+        <div className="auth-section-head">{A.optionalSection}</div>
+        <AuthSelectField id={`${idPrefix}-blood`} label={A.bloodType} value={v.blood} onChange={(x) => up({ blood: x })} error={say(errors.blood) || undefined}>
+          <option value="">{A.selectPlaceholder}</option>
+          {BLOOD_TYPES.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </AuthSelectField>
+        <div className="auth-figure" aria-hidden="true">
+          <UserIcon />
+        </div>
+        <div className="auth-row2">
+          <AuthField id={`${idPrefix}-height`} label={A.height} icon="user" value={v.height} onChange={(x) => up({ height: x })} inputMode="decimal" unit="cm" optional maxLength={6} error={say(errors.height) || undefined} />
+          <AuthField id={`${idPrefix}-weight`} label={A.weight} icon="user" value={v.weight} onChange={(x) => up({ weight: x })} inputMode="decimal" unit="kg" optional maxLength={6} error={say(errors.weight) || undefined} />
         </div>
       </div>
+      <AuthField id={`${idPrefix}-ecname`} className="auth-group-start" label={A.emergencyContactName} icon="user" value={v.ecName} onChange={(x) => up({ ecName: x })} autoComplete="off" maxLength={120} error={say(errors.ecName) || undefined} />
+      <AuthField id={`${idPrefix}-ecphone`} label={A.emergencyContactPhone} icon="phone" type="tel" value={v.ecPhone} onChange={(x) => up({ ecPhone: x })} autoComplete="off" inputMode="tel" maxLength={20} error={say(errors.ecPhone) || undefined} />
+    </>
+  );
+
+  if (part === 'names') return names;
+  if (part === 'phone') return phone;
+  if (part === 'rest') return rest;
+  return (
+    <>
+      {names}
+      {phone}
+      {rest}
     </>
   );
 };
@@ -535,9 +549,12 @@ export const RegisterForm: React.FC<{ onSent: (email: string) => void; onLogin: 
       <ErrorBox message={error} />
       <form className="auth-form auth-form--pairs" onSubmit={submit} noValidate>
         <IntakeFields v={v} set={setV} errors={fields} say={say} part="names" idPrefix="reg" />
+        <IntakeFields v={v} set={setV} errors={fields} say={say} part="phone" idPrefix="reg" />
         <AuthField id="reg-email" label={A.email} icon="mail" type="email" value={email} onChange={setEmail} autoComplete="email" error={say(fields.email) || undefined} />
-        <AuthField id="reg-pw" label={A.password} icon="lock" type="password" value={pw} onChange={setPw} autoComplete="new-password" hint={A.passwordRule} error={say(fields.pw) || undefined} />
-        <AuthField id="reg-pw2" label={A.confirmPassword} icon="lock" type="password" value={pw2} onChange={setPw2} autoComplete="new-password" error={say(fields.pw2) || undefined} />
+        <div className="auth-row2">
+          <AuthField id="reg-pw" label={A.password} icon="lock" type="password" value={pw} onChange={setPw} autoComplete="new-password" hint={A.passwordRule} error={say(fields.pw) || undefined} />
+          <AuthField id="reg-pw2" label={A.confirmPassword} icon="lock" type="password" value={pw2} onChange={setPw2} autoComplete="new-password" error={say(fields.pw2) || undefined} />
+        </div>
         <IntakeFields v={v} set={setV} errors={fields} say={say} part="rest" idPrefix="reg" />
         <button type="submit" disabled={busy} className="auth-submit">
           {busy ? t.common.loading : A.registerBtn}

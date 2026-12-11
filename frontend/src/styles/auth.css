@@ -1242,7 +1242,7 @@
 .auth-foot { padding-block: 2px clamp(4px, 1.4dvh, 14px); }
 
 /* sign-up is the longest form: wherever height is short (laptops, zoomed browsers, phones) its card and notice
-   tighten, the fields pair up when there is width, and phones drop the art, so the form fits the screen */
+   tighten, the card widens a little, and phones drop the art, so the form fits the screen */
 @media (max-width: 899px), (max-height: 900px) {
   .auth-card:has(.auth-form--pairs) {
     gap: calc(var(--auth-gap) * 0.7);
@@ -1265,9 +1265,10 @@
     max-width: 580px;
   }
 
+  /* the pairs live inside their own rows (.auth-row2) now, so the form itself stays one calm column */
   .auth-form--pairs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
 
@@ -1427,23 +1428,123 @@
   color: var(--auth-link);
 }
 
-.auth-field .sel-trigger {
+/* On the account screens the app's one dropdown wears the auth field's clothes. ui-kit.css scopes the select's
+   own styling (border, background and the drawn chevron) to .na-app, which these screens are not inside — so
+   without this block a picker here renders with no arrow and does not read as a picker at all. The chevron is
+   the same drawn one the app select carries, at the field's end in both directions, in both themes. */
+.auth .sel-trigger {
+  display: flex;
+  align-items: center;
   width: 100%;
   min-height: var(--auth-field-h, 52px);
+  padding-inline: 14px 44px;
+  font-family: inherit;
+  font-size: var(--auth-fs-input, 16px);
+  text-align: start;
+  color: var(--auth-ink);
+  background-color: var(--auth-field-bg);
+  border: 1px solid var(--auth-field-border);
   border-radius: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2361717a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
 }
 
+[dir='rtl'] .auth .sel-trigger {
+  background-position: left 14px center;
+}
+
+:root[data-theme='dark'] .auth .sel-trigger {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a8b7b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.auth .sel-trigger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--auth-link) 55%, var(--auth-field-border));
+}
+
+.auth .sel-trigger:focus-visible {
+  outline: none;
+  border-color: var(--auth-link);
+  background-color: var(--auth-card-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--auth-link) 20%, transparent);
+}
+
+.auth .sel-trigger[data-open='true'] {
+  border-color: var(--auth-link);
+}
+
+.auth .sel-trigger[aria-invalid='true'] {
+  border-color: var(--auth-danger-ink);
+}
+
+.auth .sel-value {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth .sel-value[data-empty='true'] {
+  color: var(--auth-muted);
+}
+
+/* the date of birth: three pickers of exactly the same width in one row */
 .auth-dob-row {
   display: grid;
-  grid-template-columns: 0.8fr 1.4fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
 }
 
-.auth-trio {
+/* two fields sharing one row (the name pair, the password pair, height and weight) */
+.auth-row2 {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--auth-gap, 14px);
   align-items: start;
+}
+
+/* the optional section: a quiet heading with a hairline, then its fields with the form's own breathing room */
+.auth-optional {
+  gap: var(--auth-gap, 14px);
+}
+
+.auth-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: calc(var(--auth-gap, 14px) * 0.5);
+  font-size: var(--auth-fs-body, 15px);
+  font-weight: 650;
+  color: var(--auth-link);
+}
+
+.auth-section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--auth-card-border);
+}
+
+/* the small figure standing over the height and weight fields */
+.auth-figure {
+  display: flex;
+  justify-content: center;
+  color: var(--auth-icon);
+}
+
+.auth-figure svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* a little air before a new group (the emergency contact follows the optional section) */
+.auth-group-start {
+  margin-top: calc(var(--auth-gap, 14px) * 0.75);
 }
 
 @media (min-width: 600px) and (max-height: 900px), (min-width: 600px) and (max-width: 899px) {
