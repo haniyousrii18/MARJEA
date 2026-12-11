@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع — لوحة المريض — الحركة والمجسّم ثلاثي الأبعاد</title>
+<style>
+:root{--bg:#07161a;--wash:#0c2328;--card:#0e2227;--card2:#12292f;--line:#1d3a41;--text:#e8f3f3;--mut:#8fa9ad;--pri:#2fd0b5;--pri2:#1a8f7d;--warn:#f2b45a;--bad:#ef7b7b;--ok:#5fd49a;--blue:#6aa8ff;--r:20px}
+[data-theme=light]{--bg:#eef5f5;--wash:#e3eeee;--card:#fff;--card2:#f3f8f8;--line:#d6e4e4;--text:#10282c;--mut:#587277;--pri:#0f9d88;--pri2:#0b7a6a;--warn:#b7791f;--bad:#c24b4b;--ok:#2f9e68;--blue:#3b7ad9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Tajawal,Cairo,system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;margin:0 0 0 auto}.tab,.th{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--pri);color:#04221d;border-color:var(--pri);font-weight:700}
+.note{margin:18px 20px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:13.5px}
+.note b{color:var(--text)}.note .miss{color:var(--warn)}
+.sec{display:none;padding:18px 20px 60px;max-width:1280px;margin:auto}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{color:var(--mut);font-weight:400}
+.g{display:grid;gap:14px}.mut{color:var(--mut)}.big{font-size:30px;font-weight:700;line-height:1.1}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--card2);border:1px solid var(--line)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.btn{border:0;background:var(--pri);color:#04221d;font:inherit;font-weight:700;padding:10px 18px;border-radius:99px;cursor:pointer}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri);flex:none;font-size:18px}
+.row{display:flex;align-items:center;gap:12px}.row.sp{justify-content:space-between}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.it{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card2);border-radius:14px}
+li.it strong{display:block;font-size:14px}li.it span.s{font-size:12.5px;color:var(--mut)}
+svg{display:block;max-width:100%}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.cal i{font-style:normal;padding:6px 0;border-radius:99px}.cal i.on{background:var(--pri);color:#04221d;font-weight:700}.cal i.dot{box-shadow:inset 0 -3px 0 var(--pri)}
+.tl{position:relative;display:grid;gap:12px;padding-inline-start:18px}.tl:before{content:"";position:absolute;inset-block:6px;inset-inline-start:4px;width:2px;background:var(--line)}
+.tl>div{position:relative}.tl>div:before{content:"";position:absolute;inset-inline-start:-18px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.ring{--v:75;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--v)*1%),var(--card2) 0);display:grid;place-items:center;flex:none}
+.ring b{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:19px}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.tile{display:grid;gap:8px;justify-items:center;text-align:center;padding:20px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.tile .ico{width:56px;height:56px;border-radius:50%;font-size:22px}
+.hero{background:radial-gradient(90% 140% at 100% 0%,color-mix(in srgb,var(--pri) 20%,transparent),transparent 70%),var(--card)}
+.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.c4{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:1fr}.layout{grid-template-columns:1fr!important}}
+
+.shape-hero{border-radius:36px 36px 36px 10px;padding:26px 28px;position:relative;overflow:hidden}
+.shape-hero:after{content:"";position:absolute;inset-inline-end:-60px;inset-block-start:-60px;width:220px;height:220px;border-radius:50%;border:1px solid color-mix(in srgb,var(--pri) 35%,transparent);box-shadow:0 0 0 30px color-mix(in srgb,var(--pri) 6%,transparent),0 0 0 60px color-mix(in srgb,var(--pri) 4%,transparent);pointer-events:none}
+.shape-flat{background:var(--card2);border:0;border-radius:10px 28px 28px 28px;padding:20px 22px}
+.shape-rail{border-radius:34px;padding:22px 20px;background:linear-gradient(180deg,var(--card),var(--card2))}
+.shape-wide{border-radius:28px;padding:6px 8px}
+.shape-wide .vit{display:grid;grid-template-columns:repeat(3,1fr)}
+.shape-wide .vit>div{padding:16px 20px}.shape-wide .vit>div+div{border-inline-start:1px solid var(--line)}
+.quick{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.quick button{all:unset;display:grid;justify-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mut)}
+.quick .ico{width:58px;height:58px;border-radius:50%;font-size:22px;transition:transform .25s}
+.quick button:hover .ico{transform:translateY(-3px);background:var(--pri);color:#04221d}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12.5px;margin-bottom:16px}
+.week span{display:grid;gap:4px;padding:8px 0;border-radius:99px}.week b{font-weight:600}.week .on{background:var(--pri);color:#04221d}
+.week .on b{font-weight:800}
+
+.view{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--card);position:relative;width:max-content}
+.view button{all:unset;position:relative;z-index:1;padding:8px 20px;border-radius:99px;cursor:pointer;font-size:14px;color:var(--mut);transition:color .3s}
+.view button[aria-selected=true]{color:#04221d;font-weight:700}
+.view i{position:absolute;inset-block:4px;border-radius:99px;background:var(--pri);transition:inset-inline-start .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1)}
+.stage{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;transition:grid-template-columns .7s cubic-bezier(.22,1,.36,1),gap .7s}
+.stage>.side{min-width:0;overflow:hidden;display:grid;gap:22px;align-content:start;transition:opacity .45s,transform .7s cubic-bezier(.22,1,.36,1)}
+body[data-view=scene] .stage{grid-template-columns:1fr 0fr;gap:0}
+body[data-view=scene] .stage>.side{opacity:0;transform:translateX(-30px);pointer-events:none}
+body[data-view=scene] .below{opacity:0;transform:translateY(20px);max-height:0;overflow:hidden;margin:0;pointer-events:none}
+.below{transition:opacity .45s,transform .6s cubic-bezier(.22,1,.36,1),max-height .7s}
+.scene{position:relative;border-radius:34px;min-height:380px;overflow:hidden;background:radial-gradient(60% 50% at 50% 92%,color-mix(in srgb,var(--pri) 24%,transparent),transparent 70%),var(--card);border:1px solid var(--line);transition:min-height .7s cubic-bezier(.22,1,.36,1)}
+body[data-view=scene] .scene{min-height:560px}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}.scene canvas:active{cursor:grabbing}
+.hot{position:absolute;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:12.5px;white-space:nowrap;transform:translate(-50%,-50%);transition:opacity .3s;pointer-events:none}
+.hot b{display:grid;place-items:center;min-width:26px;height:22px;border-radius:99px;background:var(--text);color:var(--bg);font-size:12px;padding:0 6px}
+.hot:before{content:"";position:absolute;inset-inline-start:-14px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 30%,transparent);transform:translateY(-50%);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--pri) 0%,transparent)}}
+.angles{position:absolute;inset-inline-start:18px;bottom:16px}
+.scene .cap{position:absolute;inset-inline-end:18px;bottom:20px;font-size:12px;color:var(--mut)}
+.scene .ttl{position:absolute;inset-inline-start:20px;top:16px;font-size:12px;color:var(--mut)}
+.rise{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s .5s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.card,.tile{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.hv:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.vrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.vrow:last-child{border:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
+@media(max-width:900px){.stage{grid-template-columns:1fr!important}body[data-view=scene] .stage>.side{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><h1>مرجع · الحركة والمجسّم ثلاثي الأبعاد · بيانات تجريبية</h1><button class="th" id="th">☀︎ / ☾</button></div>
+<div class="note"><b>اللي اتأخد من الفيديو:</b> مجسّم ثلاثي الأبعاد قابل للسحب بنقاط ولافتات تتبعه، أزرار زوايا (أمامي / ¾ / جانبي) بتدوّره بنعومة، تبويب «نظرة عامة / المجسّم» بيوسّع المجسّم ويطوي باقي البطاقات، هالة ضوء خلفه، دخول البطاقات بالتتابع، أرقام تعدّ، خطوط ترسم نفسها. <b>جرّب:</b> اسحب المجسّم، اضغط الزوايا، بدّل التبويب. <span class="miss">المجسّم هنا مرسوم بـ Canvas من غير مكتبات. أي نموذج بشري واقعي (زي الفيديو) محتاج three.js وملف نموذج، يعني مكتبة جديدة ــ قرارك. والنقاط مربوطة بمؤشراتك (الضغط، الهيموجلوبين، السكر) مش بمواضع طبية.</span></div>
+<main class="sec on" style="padding-top:14px">
+<div class="layout g" style="grid-template-columns:1fr 310px">
+ <div class="g" style="gap:22px;min-width:0">
+  <div class="row sp rise" style="--i:0"><div class="view" id="view"><i></i><button aria-selected="true" data-v="overview">نظرة عامة</button><button aria-selected="false" data-v="scene">المجسّم</button></div><div class="mut" style="font-size:13px">آخر تحديث ٨ ديسمبر</div></div>
+  <div class="card hero shape-hero row sp rise hv" style="--i:1"><div><div class="mut">صباح الخير يا سلمى</div><div class="big" style="margin-top:4px">زيارتك بعد <span data-count="3">٣</span> أيام</div><div class="mut" style="margin-top:8px">متابعة القلب · الأحد ١٣ ديسمبر · ١٠:٠٠ ص · د. فيصل الشمري</div></div><button class="btn" style="position:relative;z-index:1">افتح ملخص الزيارة</button></div>
+
+  <div class="stage rise" style="--i:2">
+   <div class="scene" id="scene"><canvas id="cv"></canvas><span class="ttl">مجسّم صحتي · اسحب للتدوير</span>
+    <div class="view angles" id="angles"><i></i><button aria-selected="true" data-a="0">أمامي</button><button aria-selected="false" data-a="42">¾</button><button aria-selected="false" data-a="90">جانبي</button></div><span class="cap">٣ مؤشرات مرتبطة بالجسم</span></div>
+   <div class="side">
+    <div class="card shape-wide hv" style="padding:8px 22px"><div class="vrow"><div><div class="mut">ضغط الدم</div><div class="big" style="font-size:26px"><span data-count="128">١٢٨</span>/٨٢</div></div><svg viewBox="0 0 120 34" height="34" width="110"><path class="draw" pathLength="1" d="M0 24 L20 17 L40 22 L60 10 L80 15 L100 7 L120 12" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+     <div class="vrow"><div><div class="mut">سكر صائم</div><div class="big" style="font-size:26px"><span data-count="94">٩٤</span></div></div><svg viewBox="0 0 120 34" height="34" width="110"><path class="draw" pathLength="1" d="M0 18 L20 20 L40 16 L60 22 L80 14 L100 17 L120 13" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+     <div class="vrow"><div><div class="mut">هيموجلوبين</div><div class="big" style="font-size:26px">١٠٫٤</div></div><svg viewBox="0 0 120 34" height="34" width="110"><path class="draw" pathLength="1" d="M0 30 L30 26 L60 21 L90 17 L120 11" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-linecap="round"/></svg></div></div>
+    <div class="card shape-flat hv"><h3>أدوية اليوم <small>٣ من ٤</small></h3><div class="bar"><i id="bar" style="width:0;transition:width 1.4s .6s cubic-bezier(.22,1,.36,1)"></i></div></div>
+   </div>
+  </div>
+
+  <div class="quick below rise" style="--i:3"><button><span class="ico">💬</span>المساعد</button><button><span class="ico">⬆</span>ارفع مستندًا</button><button><span class="ico">💊</span>أدويتي</button><button><span class="ico">🔗</span>شارك</button></div>
+  <div class="card below rise hv" style="--i:4"><h3>جديدك <small>عرض الكل ←</small></h3><ul><li class="it"><span class="ico">⚗</span><div><strong>تحليل دم شامل</strong><span class="s">٨ ديسمبر</span></div><span class="pill warn" style="margin-inline-start:auto">للمراجعة</span></li><li class="it"><span class="ico">✦</span><div><strong>ملخص زيارتك جاهز</strong><span class="s">من المساعد</span></div></li></ul></div>
+ </div>
+ <div class="card shape-rail rise" style="align-self:start;--i:3">
+  <h3>ديسمبر ٢٠٢٦</h3>
+  <div class="week"><span class="mut">س<b>٩</b></span><span class="mut">ح<b>١٠</b></span><span class="mut">ن<b>١١</b></span><span class="mut">ث<b>١٢</b></span><span class="on">ر<b>١٣</b></span><span class="mut">خ<b>١٤</b></span><span class="mut">ج<b>١٥</b></span></div>
+  <div class="tl"><div><strong>الأحد ١٣ · ١٠:٠٠ ص</strong><div class="mut">متابعة القلب — مركز النور</div></div><div><strong>الأربعاء ١٦ · ٤:٣٠ م</strong><div class="mut">تحليل سكر صائم</div></div><div><strong>الثلاثاء ٢٢</strong><div class="mut">زيارة باطنة</div></div></div>
+ </div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+th.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+// segmented controls with a sliding indicator
+function seg(el,on){const ind=el.querySelector('i'),bs=[...el.querySelectorAll('button')];
+ const place=b=>{ind.style.width=b.offsetWidth+'px';ind.style.insetInlineStart=(el.clientWidth-(b.offsetLeft+b.offsetWidth))+'px'};
+ const pick=b=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));place(b);on(b)};
+ bs.forEach(b=>b.onclick=()=>pick(b));requestAnimationFrame(()=>place(bs[0]));addEventListener('resize',()=>place(bs.find(x=>x.getAttribute('aria-selected')==='true')))}
+seg($('#view'),b=>{document.body.dataset.view=b.dataset.v;setTimeout(size,720)});
+// ---- the 3D scene: a point cloud of a standing figure, projected by hand (no library)
+const cv=$('#cv'),ctx=cv.getContext('2d'),sc=$('#scene');let W,H,dpr=devicePixelRatio||1;
+function size(){const r=sc.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+const P=[];const rnd=(a,b)=>a+Math.random()*(b-a);
+function ell(cx,cy,cz,rx,ry,rz,n){for(let i=0;i<n;i++){const u=Math.random()*2*Math.PI,v=Math.acos(rnd(-1,1));P.push([cx+rx*Math.sin(v)*Math.cos(u),cy+ry*Math.cos(v),cz+rz*Math.sin(v)*Math.sin(u)])}}
+function cyl(x,y0,y1,rx,rz,n,r1=1){for(let i=0;i<n;i++){const t=Math.random(),u=Math.random()*2*Math.PI,k=1+(r1-1)*t;P.push([x+rx*k*Math.cos(u),y0+(y1-y0)*t,rz*k*Math.sin(u)])}}
+ell(0,1.72,0,.17,.22,.19,520);cyl(0,1.42,1.52,.07,.07,120);
+ell(0,1.15,0,.3,.42,.17,1100);cyl(0,.62,.9,.27,.15,420,.9);                 // chest, waist
+ell(-.37,1.5,0,.1,.08,.1,120);ell(.37,1.5,0,.1,.08,.1,120);                 // shoulders
+cyl(-.43,.75,1.45,.07,.07,320,.8);cyl(.43,.75,1.45,.07,.07,320,.8);          // arms
+cyl(-.14,-.2,.6,.1,.09,520,.7);cyl(.14,-.2,.6,.1,.09,520,.7);                // legs
+const HOT=[{n:'القلب',v:'١٢٨/٨٢',p:[.12,1.3,.14]},{n:'سكر',v:'٩٤',p:[-.06,.88,.14]},{n:'دم',v:'١٠٫٤',p:[.43,1.0,.07]}];
+const labels=HOT.map(h=>{const d=document.createElement('div');d.className='hot';d.innerHTML='<b>'+h.v+'</b>'+h.n;sc.appendChild(d);return d});
+let ang=0,tgt=0,drag=null,t0=0;
+$('#cv').addEventListener('pointerdown',e=>{drag={x:e.clientX,a:tgt};cv.setPointerCapture(e.pointerId)});
+addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('pointermove',e=>{if(drag)tgt=drag.a+(e.clientX-drag.x)*.5});
+seg($('#angles'),b=>{tgt=+b.dataset.a});
+function proj(p,a){const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r),x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,f=3.2/(3.2-z*.8),sc2=Math.min(W*.5,H*.42)*f;return[W/2+x*sc2,H*.86-(p[1]+.2)*(H*.38)*f+H*.04,z,f]}
+function frame(t){ang+=(tgt-ang)*.08;const sway=reduce?0:Math.sin(t/2200)*4;const A=ang+sway;
+ ctx.clearRect(0,0,W,H);const col=getComputedStyle(document.documentElement).getPropertyValue('--text').trim()||'#fff';ctx.fillStyle=col;
+ for(const p of P){const q=proj(p,A);ctx.globalAlpha=.18+.5*(q[2]+.4);ctx.fillRect(q[0],q[1],1.6*q[3],1.6*q[3])}ctx.globalAlpha=1;
+ HOT.forEach((h,i)=>{const q=proj(h.p,A),el=labels[i];el.style.left=q[0]+'px';el.style.top=q[1]+'px';el.style.opacity=q[2]>-.02?1:0});
+ requestAnimationFrame(frame)}
+new ResizeObserver(size).observe(sc);size();requestAnimationFrame(frame);
+// numbers count up, bar fills
+document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;if(reduce)return;const t=performance.now();(function f(n){const k=Math.min(1,(n-t)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ar-EG');if(k<1)requestAnimationFrame(f)})(t)});
+setTimeout(()=>$('#bar').style.width='75%',50);
+</script>
+</body></html>

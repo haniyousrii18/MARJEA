@@ -1,3 +1,6 @@
+import { MenuButton } from './MenuButton.js';
+import { FloatingFilter } from './FloatingFilter.js';
+import { DOC_GROUPS, docGroup } from './docGroups.js';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { failureMsg } from '../errors.js';
 import { useMsg, useMsgState, type Msg } from '../useMsg.js';
@@ -5,7 +8,7 @@ import { useAuth } from '../../context/AuthContext.js';
 import { useApiData, useDownload, useMutation } from '../api.js';
 import { fill, formatBytes, formatDate, formatNum, localeOf, todayIso } from '../format.js';
 import { AppIcon, type IconName } from '../AppIcons.js';
-import { Reveal } from '../../components/motion.js';
+import { Rise } from '../../components/motion.js';
 import { Async, Button, Drawer, EmptyState, Field, Notice, PageHead, Pill, Select } from '../ui.js';
 import { useA } from '../useA.js';
 import { ENTRY_KINDS, type EntryKind } from './forms.js';
@@ -424,7 +427,7 @@ const DocCard: React.FC<{ doc: VaultDoc; ai: AiInfo; trash: boolean; index: numb
   const V = A.health.vault;
   const download = useDownload();
   const { run, pending } = useMutation();
-  const [panel, setPanel] = useState<'edit' | 'suggestions' | null>(null);
+  const [panel, setPanel] = useState<'info' | 'edit' | 'suggestions' | null>(null);
   const [askDelete, setAskDelete] = useState(false);
   const [askAi, setAskAi] = useState(false);
 
@@ -461,7 +464,7 @@ const DocCard: React.FC<{ doc: VaultDoc; ai: AiInfo; trash: boolean; index: numb
   const mine = doc.sourceType === 'patient_uploaded';
 
   return (
-    <Reveal as="li" y={10} i={index % 4} className="hp-doc" data-type={doc.docType ?? 'other'}>
+    <Rise as="li" i={index % 6} className="hp-doc" data-type={doc.docType ?? 'other'} onClick={trash ? undefined : (e: React.MouseEvent) => e.currentTarget.contains(e.target as Node) && !(e.target as HTMLElement).closest('button, a, input, label, [role=dialog]') && setPanel('info')}>
       <span className="hp-doc-ico" aria-hidden="true">
         <AppIcon name={TYPE_ICON[doc.docType ?? 'other'] ?? 'documents'} size={22} />
       </span>
@@ -469,44 +472,6 @@ const DocCard: React.FC<{ doc: VaultDoc; ai: AiInfo; trash: boolean; index: numb
         <strong dir="auto" className="hp-doc-title">
           <UserText text={doc.title} />
         </strong>
-        <span className="hp-doc-meta" dir="auto">
-          {[
-            <span key="type" className="hp-doc-type">{(V.types as Record<string, string>)[doc.docType ?? 'other'] ?? V.types.other}</span>,
-            doc.providerName ? <UserText key="provider" text={doc.providerName} /> : null,
-            doc.center ? <span key="center">{A.lang === 'ar' ? doc.center.name_ar : doc.center.name_en}</span> : null,
-          ]
-            .filter(Boolean)
-            .map((part, i) => (
-              <React.Fragment key={i}>
-                {i > 0 && <span className="hp-doc-dot" aria-hidden="true">·</span>}
-                {part}
-              </React.Fragment>
-            ))}
-        </span>
-        <span className="hp-doc-tags">
-          {mine ? <span className="hp-doc-origin">{V.byMe}</span> : <OriginPill origin="clinician" />}
-          {doc.aiStatus && <Pill tone={AI_TONE[doc.aiStatus]}>{V.ai_states[doc.aiStatus]}</Pill>}
-          {doc.openSuggestions > 0 && !trash && (
-            <button type="button" className="hp-doc-review" onClick={() => setPanel('suggestions')}>
-              {fill(V.library.toReview, { n: doc.openSuggestions })}
-            </button>
-          )}
-        </span>
-        {doc.aiStatus === 'failed' && (
-          <Notice tone="danger" icon="alert" live>
-            {failedText}
-          </Notice>
-        )}
-      </div>
-      <div className="hp-doc-facts">
-        <time className="hp-doc-date" dateTime={doc.documentDate ?? doc.createdAt}>
-          {formatDate(A.lang, doc.documentDate ?? doc.createdAt)}
-        </time>
-        {formatBytes(doc.fileSize, A.lang) && (
-          <bdi className="hp-doc-size" dir="ltr">
-            {formatBytes(doc.fileSize, A.lang)}
-          </bdi>
-        )}
       </div>
       <div className="hp-doc-actions">
         {trash ? (
@@ -514,33 +479,65 @@ const DocCard: React.FC<{ doc: VaultDoc; ai: AiInfo; trash: boolean; index: numb
             {A.health.common.restore}
           </Button>
         ) : (
-          <>
-            {doc.openSuggestions > 0 && (
-              <Button small variant="primary" onClick={() => setPanel('suggestions')}>
+          <MenuButton
+            label={V.docMenu}
+            items={[
+              ...(doc.openSuggestions > 0 ? [{ label: fill(V.reviewSuggestions, { n: doc.openSuggestions }), onSelect: () => setPanel('suggestions'), icon: 'checks' as const }] : []),
+              { label: V.original, onSelect: () => void open(), icon: 'external' as const },
+              ...(mine ? [{ label: V.details, onSelect: () => setPanel('edit'), icon: 'list' as const }] : []),
+              ...(mine && ai.configured && (!doc.aiStatus || doc.aiStatus === 'failed') ? [{ label: doc.aiStatus === 'failed' ? V.analyzeAgain : V.analyze, onSelect: () => setAskAi(true), icon: 'search' as const }] : []),
+              ...(mine ? [{ label: A.health.common.remove, onSelect: () => setAskDelete(true), danger: true, divider: true, icon: 'archive' as const }] : []),
+            ]}
+          />
+        )}
+      </div>
+      <div className="hp-doc-foot">
+        <AppIcon name="clock" size={14} />
+        <span dir="auto">{formatDate(A.lang, doc.documentDate ?? doc.createdAt)}</span>
+      </div>
+      {panel === 'info' && (
+        <Drawer title={V.infoTitle} subtitle={<UserText text={doc.title} />} onClose={() => setPanel(null)}>
+          <dl className="hp-doc-info">
+            <div>
+              <dt>{V.infoType}</dt>
+              <dd>{(V.types as Record<string, string>)[doc.docType ?? 'other'] ?? V.types.other}</dd>
+            </div>
+            <div>
+              <dt>{V.infoFrom}</dt>
+              <dd dir="auto">{doc.providerName ?? (doc.center ? (A.lang === 'ar' ? doc.center.name_ar : doc.center.name_en) : mine ? V.byMe : A.common.states.notRecorded)}</dd>
+            </div>
+            <div>
+              <dt>{V.infoDate}</dt>
+              <dd>{formatDate(A.lang, doc.documentDate ?? doc.createdAt)}</dd>
+            </div>
+          </dl>
+          {doc.openSuggestions > 0 && !trash && (
+            <Notice tone="warn" icon="checks">
+              {fill(V.library.toReview, { n: doc.openSuggestions })}
+            </Notice>
+          )}
+          {doc.aiStatus === 'failed' && (
+            <Notice tone="danger" icon="alert">
+              {failedText}
+            </Notice>
+          )}
+          <div className="hp-doc-info-actions">
+            <Button icon="external" onClick={() => void open()}>
+              {V.original}
+            </Button>
+            {doc.openSuggestions > 0 && !trash && (
+              <Button variant="quiet" icon="checks" onClick={() => setPanel('suggestions')}>
                 {fill(V.reviewSuggestions, { n: doc.openSuggestions })}
               </Button>
             )}
-            <Button small icon="download" onClick={() => void open()}>
-              {V.original}
-            </Button>
-            {mine && (
-              <Button small variant="quiet" onClick={() => setPanel('edit')}>
+            {mine && !trash && (
+              <Button variant="quiet" icon="list" onClick={() => setPanel('edit')}>
                 {V.details}
               </Button>
             )}
-            {mine && ai.configured && (!doc.aiStatus || doc.aiStatus === 'failed') && (
-              <Button small variant="quiet" onClick={() => setAskAi(true)} disabled={pending}>
-                {doc.aiStatus === 'failed' ? V.analyzeAgain : V.analyze}
-              </Button>
-            )}
-            {mine && (
-              <Button small variant="quiet" onClick={() => setAskDelete(true)}>
-                {A.health.common.remove}
-              </Button>
-            )}
-          </>
-        )}
-      </div>
+          </div>
+        </Drawer>
+      )}
       {panel === 'edit' && (
         <Drawer title={V.details} onClose={() => setPanel(null)}>
           <EditDoc
@@ -561,7 +558,7 @@ const DocCard: React.FC<{ doc: VaultDoc; ai: AiInfo; trash: boolean; index: numb
       )}
       {askDelete && <ConfirmDialog title={A.health.common.deleteTitle} body={A.health.common.deleteBody} confirmLabel={A.health.common.remove} danger onConfirm={() => void remove()} onClose={() => setAskDelete(false)} />}
       {askAi && <ConfirmDialog title={V.analyze} body={fill(V.analyzeConfirm, { provider: ai.provider ?? '' })} confirmLabel={V.analyzeYes} onConfirm={() => void analyze()} onClose={() => setAskAi(false)} />}
-    </Reveal>
+    </Rise>
   );
 };
 
@@ -601,7 +598,6 @@ export const PatientVault: React.FC = () => {
   const [adding, setAdding] = useState(() => !!hashParam('new'));
   const [trash, setTrash] = useState(() => hashParam('trash') === '1');
   const [version, setVersion] = useState(0);
-  const [datesOpen, setDatesOpen] = useState(false);
   const [q, setQ] = useState('');
   const [type, setType] = useState('');
   const [from, setFrom] = useState('');
@@ -610,7 +606,6 @@ export const PatientVault: React.FC = () => {
   const [view, setViewState] = useState<View>(readView);
   const { toast, show, hide } = useToast();
   const searchRef = useRef<HTMLInputElement>(null);
-  const datesId = useId();
 
   const setView = (v: View) => {
     setViewState(v);
@@ -667,12 +662,12 @@ export const PatientVault: React.FC = () => {
 
   const typeCounts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const d of all) m.set(d.docType ?? 'other', (m.get(d.docType ?? 'other') ?? 0) + 1);
+    for (const d of all) m.set(docGroup(d.docType), (m.get(docGroup(d.docType)) ?? 0) + 1);
     return m;
   }, [all]);
 
   const shown = useMemo(() => {
-    const list = type ? all.filter((d) => (d.docType ?? 'other') === type) : [...all];
+    const list = type ? all.filter((d) => docGroup(d.docType) === type) : [...all];
     const typeName = (d: VaultDoc) => (V.types as Record<string, string>)[d.docType ?? 'other'] ?? '';
     const by: Record<Sort, (a: VaultDoc, b: VaultDoc) => number> = {
       date_desc: (a, b) => dayOf(b).localeCompare(dayOf(a)),
@@ -708,6 +703,7 @@ export const PatientVault: React.FC = () => {
     setType('');
     setFrom('');
     setTo('');
+    setSort('date_desc');
   };
   const total = all.length;
 
@@ -766,57 +762,85 @@ export const PatientVault: React.FC = () => {
                 </kbd>
               )}
             </div>
-            <div className="hp-lib-tools">
-              <label className="hp-lib-sort">
-                <span className="hp-visually-hidden">{L.sortLabel}</span>
-                <Select className="na-select" value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={L.sortLabel}>
-                  {SORTS.map((k) => (
-                    <option key={k} value={k}>
-                      {L.sort[k]}
-                    </option>
-                  ))}
-                </Select>
-              </label>
-              <button type="button" className="hp-lib-btn" aria-expanded={datesOpen} aria-controls={datesId} data-on={!!(from || to) || undefined} onClick={() => setDatesOpen((o) => !o)}>
-                <AppIcon name="calendar" size={17} />
-                {L.dates}
-              </button>
-              <div className="hp-lib-seg" role="group" aria-label={L.viewLabel}>
-                <button type="button" aria-pressed={view === 'list'} aria-label={L.list} title={L.list} onClick={() => setView('list')}>
-                  <AppIcon name="list" size={18} />
-                </button>
-                <button type="button" aria-pressed={view === 'grid'} aria-label={L.grid} title={L.grid} onClick={() => setView('grid')}>
-                  <AppIcon name="grid" size={18} />
-                </button>
-              </div>
-            </div>
           </div>
 
-          {datesOpen && (
-            <div className="hp-lib-dates" id={datesId} role="group" aria-label={A.health.common.dateRange}>
-              <Field label={V.from} htmlFor="vl-from">
-                <DatePicker id="vl-from" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
-              </Field>
-              <Field label={V.to} htmlFor="vl-to">
-                <DatePicker id="vl-to" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
-              </Field>
-            </div>
-          )}
-
-          {!trash && total > 0 && (
-            <div className="hp-lib-types" role="group" aria-label={L.typeFilter}>
-              <button type="button" className="hp-lib-chip" aria-pressed={!type} onClick={() => setType('')}>
-                {L.all}
-                <b>{formatNum(A.lang, total)}</b>
-              </button>
-              {DOC_TYPES.filter((t) => typeCounts.get(t)).map((t) => (
-                <button key={t} type="button" className="hp-lib-chip" aria-pressed={type === t} onClick={() => setType(type === t ? '' : t)}>
-                  <AppIcon name={TYPE_ICON[t] ?? 'documents'} size={15} />
-                  {V.types[t]}
-                  <b>{formatNum(A.lang, typeCounts.get(t) ?? 0)}</b>
-                </button>
-              ))}
-            </div>
+          {!trash && (
+            <FloatingFilter
+              label={A.health.common.filters}
+              badge={(type ? 1 : 0) + (from || to ? 1 : 0) + (sort !== 'date_desc' ? 1 : 0)}
+              resetLabel={L.clear}
+              onReset={reset}
+              groups={[
+                {
+                  id: 'type',
+                  label: V.allTypes,
+                  icon: 'folder',
+                  active: !!type,
+                  content: (
+                    <div className="hp-lib-types" role="group" aria-label={L.typeFilter}>
+                      <button type="button" className="hp-lib-chip" aria-pressed={!type} onClick={() => setType('')}>
+                        {L.all}
+                        <b>{formatNum(A.lang, total)}</b>
+                      </button>
+                      {DOC_GROUPS.filter((t) => typeCounts.get(t)).map((t) => (
+                        <button key={t} type="button" className="hp-lib-chip" aria-pressed={type === t} onClick={() => setType(type === t ? '' : t)}>
+                          <AppIcon name={t === 'tests' ? 'flask' : t === 'reports' ? 'scroll' : 'documents'} size={15} />
+                          {V.groups[t]}
+                          <b>{formatNum(A.lang, typeCounts.get(t) ?? 0)}</b>
+                        </button>
+                      ))}
+                    </div>
+                  ),
+                },
+                {
+                  id: 'date',
+                  label: L.dates,
+                  icon: 'calendar',
+                  active: !!(from || to),
+                  content: (
+                    <div className="hp-lib-dates" role="group" aria-label={A.health.common.dateRange}>
+                      <Field label={V.from} htmlFor="vl-from">
+                        <DatePicker id="vl-from" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+                      </Field>
+                      <Field label={V.to} htmlFor="vl-to">
+                        <DatePicker id="vl-to" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+                      </Field>
+                    </div>
+                  ),
+                },
+                {
+                  id: 'sort',
+                  label: L.sortLabel,
+                  icon: 'list',
+                  active: sort !== 'date_desc',
+                  content: (
+                    <Select className="na-select" value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={L.sortLabel}>
+                      {SORTS.map((k) => (
+                        <option key={k} value={k}>
+                          {L.sort[k]}
+                        </option>
+                      ))}
+                    </Select>
+                  ),
+                },
+                {
+                  id: 'view',
+                  label: L.viewLabel,
+                  icon: 'grid',
+                  active: false,
+                  content: (
+                    <div className="hp-lib-seg" role="group" aria-label={L.viewLabel}>
+                      <button type="button" aria-pressed={view === 'list'} aria-label={L.list} title={L.list} onClick={() => setView('list')}>
+                        <AppIcon name="list" size={18} />
+                      </button>
+                      <button type="button" aria-pressed={view === 'grid'} aria-label={L.grid} title={L.grid} onClick={() => setView('grid')}>
+                        <AppIcon name="grid" size={18} />
+                      </button>
+                    </div>
+                  ),
+                },
+              ]}
+            />
           )}
 
           <Async

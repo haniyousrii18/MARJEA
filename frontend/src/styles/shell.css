@@ -543,3 +543,44 @@
   overflow-wrap: anywhere;
 }
 
+
+/* ================================================================== redesign: calm rail and flat top bar
+   Mockups 01-21. Loaded before app/redesign/marja, so each rule carries extra specificity instead of order. */
+@media (min-width: 1024px) {
+  :root .na-app .na-side {
+    background: var(--sidebar-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+  }
+}
+
+/* active item: soft accent fill, accent ink, no glow, no border */
+:root .na-app .na-nav-pill {
+  background: var(--rail-active-surface);
+  box-shadow: none;
+}
+
+:root .na-app .na-side .na-nav-link[aria-current='page'] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+:root .na-app .na-side .na-nav-link {
+  border-radius: var(--radius-md);
+}
+
+:root .na-app .na-side-foot {
+  border-top: 1px solid var(--border);
+}
+
+/* top bar: one flat line, no frame of its own */
+:root .na-app .na-top {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

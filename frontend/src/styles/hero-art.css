@@ -38,7 +38,7 @@
 /* ---------------------------------------------------------------- stage: art on top, card on the floor in front */
 .hero-stage {
   /* as wide as the column allows, but never taller than the first screen */
-  inline-size: clamp(320px, calc((min(100dvh, 860px) - var(--bar-h) - 110px) / 1.46), min(100%, 560px));
+  inline-size: clamp(320px, calc((min(calc(100 * var(--dvh)), 860px) - var(--bar-h) - 110px) / 1.46), min(100%, 560px));
   aspect-ratio: 1 / 1.46;
 }
 

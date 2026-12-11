@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع — اقتراحات تصميم لوحة المريض</title>
+<style>
+:root{--bg:#07161a;--wash:#0c2328;--card:#0e2227;--card2:#12292f;--line:#1d3a41;--text:#e8f3f3;--mut:#8fa9ad;--pri:#2fd0b5;--pri2:#1a8f7d;--warn:#f2b45a;--bad:#ef7b7b;--ok:#5fd49a;--blue:#6aa8ff;--r:20px}
+[data-theme=light]{--bg:#eef5f5;--wash:#e3eeee;--card:#fff;--card2:#f3f8f8;--line:#d6e4e4;--text:#10282c;--mut:#587277;--pri:#0f9d88;--pri2:#0b7a6a;--warn:#b7791f;--bad:#c24b4b;--ok:#2f9e68;--blue:#3b7ad9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Tajawal,Cairo,system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;margin:0 0 0 auto}.tab,.th{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--pri);color:#04221d;border-color:var(--pri);font-weight:700}
+.note{margin:18px 20px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:13.5px}
+.note b{color:var(--text)}.note .miss{color:var(--warn)}
+.sec{display:none;padding:18px 20px 60px;max-width:1280px;margin:auto}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{color:var(--mut);font-weight:400}
+.g{display:grid;gap:14px}.mut{color:var(--mut)}.big{font-size:30px;font-weight:700;line-height:1.1}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--card2);border:1px solid var(--line)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.btn{border:0;background:var(--pri);color:#04221d;font:inherit;font-weight:700;padding:10px 18px;border-radius:99px;cursor:pointer}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri);flex:none;font-size:18px}
+.row{display:flex;align-items:center;gap:12px}.row.sp{justify-content:space-between}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.it{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card2);border-radius:14px}
+li.it strong{display:block;font-size:14px}li.it span.s{font-size:12.5px;color:var(--mut)}
+svg{display:block;max-width:100%}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.cal i{font-style:normal;padding:6px 0;border-radius:99px}.cal i.on{background:var(--pri);color:#04221d;font-weight:700}.cal i.dot{box-shadow:inset 0 -3px 0 var(--pri)}
+.tl{position:relative;display:grid;gap:12px;padding-inline-start:18px}.tl:before{content:"";position:absolute;inset-block:6px;inset-inline-start:4px;width:2px;background:var(--line)}
+.tl>div{position:relative}.tl>div:before{content:"";position:absolute;inset-inline-start:-18px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.ring{--v:75;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--v)*1%),var(--card2) 0);display:grid;place-items:center;flex:none}
+.ring b{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:19px}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.tile{display:grid;gap:8px;justify-items:center;text-align:center;padding:20px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.tile .ico{width:56px;height:56px;border-radius:50%;font-size:22px}
+.hero{background:radial-gradient(90% 140% at 100% 0%,color-mix(in srgb,var(--pri) 20%,transparent),transparent 70%),var(--card)}
+.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.c4{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:1fr}.layout{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<div class="top" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-t="a">١ · «اليوم» — أجندة وتنبيهات</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="b">٢ · «صورة الحالة» — مؤشرات وسجل</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="c">٣ · «ماذا تحتاج؟» — اختصارات</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="d">٤ · «تقدّمي» — أهداف وحلقات</button>
+  <h1>مرجع · معاينة تصميم لوحة المريض (بيانات تجريبية)</h1>
+  <button class="th" id="th">☀︎ / ☾</button>
+</div>
+
+<!-- ============ 1 ============ -->
+<section class="sec on" id="a">
+<div class="note"><b>الفكرة:</b> المريض يفتح الصفحة فيعرف «إيه المطلوب مني النهارده» قبل أي رقم. مأخوذة من لوحات Medix والتقويم الجانبي في اللوحة الأولى. <b>بيانات متاحة:</b> الزيارات والمواعيد، الأدوية، الإشعارات، المستندات. <span class="miss">غير متاح حاليًا: «نسبة التقدم الصحي» (أخرجتها من التصميم)، والرسم الأسبوعي يحتاج قياسات كافية.</span></div>
+<div class="layout g" style="grid-template-columns:1fr 330px;margin-top:14px">
+ <div class="g">
+  <div class="card hero row sp"><div><div class="mut">صباح الخير يا سلمى</div><div class="big">عندك زيارة بعد ٣ أيام</div><div class="mut" style="margin-top:6px">متابعة القلب · الأحد ١٣ ديسمبر · د. فيصل الشمري</div></div><button class="btn">جهّز زيارتي مع المساعد</button></div>
+  <div class="g c4">
+   <div class="card"><div class="mut">أدوية اليوم</div><div class="big">٣ <small class="mut" style="font-size:14px">من ٤</small></div><div class="bar" style="margin-top:10px"><i style="width:75%"></i></div></div>
+   <div class="card"><div class="mut">زيارات قادمة</div><div class="big">٢</div><span class="pill">الأقرب بعد ٣ أيام</span></div>
+   <div class="card"><div class="mut">مستندات للمراجعة</div><div class="big">٢</div><span class="pill warn">تحتاج نظرة</span></div>
+   <div class="card"><div class="mut">آخر ضغط</div><div class="big">١٢٨/٨٢</div><span class="pill ok">ضمن المعتاد</span></div>
+  </div>
+  <div class="card"><h3>ضغط الدم · آخر ٣٠ يومًا <small>اضغط على نقطة للتفاصيل</small></h3>
+   <svg viewBox="0 0 600 150" height="150"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pri)" stop-opacity=".35"/><stop offset="1" stop-color="var(--pri)" stop-opacity="0"/></linearGradient></defs><path d="M0 90 C60 70 90 100 150 80 S250 40 300 70 S420 110 470 60 S560 50 600 40 V150 H0Z" fill="url(#g1)"/><path d="M0 90 C60 70 90 100 150 80 S250 40 300 70 S420 110 470 60 S560 50 600 40" fill="none" stroke="var(--pri)" stroke-width="3"/><circle cx="470" cy="60" r="6" fill="var(--pri)"/></svg></div>
+  <div class="g c3">
+   <div class="card"><h3>أدويتي اليوم</h3><ul><li class="it"><span class="ico">●</span><div><strong>أقراص حديد ٦٠ مجم</strong><span class="s">بعد الفطار</span></div></li><li class="it"><span class="ico">●</span><div><strong>أملوديبين ٥ مجم</strong><span class="s">مساءً</span></div></li></ul></div>
+   <div class="card"><h3>آخر المستندات</h3><ul><li class="it"><span class="ico">⚗</span><div><strong>تحليل دم شامل</strong><span class="s">٨ ديسمبر</span></div></li><li class="it"><span class="ico">℞</span><div><strong>روشتة الضغط</strong><span class="s">٦ ديسمبر</span></div></li></ul></div>
+   <div class="card"><h3>تنبيهات</h3><ul><li class="it"><div><strong>ملخص زيارتك جاهز للمراجعة</strong><span class="s">من المساعد</span></div></li><li class="it"><div><strong>تحليل جديد وصل</strong><span class="s">أمس</span></div></li></ul></div>
+  </div>
+ </div>
+ <div class="g" style="align-content:start">
+  <div class="card"><h3>ديسمبر ٢٠٢٦</h3><div class="cal"><span class="mut">س</span><span class="mut">ح</span><span class="mut">ن</span><span class="mut">ث</span><span class="mut">ر</span><span class="mut">خ</span><span class="mut">ج</span><i>٥</i><i>٦</i><i>٧</i><i>٨</i><i>٩</i><i>١٠</i><i>١١</i><i>١٢</i><i class="on">١٣</i><i>١٤</i><i>١٥</i><i class="dot">١٦</i><i>١٧</i><i>١٨</i></div></div>
+  <div class="card"><h3>الجدول القادم</h3><div class="tl"><div><strong>الأحد ١٣ · ١٠:٠٠ ص</strong><div class="mut">متابعة القلب — مركز النور</div></div><div><strong>الأربعاء ١٦ · ٤:٣٠ م</strong><div class="mut">تحليل سكر صائم</div></div><div><strong>الثلاثاء ٢٢</strong><div class="mut">زيارة باطنة</div></div></div></div>
+ </div>
+</div></section>
+
+<!-- ============ 2 ============ -->
+<section class="sec" id="b">
+<div class="note"><b>الفكرة:</b> لوحة «حالتي الصحية» بنظرة واحدة: بطاقة هوية بالمعلومات الأساسية، ثلاث مؤشرات حيوية بخطوط صغيرة، ثم ثلاث قوائم (تقارير، أدوية، ملاحظات) وشريط تنبيهات. من لوحة Tanveer ولوحة ZBO. <b>بيانات متاحة:</b> الاسم، فصيلة الدم، الحساسية، القياسات، الأدوية، المستندات. <span class="miss">غير متاح: الطول والوزن وجهة الطوارئ كاملة (ستظهر «غير مسجَّل» حتى توفر الـ API بياناتها).</span></div>
+<div class="layout g" style="grid-template-columns:260px 1fr 280px;margin-top:14px">
+ <div class="card" style="text-align:center"><div class="ico" style="width:84px;height:84px;border-radius:50%;margin:0 auto 10px;font-size:30px">س م</div><div class="big" style="font-size:20px">سلمى محمود</div><div class="mut">٣٤ سنة · ملف شخصي</div>
+  <ul style="margin-top:16px;text-align:start"><li class="it"><span class="s">فصيلة الدم</span><strong style="margin-inline-start:auto">A+</strong></li><li class="it"><span class="s">الحساسية</span><strong style="margin-inline-start:auto">بنسلين</strong></li><li class="it"><span class="s">الوزن</span><strong class="mut" style="margin-inline-start:auto">غير مسجَّل</strong></li><li class="it"><span class="s">للطوارئ</span><strong style="margin-inline-start:auto">أحمد · ٠١٢٢…</strong></li></ul></div>
+ <div class="g">
+  <div class="card"><h3>مؤشراتي <small>آخر ٣٠ يومًا</small></h3><div class="g c3">
+   <div class="card" style="background:var(--card2)"><div class="mut">ضغط الدم</div><svg viewBox="0 0 120 40" height="40"><path d="M0 28 L20 20 L40 26 L60 12 L80 18 L100 8 L120 14" fill="none" stroke="var(--pri)" stroke-width="2.5"/></svg><div class="big">١٢٨/٨٢</div></div>
+   <div class="card" style="background:var(--card2)"><div class="mut">سكر صائم</div><svg viewBox="0 0 120 40" height="40"><path d="M0 20 L20 22 L40 18 L60 24 L80 16 L100 19 L120 15" fill="none" stroke="var(--blue)" stroke-width="2.5"/></svg><div class="big">٩٤</div></div>
+   <div class="card" style="background:var(--card2)"><div class="mut">هيموجلوبين</div><svg viewBox="0 0 120 40" height="40"><path d="M0 34 L30 30 L60 24 L90 20 L120 14" fill="none" stroke="var(--warn)" stroke-width="2.5"/></svg><div class="big">١٠٫٤</div></div></div></div>
+  <div class="g c3">
+   <div class="card"><h3>تقارير <small>عرض الكل ←</small></h3><ul><li class="it"><div><strong>تحليل دم شامل</strong><span class="s">٨ ديسمبر</span></div></li><li class="it"><div><strong>أشعة الصدر</strong><span class="s">٩ سبتمبر</span></div></li></ul></div>
+   <div class="card"><h3>أدوية <small>+</small></h3><ul><li class="it"><div><strong>حديد ٦٠ مجم</strong><span class="s">مستمر</span></div></li><li class="it"><div><strong>أملوديبين ٥</strong><span class="s">مستمر</span></div></li></ul></div>
+   <div class="card"><h3>ملاحظاتي</h3><ul><li class="it"><div><strong>صداع بعد الظهر</strong><span class="s">٣ أيام</span></div></li></ul></div>
+  </div></div>
+ <div class="g" style="align-content:start"><div class="card"><h3>تنبيهات مهمة</h3><ul><li class="it"><span class="pill bad">عاجل</span><strong>ملخص يحتاج مراجعة</strong></li><li class="it"><span class="pill warn">قريبًا</span><strong>زيارة بعد ٣ أيام</strong></li></ul></div>
+ <div class="card"><h3>المواعيد</h3><ul><li class="it"><div><strong>متابعة القلب</strong><span class="s">الأحد ١٣</span></div></li><li class="it"><div><strong>تحليل سكر</strong><span class="s">الأربعاء ١٦</span></div></li></ul></div></div>
+</div></section>
+
+<!-- ============ 3 ============ -->
+<section class="sec" id="c">
+<div class="note"><b>الفكرة:</b> الصفحة محطة انطلاق: سؤال واحد «ماذا تحتاج؟» وتحته بلاطات كبيرة للأفعال، ثم بطاقات زياراتك القادمة. تناسب المرضى اللي بيدخلوا لغرض محدد وتقلل الزحمة. من لوحة «What do you need?». <b>بيانات متاحة:</b> كلها (البلاطات روابط لصفحات موجودة). <span class="miss">البلاطات الأخيرة تحتاج قرارك: أيّها يبقى؟</span></div>
+<div class="layout g" style="grid-template-columns:1fr 1fr;margin-top:14px">
+ <div class="card"><h3>ماذا تحتاج؟ <small>اختر ما يهمك الآن</small></h3><div class="g c3">
+  <div class="tile"><span class="ico">💬</span>تحدّث مع المساعد</div><div class="tile"><span class="ico">📅</span>جهّز زيارتي</div><div class="tile"><span class="ico">⬆</span>ارفع مستندًا</div>
+  <div class="tile"><span class="ico">💊</span>أدويتي</div><div class="tile"><span class="ico">⚗</span>تحاليلي وأشعتي</div><div class="tile"><span class="ico">🔗</span>شارك مع طبيب</div>
+  <div class="tile"><span class="ico">⏱</span>الخط الزمني</div><div class="tile"><span class="ico">⚠</span>كارت الطوارئ</div><div class="tile"><span class="ico">📋</span>ملفي الطبي</div></div></div>
+ <div class="g" style="align-content:start">
+  <div class="card"><h3>زياراتك القادمة <small>كل الزيارات ←</small></h3><div class="g" style="grid-template-columns:1fr 1fr">
+   <div class="card" style="background:var(--card2);text-align:center"><div class="ico" style="margin:0 auto 8px">د</div><strong>د. فيصل الشمري</strong><div class="mut">متابعة القلب</div><div class="row sp" style="margin-top:10px"><span class="pill">١٣ ديسمبر</span><span class="pill">١٠:٠٠ ص</span></div></div>
+   <div class="card" style="background:var(--card2);text-align:center"><div class="ico" style="margin:0 auto 8px">د</div><strong>د. هالة فؤاد</strong><div class="mut">باطنة</div><div class="row sp" style="margin-top:10px"><span class="pill">٢٢ ديسمبر</span><span class="pill">٤:٣٠ م</span></div></div></div></div>
+  <div class="card hero row sp"><div><strong>ملخص زيارتك جاهز</strong><div class="mut">راجعه قبل الزيارة</div></div><button class="btn">افتح الملخص</button></div>
+ </div></div></section>
+
+<!-- ============ 4 ============ -->
+<section class="sec" id="d">
+<div class="note"><b>الفكرة:</b> حلقات تقدّم وأهداف صغيرة (الالتزام بالأدوية، قياسات الأسبوع، مستندات تمت مراجعتها) مع بطاقة «آخر تشخيص/ملاحظة» — داكنة وهادئة، من لوحة Doclinic ولوحة ZBO. <b>بيانات متاحة:</b> الأدوية، القياسات، المستندات. <span class="miss">غير متاح: بيانات الأعضاء ورسم الجسم (غير موجودة في النظام، فاستبدلتها بأهداف)؛ والالتزام بالأدوية يحتاج تسجيل تناول الجرعات.</span></div>
+<div class="layout g" style="grid-template-columns:1fr 1fr 320px;margin-top:14px">
+ <div class="card"><h3>أهدافي هذا الأسبوع</h3><div class="g" style="grid-template-columns:1fr 1fr">
+  <div class="row"><div class="ring" style="--v:75"><b>٧٥٪</b></div><div><strong>الأدوية</strong><div class="mut">٢١ من ٢٨ جرعة</div></div></div>
+  <div class="row"><div class="ring" style="--v:60;--c:var(--blue)"><b>٣/٥</b></div><div><strong>قياس الضغط</strong><div class="mut">٣ قياسات</div></div></div>
+  <div class="row"><div class="ring" style="--v:50;--c:var(--warn)"><b>١/٢</b></div><div><strong>مراجعة المستندات</strong><div class="mut">واحد باقٍ</div></div></div>
+  <div class="row"><div class="ring" style="--v:100;--c:var(--ok)"><b>✓</b></div><div><strong>جهّزت زيارتي</strong><div class="mut">ملخص معتمد</div></div></div></div></div>
+ <div class="card"><h3>نشاطي <small>آخر ٧ أيام</small></h3><svg viewBox="0 0 300 150" height="150"><g fill="var(--pri)" opacity=".85"><rect x="10" y="60" width="26" height="80" rx="6"/><rect x="52" y="30" width="26" height="110" rx="6"/><rect x="94" y="70" width="26" height="70" rx="6"/><rect x="136" y="20" width="26" height="120" rx="6"/><rect x="178" y="50" width="26" height="90" rx="6"/><rect x="220" y="85" width="26" height="55" rx="6"/><rect x="262" y="40" width="26" height="100" rx="6"/></g></svg><div class="mut" style="font-size:12px">عدد الأحداث المسجلة يوميًا (قياسات، أدوية، مستندات)</div></div>
+ <div class="g" style="align-content:start">
+  <div class="card"><div class="row"><span class="ico">♥</span><div><div class="mut">آخر ملاحظة طبية</div><strong>متابعة القلب · مستقرة</strong></div></div><button class="btn" style="width:100%;margin-top:14px">افتح تاريخي المرضي</button></div>
+  <div class="card"><h3>القادم</h3><div class="tl"><div><strong>الأحد ١٣ · متابعة القلب</strong><div class="mut">د. فيصل الشمري</div></div><div><strong>الأربعاء ١٦ · تحليل سكر</strong></div></div></div></div>
+</div></section>
+
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
+th.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+</script>
+</body></html>

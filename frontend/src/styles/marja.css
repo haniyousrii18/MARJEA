@@ -145,7 +145,7 @@
    gaps shrink with the viewport instead of the sidebar growing a scrollbar. */
 .na-app {
   /* 10 links (7 pages + notifications, settings, sign out) share what is left after the brand, padding and gaps */
-  --na-link-h: clamp(30px, calc((100dvh - 200px) / 10), 48px);
+  --na-link-h: clamp(30px, calc((calc(100 * var(--dvh)) - 200px) / 10), 48px);
 }
 
 .na-side {
@@ -154,13 +154,13 @@
 
 .na-nav {
   min-block-size: 0;
-  gap: clamp(4px, 1.4dvh, 18px);
-  margin-top: clamp(2px, 0.8dvh, 8px);
+  gap: clamp(4px, calc(1.4 * var(--dvh)), 18px);
+  margin-top: clamp(2px, calc(0.8 * var(--dvh)), 8px);
 }
 
 .na-nav ul,
 .na-side-foot ul {
-  gap: clamp(1px, 0.4dvh, 4px);
+  gap: clamp(1px, calc(0.4 * var(--dvh)), 4px);
 }
 
 .na-app .na-side .na-nav-link {
@@ -168,8 +168,8 @@
 }
 
 .na-side-foot {
-  gap: clamp(2px, 0.6dvh, 6px);
-  padding-top: clamp(4px, 1dvh, 10px);
+  gap: clamp(2px, calc(0.6 * var(--dvh)), 6px);
+  padding-top: clamp(4px, calc(1 * var(--dvh)), 10px);
 }
 
 @media (max-height: 640px) {
@@ -559,7 +559,7 @@
   inset-block-start: 96px;
   display: grid;
   gap: 16px;
-  max-block-size: calc(100dvh - 120px);
+  max-block-size: calc(calc(100 * var(--dvh)) - 120px);
   overflow-y: auto;
   padding: 22px;
   border-radius: var(--radius-card);
@@ -1022,13 +1022,5 @@
 /* the active nav icon takes the pill's ink (it was the accent colour, invisible on the filled pill in the icon rail) */
 .na-app .na-nav-link[aria-current='page'] .na-icon {
   color: currentColor;
-}
-
-/* ================================================================== collapsed rail: lock
-   Locked, the icon rail never opens on hover or focus; each icon is picked directly (its name shows as a tooltip). */
-.na-lock-btn[aria-pressed='true'] {
-  color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent);
 }
 

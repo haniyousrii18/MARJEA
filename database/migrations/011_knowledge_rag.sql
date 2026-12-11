@@ -1,4 +1,4 @@
--- 010: Knowledge base for retrieval-augmented answers (RAG), for the patient assistant and a future clinician session.
+-- 011: Knowledge base for retrieval-augmented answers (RAG), for the patient assistant and a future clinician session.
 --
 -- Two audiences live in the same tables and are NEVER mixed by a query: 'patient' (plain-language education,
 -- reviewed public sources) and 'clinician' (guideline-style summaries). Every retrieval filters by audience.

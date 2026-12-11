@@ -7,8 +7,8 @@ import { clearOutbox, mailMode, outbox } from '../src/services/mail/mail.js';
 import { isEmailAddress, isStrongPassword } from '../src/services/passwordPolicy.js';
 
 // Sign-up, email confirmation, forgot and reset password. Mail goes to the in-memory dev outbox: nothing is sent anywhere.
-const PW = 'Sup3rSecret1';
-const NEW_PW = 'Another9Pass';
+const PW = 'Sup3rSecret1!';
+const NEW_PW = 'Another9Pass!';
 const api = (path: string) => request(app).post(`/api/auth${path}`);
 let n = 0;
 const email = () => `access-test-${Date.now()}-${n++}@example.test`;
@@ -23,8 +23,17 @@ beforeEach(() => clearOutbox());
 afterEach(cleanup);
 afterAll(cleanup);
 
+/** A complete registration: the personal details are asked once, at sign-up, and land on the patient profile. */
+const INTAKE = {
+  firstName: 'Layla',
+  familyName: 'Hassan',
+  phone: '+966 50 111 2233',
+  dateOfBirth: '1992-03-04',
+  emergencyContactName: 'Omar Hassan',
+  emergencyContactPhone: '+966 50 444 5566',
+};
 async function register(e: string, extra: Record<string, unknown> = {}) {
-  return api('/register').send({ email: e, password: PW, fullName: 'Layla Hassan', lang: 'en', ...extra });
+  return api('/register').send({ email: e, password: PW, lang: 'en', ...INTAKE, ...extra });
 }
 async function registerAndVerify(e: string) {
   await register(e);
@@ -36,16 +45,18 @@ describe('input rules', () => {
     expect(isEmailAddress('a@b.co')).toBe(true);
     expect(isEmailAddress('a b@c.com')).toBe(false);
     expect(isEmailAddress('nope')).toBe(false);
-    expect(isStrongPassword('abcdefg1')).toBe(true);
-    expect(isStrongPassword('short1')).toBe(false);
-    expect(isStrongPassword('allletters')).toBe(false);
-    expect(isStrongPassword('12345678')).toBe(false);
-    expect(isStrongPassword('a1' + 'x'.repeat(80))).toBe(false); // longer than bcrypt reads
+    expect(isStrongPassword('abcdefg1!')).toBe(true);
+    expect(isStrongPassword('abcdefg1')).toBe(false); // no symbol
+    expect(isStrongPassword('short1!')).toBe(false);
+    expect(isStrongPassword('allletters!')).toBe(false);
+    expect(isStrongPassword('12345678!')).toBe(false);
+    expect(isStrongPassword('a1!' + 'x'.repeat(80))).toBe(false); // longer than bcrypt reads
   });
   it('rejects bad registrations with a field and sends nothing', async () => {
     expect((await register('not-an-email')).body.error).toMatchObject({ code: 'VALIDATION_ERROR', details: { field: 'email' } });
-    expect((await register(email(), { fullName: 'x' })).body.error.details.field).toBe('fullName');
+    expect((await register(email(), { firstName: '' })).body.error.details.field).toBe('firstName');
     expect((await register(email(), { password: 'weak' })).body.error).toMatchObject({ code: 'WEAK_PASSWORD', details: { field: 'password' } });
+    expect((await register(email(), { password: 'NoSymbol123' })).body.error).toMatchObject({ code: 'WEAK_PASSWORD', details: { field: 'password' } });
     expect(outbox).toHaveLength(0);
   });
 });
@@ -66,8 +77,8 @@ describe('sign-up with a real email', () => {
     expect(before.body.error.code).toBe('EMAIL_NOT_VERIFIED');
     expect(before.body.data).toBeUndefined();
 
-    const profile = await pool.query('SELECT national_id, date_of_birth, gender, phone FROM patient_profiles WHERE email = $1', [e]);
-    expect(profile.rows[0]).toEqual({ national_id: null, date_of_birth: null, gender: null, phone: null }); // never invented
+    const profile = await pool.query('SELECT national_id, gender FROM patient_profiles WHERE email = $1', [e]);
+    expect(profile.rows[0]).toEqual({ national_id: null, gender: null }); // never invented
   });
 
   it('confirms with the link, once, and then signs in with a patient profile', async () => {
@@ -109,13 +120,13 @@ describe('sign-up with a real email', () => {
     const e = email();
     await registerAndVerify(e);
     clearOutbox();
-    const again = await register(e, { password: 'Intruder99pw' });
+    const again = await register(e, { password: 'Intruder99pw!' });
     expect(again.status).toBe(202);
     expect(again.body).toEqual({ success: true, data: { accepted: true } }); // same answer as a new address
     expect(last().subject).toMatch(/already have/i);
     expect(last().text).not.toMatch(/verify-email|reset-password/); // no way in by email
     expect((await api('/login').send({ email: e, password: PW })).status).toBe(200); // the owner's password still works
-    expect((await api('/login').send({ email: e, password: 'Intruder99pw' })).status).toBe(401);
+    expect((await api('/login').send({ email: e, password: 'Intruder99pw!' })).status).toBe(401);
   });
 
   it('an unconfirmed registration is replaced by the latest one, and only the newest link works', async () => {
@@ -179,7 +190,7 @@ describe('forgot and reset password', () => {
     expect((await api('/reset-password').send({ token, newPassword: 'weak' })).body.error.code).toBe('WEAK_PASSWORD');
     const done = await api('/reset-password').send({ token, newPassword: NEW_PW, lang: 'en' });
     expect(done.body).toEqual({ success: true, data: { reset: true } });
-    expect((await api('/reset-password').send({ token, newPassword: 'Third3Password' })).body.error.code).toBe('LINK_INVALID'); // once
+    expect((await api('/reset-password').send({ token, newPassword: 'Third3Password!' })).body.error.code).toBe('LINK_INVALID'); // once
 
     expect((await api('/login').send({ email: e, password: PW })).status).toBe(401);
     expect((await api('/login').send({ email: e, password: NEW_PW })).status).toBe(200);
@@ -227,7 +238,7 @@ describe('when email is not configured', () => {
     ENV.NODE_ENV = 'production';
     ENV.SMTP_HOST = '';
     expect(mailMode()).toBe('off');
-    for (const [path, body] of [['/register', { email: email(), password: PW, fullName: 'Layla Hassan' }], ['/forgot-password', { email: email() }], ['/resend-verification', { email: email() }]] as const) {
+    for (const [path, body] of [['/register', { email: email(), password: PW, ...INTAKE }], ['/forgot-password', { email: email() }], ['/resend-verification', { email: email() }]] as const) {
       const res = await api(path).send(body);
       expect(res.status).toBe(503);
       expect(res.body.error.code).toBe('EMAIL_NOT_CONFIGURED');
