@@ -93,19 +93,44 @@ export function toGeminiSchema(schema: any): any {
   return out;
 }
 
+/** Request body for one Gemini structured call. Exported for tests (thinking must stay OFF: see below). */
+export function geminiBody(model: string, req: StructuredRequest) {
+  return {
+    systemInstruction: { parts: [{ text: req.system }] },
+    contents: req.messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: toGeminiSchema(req.schema),
+      maxOutputTokens: req.maxTokens,
+      temperature: 0.2,
+      // The reply is a short structured object grounded in text we already selected; prolonged model
+      // "thinking" only adds seconds of latency (and free-tier timeouts) without improving it.
+      thinkingConfig: { thinkingBudget: 0 },
+    },
+  };
+}
+
 class GeminiChat implements ChatProvider {
   readonly name = 'gemini';
-  readonly model = ENV.AI_MODEL || 'gemini-flash-latest';
+  readonly model = ENV.AI_MODEL || 'gemini-2.5-flash-lite';
   isConfigured() {
     return ENV.AI_PROVIDER === 'gemini' && ENV.GEMINI_API_KEY.length > 0;
   }
   async complete(req: StructuredRequest): Promise<unknown> {
     if (!this.isConfigured()) throw new ProviderError('NOT_CONFIGURED', 'The AI provider is not configured.');
-    const body = {
-      systemInstruction: { parts: [{ text: req.system }] },
-      contents: req.messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-      generationConfig: { responseMimeType: 'application/json', responseSchema: toGeminiSchema(req.schema), maxOutputTokens: req.maxTokens, temperature: 0.2 },
-    };
+    // One automatic retry on a transient stall (timeout / rate limit) so the patient does not have to
+    // re-send the question by hand. Other failures (auth, bad request, bad output) fail immediately.
+    try {
+      return await this.attempt(req);
+    } catch (err) {
+      const code = err instanceof ProviderError ? err.code : '';
+      if (code !== 'TIMEOUT' && code !== 'RATE_LIMIT') throw err;
+      await new Promise((r) => setTimeout(r, 800));
+      return this.attempt(req);
+    }
+  }
+  private async attempt(req: StructuredRequest): Promise<unknown> {
+    const body = geminiBody(this.model, req);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), ENV.AI_CHAT_TIMEOUT_MS);
     let res: Response;
