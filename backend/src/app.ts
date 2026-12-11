@@ -13,6 +13,7 @@ import { vaultRouter } from './routes/vaultRoutes.js';
 import { prepRouter } from './routes/prepRoutes.js';
 import { patientShareRouter, publicShareRouter } from './routes/shareRoutes.js';
 import { assistantRouter } from './routes/assistantRoutes.js';
+import { clinicianKnowledgeRouter } from './routes/clinicianKnowledgeRoutes.js';
 import { translationRouter } from './routes/translationRoutes.js';
 import { ENV } from './config/env.js';
 
@@ -52,6 +53,7 @@ app.use('/api/prep', prepRouter);
 app.use('/api/shares', patientShareRouter);
 app.use('/api/share-view', publicShareRouter);
 app.use('/api/assistant', assistantRouter);
+app.use('/api/clinician-knowledge', clinicianKnowledgeRouter);
 app.use('/api/translations', translationRouter);
 
 // 404 Handler
