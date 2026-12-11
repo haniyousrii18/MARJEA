@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { UserText } from '../translate/UserText.js';
-import { useApiData, useMutation, useRequest } from '../api.js';
+import { useApiData, useRequest } from '../api.js';
 import { fill, formatDate, todayIso, addDays } from '../format.js';
 import { AppIcon } from '../AppIcons.js';
 import { Button, Drawer, Field, Notice, PageHead, Pill } from '../ui.js';
@@ -33,7 +33,6 @@ interface Msg {
 interface Status {
   configured: boolean;
   provider: string | null;
-  consent: boolean;
 }
 
 const NAV_ROUTE: Record<string, string> = {
@@ -408,17 +407,16 @@ const Search: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
 let nextId = 1;
 
 /**
- * The conversation engine behind both surfaces (the page and the floating panel): status, consent, thread, send, retry
- * and the symptom-draft state. It calls only /api/assistant/status, /consent and /chat.
+ * The conversation engine behind both surfaces (the page and the floating panel): status, thread, send, retry
+ * and the symptom-draft state. It calls only /api/assistant/status and /chat. The assistant is always on:
+ * there is no enable step and no off switch.
  */
 export function useAssistantChat() {
   const A = useA();
   const T = A.health.assistant;
   const status = useApiData<Status>('/api/assistant/status');
-  const consent = useMutation();
   const request = useRequest();
   const online = useOnline();
-  const [consentOverride, setConsentOverride] = useState<boolean | null>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
@@ -429,14 +427,7 @@ export function useAssistantChat() {
   const { toast, show, hide } = useToast();
   const st = status.state.status === 'ready' ? status.state.data : null;
   const configured = !!st?.configured;
-  const consented = consentOverride ?? !!st?.consent;
-  const ready = configured && consented;
-
-  const setConsent = async (allowed: boolean) => {
-    const res = await consent.run('/api/assistant/consent', 'POST', { allowed });
-    if (res.ok) setConsentOverride(allowed);
-    else show({ text: T.consentFailed, tone: 'danger' });
-  };
+  const ready = configured;
 
   const send = async (text: string, history = msgs) => {
     const clean = text.trim();
@@ -478,13 +469,13 @@ export function useAssistantChat() {
     notes: d.notes ?? null,
   });
 
-  return { status, consent, online, msgs, input, setInput, sending, error, editing, setEditing, saved, setSaved, discarded, setDiscarded, toast, show, hide, st, configured, consented, ready, setConsent, send, retry, draftToValue };
+  return { status, online, msgs, input, setInput, sending, error, editing, setEditing, saved, setSaved, discarded, setDiscarded, toast, show, hide, configured, ready, send, retry, draftToValue };
 }
 
 export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
   const A = useA();
   const T = A.health.assistant;
-  const { status, consent, online, msgs, input, setInput, sending, error, editing, setEditing, saved, setSaved, discarded, setDiscarded, toast, show, hide, st, configured, consented, ready, setConsent, send, retry, draftToValue } = useAssistantChat();
+  const { status, online, msgs, input, setInput, sending, error, editing, setEditing, saved, setSaved, discarded, setDiscarded, toast, show, hide, configured, ready, send, retry, draftToValue } = useAssistantChat();
   const [mode, setMode] = useState<'ask' | 'symptom' | 'search'>('ask');
   const end = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -519,18 +510,6 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
             </button>
           </Notice>
         )}
-        {configured && !consented && (
-          <section className="hp-consent" aria-labelledby="as-consent">
-            <h2 id="as-consent" className="hp-h2">
-              {T.consentTitle}
-            </h2>
-            <p>{fill(T.consentBody, { provider: st?.provider ?? '' })}</p>
-            <Button variant="primary" onClick={() => void setConsent(true)} disabled={consent.pending}>
-              {T.consentOn}
-            </Button>
-          </section>
-        )}
-
         <div className="hp-modes" role="tablist" aria-label={T.title}>
           {(['ask', 'symptom', 'search'] as const).map((m) => (
             <button key={m} type="button" role="tab" id={`as-tab-${m}`} aria-selected={mode === m} aria-controls={`as-panel-${m}`} className="hp-mode" onClick={() => setMode(m)}>
@@ -584,7 +563,7 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
             {error && (
               <Notice tone="danger" icon="alert" live>
                 {(T.errors as Record<string, string>)[error.code] ?? T.errors.default}{' '}
-                {error.code !== 'AI_CONSENT_REQUIRED' && error.code !== 'AI_NOT_CONFIGURED' && (
+                {error.code !== 'AI_NOT_CONFIGURED' && (
                   <button type="button" className="na-link" onClick={retry}>
                     {A.health.common.retry}
                   </button>
@@ -624,7 +603,7 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
                 dir="auto"
                 rows={2}
                 maxLength={2000}
-                placeholder={ready ? T.placeholder : configured ? T.consentTitle : T.notConnectedTitle}
+                placeholder={ready ? T.placeholder : T.notConnectedTitle}
                 value={input}
                 disabled={!ready}
                 onChange={(e) => setInput(e.target.value)}
@@ -642,13 +621,6 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
                 </Button>
               </div>
             </form>
-            {ready && (
-              <div>
-                <Button small variant="quiet" onClick={() => void setConsent(false)} disabled={consent.pending}>
-                  {T.consentOff}
-                </Button>
-              </div>
-            )}
           </section>
           <SourcesPanel msgs={msgs} navigate={navigate} />
           </div>

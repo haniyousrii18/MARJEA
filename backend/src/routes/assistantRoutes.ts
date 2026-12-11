@@ -4,7 +4,6 @@ import { ENV } from '../config/env.js';
 import { authenticate } from '../middleware/auth.js';
 import { requirePatient } from '../middleware/rbac.js';
 import { chatStatus } from '../services/ai/chat.js';
-import { logAuditEvent } from '../services/auditService.js';
 import { AssistantError, hourlyCount, preCheck, recordInteraction, runChat, runOverview, validateMessages } from '../services/health/assistantService.js';
 import { parsePrepContent, verifyRefs } from '../services/health/prep.js';
 import { URGENT_MESSAGE, isUrgentText } from '../services/health/safety.js';
@@ -25,10 +24,9 @@ const burst = rateLimit({ windowMs: 10_000, max: 6, key: (req) => `assistant:${r
 // The emergency check runs no model, so it gets a looser limit than the chat.
 const safetyBurst = rateLimit({ windowMs: 10_000, max: 30, key: (req) => `safety:${req.user!.id}`, code: 'RATE_LIMITED', message: 'Slow down a little and try again in a few seconds.' });
 
-async function consented(patientId: string): Promise<boolean> {
-  const r = await query('SELECT ai_assistant_consent_at FROM patient_profiles WHERE id = $1', [patientId]);
-  return !!r.rows[0]?.ai_assistant_consent_at;
-}
+// The assistant is always on for every patient (product decision): there is no
+// enable step and no off switch. Only the server-side provider configuration
+// and the hourly limit gate a reply.
 
 // POST /api/assistant/safety  { text, lang }  the fixed emergency check for anything the patient types (symptom forms included). No AI, nothing stored.
 assistantRouter.post('/safety', safetyBurst, async (req: Request, res: Response): Promise<void> => {
@@ -40,24 +38,8 @@ assistantRouter.post('/safety', safetyBurst, async (req: Request, res: Response)
 });
 
 // GET /api/assistant/status
-assistantRouter.get('/status', async (req: Request, res: Response): Promise<void> => {
-  try {
-    res.json({ success: true, data: { ...chatStatus(), consent: await consented(pid(req)), maxPerHour: ENV.ASSISTANT_MAX_PER_HOUR } });
-  } catch (err) {
-    res.status(500).json(serverError(err));
-  }
-});
-
-// POST /api/assistant/consent  { allowed: boolean }
-assistantRouter.post('/consent', async (req: Request, res: Response): Promise<void> => {
-  if (typeof req.body?.allowed !== 'boolean') return void res.status(400).json(apiError('VALIDATION_ERROR', 'allowed must be true or false.'));
-  try {
-    await query('UPDATE patient_profiles SET ai_assistant_consent_at = $2 WHERE id = $1', [pid(req), req.body.allowed ? new Date().toISOString() : null]);
-    logAuditEvent({ actorId: req.user!.id, actorEmail: req.user!.email, actorRole: 'patient', action: req.body.allowed ? 'AI_ASSISTANT_CONSENT_GRANT' : 'AI_ASSISTANT_CONSENT_WITHDRAW', resourceType: 'patient_profile', resourceId: pid(req), ipAddress: req.ip });
-    res.json({ success: true, data: { consent: req.body.allowed } });
-  } catch (err) {
-    res.status(500).json(serverError(err));
-  }
+assistantRouter.get('/status', async (_req: Request, res: Response): Promise<void> => {
+  res.json({ success: true, data: { ...chatStatus(), maxPerHour: ENV.ASSISTANT_MAX_PER_HOUR } });
 });
 
 async function gate(req: Request, res: Response, kind: 'assistant' | 'prep_overview'): Promise<boolean> {
@@ -65,10 +47,6 @@ async function gate(req: Request, res: Response, kind: 'assistant' | 'prep_overv
   if (!status.configured) {
     await recordInteraction(pid(req), kind, 'not_configured');
     res.status(503).json(apiError('AI_NOT_CONFIGURED', 'The assistant is not connected on this server.'));
-    return false;
-  }
-  if (!(await consented(pid(req)))) {
-    res.status(403).json(apiError('AI_CONSENT_REQUIRED', 'Turn the assistant on first. It needs your permission to read a summary of your record.'));
     return false;
   }
   if ((await hourlyCount(pid(req))) >= ENV.ASSISTANT_MAX_PER_HOUR) {
@@ -90,7 +68,7 @@ assistantRouter.post('/chat', burst, async (req: Request, res: Response): Promis
   if (!messages) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Send up to 14 messages of at most 2000 characters, ending with your message.'));
   const lang = req.body?.lang === 'en' ? 'en' : 'ar';
   try {
-    // The fixed emergency and refusal messages need no model, so they are never blocked by consent or by AI being off.
+    // The fixed emergency and refusal messages need no model, so they are never blocked by AI being unconfigured.
     const pre = preCheck(messages, lang);
     if (!pre && !(await gate(req, res, 'assistant'))) return;
     const reply = await runChat({ patientId: pid(req), messages, lang });
