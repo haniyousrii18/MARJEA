@@ -4904,3 +4904,154 @@
     transition: none;
   }
 }
+
+/* ================================================================== floating filter, fifth pass: one glass panel over a gently blurred page */
+/* The scrim blurs the page a little (recognisable, not fog) so focus lands on the panel. */
+.hp-ff-scrim {
+  background: color-mix(in srgb, var(--overlay) 55%, transparent);
+  -webkit-backdrop-filter: blur(5px) saturate(1.05);
+  backdrop-filter: blur(5px) saturate(1.05);
+  animation: hp-ff-blur-in 250ms ease-out forwards;
+}
+.hp-ff[data-closing] .hp-ff-scrim {
+  animation: hp-ff-blur-out 220ms ease-in forwards;
+}
+@keyframes hp-ff-blur-in {
+  from { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+  to { opacity: 1; -webkit-backdrop-filter: blur(5px) saturate(1.05); backdrop-filter: blur(5px) saturate(1.05); }
+}
+@keyframes hp-ff-blur-out {
+  from { opacity: 1; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+
+.hp-ff-glass {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + 14px);
+  inline-size: min(360px, calc(100vw - 32px));
+  max-block-size: min(640px, calc(calc(100 * var(--dvh, 1vh)) - 190px));
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--primary-fill) 28%, var(--border));
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--surface-raised) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: var(--panel-shadow);
+  transform-origin: bottom center;
+  animation: hp-ff-glass-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hp-ff[data-closing] .hp-ff-glass {
+  animation: hp-ff-glass-out 220ms ease-in both;
+}
+@keyframes hp-ff-glass-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+}
+@keyframes hp-ff-glass-out {
+  to { opacity: 0; transform: translateY(12px) scale(0.92); }
+}
+
+.hp-ff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+.hp-ff-head h2 {
+  margin: 0;
+  font-size: var(--text-lg, 1.125rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.hp-ff-clear {
+  border: 0;
+  background: none;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--primary);
+  cursor: pointer;
+}
+.hp-ff-clear:hover { text-decoration: underline; }
+
+.hp-ff-sections {
+  display: grid;
+  gap: var(--space-5);
+  overflow-y: auto;
+  padding-inline-end: var(--space-1);
+}
+.hp-ff-section {
+  animation: hp-ff-section-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 60ms);
+}
+@keyframes hp-ff-section-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.hp-ff-section > h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.hp-ff-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-fill);
+}
+/* chip micro-interaction inside the panel, whatever page supplied the controls */
+.hp-ff-section button {
+  transition: transform 140ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+.hp-ff-section button:active { transform: scale(0.95); }
+
+.hp-ff-foot {
+  display: flex;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+}
+.hp-ff-apply {
+  flex: 1;
+  min-block-size: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary-fill);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease-out, filter 160ms ease-out;
+}
+.hp-ff-apply:hover { filter: brightness(1.07); }
+.hp-ff-apply:active { transform: scale(0.97); }
+.hp-ff-reset-btn {
+  min-block-size: 48px;
+  padding-inline: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.hp-ff-reset-btn:hover { background: var(--surface-hover); }
+.hp-ff-apply:focus-visible,
+.hp-ff-reset-btn:focus-visible,
+.hp-ff-clear:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-ff-glass,
+  .hp-ff-section,
+  .hp-ff-scrim {
+    animation: none !important;
+  }
+}
