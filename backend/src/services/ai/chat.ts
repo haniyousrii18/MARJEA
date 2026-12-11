@@ -95,15 +95,17 @@ export function toGeminiSchema(schema: any): any {
 
 
 /**
- * Least-thinking config per model generation. Gemini 2.x takes thinkingBudget (0 = off);
- * Gemini 3+ and the -latest aliases (which now resolve to 3.x) reject budget 0 on Flash-Lite
- * and take thinkingLevel instead — MINIMAL on Lite, LOW elsewhere (MINIMAL is not accepted
- * by every Flash). Sending both fields is an API error, so exactly one is sent.
+ * Least-thinking config per model generation. Flash-Lite already defaults to minimal
+ * thinking and gateways send it NO thinkingConfig — an explicit thinkingLevel can itself
+ * be rejected (400) on some Lite models, so Lite gets none. Gemini 2.x takes
+ * thinkingBudget (0 = off); other Gemini 3+ / -latest aliases take thinkingLevel LOW
+ * (MINIMAL is not accepted by every Flash). Exactly one field is ever sent.
  */
 export function thinkingConfigFor(model: string) {
+  if (/lite/.test(model)) return undefined;
   const version = model.match(/gemini-(\d+)\./);
   if (version && Number(version[1]) <= 2) return { thinkingBudget: 0 };
-  return { thinkingLevel: /lite/.test(model) ? 'MINIMAL' : 'LOW' };
+  return { thinkingLevel: 'LOW' };
 }
 
 /** Request body for one Gemini structured call. Exported for tests (thinking must stay OFF: see below). */
@@ -118,7 +120,7 @@ export function geminiBody(model: string, req: StructuredRequest) {
       temperature: 0.2,
       // The reply is a short structured object grounded in text we already selected; prolonged model
       // "thinking" only adds seconds of latency (and free-tier timeouts) without improving it.
-      thinkingConfig: thinkingConfigFor(model),
+      ...(thinkingConfigFor(model) ? { thinkingConfig: thinkingConfigFor(model) } : {}),
     },
   };
 }
@@ -161,6 +163,13 @@ class GeminiChat implements ChatProvider {
       clearTimeout(timer);
     }
     if (!res.ok) {
+      // Log the provider's own error message server-side so a bare BAD_REQUEST is diagnosable
+      // from the backend terminal. Sanitized: status + error.message only, capped — never the
+      // API key, never the request body or patient content. User-facing errors stay unchanged.
+      const detail: any = await res.json().catch(() => null);
+      const providerMessage = String(detail?.error?.message ?? '').slice(0, 300);
+      const providerStatus = String(detail?.error?.status ?? '').slice(0, 60);
+      console.error(`[AI] gemini ${this.model} HTTP ${res.status}${providerStatus ? ` ${providerStatus}` : ''}${providerMessage ? `: ${providerMessage}` : ''}`);
       if (res.status === 401 || res.status === 403) throw new ProviderError('AUTH', 'The AI provider rejected the credentials.');
       if (res.status === 429) throw new ProviderError('RATE_LIMIT', 'The AI provider is rate limiting requests.');
       if (res.status === 404) throw new ProviderError('MODEL_NOT_FOUND', 'The AI provider does not know this model.');
