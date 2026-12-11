@@ -595,6 +595,8 @@
   color: var(--auth-muted);
 }
 
+
+
 .auth-error {
   padding: 10px 14px;
   border-radius: 12px;
@@ -1540,14 +1542,26 @@
 .auth-pw-hint {
   margin-top: calc(var(--auth-gap, 14px) * -0.45);
   white-space: nowrap;
-  font-size: calc(var(--auth-fs-small, 12.5px) * 0.94);
+  font-size: calc(var(--auth-fs-small, 12.5px) * 0.85);
+}
+
+/* the register subtitle stays on a single line: its size follows the width on narrow screens
+   (the Latin wording is the long one, so it scales a touch harder) instead of wrapping */
+.auth-sub--oneline {
+  white-space: nowrap;
+  max-width: 100%;
+  font-size: min(13.4px, 2.9vw);
+}
+
+[dir='ltr'] .auth-sub--oneline {
+  font-size: min(10.8px, 2.3vw);
 }
 
 /* on phone widths the Latin wording is the long one: its size follows the width there, so the line still
    fits the card instead of wrapping or spilling (the Arabic wording is shorter and fits either way) */
 @media (max-width: 480px) {
   .auth-pw-hint {
-    font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.84), 2.6vw);
+    font-size: min(calc(var(--auth-fs-small, 12.5px) * 0.88), 2.35vw);
   }
 }
 

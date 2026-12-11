@@ -169,7 +169,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ setCurrentView, initialMod
               {A.portalLabel}
             </span>
             <h1 className="auth-title">{head.title}</h1>
-            {head.sub && <p className="auth-sub">{head.sub}</p>}
+            {head.sub && <p className={mode === 'register' ? 'auth-sub auth-sub--oneline' : 'auth-sub'}>{head.sub}</p>}
           </div>
 
           {mode === 'login' && (
