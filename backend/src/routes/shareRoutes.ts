@@ -128,6 +128,43 @@ patientShareRouter.post('/', async (req: Request, res: Response): Promise<void> 
   }
 });
 
+// GET /api/shares/access-log  one timeline across every share: created, opened, denied, expired, revoked.
+// Expired/revoked shares live only here (the page lists active links only). No addresses, no content.
+patientShareRouter.get('/access-log', async (req: Request, res: Response): Promise<void> => {
+  const limit = clampInt(req.query.limit, 100, 1, 200);
+  try {
+    const rows = await query(
+      `SELECT * FROM (
+         SELECT e.id::text AS id, s.id AS share_id, s.label, e.event, e.device, e.ip_hash, e.occurred_at
+           FROM share_access_events e JOIN record_shares s ON s.id = e.share_id WHERE s.patient_id = $1
+         UNION ALL
+         SELECT 'created-' || s.id, s.id, s.label, 'created', NULL, NULL, s.created_at FROM record_shares s WHERE s.patient_id = $1
+         UNION ALL
+         SELECT 'revoked-' || s.id, s.id, s.label, 'revoked', NULL, NULL, s.revoked_at FROM record_shares s WHERE s.patient_id = $1 AND s.revoked_at IS NOT NULL
+         UNION ALL
+         SELECT 'expired-' || s.id, s.id, s.label, 'expired', NULL, NULL, s.expires_at FROM record_shares s
+           WHERE s.patient_id = $1 AND s.revoked_at IS NULL AND s.expires_at <= NOW()
+       ) log ORDER BY occurred_at DESC LIMIT $2`,
+      [pid(req), limit]
+    );
+    res.json({
+      success: true,
+      data: rows.rows.map((r) => ({
+        id: r.id,
+        shareId: r.share_id,
+        label: r.label,
+        event: r.event,
+        type: 'visit',
+        device: r.device,
+        deviceMark: r.ip_hash ? String(r.ip_hash).slice(0, 4) : null,
+        occurredAt: r.occurred_at,
+      })),
+    });
+  } catch (err) {
+    res.status(500).json(serverError(err));
+  }
+});
+
 // POST /api/shares/:id/revoke
 patientShareRouter.post('/:id/revoke', async (req: Request, res: Response): Promise<void> => {
   const id = String(req.params.id);

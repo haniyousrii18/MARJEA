@@ -323,6 +323,17 @@ describe('patient-owned record', () => {
       expect(JSON.stringify(events.body)).not.toMatch(/127\.0\.0\.1|::1/);
     });
 
+    it('shows one access log across shares, with the link name, and only to its owner', async () => {
+      const log = await call('get', '/api/shares/access-log', patient);
+      expect(log.status).toBe(200);
+      const kinds = log.body.data.map((e: any) => e.event);
+      expect(kinds).toEqual(expect.arrayContaining(['created', 'view', 'document']));
+      expect(log.body.data.some((e: any) => e.label === 'Dr Saad')).toBe(true);
+      expect(JSON.stringify(log.body)).not.toMatch(/127\.0\.0\.1|::1/);
+      const other = await call('get', '/api/shares/access-log', doctor, NOOR);
+      expect(other.status).toBe(403);
+    });
+
     it('gives the same “not valid” answer for guesses and malformed tokens', async () => {
       const guess = await request(app).post('/api/share-view/view').send({ token: 'A'.repeat(43) });
       expect(guess.status).toBe(404);

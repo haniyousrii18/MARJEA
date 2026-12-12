@@ -352,7 +352,6 @@ const ShareRow: React.FC<{ s: Share; index: number; onRevoke: (s: Share) => void
   const A = useA();
   const S = A.health.sharing;
   const active = s.state === 'active';
-  const ended = s.state === 'revoked' ? fill(S.revokedOn, { date: formatDate(A.lang, s.revokedAt ?? s.expiresAt, true) }) : fill(S.endedOn, { date: formatDate(A.lang, s.expiresAt, true) });
   return (
     <Reveal as="li" y={10} i={index % 4} className="hp-sh-card" data-state={s.state}>
       <span className="hp-sh-ico" aria-hidden="true">
@@ -363,9 +362,9 @@ const ShareRow: React.FC<{ s: Share; index: number; onRevoke: (s: Share) => void
           <strong dir="auto">{s.label ? <UserText text={s.label} /> : formatDate(A.lang, s.createdAt, true)}</strong>
         </div>
         <span className="hp-sh-sub" data-live={active || undefined} data-soon={(active && new Date(s.expiresAt).getTime() - Date.now() < 12 * 3_600_000) || undefined}>
-          {active && <AppIcon name="clock" size={14} />}
-          {active ? `${S.states[s.state]} · ${timeLeft(s.expiresAt, S)} · ${fill(S.expiresAt, { date: formatDate(A.lang, s.expiresAt, true) })}` : ended}
+          <AppIcon name="clock" size={14} /> {S.states[s.state]} · {timeLeft(s.expiresAt, S)} · {fill(S.expiresAt, { date: formatDate(A.lang, s.expiresAt, true) })}
         </span>
+        <span className="hp-sh-sub">{fill(S.createdOn, { date: formatDate(A.lang, s.createdAt, true) })}</span>
         <span className="hp-sh-facts">
           <span>{s.viewCount > 0 ? fill(S.opens, { n: s.viewCount }) : S.neverOpened}</span>
           {s.lastViewedAt && <span>{fill(S.lastOpened, { date: formatDate(A.lang, s.lastViewedAt, true) })}</span>}
@@ -386,22 +385,37 @@ const ShareRow: React.FC<{ s: Share; index: number; onRevoke: (s: Share) => void
   );
 };
 
-type Scope = 'all' | 'active' | 'ended';
-type Order = 'newest' | 'expiring' | 'opened';
+type LogFilter = 'all' | 'opened' | 'ended';
+
+interface LogEvent {
+  id: string;
+  shareId: string;
+  label: string | null;
+  event: string;
+  type: string;
+  device: string | null;
+  deviceMark: string | null;
+  occurredAt: string;
+}
+
+const LOG_TONE: Record<string, string> = { view: 'ok', document: 'ok', created: 'info', expired: 'muted', revoked: 'danger', denied_expired: 'warn', denied_revoked: 'warn' };
 
 export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {
   const A = useA();
   const S = A.health.sharing;
   const [version, setVersion] = useState(0);
   const shares = useApiData<Share[]>(`/api/shares?v=${version}`);
+  const log = useApiData<LogEvent[]>(`/api/shares/access-log?v=${version}`);
+  const preps = useApiData<Prep[]>('/api/prep?limit=50');
+  const summary = useApiData<PortalSummary>('/api/portal/summary');
   const [revoking, setRevoking] = useState<Share | null>(null);
   const [history, setHistory] = useState<Share | null>(null);
-  const [scope, setScope] = useState<Scope>('all');
-  const [order, setOrder] = useState<Order>('newest');
+  const [logFilter, setLogFilter] = useState<LogFilter>('all');
   const { run, pending } = useMutation();
   const { toast, show, hide } = useToast();
   const preset = hashParam('prep');
   const [creating, setCreating] = useState(!!preset);
+  const [printing, setPrinting] = useState(false);
 
   const revoke = async (s: Share) => {
     const res = await run(`/api/shares/${s.id}/revoke`, 'POST');
@@ -411,26 +425,53 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
   };
 
   const list = useMemo(() => (shares.state.status === 'ready' ? shares.state.data : []), [shares.state]);
-  const activeCount = list.filter((x) => x.state === 'active').length;
+  // Expired/revoked links are hidden here by design; they remain in the access log below.
+  const active = useMemo(() => list.filter((x) => x.state === 'active').sort((a, b) => a.expiresAt.localeCompare(b.expiresAt)), [list]);
   const totalOpens = list.reduce((n, x) => n + x.viewCount, 0);
-  const lastOpened = list.reduce<string | null>((m, x) => (x.lastViewedAt && (!m || x.lastViewedAt > m) ? x.lastViewedAt : m), null);
+  const soonest = active[0];
 
-  const shown = useMemo(() => {
-    const base = list.filter((x) => (scope === 'all' ? true : scope === 'active' ? x.state === 'active' : x.state !== 'active'));
-    const by: Record<Order, (a: Share, b: Share) => number> = {
-      newest: (a, b) => b.createdAt.localeCompare(a.createdAt),
-      expiring: (a, b) => Number(b.state === 'active') - Number(a.state === 'active') || a.expiresAt.localeCompare(b.expiresAt),
-      opened: (a, b) => b.viewCount - a.viewCount || b.createdAt.localeCompare(a.createdAt),
-    };
-    return [...base].sort(by[order]);
-  }, [list, scope, order]);
+  const prepList = preps.state.status === 'ready' ? preps.state.data : [];
+  const approvedPrep = prepList.find((x) => x.status === 'approved') ?? null;
+  const latestPrep = approvedPrep ?? prepList[0] ?? null;
+  const identityData = summary.state.status === 'ready' ? summary.state.data.profile : null;
+  const printSnapshot =
+    printing && approvedPrep
+      ? toSnapshot(
+          approvedPrep.content,
+          approvedPrep.visitDate,
+          identityData
+            ? { name: approvedPrep.content.lang === 'ar' ? identityData.full_name_ar || identityData.full_name_en : identityData.full_name_en || identityData.full_name_ar, dateOfBirth: identityData.date_of_birth }
+            : null,
+          [],
+        )
+      : null;
 
-  const nothingYet = shares.state.status === 'ready' && list.length === 0;
-  const tabs: Array<{ key: Scope; label: string; n: number }> = [
-    { key: 'all', label: S.filterAll, n: list.length },
-    { key: 'active', label: S.filterActive, n: activeCount },
-    { key: 'ended', label: S.filterEnded, n: list.length - activeCount },
-  ];
+  const downloadPdf = () => {
+    // Self-contained: print the approved summary; the browser's print dialog saves it as PDF.
+    setPrinting(true);
+    window.setTimeout(() => {
+      window.print();
+      setPrinting(false);
+    }, 60);
+  };
+
+  const logList = log.state.status === 'ready' ? log.state.data : [];
+  const shownLog = logList.filter((e) =>
+    logFilter === 'all' ? true : logFilter === 'opened' ? e.event === 'view' || e.event === 'document' : ['expired', 'revoked', 'denied_expired', 'denied_revoked'].includes(e.event),
+  );
+
+  const downloadLog = () => {
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const rows = shownLog.map((e) =>
+      [new Date(e.occurredAt).toISOString(), (S.events as Record<string, string>)[e.event] ?? e.event, S.logTypeVisit, e.label ?? '', e.device ? (S.devices as Record<string, string>)[e.device] ?? e.device : ''].map(esc).join(','),
+    );
+    const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'marjea-access-log.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
 
   return (
     <>
@@ -440,7 +481,7 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
         actions={
           !creating && (
             <Button variant="primary" icon="link" onClick={() => setCreating(true)}>
-              {S.newTitle}
+              {S.createLink}
             </Button>
           )
         }
@@ -452,58 +493,91 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
           </Drawer>
         )}
         <Async state={shares.state} onRetry={shares.reload}>
-          {() =>
-            nothingYet ? (
-              <EmptyState
-                title={S.none}
-                body={S.noneBody}
-                action={
-                  <Button variant="primary" icon="link" onClick={() => setCreating(true)}>
-                    {S.newTitle}
-                  </Button>
-                }
-              />
-            ) : (
-              <>
-                <dl className="hp-sh-stats">
-                  <div>
-                    <dt>{S.statActive}</dt>
-                    <dd data-on={activeCount > 0 || undefined}>{formatNum(A.lang, activeCount)}</dd>
-                  </div>
-                  <div>
-                    <dt>{S.statOpens}</dt>
-                    <dd>{formatNum(A.lang, totalOpens)}</dd>
-                  </div>
-                  <div>
-                    <dt>{S.statLast}</dt>
-                    <dd className="hp-sh-stat-date">{lastOpened ? formatDate(A.lang, lastOpened, true) : S.neverOpened}</dd>
-                  </div>
-                </dl>
+          {() => (
+            <>
+              <p className="hp-sh-status" data-on={active.length > 0 || undefined} role="status">
+                <span className="hp-sh-dot" aria-hidden="true" />
+                <strong>{soonest ? fill(S.statusActive, { n: formatNum(A.lang, active.length), left: timeLeft(soonest.expiresAt, S) }) : S.statusNone}</strong>
+                {totalOpens > 0 && <span>{fill(S.statusOpens, { n: formatNum(A.lang, totalOpens) })}</span>}
+              </p>
 
-                <div className="hp-sh-bar">
-                  <div className="hp-lib-scope" role="tablist" aria-label={S.title}>
-                    {tabs.map((t) => (
-                      <button key={t.key} type="button" role="tab" aria-selected={scope === t.key} className="hp-lib-tab" onClick={() => setScope(t.key)}>
-                        {t.label} <b className="hp-sh-n">{formatNum(A.lang, t.n)}</b>
-                      </button>
-                    ))}
+              <section aria-labelledby="sh-summary">
+                <div className="hp-sh-sechead">
+                  <h2 id="sh-summary">{S.summaryTitle}</h2>
+                  {latestPrep && <Pill tone={approvedPrep ? 'ok' : 'warn'}>{approvedPrep ? S.summaryReady : S.summaryDraft}</Pill>}
+                </div>
+                <div className="hp-sh-panel">
+                  <div className="hp-sh-body">
+                    <strong dir="auto">{latestPrep?.content.reason ? <UserText text={latestPrep.content.reason} /> : S.summaryNone}</strong>
+                    {latestPrep && <span className="hp-sh-sub">{fill(S.summaryUpdated, { date: formatDate(A.lang, latestPrep.updatedAt, true) })}</span>}
                   </div>
-                  {list.length > 1 && (
+                  <div className="hp-sh-act">
+                    <Button small onClick={() => navigate('patient/visits')}>
+                      {S.reviewSummary}
+                    </Button>
+                    <Button small variant="primary" disabled={!approvedPrep} onClick={downloadPdf}>
+                      {S.downloadPdf}
+                    </Button>
+                  </div>
+                </div>
+              </section>
+
+              <section aria-labelledby="sh-active">
+                <div className="hp-sh-sechead">
+                  <h2 id="sh-active">{S.activeTitle}</h2>
+                  <Button small variant="primary" icon="link" onClick={() => setCreating(true)}>
+                    {S.createLink}
+                  </Button>
+                </div>
+                {active.length === 0 ? (
+                  <EmptyState title={S.noActive} body={S.noActiveBody} />
+                ) : (
+                  <ul className="hp-sh-list">
+                    {active.map((x, i) => (
+                      <ShareRow key={x.id} s={x} index={i} onRevoke={setRevoking} onHistory={setHistory} />
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section aria-labelledby="sh-emergency">
+                <div className="hp-sh-sechead">
+                  <h2 id="sh-emergency">{S.emergencyTitle}</h2>
+                </div>
+                <div className="hp-sh-panel">
+                  <div className="hp-sh-body">
+                    <span className="hp-sh-sub">{S.emergencyBody}</span>
+                  </div>
+                  <div className="hp-sh-act">
+                    <Button small onClick={() => navigate('patient/settings')}>
+                      {S.emergencyManage}
+                    </Button>
+                  </div>
+                </div>
+              </section>
+
+              <section aria-labelledby="sh-log">
+                <div className="hp-sh-sechead">
+                  <h2 id="sh-log">{S.logTitle}</h2>
+                  <div className="na-row">
+                    <Button small disabled={shownLog.length === 0} onClick={downloadLog}>
+                      {S.logDownload}
+                    </Button>
                     <FloatingFilter
                       label={A.health.common.filters}
                       resetLabel={A.health.common.clearAll}
-                      badge={order !== 'newest' ? 1 : 0}
-                      onReset={() => setOrder('newest')}
+                      badge={logFilter !== 'all' ? 1 : 0}
+                      onReset={() => setLogFilter('all')}
                       groups={[
                         {
-                          id: 'sort',
-                          label: S.sortLabel,
+                          id: 'log-type',
+                          label: S.logFilterLabel,
                           icon: 'list',
-                          active: order !== 'newest',
+                          active: logFilter !== 'all',
                           content: (
                             <div className="na-chips">
-                              {([['newest', S.sortNewest], ['expiring', S.sortExpiring], ['opened', S.sortOpened]] as [Order, string][]).map(([k, t]) => (
-                                <button key={k} type="button" className="na-chip" aria-pressed={order === k} onClick={() => setOrder(k)}>
+                              {([['all', S.logAll], ['opened', S.logOpened], ['ended', S.logEnded]] as [LogFilter, string][]).map(([k, t]) => (
+                                <button key={k} type="button" className="na-chip" aria-pressed={logFilter === k} onClick={() => setLogFilter(k)}>
                                   {t}
                                 </button>
                               ))}
@@ -512,23 +586,50 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                         },
                       ]}
                     />
-                  )}
+                  </div>
                 </div>
-
-                {shown.length === 0 ? (
-                  <EmptyState title={S.noMatch} />
-                ) : (
-                  <ul className="hp-sh-list">
-                    {shown.map((x, i) => (
-                      <ShareRow key={x.id} s={x} index={i} onRevoke={setRevoking} onHistory={setHistory} />
-                    ))}
-                  </ul>
-                )}
-              </>
-            )
-          }
+                <Async state={log.state} onRetry={log.reload} isEmpty={() => shownLog.length === 0} empty={<EmptyState title={S.logEmpty} />}>
+                  {() => (
+                    <ol className="hp-sh-log hp-sh-log--page">
+                      {shownLog.map((e) => (
+                        <li key={e.id} className="hp-sh-ev" data-denied={e.event.startsWith('denied') || undefined}>
+                          <span className="hp-sh-ev-ico" aria-hidden="true">
+                            <AppIcon name={EVENT_ICON[e.event] ?? (e.event === 'created' ? 'link' : e.event === 'revoked' ? 'lock' : 'clock')} size={18} />
+                          </span>
+                          <div>
+                            <strong>
+                              {(S.events as Record<string, string>)[e.event] ?? e.event}
+                              {e.label ? (
+                                <>
+                                  {' — '}
+                                  <UserText text={e.label} />
+                                </>
+                              ) : null}
+                            </strong>
+                            <span className="hp-sh-sub">
+                              {formatDate(A.lang, e.occurredAt, true)} · {S.logTypeVisit}
+                              {e.device ? ` · ${(S.devices as Record<string, string>)[e.device] ?? e.device}` : ''}
+                              {e.deviceMark ? <bdi dir="ltr"> · #{e.deviceMark}</bdi> : null}
+                            </span>
+                          </div>
+                          <span className="hp-sh-badge" data-tone={LOG_TONE[e.event] ?? 'muted'}>
+                            {(S.events as Record<string, string>)[e.event] ?? e.event}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </Async>
+              </section>
+            </>
+          )}
         </Async>
       </div>
+      {printSnapshot && (
+        <div className="hp-sh-print" aria-hidden="true">
+          <SnapshotView snapshot={printSnapshot} lang={A.lang} />
+        </div>
+      )}
       {revoking && <ConfirmDialog title={S.revokeTitle} body={S.revokeBody} confirmLabel={S.revokeConfirm} danger pending={pending} onConfirm={() => void revoke(revoking)} onClose={() => setRevoking(null)} />}
       {history && <History share={history} onClose={() => setHistory(null)} />}
       <Toast toast={toast} onClose={hide} />
