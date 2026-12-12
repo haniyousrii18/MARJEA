@@ -163,6 +163,8 @@ export interface AuthTokenPayload {
   userId: string;
   email: string;
   systemRole: SystemRole;
+  /** The user_sessions row this token belongs to; ending that session ends this token. */
+  sessionId?: string;
   currentOrganizationId?: string;
   currentRole?: CenterRole;
 }

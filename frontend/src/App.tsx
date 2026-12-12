@@ -9,6 +9,7 @@ import { PublicHome } from './pages/PublicHome.js';
 import { WorkflowPage } from './pages/WorkflowPage.js';
 import { LoginPage, type AccessMode } from './pages/LoginPage.js';
 import { ShareView, isShareRoute } from './pages/ShareView.js';
+import { EmergencyView, isEmergencyRoute } from './pages/EmergencyView.js';
 import { PwaPrompts, PWA_RESTORE_KEY } from './pwa/PwaPrompts.js';
 import { InstallProvider } from './pwa/InstallContext.js';
 import './styles/theme.css';
@@ -72,9 +73,12 @@ const MainContent: React.FC = () => {
   const { t } = useLang();
   // A clinician opening a patient's QR link: a standalone, read-only page that needs no account.
   const [sharing, setSharing] = useState(isShareRoute);
+  // Anyone scanning the QR on a patient's physical emergency card: essentials only, no account.
+  const [emergency, setEmergency] = useState(isEmergencyRoute);
   useEffect(() => {
     const onHash = () => {
       setSharing(isShareRoute());
+      setEmergency(isEmergencyRoute());
       const next = parseAccessRoute();
       if (next) {
         setAccess(next);
@@ -90,6 +94,7 @@ const MainContent: React.FC = () => {
     window.scrollTo(0, 0);
   }, [currentView]);
   if (sharing) return <ShareView />;
+  if (emergency) return <EmergencyView />;
 
   const isAuthView = AUTHENTICATED_VIEWS.has(currentView);
 

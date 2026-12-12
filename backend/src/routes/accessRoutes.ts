@@ -270,6 +270,9 @@ accessRouter.post('/reset-password', perIp(15 * 60_000, 30), async (req: Request
       );
       await client.query(`UPDATE auth_tokens SET used_at = NOW() WHERE id = $1`, [t.id]);
       await client.query(`DELETE FROM auth_tokens WHERE user_id = $1 AND purpose = 'reset_password' AND used_at IS NULL`, [t.user_id]);
+      // Every recorded session ends with the reset, so the sessions list never shows a
+      // session whose token the password_changed_at check already refuses.
+      await client.query(`UPDATE user_sessions SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL`, [t.user_id]);
       await client.query('COMMIT');
     } catch (err) {
       await client.query('ROLLBACK');

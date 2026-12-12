@@ -12,7 +12,7 @@ web
 
 - Frontend: React 19, Vite 8, TypeScript, plain CSS design tokens (responsive, bilingual Arabic RTL / English LTR), installable PWA
 - Backend: Node.js, Express 5, TypeScript / ES modules, pg (PostgreSQL driver)
-- Database: PostgreSQL (SQL migrations 001-009; rollbacks for 002-009)
+- Database: PostgreSQL (SQL migrations 001-012; rollbacks for 002-012)
 - Testing: Vitest and Supertest (API, ownership and share tests against a real database), Vitest unit tests
 - Email: SMTP through nodemailer (optional; development prints links)
 - Translation of typed text: local glossary and local machine translation, no AI

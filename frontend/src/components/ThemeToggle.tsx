@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLang } from '../context/LangContext.js';
-import { useTheme, ThemePreference } from '../context/ThemeContext.js';
+import { useTheme } from '../context/ThemeContext.js';
 
 const labels = {
   ar: {
@@ -8,12 +8,14 @@ const labels = {
     switchTo: 'التبديل إلى',
     light: 'الوضع النهاري',
     dark: 'الوضع الليلي',
+    system: 'حسب الجهاز',
   },
   en: {
     group: 'Theme',
     switchTo: 'Switch to',
     light: 'Day mode',
     dark: 'Night mode',
+    system: 'Match device',
   },
 } as const;
 
@@ -30,7 +32,7 @@ const iconProps = {
   focusable: false,
 };
 
-const icons: Record<ThemePreference, React.ReactNode> = {
+const icons: Record<'light' | 'dark', React.ReactNode> = {
   light: (
     <svg {...iconProps}>
       <circle cx="12" cy="12" r="4" />
@@ -44,7 +46,6 @@ const icons: Record<ThemePreference, React.ReactNode> = {
   ),
 };
 
-const next: Record<ThemePreference, ThemePreference> = { light: 'dark', dark: 'light' };
 
 interface ThemeToggleProps {
   compact?: boolean;
@@ -56,9 +57,9 @@ interface ThemeToggleProps {
  */
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({ compact }) => {
   const { lang } = useLang();
-  const { preference, setPreference } = useTheme();
+  const { preference, resolved, setPreference } = useTheme();
   const c = labels[lang];
-  const target = next[preference];
+  const target: 'light' | 'dark' = resolved === 'dark' ? 'light' : 'dark';
   const description = `${c.group}: ${c[preference]}. ${c.switchTo} ${c[target]}`;
 
   return (
