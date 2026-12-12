@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AppIcon, type IconName } from '../AppIcons.js';
+import { formatNum } from '../format.js';
 import { useA } from '../useA.js';
 
 export interface FilterGroup {
@@ -12,85 +13,83 @@ export interface FilterGroup {
   content: React.ReactNode;
 }
 
-const PILL_H = 44;
+const CLOSE_MS = 220;
 
 /**
- * Floating filter: one round button beside the page. Open, it lets a pill hang from the button on a rope for each group,
- * scattered on an arc toward the middle of the page; a pill opens its own controls in a panel above the arc. It owns no
- * filter state: callers pass the controls as `content` and the count as `badge`.
+ * Floating filter: one round button beside the page (the sliders icon, with a badge counting the active filters).
+ * Open, a single glass panel rises from the button over a gently blurred page, holding every group as an organised
+ * section; filters apply as they are chosen and «تطبيق» only closes the panel. It owns no filter state: callers pass
+ * the controls as `content` and the count as `badge`. The same component serves every filtered list in the app.
  */
 export const FloatingFilter: React.FC<{ label: string; groups: FilterGroup[]; badge: number; resetLabel: string; onReset: () => void }> = ({ label, groups, badge, resetLabel, onReset }) => {
   const A = useA();
+  const C = A.health.common;
   const [open, setOpen] = useState(false);
-  const [group, setGroup] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
   const fab = useRef<HTMLButtonElement>(null);
+  const timer = useRef<number | undefined>(undefined);
 
   const close = () => {
-    setOpen(false);
-    setGroup(null);
-    fab.current?.focus();
+    if (!open || closing) return;
+    setClosing(true);
+    timer.current = window.setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+      fab.current?.focus();
+    }, CLOSE_MS);
   };
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (group) setGroup(null);
-        else close();
-      }
+      if (e.key === 'Escape') close();
     };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   });
 
-  const current = groups.find((g) => g.id === group);
-  const items: Array<{ id: string; label: string; icon: IconName; on: boolean; reset?: boolean }> = [
-    ...groups.map((g) => ({ id: g.id, label: g.label, icon: g.icon, on: g.active })),
-    ...(badge > 0 ? [{ id: '__reset', label: resetLabel, icon: 'close' as IconName, on: false, reset: true }] : []),
-  ];
-  // Toward the middle of the page: the pills extend right of the button in Arabic and left of it in English.
-  // One tidy column rising from the button: each pill hangs from its own rope and swings a little further out in the
-  // middle, so nothing overlaps and every pill stays fully on screen.
-  const dir = A.isRtl ? 1 : -1;
-  const n = items.length;
-  const pts = items.map((_, i) => ({
-    x: Math.round(dir * (30 + Math.sin(((i + 0.5) / n) * Math.PI) * 46)),
-    y: 96 + i * 56,
-  }));
-  const top = Math.max(0, ...pts.map((p) => p.y)) + PILL_H / 2 + 14;
-
   // Drawn into the app frame, not into the page: the page fades and slides in on every navigation, and a transformed ancestor
   // would make this fixed button start in the wrong place and glide to its corner.
   return createPortal(
-    <div className="hp-ff" data-open={open || undefined}>
+    <div className="hp-ff" data-open={open && !closing ? true : undefined} data-closing={closing || undefined}>
       {open && <div className="hp-ff-scrim" aria-hidden="true" onClick={close} />}
       {open && (
-        <div className="hp-ff-fan" role="dialog" aria-label={label} style={{ '--top': `${top}px` } as React.CSSProperties}>
-          <svg className="hp-ff-ropes" width="1" height="1" aria-hidden="true">
-            {pts.map((p, i) => (
-              <path key={items[i].id} className="hp-ff-rope" pathLength={1} d={`M0 0 C 0 ${-p.y * 0.55} ${p.x * 0.5} ${-p.y} ${p.x} ${-p.y}`} style={{ '--i': i } as React.CSSProperties} />
+        <div className="hp-ff-glass" role="dialog" aria-label={label}>
+          <div className="hp-ff-head">
+            <h2>{label}</h2>
+            {badge > 0 && (
+              <button type="button" className="hp-ff-clear" onClick={onReset}>
+                {resetLabel}
+              </button>
+            )}
+          </div>
+          <div className="hp-ff-sections">
+            {groups.map((g, i) => (
+              <section key={g.id} className="hp-ff-section" style={{ '--i': i } as React.CSSProperties} aria-label={g.label}>
+                <h3>
+                  <AppIcon name={g.icon} size={15} />
+                  {g.label}
+                  {g.active && <span className="hp-ff-dot" aria-hidden="true" />}
+                </h3>
+                {g.content}
+              </section>
             ))}
-          </svg>
-          {current && <div className="hp-ff-panel">{current.content}</div>}
-          {items.map((it, i) => (
-            <div key={it.id} className="hp-ff-node" style={{ '--x': `${pts[i].x}px`, '--y': `${-pts[i].y}px`, '--i': i } as React.CSSProperties}>
-              <span className="hp-ff-bob" data-dir={dir} style={{ '--i': i } as React.CSSProperties}>
-                <button
-                  type="button"
-                  className={`hp-ff-pill${it.reset ? ' hp-ff-reset' : ''}`}
-                  aria-expanded={it.reset ? undefined : group === it.id}
-                  data-on={it.on || undefined}
-                  onClick={() => (it.reset ? onReset() : setGroup(group === it.id ? null : it.id))}
-                >
-                  <AppIcon name={it.icon} size={16} />
-                  {it.label}
-                </button>
-              </span>
-            </div>
-          ))}
+          </div>
+          <div className="hp-ff-foot">
+            {badge > 0 && (
+              <button type="button" className="hp-ff-reset-btn" onClick={onReset}>
+                {resetLabel}
+              </button>
+            )}
+            <button type="button" className="hp-ff-apply" onClick={close}>
+              {C.apply}
+            </button>
+          </div>
         </div>
       )}
-      <button ref={fab} type="button" className="hp-ff-fab" aria-label={label} aria-haspopup="dialog" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>
+      <button ref={fab} type="button" className="hp-ff-fab" aria-label={label} aria-haspopup="dialog" aria-expanded={open && !closing} onClick={() => (open ? close() : setOpen(true))}>
         <span className="hp-ff-ico hp-ff-ico--open" aria-hidden="true">
           <AppIcon name="settings" size={24} />
         </span>
@@ -99,7 +98,7 @@ export const FloatingFilter: React.FC<{ label: string; groups: FilterGroup[]; ba
         </span>
         {badge > 0 && (
           <span className="hp-ff-badge" aria-live="polite">
-            {badge}
+            {formatNum(A.lang, badge)}
           </span>
         )}
       </button>
