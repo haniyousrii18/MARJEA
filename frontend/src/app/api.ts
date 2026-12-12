@@ -154,3 +154,43 @@ export function useDownload() {
     [token, currentOrgId],
   );
 }
+
+/**
+ * Downloads a protected file from any authenticated route (data export, like the document download above):
+ * the bytes are read into memory, offered to the browser as a download, and released. Nothing is cached.
+ */
+export function useFileDownload() {
+  const { token } = useAuth();
+  return useCallback(
+    async (path: string, fileName: string): Promise<ApiFailure | null> => {
+      const headers: Record<string, string> = {};
+      if (token) headers.Authorization = `Bearer ${token}`;
+      let res: Response;
+      try {
+        res = await fetch(path, { headers });
+      } catch {
+        return { status: 0, code: 'NETWORK', message: 'Network error' };
+      }
+      if (!res.ok) {
+        let json: any = null;
+        try {
+          json = await res.json();
+        } catch {
+          /* no body */
+        }
+        if (res.status === 401) window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+        return { status: res.status, code: json?.error?.code || 'ERROR', message: json?.error?.message || res.statusText };
+      }
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      return null;
+    },
+    [token],
+  );
+}

@@ -74,6 +74,7 @@ const ar = {
     'account.password_changed': { title: 'تم تغيير كلمة المرور', body: 'تغيّرت كلمة مرور حسابك.' },
     'reminder.visit': { title: 'تذكير بزيارتك', body: 'زيارتك المسجَّلة يوم {date}.' },
     'reminder.refill': { title: 'تذكير بإعادة صرف دواء', body: 'موعد إعادة الصرف يوم {date}.' },
+    'reminder.measurement': { title: 'تذكير بالقياس', body: 'ما سجّلتش قياس من أسبوع. سجّل قياسك الجديد في سجلك.' },
   },
 };
 
@@ -150,6 +151,7 @@ const en: typeof ar = {
     'account.password_changed': { title: 'Password changed', body: 'Your account password was changed.' },
     'reminder.visit': { title: 'Visit reminder', body: 'Your recorded visit is on {date}.' },
     'reminder.refill': { title: 'Refill reminder', body: 'The refill date is {date}.' },
+    'reminder.measurement': { title: 'Measurement reminder', body: 'No measurement recorded for a week. Add your new measurement to your record.' },
   },
 };
 
