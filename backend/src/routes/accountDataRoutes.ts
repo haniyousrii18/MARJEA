@@ -54,7 +54,7 @@ accountDataRouter.get('/export/pdf', exportLimit, async (req: Request, res: Resp
   try {
     const data = await collectPatientExport(req.user!.patientProfileId!);
     const pdf = await buildSummaryPdf(data, langOf(req));
-    auditExport(req, 'pdf');
+    await auditExport(req, 'pdf');
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="marjea-record-${fileDay(data.generatedAt)}.pdf"`);
     res.setHeader('Cache-Control', 'no-store');
@@ -68,7 +68,7 @@ accountDataRouter.get('/export/pdf', exportLimit, async (req: Request, res: Resp
 accountDataRouter.get('/export/fhir', exportLimit, async (req: Request, res: Response): Promise<void> => {
   try {
     const data = await collectPatientExport(req.user!.patientProfileId!);
-    auditExport(req, 'fhir');
+    await auditExport(req, 'fhir');
     res.setHeader('Content-Type', 'application/fhir+json; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="marjea-record-${fileDay(data.generatedAt)}.fhir.json"`);
     res.setHeader('Cache-Control', 'no-store');
