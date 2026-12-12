@@ -191,6 +191,9 @@ export const PrivacySection: React.FC<{ navigate: (route: string) => void; accou
 
   return (
     <>
+      {/* Emergency card first, then active shares (Mostafa's approved order). */}
+      {account.isPatient && <EmergencyCardSection />}
+
       <div className="na-set-group">
         <h3 className="na-set-group-h">{P.sharesGroup}</h3>
         {flash && (
@@ -244,8 +247,6 @@ export const PrivacySection: React.FC<{ navigate: (route: string) => void; accou
 
       {account.isPatient && (
         <>
-          <EmergencyCardSection />
-
           <div className="na-set-group">
             <h3 className="na-set-group-h">{P.dataGroup}</h3>
             <div className="na-set-row">

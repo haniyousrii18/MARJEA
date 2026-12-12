@@ -31,9 +31,9 @@ const QrImage: React.FC<{ value: string; label: string }> = ({ value, label }) =
   return src ? <img className="na-emg-qr" src={src} width={320} height={320} alt={label} /> : <div className="na-emg-qr na-emg-qr--wait" aria-hidden="true" />;
 };
 
-/** The physical card, as printed: name, big blood type, allergies and conditions in words (so it
- *  still helps with no phone or no connection), the QR, and the emergency contact. Paper colours
- *  in both themes — what prints is what is shown. */
+/** The physical card: name, big blood type, allergies and conditions in words (so it still
+ *  helps with no phone or no connection), the QR, and the emergency contact. The preview
+ *  follows the app theme; printing forces the white paper version (emergency.css). */
 const PrintableCard: React.FC<{ issued: IssuedEmergencyCard }> = ({ issued }) => {
   const A = useA();
   const P = A.settings.privacyTab;

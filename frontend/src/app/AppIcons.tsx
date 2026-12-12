@@ -4,7 +4,7 @@ export type IconName =
   | 'home' | 'summary' | 'timeline' | 'documents' | 'pill' | 'calendar' | 'message' | 'shield' | 'search' | 'checks'
   | 'folder' | 'link' | 'clock' | 'plus' | 'door' | 'building' | 'chart' | 'users' | 'scroll' | 'inbox' | 'menu'
   | 'close' | 'chevron' | 'logout' | 'globe' | 'collapse' | 'sun' | 'moon' | 'system' | 'user' | 'alert' | 'check'
-  | 'visit' | 'heart' | 'phone' | 'info' | 'flask' | 'download' | 'external' | 'refresh' | 'lock' | 'pulse' | 'upload' | 'settings' | 'bell' | 'archive' | 'list' | 'grid' | 'more';
+  | 'visit' | 'stethoscope' | 'heart' | 'phone' | 'info' | 'flask' | 'download' | 'external' | 'refresh' | 'lock' | 'pulse' | 'upload' | 'settings' | 'bell' | 'archive' | 'list' | 'grid' | 'more';
 
 const paths: Record<IconName, React.ReactNode> = {
   heart: <path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z" />,
@@ -48,6 +48,7 @@ const paths: Record<IconName, React.ReactNode> = {
   alert: <><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.01" /></>,
   check: <path d="M5 12l5 5 9-10" />,
   visit: <><path d="M5 4h10l4 4v12H5z" /><path d="M9 13h6M12 10v6" /></>,
+  stethoscope: <><path d="M6 3v5a4 4 0 0 0 8 0V3" /><path d="M6 3H4.5M14 3h1.5" /><path d="M10 12v3a5 5 0 0 0 10 0v-1" /><circle cx="20" cy="11" r="2" /></>,
   flask: <><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" /><path d="M8 15h8" /></>,
   download: <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />,
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />,
