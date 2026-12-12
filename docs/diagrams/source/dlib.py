@@ -1,6 +1,7 @@
 """Small SVG toolkit for the Marjea diagrams: millimetre units, A4-portrait book page, site colours used sparingly."""
 import html
 import math
+import re
 
 INK = '#25312f'
 LN = '#46544f'
@@ -9,6 +10,8 @@ T1 = '#f1f8f6'      # lightest site tint
 T2 = '#dff0eb'      # key element tint
 G1 = '#f6f8f8'
 MUT = '#5f6d69'
+TFILL = '#fdf0cf'    # target scope fill
+TSTK = '#8a5a00'     # target scope outline
 CW = 0.52           # average character width as a share of the font size (Arial)
 
 KIND = {
@@ -62,10 +65,15 @@ class Svg:
         if need > avail:
             self.warn.append(f'{id}: text {need:.1f}mm > {avail:.1f}mm ({str(t)[:30]!r})')
 
+    def tag(self, x, y):
+        """Small TARGET tab whose left edge is at x and whose top is y."""
+        self.o.append(f'<rect x="{f(x)}" y="{f(y)}" width="12.8" height="3.9" rx=".8" fill="{TSTK}"/>')
+        self.o.append(f'<text x="{f(x + 6.4)}" y="{f(y + 2.8)}" text-anchor="middle" fill="#fff" style="font-size:2.5px;font-weight:700">TARGET</text>')
+
     # ---------------------------------------------------------------- shapes
     def box(self, id, x, y, w, h, t='', kind='plain', size=2.4, bold=False, r=1.3, dash=False, shape='rect', sw=0.32, tcolor=INK):
         fill, stroke = KIND[kind]
-        d = ' stroke-dasharray="1.4 1"' if dash else ''
+        d = ''
         if shape == 'rect':
             self.o.append(f'<rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}" rx="{f(r)}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
             avail = w - 2
@@ -155,7 +163,10 @@ class Svg:
             f'<marker id="ao" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="2.5" markerHeight="2.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,1 L9.5,5 L0.5,9" fill="none" stroke="{LN}" stroke-width="1.3"/></marker>'
             '</defs>'
         )
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(self.w)} {f(self.h)}" data-h="{f(self.h)}" font-family="Arial, Helvetica, sans-serif">{defs}{"".join(self.o)}</svg>'
+        body = ''.join(self.o)
+        lo = getattr(self, 'minfont', 2.0)   # nothing is drawn smaller than this (mm in the drawing units)
+        body = re.sub(r'font-size:([\d.]+)px', lambda m: 'font-size:' + f(max(float(m.group(1)), lo)) + 'px', body)
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(self.w)} {f(self.h)}" data-h="{f(self.h)}" font-family="Arial, Helvetica, sans-serif">{defs}{body}</svg>'
 
 
 # ------------------------------------------------------------------ page
@@ -192,3 +203,64 @@ def page_html(title, pages):
     """pages: list of html strings (each already a full .page content)."""
     body = ''.join(f'<section class="page">{p}</section>' for p in pages)
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><style>{CSS}</style></head><body>{body}</body></html>'
+
+
+def collisions(svg):
+    """List free-standing labels (halo text) that touch a line, a shape outline or another label."""
+    import math
+    num = r'-?[\d.]+'
+    segs = []
+
+    def ring(pts):
+        segs.extend(zip(pts, pts[1:] + pts[:1]))
+
+    for m in re.finditer(r'<path d="M([^a-zA-Z"]+(?:L[^a-zA-Z"]+)*)"', svg):
+        pts = [(float(a), float(b)) for a, b in re.findall(rf'({num}),({num})', m.group(1))]
+        segs.extend(zip(pts, pts[1:]))
+    for m in re.finditer(rf'<line x1="({num})" y1="({num})" x2="({num})" y2="({num})"', svg):
+        a, b, c, d = map(float, m.groups())
+        segs.append(((a, b), (c, d)))
+    for m in re.finditer(rf'<rect x="({num})" y="({num})" width="({num})" height="({num})"', svg):
+        x, y, w, h = map(float, m.groups())
+        ring([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+    for m in re.finditer(rf'<ellipse cx="({num})" cy="({num})" rx="({num})" ry="({num})"', svg):
+        cx, cy, rx, ry = map(float, m.groups())
+        ring([(cx + rx * math.cos(t * math.pi / 12), cy + ry * math.sin(t * math.pi / 12)) for t in range(24)])
+    for m in re.finditer(r'<polygon points="([^"]+)"', svg):
+        ring([tuple(map(float, p.split(','))) for p in m.group(1).split()])
+    labels = []
+    for m in re.finditer(r'<text x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)"[^>]*?style="font-size:([\d.]+)px;[^"]*stroke:#fff[^"]*">(.*?)</text>', svg):
+        x, y, anc, size, body = m.groups()
+        x, y, size = float(x), float(y), float(size)
+        lines = re.findall(r'<tspan[^>]*>(.*?)</tspan>', body)
+        w = max(len(l) for l in lines) * size * 0.5
+        h = len(lines) * size * 1.2
+        x0 = x - w / 2 if anc == 'middle' else x if anc == 'start' else x - w
+        labels.append((x0, y - size * 0.8, x0 + w, y - size * 0.8 + h, lines[0]))
+
+    def hit(bb, a, b):
+        x0, y0, x1, y1 = bb
+        lo, hi = 0.0, 1.0
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+            if p == 0:
+                if q < 0:
+                    return False
+            else:
+                t = q / p
+                if p < 0:
+                    lo = max(lo, t)
+                else:
+                    hi = min(hi, t)
+        return lo <= hi
+
+    out = []
+    for i, (x0, y0, x1, y1, t) in enumerate(labels):
+        bb = (x0 + .15, y0 + .5, x1 - .15, y1 - .3)
+        bad = [(a, b) for a, b in segs if hit(bb, a, b)]
+        if bad:
+            out.append(f'label touches a line: {t!r} {bb} {bad[0]}')
+        for (a0, b0, a1, b1, u) in labels[i + 1:]:
+            if x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1:
+                out.append(f'labels overlap: {t!r} / {u!r}')
+    return out
