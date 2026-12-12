@@ -15,13 +15,13 @@ Express API  ── auth (JWT, IAuthProvider) ── ownership check per query (
    ├─ account access (sign-up, email confirmation, password reset) ──► mail service (SMTP)
    └─ rate limiter, audit log (ids and kinds only)
         |
-PostgreSQL (migrations 001-009)         Protected file store (outside the web root)
+PostgreSQL (migrations 001-012)         Protected file store (outside the web root)
                                         SMTP server (account email, optional)
 ```
 
 - **Frontend:** `frontend/src/app` (signed-in app, hash router `#/patient/...`), `app/health` (the screens), `pages/ShareView.tsx` (clinician page at `#/share/<token>`; the fragment never reaches a server). Strings: `app/i18n` (Arabic is the source, English is typed against it).
 - **Backend:** `backend/src/routes` (record, search, vault, prep, shares, assistant, translations, documents, portal, account, notifications, auth, access), `services/health` (input validation, record context, summary builder, safety, assistant, share tokens), `services/ai` (provider adapters), `services/translation` (glossary, local engine, quality gate), `services/mail` (SMTP, dev and off modes), `services/search` (bilingual record search), `services/names` (a name in Arabic and English letters), `services/passwordPolicy.ts`.
-- **Database:** see [database-erd.md](database-erd.md) and the [ERD diagram](../diagrams/exports/12-erd.png). Patient-owned tables: `health_entries`, `symptom_reports`, `documents` (+`document_links`, `document_facts`), `visit_preps`, `record_shares` (+`share_documents`, `share_access_events`), `ai_interactions`, `content_translations`; account tables `users` and `auth_tokens`.
+- **Database:** see [database-erd.md](database-erd.md) and the [ERD diagram](../diagrams/exports/png/7-erd.png). Patient-owned tables: `health_entries`, `symptom_reports`, `documents` (+`document_links`, `document_facts`), `visit_preps`, `record_shares` (+`share_documents`, `share_access_events`), `ai_interactions`, `content_translations`; account tables `users` and `auth_tokens`.
 - **Storage:** random-UUID file names under `STORAGE_DIR`, served only through authorized routes; a share can stream only the documents granted to it.
 
 ## 2. Key decisions

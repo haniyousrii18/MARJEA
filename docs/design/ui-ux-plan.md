@@ -2,7 +2,20 @@
 
 **Status of this document:** planning and design proposal for a development phase. Every screen, flow, token and interaction below is **proposed design work**, drafted in Figma for the team to review, correct and approve. The prototype is a visual simulation for review and usability feedback. It connects to no database and sends nothing.
 
-**Date:** 3 December 2026.
+**Date:** 3 December 2026. **Updated:** 11 December 2026, to match the application as it is now on the project machine (migrations 001 to 012, the frontend redesign pass, two-step sign-up with Google sign-in, the always-on assistant, the capsule top bar, Inter for Latin text and the new logo mark).
+
+**What changed since 3 December, and where this document was updated**
+
+| Change in the application | Updated in |
+|---|---|
+| The assistant is always on for every patient; there is no switch and no off state. Settings only shows its status | 3.1, A3, J6, 4.2, A14, A20, Settings tab |
+| Registration is a two-step form (basics, then emergency contact and optional health data); stronger password rule; Google sign-in and a completion screen, shown only when the server has Google configured | 3.1, P3, P4, P4a |
+| Home was redesigned: one next step, status tiles, blood-pressure card, common tasks, medicines, profile card, results and a month calendar | 4.2, A1 |
+| A floating assistant panel opens from any screen and from the Home capability chips | 4.2, A14 |
+| Replies can be read aloud | A14 |
+| Top bar controls (language, theme, account, bell) share one capsule shape | 4.2, components |
+| English and other Latin text use Inter (self-hosted); Arabic is unchanged; new vector logo mark | Typography, Imagery |
+| Document type is suggested by a local classifier; visit-summary and assistant answers can draw on a medical knowledge library | A9, A14 |
 
 **Labels used throughout**
 
@@ -81,12 +94,13 @@
 
 - The patient is the only signed-in user. The clinician has no account and sees only what was approved. [Fact]
 - No clinic, hospital, doctor or admin workspaces. No clinician accounts. [Fact]
-- Not offered (future): email or push reminders, server transcription, FHIR import/export, external identity provider, account-deletion path. [Fact]
-- The assistant is not yet in operation: it needs a provider and the patient's own switch, has no write ability, and gives fixed answers for emergency wording and advice requests. [Fact]
+- Not offered (future): email or push reminders, server transcription, FHIR import/export, account-deletion path. Sign-in with Google is offered when the server has it configured; the button is absent otherwise. [Fact]
+- The assistant is always on for every patient: there is no switch to turn it on or off. It needs an AI provider on the server; when none is connected it says so and everything else keeps working. It has no write ability and gives fixed answers for emergency wording and advice requests. Each AI task still runs only after the patient allows it, and its result is applied only if the patient accepts it. [Fact]
 - Uploads: PDF, PNG or JPEG up to 4 MB. [Fact]
 - QR share: needs an approved summary and explicit confirmation; patient picks documents, identity on/off, duration (1 hour up to a configured maximum; the user guide says 7 days by default); the code is shown once; revoke is instant. [Fact]
-- Passwords: at least 8 characters with a letter and a number. Confirmation link: 24 hours, single use. Reset link: 1 hour, single use, signs out other devices. Answers never reveal whether an account exists. [Fact]
+- Passwords: at least 8 characters with a letter, a number and a symbol (! @ # $ * - _). Confirmation link: 24 hours, single use. Reset link: 1 hour, single use, signs out other devices. Answers never reveal whether an account exists. [Fact]
 - A name is kept in Arabic and Latin letters and can be changed once every 30 days. [Fact]
+- Registration collects, in two steps: first name, family name, phone and date of birth; then an emergency contact (name and phone), blood group, height and weight, which are optional. The same intake form completes a profile after Google sign-in. [Fact]
 - Only synthetic data. No regulatory compliance claim. Safety wording has not been clinically reviewed. [Fact]
 - Light and dark themes: one saved preference; until chosen, the device preference applies; switch in the top bar and public site bar, and in Settings; a QR link opens the clinician page in the patient's theme; the theme file keeps the printed sheet and the QR code paper white in both. [Fact] **So theme switching is a documented feature and belongs in the prototype.**
 
@@ -117,7 +131,7 @@ Also seen in a reference image: the English sidebar label "Sharing & access hist
 |---|---|---|
 | A1 | Arabic is the primary build; English counterparts exist for the default desktop and phone frames, linked by the language button | Arabic frames are first-class, not a late mirror |
 | A2 | Sample patient is fictional: «محمد المنصور» (demo data), with an example.com address | Realistic content without real data |
-| A3 | The assistant appears in two states, **off/not connected** (default) and **on**, with scripted sample answers clearly marked "sample answer" | To demonstrate the flow without implying a live model |
+| A3 | The assistant appears in two states, **available** (default) and **unavailable** (no AI provider on the server), with scripted sample answers clearly marked "sample answer" | To demonstrate the flow without implying a live model |
 | A4 | Phone/tablet boundary at 720px | The references give desktop breakpoints but not this one |
 | A5 | "Readings to confirm" is a modal or full screen opened from a document | To show confirm and dismiss one at a time |
 
@@ -168,12 +182,14 @@ flowchart TD
 |---|---|
 | Primary (patient) | Home · Health profile · Timeline · Documents · Visits & preparation · Assistant · Sharing |
 | Account group, pinned at the foot | Notifications (unread badge) · Settings · Sign out |
-| Global top bar | Navigation toggle · page name · record search · notifications · language · theme · account |
-| Secondary | Profile tabs: Conditions, Medicines, Allergies, Procedures, Measurements, Visits. Assistant tabs: Ask, Record a symptom, Search. Settings tabs: Profile, Contact, Privacy & assistant, Security, Preferences |
+| Global top bar | Navigation toggle · page name · record search · notifications · language · theme · account. Language, theme and account are capsules with the same shape and fill as the Sign in button; the bell takes that shape too |
+| Secondary | Profile tabs: Conditions, Medicines, Allergies, Procedures, Measurements, Visits. Assistant tabs: Ask, Record a symptom, Search. Settings tabs: Profile, Contact, Privacy & assistant (status only, no switch), Security, Preferences |
 | Public | Brand · How it works · Install (when available) · theme · language · Sign in / Create account. No hamburger [Fact] |
 | Clinician | No navigation. One scrolling page, with language, theme [Assumption] and print |
 
-**Content priority on Home:** next visit (with one filled action) → four quick actions (record symptom, add document, ask assistant, prepare visit) → blood-pressure card → waiting for you (unconfirmed readings, draft summary, active links) → recent timeline.
+**Content priority on Home (redesigned):** greeting and date → one next step (next visit to prepare for, a result to review, a medicine running out, a draft summary to finish, or "Nothing is waiting for you") with "Also waiting" beneath it → four status tiles (next visit, medicines, readings to review, documents) → blood-pressure card → common tasks (record a symptom, add a document, ask the assistant, prepare a visit) → medicines and profile cards → recent results → month calendar. A strip of assistant suggestions opens the floating assistant panel with a ready question.
+
+**Floating assistant.** A launcher on every signed-in screen opens a side panel over the same engine and the same safety path as the Assistant page, with three quick questions (last test, medicines, prepare for a visit) and the symptom form inside the panel.
 
 ### 4.3 How users move
 
@@ -294,11 +310,10 @@ Alternates: invalid, expired, revoked, offline (Retry), too many attempts. None 
 
 ### J6. Ask the assistant
 
-1. Assistant → if off: explanation of what is off and what still works, with a route to Settings.
-2. Settings → Privacy & assistant → switch on (consent).
-3. Ask a question → loading → answer with source chips, or **Not recorded**.
-4. Tap a source → opens the record item.
-5. Ask to record a symptom → one question at a time → dashed **draft card** → Review → Save.
+1. Assistant (page or the floating panel) → if the server has no AI provider: a notice saying so and what still works. There is no switch to turn it on.
+2. Ask a question → loading → answer with source chips, or **Not recorded**.
+3. Tap a source → opens the record item. A reply can be read aloud.
+4. Ask to record a symptom → one question at a time → dashed **draft card** → Review → Save.
 
 Alternates: advice or dose request → fixed refusal; emergency phrase → fixed emergency message (bordered, tinted, prefixed "!"); timeout or hourly limit → error with Retry; navigation request → "Open Documents?" and the patient confirms.
 
@@ -326,7 +341,8 @@ Every R and O screen is designed in **both** Light and Dark.
 | P1 | Landing | Visitor, first contact | Brand, one-sentence value, record illustration, five-step journey | Create account / Sign in | Install button only when available | O |
 | P2 | How it works | Visitor | Five steps, each saying who decides | Create account / Back | — | O |
 | P3 | Sign in | Returning patient | Email, password, keep me signed in, forgot link | Sign in / Create account | Default, loading, wrong credentials, email not confirmed | R |
-| P4 | Create account | New patient | Email, name, password and its rule | Create / Sign in | Field errors, loading, email not configured | O |
+| P4 | Create account, step 1 | New patient | First and family name, phone, email, password with confirmation and its rule, date of birth, "step 1 of 2"; a "Sign up with Google" button below when configured | Continue / Sign in | Field errors, loading, email not configured | O |
+| P4a | Create account, step 2; Google completion | New patient | Emergency contact (name, phone), blood group, height, weight; the same form completes a Google profile | Create account / Back | Field errors (a server error on a step-1 field returns to step 1), loading | O |
 | P5 | Check email / verify result | After sign-up or link | Neutral message, link lifetime | Sign in / Send again | Sent, verified, link expired or used | O |
 | P6 | Forgot password | Locked-out patient | Email | Send link / Back | Neutral confirmation, rate limited, email not configured | O |
 | P7 | New password | From reset link | New password and rule | Save / — | Success (other devices signed out), expired link | O |
@@ -348,13 +364,13 @@ Every R and O screen is designed in **both** Light and Dark.
 | A11 | New preparation (modal) | Start | Date or none, reason | Create draft / Cancel | Validation, creating | R |
 | A12 | Summary editor | Editing | Approval notice, reason, overview, sections with source, documents | Share with a doctor, Preview, Save, Approve / Start again | Draft, approved (editing returns it to draft), saving, empty section | R |
 | A13 | Preview and approve | Before approval | Paper-style view exactly as the clinician reads | Approve / Back to edit | Confirm dialog, approved, error | R |
-| A14 | Assistant | Questions and capture | Tabs Ask, Record, Search; grounding notice; thread; sources aside | Send | Off, not connected (drawn), thinking, answer, not recorded, refusal, emergency, draft card, error | R |
+| A14 | Assistant | Questions and capture | Tabs Ask, Record, Search; grounding notice; thread; sources aside | Send | Unavailable (no AI provider, drawn), thinking, answer with read-aloud, not recorded, refusal, emergency, draft card, error | R |
 | A15 | Sharing | Control centre | Active and ended links, times opened | Share with a doctor / Revoke, History | Empty, no approved summary, revoked, expired | R |
 | A16 | Create share (large modal) | Choosing | Numbered steps: summary, documents, duration select, identity checkbox, link name | Create QR / Cancel | Validation, confirm dialog, creating, failed | R |
 | A17 | QR code (modal) | Just created | QR on white, end time, shown-once warning, link field | Done / Copy, Print, Revoke now | Copied, revoke confirm | R |
 | A18 | Access history (modal) | Checking | Event, time, device class; no addresses or content | Close | Not opened yet, denied attempt | R |
 | A19 | Notifications | From bell | All, unread, archived; filter, search | Open / Mark all read, Archive | Empty, unread | O |
-| A20 | Settings | Account | Five tabs; names in two scripts; theme and language in Preferences | Save / Cancel | Saved, error, name change locked, assistant switch | R (Preferences, Privacy), O (rest) |
+| A20 | Settings | Account | Five tabs; names in two scripts; theme and language in Preferences | Save / Cancel | Saved, error, name change locked, assistant status (no switch) | R (Preferences, Privacy), O (rest) |
 | A21 | Search results (overlay) | Any screen | Results grouped by type, match highlighted, original text | Open result / Clear | Typing, loading, none, error | O |
 | A22 | More drawer | Phone and tablet | Full navigation, account group | Navigate / Close | Unread badge | R |
 
@@ -417,7 +433,7 @@ Widths: "full" means fill container inside 16 margins. Heights: controls 48, com
 
 **P3 Sign in.** Site bar → card: title, email, password with show toggle, "keep me signed in" checkbox, primary full "Sign in", "Forgot password?" link, divider, "Create account". Error banner sits above the fields. Desktop: art panel beside card.
 
-**P4 Create account.** Card: name, email, password with rule text under it → primary "Create account" → "Sign in" link. "Email is not set up" notice replaces the button area in that state.
+**P4 Create account (two steps, each fits without scrolling).** Step 1: first and family name, phone, email, password and its confirmation with the rule "at least 8 characters, with a letter, a number and a symbol", date of birth → two dots and "step 1 of 2" → "Continue" → the Google sign-up button (only when configured) → "Sign in" link. **P4a** step 2: emergency contact name and phone first, then the optional section (blood group, height, weight) → "Back" keeps every answer → "Create account". "Email is not set up" notice replaces the button area in that state.
 
 **P5 Check email / verify.** Card: icon, title, neutral sentence, "link valid 24 hours", primary "Back to sign in", quiet "Send it again". Variants: verified, expired.
 
@@ -441,7 +457,7 @@ Widths: "full" means fill container inside 16 margins. Heights: controls 48, com
 
 **A8 Add document.** Modal: two large choices "Choose file" and "Take photo" → "PDF, PNG or JPEG, up to 4 MB" → title, type, date, provider → Cancel / Save. Progress bar replaces the footer text during upload.
 
-**A9 Suggestions from a document.** Modal over Documents: title and document name → warning box → one dashed card per suggestion: "machine reading, unconfirmed" pill, kind, page, value, quoted passage, **Add to my record** / Dismiss.
+**A9 Suggestions from a document.** The document type is suggested by a local classifier and the patient can change it. Modal over Documents: title and document name → warning box → one dashed card per suggestion: "machine reading, unconfirmed" pill, kind, page, value, quoted passage, **Add to my record** / Dismiss.
 
 **A10 Visits.** Page head + "Prepare for a visit" → upcoming (date tile, reason) → summaries with Draft or Approved pill.
 
@@ -451,7 +467,7 @@ Widths: "full" means fill container inside 16 margins. Heights: controls 48, com
 
 **A13 Preview and approve.** White sheet: title, date, allergies block, sections, sources → sticky footer Back to edit / **Approve**.
 
-**A14 Assistant.** Off notice saying what is off and what still works → tabs Ask / Record a symptom / Search my record → panel with grounding notice, thread and composer; sources aside on desktop.
+**A14 Assistant.** Unavailable notice (only when the server has no AI provider) saying what still works → tabs Ask / Record a symptom / Search my record → panel with grounding notice, thread and composer; sources aside on desktop. Each reply has a read-aloud control, and answers can draw on a medical knowledge library with the source named. The same chat opens in the floating panel from any screen.
 
 **A15 Sharing.** Page head + "Share with a doctor" → "Active" rows: summary name, ends at, times opened, History, **Revoke** → "Ended" rows with Revoked or Expired pill.
 
@@ -463,7 +479,7 @@ Widths: "full" means fill container inside 16 margins. Heights: controls 48, com
 
 **A19 Notifications.** Tabs All / Unread / Archived → type filter, search → rows: glyph + "Unread" word, title, time, action button separate from row body.
 
-**A20 Settings.** Identity header (initials, name, email) → tabs: vertical list from 900 up, scrolling row below. Panels: Profile (names in both scripts, next allowed change date), Contact, Privacy & assistant (switch), Security (change password), Preferences (Theme: Light / Dark; Language). Labels, values and feedback only; no explanatory copy. [Fact]
+**A20 Settings.** Identity header (initials, name, email) → tabs: vertical list from 900 up, scrolling row below. Panels: Profile (names in both scripts, next allowed change date), Contact, Privacy & assistant (assistant status, links to Sharing and the deleted documents, what is stored), Security (change password), Preferences (Theme: Light / Dark; Language). Labels, values and feedback only; no explanatory copy. [Fact]
 
 **A21 Search.** Phone: field under the top bar with grouped results in the page; the tab bar stays. Desktop: dropdown under the top-bar field.
 
@@ -489,11 +505,11 @@ Widths: "full" means fill container inside 16 margins. Heights: controls 48, com
 
 | Aspect | Direction |
 |---|---|
-| Typography | Arabic headings Cairo, Arabic body IBM Plex Sans Arabic; all English text Nyoetes; wordmark El Messiri [Fact]. The Figma connection did not offer IBM Plex Sans Arabic, so the draft frames use **Noto Sans Arabic** for Arabic body text. Swap it if your font picker has IBM Plex Sans Arabic |
+| Typography | Arabic headings Cairo, Arabic body IBM Plex Sans Arabic; all Latin text, in English and inside Arabic sentences, Inter (self-hosted subset; Arabic glyphs are untouched); wordmark El Messiri [Fact]. The Figma connection did not offer IBM Plex Sans Arabic, so the draft frames use **Noto Sans Arabic** for Arabic body text. Swap it if your font picker has IBM Plex Sans Arabic |
 | Colour | Teal for action and selection only. Amber needs review, green confirmed, red danger or revoke, teal information, grey neutral; always with a word or glyph [Fact] |
 | Spacing | 4 base; 12 between items, 28 between sections [Fact] |
 | Icons | One outline set, 20 in controls, 24 in navigation, 1.75 stroke [Proposed value]. Mirror directional icons (back, chevron) in Arabic; do not mirror clocks, logos, check marks |
-| Imagery | Landing record illustration and logo only. No stock medical photos [Rec] |
+| Imagery | Landing record illustration and the new vector logo mark (light and dark builds) only. No stock medical photos [Rec] |
 | Surfaces | Glass on sidebar and top bar; solid, hairline cards for content; raised surface for menus and dialogs |
 | Hierarchy | One filled primary action per page [Fact]; hero is the only large coloured block |
 | Numbers | Arabic-Indic digits in the Arabic UI; dates, units and phone numbers set left-to-right inside Arabic [Fact] |
