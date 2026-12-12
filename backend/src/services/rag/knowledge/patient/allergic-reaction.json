@@ -1,0 +1,44 @@
+{
+  "slug": "allergic-reaction",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/allergy.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "ردود الفعل التحسسية وعلامات الحساسية المفرطة",
+    "en": "Allergic reactions and anaphylaxis warning signs"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ما الحساسية؟",
+        "text": "الحساسية رد فعل مبالغ فيه من جهاز المناعة تجاه مادة غير ضارة عادة، مثل حبوب اللقاح أو الغبار أو بعض الأطعمة أو الأدوية أو لسعات الحشرات. قد تسبب عطساً وحكة في العينين والجلد وسيلان الأنف وطفحاً جلدياً. تختلف الشدة من شخص لآخر ومن مرة لأخرى؛ فتفاعل خفيف سابق لا يضمن أن التفاعل التالي سيكون خفيفاً. تسجيل المادة المسببة وطبيعة التفاعل في ملفك الصحي وإخبار الأطباء والصيدلي به يساعد على تجنب التعرض الخطر مستقبلاً. اختبارات الحساسية عند اختصاصي قد تساعد في تأكيد المسبب عندما تكون القصة غير واضحة أو الخطر كبيراً."
+      },
+      {
+        "heading": "الحساسية المفرطة: علامات الخطر",
+        "text": "الحساسية المفرطة تفاعل شديد سريع قد يهدد الحياة، وعلاماتها صعوبة التنفس أو صفير أو تورم الشفتين أو اللسان أو الحلق أو صعوبة البلع أو دوخة أو إغماء أو طفح منتشر مع قيء أو ألم بطن. عند ظهور هذه العلامات اتصل بالإسعاف فوراً، واستخدم قلم الأدرينالين الذاتي إن كان موصوفاً لك ومتاحاً، دون انتظار تحسن الأعراض. الاستلقاء مع رفع الساقين يناسب معظم الحالات ما لم يكن التنفس صعباً فيُفضّل الجلوس. حتى بعد التحسن، يلزم تقييم في المستشفى لأن الأعراض قد تعود. علّم أطفالك وأسرتك قراءة ملصقات الطعام والسؤال عن المكونات، فالوقاية اليومية تبدأ من هذه العادات البسيطة."
+      },
+      {
+        "heading": "الوقاية والاستعداد",
+        "text": "أفضل وقاية هي معرفة مسبباتك وتجنبها: اقرأ ملصقات الطعام، وأسأل عن المكونات عند الأكل خارج المنزل، واحمل تنبيهاً طبياً يوضح حساسيتك خاصة للأدوية. إذا وُصف لك قلم أدرينالين ذاتي فاحمله معك دائماً وتأكد من تاريخ صلاحيته وتدرّب على استخدامه، وعلّم أسرتك متى وكيف يُستخدم. مضادات الهيستامين تفيد في الأعراض الخفيفة لكنها لا تعالج الحساسية المفرطة ولا تغني عن الأدرينالين والإسعاف. ناقش مع طبيبك خطة مكتوبة للتعامل مع التفاعلات ومراجعة الحاجة لاختبارات حساسية. راجع خطة الحساسية مع طبيبك سنوياً أو بعد أي تفاعل جديد، وحدّث بيانات التنبيه الطبي عند تغيرها. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What allergy is",
+        "text": "Allergy is an overreaction of the immune system to a usually harmless substance, such as pollen, dust, certain foods, medicines or insect stings. It can cause sneezing, itchy eyes and skin, a runny nose and rashes. Severity varies between people and between episodes; a mild reaction before does not guarantee the next will be mild. Recording the trigger and what happened in your health record, and telling clinicians and pharmacists, helps prevent dangerous exposure in the future. Allergy testing with a specialist may help confirm the trigger when the history is unclear or the risk is high."
+      },
+      {
+        "heading": "Anaphylaxis: the warning signs",
+        "text": "Anaphylaxis is a severe, rapid reaction that can threaten life. Its signs include difficulty breathing or wheezing, swelling of the lips, tongue or throat, trouble swallowing, dizziness or fainting, or a widespread rash with vomiting or abdominal pain. If these appear, call an ambulance immediately and use your adrenaline auto-injector if one is prescribed and available, without waiting to see if symptoms improve. Lying down with legs raised suits most cases unless breathing is difficult, when sitting up is better. Even after improving, hospital assessment is needed because symptoms can return. Teach your children and family to read food labels and ask about ingredients; daily prevention starts with these simple habits."
+      },
+      {
+        "heading": "Prevention and being prepared",
+        "text": "The best prevention is knowing and avoiding your triggers: read food labels, ask about ingredients when eating out, and carry medical alert information about your allergies, especially to medicines. If you are prescribed an adrenaline auto-injector, carry it always, check its expiry date, practise using it, and teach your family when and how to use it. Antihistamines help mild symptoms but do not treat anaphylaxis and never replace adrenaline and an ambulance. Discuss a written action plan with your clinician and whether allergy testing would help. Review your allergy plan with your clinician yearly or after any new reaction, and update medical alert details when they change."
+      }
+    ]
+  }
+}

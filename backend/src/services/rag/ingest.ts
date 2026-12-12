@@ -16,6 +16,12 @@ export interface KnowledgeFile {
   audience: Audience;
   publisher: string;
   url: string;
+  /** Canonical source page (same as url today; kept explicit so citations never depend on a bare field name). */
+  source_url?: string;
+  /** Licence posture of the summary, e.g. original wording grounded in MedlinePlus public domain / NHS OGL / WHO CC. */
+  license?: string;
+  /** 'pending' until a clinician has reviewed the summary; expansion content ships pending by design. */
+  clinical_review?: 'pending' | 'reviewed';
   version?: string;
   reviewed_at?: string;
   title: Record<KnowledgeLang, string>;
@@ -33,6 +39,15 @@ export function loadKnowledgeFiles(dir = KNOWLEDGE_DIR): KnowledgeFile[] {
     for (const name of fs.readdirSync(sub).filter((f) => f.endsWith('.json')).sort()) {
       const parsed = JSON.parse(fs.readFileSync(path.join(sub, name), 'utf-8')) as KnowledgeFile;
       if (parsed.audience !== audience) throw new Error(`${name}: audience field "${parsed.audience}" does not match folder "${audience}"`);
+      // Every topic must carry its provenance: publisher, source page, licence posture and review state.
+      for (const field of ['slug', 'publisher', 'license', 'clinical_review', 'reviewed_at'] as const) {
+        if (!parsed[field]) throw new Error(`${name}: missing required metadata "${field}"`);
+      }
+      if (!parsed.url && !parsed.source_url) throw new Error(`${name}: missing required metadata "url"/"source_url"`);
+      parsed.url = parsed.source_url ?? parsed.url;
+      for (const lang of ['ar', 'en'] as const) {
+        if (!parsed.title?.[lang] || !parsed.sections?.[lang]?.length) throw new Error(`${name}: missing ${lang} title/sections`);
+      }
       files.push(parsed);
     }
   }
@@ -68,7 +83,8 @@ export async function ingestKnowledge(log: (msg: string) => void = console.log):
       const pieces = chunkSections(sections);
       let idx = 0;
       for (const piece of pieces) {
-        const embedding = await embedPassage(piece.content);
+        // Title + heading prefix (contextual chunking): short sections retrieve by their topic, not only their words.
+        const embedding = await embedPassage(`${file.title[lang]}. ${piece.heading ?? ''}. ${piece.content}`);
         if (hasVec) {
           await pool.query(
             `INSERT INTO knowledge_chunks (source_id, chunk_index, heading, content, language, embedding, embedding_model, embedding_vec)

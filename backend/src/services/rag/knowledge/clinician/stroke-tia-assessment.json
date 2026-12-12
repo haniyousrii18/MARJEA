@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "publisher": "NICE guideline NG236",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "التعرف الفوري والتقييم الأولي",
+        "text": "تعامل مع أي عجز عصبي بؤري مفاجئ — تدلي الوجه، أو ضعف ذراع أو ساق، أو اضطراب الكلام أو البصر أو التوازن — بوصفه سكتة محتملة حتى يثبت العكس، وحدّد بدقة وقت بدء الأعراض وآخر وقت شوهد فيه المريض بحالته الطبيعية، لأن قرارات العلاج الحاد تعتمد على هذا التوقيت. وقس سكر الدم فوراً لاستبعاد هبوطه بوصفه محاكياً للسكتة، وراجع الأدوية خاصة مضادات التخثر، ووثّق درجة العجز بمقياس معتمد إن توفر. ولا تؤخر النقل الطارئ لإجراء فحوصات غير ضرورية، ولا تعطِ الأسبرين قبل استبعاد النزف بالتصوير في السكتة المشتبهة، وأبلغ خدمة الإسعاف والمستشفى المستقبِل مسبقاً."
+      },
+      {
+        "heading": "مسار الرعاية العاجلة",
+        "text": "يحتاج مريض السكتة المشتبهة إلى تصوير دماغي عاجل لتأكيد التشخيص وتمييز الإقفار عن النزف، وقد يستفيد ضمن نوافذ زمنية محددة من إذابة الخثرة وريدياً أو استئصالها ميكانيكياً عند انسداد وعاء كبير، لذلك تُقاس جودة المسار بالدقائق. أما النوبة الإقفارية العابرة، حيث تزول الأعراض عادة خلال ساعة، فتحتاج إلى تقييم متخصص عاجل خلال أربع وعشرين ساعة لأن خطورة السكتة المبكرة بعدها مرتفعة، مع أسبرين فوري ما لم يوجد مانع، وتخطيط قلب للبحث عن الرجفان الأذيني، وتصوير الشريان السباتي، وقياس ضغط الدم والدهون وسكر الدم. وابحث دائماً عن السبب، لا عن الأعراض فقط."
+      },
+      {
+        "heading": "الوقاية الثانوية والمتابعة",
+        "text": "تشمل الوقاية الثانوية مضاد صفيحات أو مضاد تخثر عند الرجفان الأذيني، وعلاجاً خافضاً للدهون، وضبطاً تدريجياً لضغط الدم والسكري، والإقلاع عن التدخين، وتدخلاً على تضيق سباتي شديد عرضي عند الاستطباب. وراجع البلع والحركة والكلام والمزاج والإدراك والإرهاق، وأحل إلى التأهيل متعدد التخصصات مبكراً، وناقش القيادة والعودة إلى العمل ومتطلبات الإخطار المحلية. وعلّم المريض وعائلته التعرف إلى أعراض النكسة وطلب الإسعاف فوراً دون انتظار زوالها، وحدّد مراجعة قريبة لمراجعة الالتزام بالأدوية وآثارها الجانبية ونتائج التحقيقات المعلقة وخطة المتابعة طويلة الأمد. وراجع أيضاً صحة الفم والتغذية والقدرة على إدارة الأدوية ذاتياً بعد الحدث، وأشرك الأسرة في خطة الرعاية."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Immediate recognition and first assessment",
+        "text": "Treat any sudden focal neurological deficit — facial droop, arm or leg weakness, or disturbance of speech, vision or balance — as a possible stroke until proven otherwise, and establish precisely the time symptoms began and when the patient was last seen well, because acute treatment decisions depend on that timing. Check blood glucose immediately to exclude hypoglycaemia as a stroke mimic, review medicines especially anticoagulants, and document deficit severity with a validated scale where available. Do not delay emergency transfer for unnecessary tests, do not give aspirin before imaging excludes haemorrhage in suspected stroke, and pre-alert ambulance and receiving hospital."
+      },
+      {
+        "heading": "Urgent care pathway",
+        "text": "Suspected stroke needs urgent brain imaging to confirm the diagnosis and distinguish ischaemia from haemorrhage, and within defined time windows patients may benefit from intravenous thrombolysis or mechanical thrombectomy for large-vessel occlusion, so pathway quality is measured in minutes. A transient ischaemic attack, where symptoms usually resolve within an hour, needs urgent specialist assessment within twenty-four hours because early stroke risk afterwards is high, with immediate aspirin unless contraindicated, an electrocardiogram to seek atrial fibrillation, carotid imaging, and measurement of blood pressure, lipids and glucose. Always search for the underlying cause, not only the symptoms."
+      },
+      {
+        "heading": "Secondary prevention and follow-up",
+        "text": "Secondary prevention includes antiplatelet therapy, or anticoagulation for atrial fibrillation, lipid-lowering treatment, gradual control of blood pressure and diabetes, smoking cessation, and intervention for severe symptomatic carotid stenosis where indicated. Review swallowing, mobility, speech, mood, cognition and fatigue, refer early to multidisciplinary rehabilitation, and discuss driving, return to work and local notification requirements. Teach the patient and family to recognise recurrence symptoms and call emergency services immediately rather than waiting for resolution, and arrange early review of medication adherence and adverse effects, outstanding investigation results and the long-term follow-up plan."
+      }
+    ]
+  },
+  "slug": "stroke-tia-assessment",
+  "title": {
+    "ar": "السكتة والنوبة الإقفارية العابرة: التعرف والإحالة",
+    "en": "Stroke and TIA: recognition and referral overview"
+  },
+  "url": "https://www.nice.org.uk/guidance/ng236",
+  "version": "Marjea team summary v1 (original wording)"
+}

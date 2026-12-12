@@ -1,0 +1,44 @@
+{
+  "slug": "painkillers-safety",
+  "audience": "patient",
+  "publisher": "NHS (UK)",
+  "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+  "license": "Original team summary grounded in NHS content (Open Government Licence); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "سلامة مسكنات الألم: الباراسيتامول ومضادات الالتهاب",
+    "en": "Painkillers safety: paracetamol and anti-inflammatory medicines"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "أنواع شائعة واختلافاتها",
+        "text": "الباراسيتامول يخفف الألم والحرارة، وهو خيار شائع لكثير من الناس عند الالتزام بالجرعة المكتوبة. أما مضادات الالتهاب غير الستيرويدية مثل الإيبوبروفين والديكلوفيناك فتخفف الألم والالتهاب، لكنها قد تهيّج المعدة وتؤثر في الكلى وضغط الدم، خاصة مع الاستخدام الطويل أو الجرعات العالية. لا يوجد مسكن مناسب للجميع؛ فالعمر والحمل وأمراض المعدة والكلى والقلب والربو والأدوية الأخرى كلها تؤثر في الاختيار الآمن. اسأل الصيدلي أو الطبيب إذا كنت غير متأكد مما يناسب حالتك. الجل واللصقات الموضعية قد تخفف آلام المفاصل والعضلات بآثار عامة أقل من الأقراص عند بعض الناس. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "قواعد الاستخدام الآمن",
+        "text": "اقرأ النشرة والتزم بالجرعة القصوى اليومية، وانتبه لأن أدوية البرد والإنفلونزا المركّبة كثيراً ما تحتوي على باراسيتامول أيضاً، فجمعها مع أقراص باراسيتامول قد يسبب جرعة زائدة تضر الكبد. خذ مضادات الالتهاب مع الطعام عادة، وبأقل جرعة فعالة ولأقصر مدة ممكنة. لا تجمع بين أكثر من مضاد التهاب واحد في الوقت نفسه. وإذا استمر الألم أو ازداد أو احتجت المسكنات يومياً لفترة طويلة، فهذا سبب لمراجعة الطبيب لا لزيادة الجرعة من نفسك. احتفظ بقائمة محدثة بكل مسكناتك وجرعاتها، وشاركها مع الطبيب والصيدلي قبل إضافة أي دواء جديد آخر. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "علامات تستدعي المساعدة",
+        "text": "اطلب رعاية عاجلة عند قيء دموي أو براز أسود أو ألم شديد في المعدة، فقد تدل على نزيف أو قرحة مرتبطة بمضادات الالتهاب. وتواصل بسرعة مع الطبيب عند تورم الساقين أو قلة البول أو ضيق النفس أو طفح جلدي بعد بدء مسكن جديد. وإذا تناولت جرعة زائدة من الباراسيتامول، حتى لو شعرت أنك بخير، فاطلب مساعدة طبية فوراً لأن ضرر الكبد قد يظهر متأخراً والعلاج المبكر يحمي منه. احفظ الأدوية بعيداً عن متناول الأطفال دائماً. ألم جديد شديد أو مصحوب بحمى أو ضعف أو فقدان وزن يحتاج تقييماً لسببه، لا مسكنات فقط."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Common types and how they differ",
+        "text": "Paracetamol relieves pain and fever and is a common choice for many people when the labelled dose is followed. Anti-inflammatory medicines such as ibuprofen and diclofenac relieve pain and inflammation, but they can irritate the stomach and affect the kidneys and blood pressure, especially with long use or high doses. No painkiller suits everyone; age, pregnancy, stomach, kidney and heart conditions, asthma and other medicines all affect which choice is safe. Ask a pharmacist or clinician if you are unsure what suits your situation. Topical gels and patches may ease joint and muscle pain with fewer whole-body effects than tablets for some people."
+      },
+      {
+        "heading": "Rules for safe use",
+        "text": "Read the leaflet and respect the maximum daily dose, and remember that combination cold and flu remedies often contain paracetamol too, so taking them with paracetamol tablets can cause an overdose that harms the liver. Usually take anti-inflammatory medicines with food, at the lowest effective dose for the shortest time. Do not combine more than one anti-inflammatory at once. If pain persists, worsens, or you need painkillers daily for a long period, that is a reason to see a clinician rather than increase the dose yourself. Keep an updated list of all your painkillers and doses, and share it with your clinician and pharmacist before adding anything new."
+      },
+      {
+        "heading": "Signs that need help",
+        "text": "Seek urgent care for vomiting blood, black stools or severe stomach pain, which may indicate bleeding or an ulcer linked to anti-inflammatory medicines. Contact a clinician promptly for leg swelling, reduced urine, breathlessness or a rash after starting a new painkiller. If you take too much paracetamol, even if you feel well, get medical help immediately because liver damage can appear late and early treatment prevents it. Always store medicines out of children's reach. New severe pain, or pain with fever, weakness or weight loss, needs assessment of its cause, not painkillers alone."
+      }
+    ]
+  }
+}

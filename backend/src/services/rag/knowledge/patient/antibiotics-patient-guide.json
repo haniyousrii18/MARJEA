@@ -1,0 +1,44 @@
+{
+  "slug": "antibiotics-patient-guide",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/antibiotics.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "المضادات الحيوية: متى تفيد ومتى لا تفيد",
+    "en": "Antibiotics: when they help and when they do not"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا تعالج المضادات الحيوية؟",
+        "text": "المضادات الحيوية أدوية تقتل البكتيريا أو توقف نموها، فتفيد في عدوى بكتيرية مثل بعض التهابات الحلق البكتيرية والتهاب المسالك البولية والالتهاب الرئوي البكتيري. لكنها لا تعالج الفيروسات، فلا تفيد في نزلات البرد والإنفلونزا ومعظم حالات التهاب الحلق والسعال والتهاب الجيوب الأنفية الفيروسي. وصف مضاد حيوي لعدوى فيروسية لا يسرّع الشفاء، ويعرّضك لآثار جانبية دون فائدة. الطبيب يقرر بناءً على الأعراض والفحص وأحياناً التحاليل ما إذا كانت العدوى بكتيرية على الأرجح وتستحق مضاداً حيوياً. بعض العدوى البكتيرية الخفيفة تتحسن وحدها أيضاً، فيوازن الطبيب بين فائدة المضاد وآثاره قبل وصفه في كل حالة."
+      },
+      {
+        "heading": "لماذا يهم الاستخدام الصحيح؟",
+        "text": "عند استخدام المضادات الحيوية بلا حاجة أو بجرعات ناقصة، تنجو البكتيريا الأقوى وتتكاثر، فتصبح الأدوية أقل فعالية مع الوقت، وهذا ما يسمى مقاومة المضادات الحيوية. لذلك لا تطلب مضاداً حيوياً لعدوى فيروسية، ولا تستخدم بقايا دواء قديم أو دواء شخص آخر، ولا تشارك دواءك مع غيرك. إذا وصف لك الطبيب مضاداً حيوياً، فخذه كما وُصف تماماً من حيث الجرعة والتوقيت والمدة، ولا توقفه مبكراً لمجرد شعورك بالتحسن إلا إذا نصحك الطبيب أو الصيدلي بذلك. الاحتفاظ بسجل لحساسيتك من المضادات الحيوية وأنواعها يساعد أي طبيب يعالجك مستقبلاً على اختيار بديل آمن بسرعة."
+      },
+      {
+        "heading": "الآثار الجانبية وعلامات الخطر",
+        "text": "تشمل الآثار الشائعة الغثيان والإسهال والطفح الجلدي واضطراب المعدة، وقد تتداخل بعض المضادات مع أدوية أخرى أو مع الحمل، فأخبر الطبيب والصيدلي بكل أدويتك وحساسيتك السابقة. اطلب رعاية عاجلة عند صعوبة التنفس أو تورم الشفتين أو اللسان أو طفح منتشر سريعاً، فهذه قد تدل على حساسية شديدة. وتواصل مع الطبيب إذا ساءت الأعراض بعد يومين أو ثلاثة من بدء العلاج، أو ظهر إسهال شديد أو دموي، أو ارتفعت الحرارة من جديد بعد تحسنها. إذا نسيت جرعة، فاتبع نشرة الدواء أو اسأل الصيدلي، ولا تضاعف الجرعة التالية من تلقاء نفسك أبداً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What antibiotics treat",
+        "text": "Antibiotics are medicines that kill bacteria or stop them growing, so they help with bacterial infections such as some strep throat infections, urinary tract infections and bacterial pneumonia. They do not treat viruses, so they do not help colds, flu, most sore throats, coughs or viral sinus infections. Taking an antibiotic for a viral illness will not speed recovery and exposes you to side effects for no benefit. A clinician decides from your symptoms, examination and sometimes tests whether an infection is likely bacterial and worth treating with an antibiotic. Some mild bacterial infections also clear on their own, so clinicians weigh an antibiotic's benefit against its harms in each case."
+      },
+      {
+        "heading": "Why correct use matters",
+        "text": "When antibiotics are used unnecessarily or in incomplete doses, the toughest bacteria survive and multiply, so the medicines gradually stop working; this is called antibiotic resistance. So do not ask for an antibiotic for a viral illness, do not use leftover medicine or someone else's prescription, and do not share yours. If a clinician prescribes an antibiotic, take it exactly as directed in dose, timing and length of course, and do not stop early just because you feel better unless your clinician or pharmacist advises it. Keeping a record of your antibiotic allergies and their types helps any future clinician choose a safe alternative quickly."
+      },
+      {
+        "heading": "Side effects and warning signs",
+        "text": "Common side effects include nausea, diarrhoea, rash and stomach upset, and some antibiotics interact with other medicines or pregnancy, so tell your clinician and pharmacist about all your medicines and past allergies. Seek urgent care for difficulty breathing, swelling of the lips or tongue, or a rapidly spreading rash, as these may signal a severe allergic reaction. Contact your clinician if symptoms worsen after two or three days of treatment, if severe or bloody diarrhoea develops, or if fever returns after improving. If you miss a dose, follow the medicine leaflet or ask a pharmacist, and never double the next dose yourself."
+      }
+    ]
+  }
+}

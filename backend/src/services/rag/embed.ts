@@ -46,3 +46,17 @@ async function embedRaw(text: string): Promise<number[]> {
 export const embedPassage = (text: string) => embedRaw(`passage: ${text}`);
 /** Embeds a search question (used at retrieval time). */
 export const embedQuery = (text: string) => embedRaw(`query: ${text}`);
+
+/**
+ * Warms the embedding model at server startup so the first patient question does not pay model-load time.
+ * Only when the model is already downloaded (cache dir exists): a fresh machine downloads it via
+ * `npm run rag:ingest`, not silently at boot. Fire-and-forget; failures are logged, never fatal.
+ */
+export function warmEmbeddings(): void {
+  import('fs')
+    .then(({ existsSync }) => {
+      if (!existsSync(RAG_MODEL_DIR)) return;
+      return embedQuery('warm up');
+    })
+    .catch((err) => console.error('[rag] embedding warm-up failed:', err?.message));
+}

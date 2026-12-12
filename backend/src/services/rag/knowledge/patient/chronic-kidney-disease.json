@@ -1,0 +1,44 @@
+{
+  "slug": "chronic-kidney-disease",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/chronickidneydisease.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "أساسيات مرض الكلى المزمن",
+    "en": "Chronic kidney disease basics"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا تفعل الكليتان؟",
+        "text": "تنقّي الكليتان الدم من الفضلات والماء الزائد، وتساعدان في ضبط ضغط الدم وتوازن الأملاح وصحة العظام وإنتاج خلايا الدم الحمراء. يحدث مرض الكلى المزمن عندما تتراجع هذه الوظائف تدريجياً على مدى أشهر أو سنوات. قد لا يشعر الشخص بأي أعراض في المراحل المبكرة، لذلك تكون تحاليل الدم والبول مهمة للاكتشاف والمتابعة. من الأسباب الشائعة ارتفاع ضغط الدم وداء السكري، لكن توجد أسباب أخرى كثيرة. لا يمكن لعرض واحد أو تحليل واحد وحده أن يشرح حالتك كاملة، لذا ناقش نتائجك واتجاهها مع طبيبك. ويساعد فهم هذه الوظائف على إدراك سبب متابعة الطبيب لعدة أرقام معاً لا لرقم واحد فقط في كل زيارة."
+      },
+      {
+        "heading": "المتابعة وحماية الكلى",
+        "text": "تعتمد المتابعة عادة على قياس وظائف الكلى في الدم، والبحث عن البروتين في البول، ومراجعة ضغط الدم وسكر الدم والأدوية. يساعد ضبط ضغط الدم والسكر، والإقلاع عن التدخين، والحركة المنتظمة بحسب قدرتك، وتقليل الملح، في حماية الكلى والقلب معاً. بعض مسكنات الألم والمكملات قد تضر الكلى لدى بعض الناس، فلا تبدأها أو توقف أدوية موصوفة دون سؤال الطبيب أو الصيدلي. اسأل أيضاً قبل أي فحص يستخدم صبغة، وأخبر كل فريق يعالجك بأن لديك مشكلة في الكلى. ويمكنك سؤال طبيبك عن كمية الملح والسوائل والبروتين المناسبة لحالتك، لأن النصيحة العامة قد لا تناسب كل مرحلة من مراحل المرض."
+      },
+      {
+        "heading": "علامات تستدعي الانتباه",
+        "text": "مع تقدم المرض قد تظهر أعراض مثل التورم، وضيق النفس، والتعب الشديد، والحكة، وفقدان الشهية، والغثيان، أو تغير كمية البول. هذه الأعراض لها أسباب متعددة، فوجودها لا يؤكد وحده تدهور الكلى، لكنها تستحق التقييم. اطلب الرعاية بسرعة عند ضيق نفس شديد، أو ألم في الصدر، أو ارتباك، أو قيء متكرر، أو انخفاض واضح ومفاجئ في البول. احتفظ بقائمة أدويتك ونتائج تحاليلك مرتبة بالتاريخ، واسأل طبيبك عن هدف ضغط الدم المناسب لك ومواعيد إعادة الفحوصات. وكلما أخبرت طبيبك مبكراً بالتغيرات الجديدة كان تقييم سببها أسهل وأكثر أماناً لك. ولا تنتظر الموعد الروتيني التالي إذا ساءت الأعراض بسرعة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What the kidneys do",
+        "text": "Your kidneys filter waste and extra water from the blood and help control blood pressure, body salts, bone health and red blood cell production. Chronic kidney disease means these functions decline gradually over months or years. Early stages often cause no symptoms, so blood and urine tests are important for finding and monitoring it. High blood pressure and diabetes are common causes, but there are many others. No single symptom or test result explains your whole situation, so discuss your results and their trend with your doctor. Understanding these jobs helps explain why your doctor follows several numbers together rather than one result alone at each visit."
+      },
+      {
+        "heading": "Monitoring and protecting your kidneys",
+        "text": "Monitoring usually includes a blood test of kidney function, a urine test for protein, and reviews of blood pressure, blood sugar and medicines. Controlling blood pressure and blood sugar, not smoking, moving regularly within your ability, and reducing salt can help protect both kidneys and heart. Some pain relievers and supplements can harm kidneys in some people, so ask a doctor or pharmacist before starting them, and never stop prescribed medicines on your own. Also ask before scans using contrast dye, and tell every care team about your kidney condition. You can also ask how much salt, fluid and protein suit your situation, because general advice may not fit every stage of kidney disease."
+      },
+      {
+        "heading": "Signs that need attention",
+        "text": "As kidney disease advances, symptoms may include swelling, breathlessness, severe tiredness, itching, poor appetite, nausea, or changes in how much urine you pass. These symptoms have many possible causes, so they do not by themselves prove kidney worsening, but they deserve assessment. Seek care promptly for severe breathlessness, chest pain, confusion, repeated vomiting, or a sudden marked drop in urine. Keep an up-to-date medicine list and dated test results, and ask your doctor what blood pressure target suits you and when tests should be repeated. Early reporting of new changes makes finding their cause easier and safer for you."
+      }
+    ]
+  }
+}

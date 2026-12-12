@@ -9,6 +9,7 @@ import { PublicHome } from './pages/PublicHome.js';
 import { WorkflowPage } from './pages/WorkflowPage.js';
 import { LoginPage, type AccessMode } from './pages/LoginPage.js';
 import { ShareView, isShareRoute } from './pages/ShareView.js';
+import { EmergencyView, isEmergencyRoute } from './pages/EmergencyView.js';
 import { PwaPrompts, PWA_RESTORE_KEY } from './pwa/PwaPrompts.js';
 import { InstallProvider } from './pwa/InstallContext.js';
 import './styles/theme.css';
@@ -25,6 +26,8 @@ import './styles/hero-art.css';
 import './styles/sections.css';
 import './styles/responsive.css';
 import './styles/today.css';
+import { AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
+import { CLERK_KEY } from './lib/clerk.js';
 import { AppShell } from './app/AppShell.js';
 import { AUTHENTICATED_VIEWS } from './app/nav.js';
 
@@ -39,6 +42,7 @@ function parseAccessRoute(): { mode: AccessMode; token: string } | null {
   if (g) return { mode: 'google', token: g[1] };
   const ge = /^#\/google-error\/([A-Z_]+)$/.exec(window.location.hash);
   if (ge) return { mode: 'google-error', token: ge[1] };
+  if (CLERK_KEY && window.location.hash === '#/clerk') return { mode: 'google', token: 'clerk' };
   if (window.location.hash === '#/forgot-password') return { mode: 'forgot', token: '' };
   return null;
 }
@@ -69,9 +73,12 @@ const MainContent: React.FC = () => {
   const { t } = useLang();
   // A clinician opening a patient's QR link: a standalone, read-only page that needs no account.
   const [sharing, setSharing] = useState(isShareRoute);
+  // Anyone scanning the QR on a patient's physical emergency card: essentials only, no account.
+  const [emergency, setEmergency] = useState(isEmergencyRoute);
   useEffect(() => {
     const onHash = () => {
       setSharing(isShareRoute());
+      setEmergency(isEmergencyRoute());
       const next = parseAccessRoute();
       if (next) {
         setAccess(next);
@@ -87,6 +94,7 @@ const MainContent: React.FC = () => {
     window.scrollTo(0, 0);
   }, [currentView]);
   if (sharing) return <ShareView />;
+  if (emergency) return <EmergencyView />;
 
   const isAuthView = AUTHENTICATED_VIEWS.has(currentView);
 
@@ -136,6 +144,10 @@ const MainContent: React.FC = () => {
 };
 
 export const App: React.FC = () => {
+  // Clerk sends the person back here from Google; it finishes the sign-in and moves on to #/clerk.
+  if (CLERK_KEY && window.location.pathname === '/sso-callback') {
+    return <AuthenticateWithRedirectCallback signInForceRedirectUrl="/#/clerk" signUpForceRedirectUrl="/#/clerk" />;
+  }
   return (
     <ThemeProvider>
       <MotionRoot>

@@ -24,6 +24,8 @@ export const DOB_EARLIEST_YEAR = 1920;
 
 // The same phone rule the account pages use (backend/src/routes/accountRoutes.ts).
 const PHONE_RE = /^\+?[0-9][0-9\s-]{5,18}[0-9]$/;
+// A name is letters (any script) with spaces, hyphens, apostrophes and dots — never digits.
+const NAME_RE = /^\p{L}[\p{L}\p{M}\s'’.-]*$/u;
 
 export interface ProfileIntake {
   firstName: string;
@@ -55,9 +57,9 @@ export function parseProfileIntake(body: any): IntakeResult {
   const b = body && typeof body === 'object' ? body : {};
 
   const firstName = namePart(b.firstName);
-  if (firstName.length < 1 || firstName.length > 60) return bad('firstName', 'Enter the first name (1 to 60 characters).');
+  if (firstName.length < 1 || firstName.length > 60 || !NAME_RE.test(firstName)) return bad('firstName', 'Enter the first name (1 to 60 characters).');
   const familyName = namePart(b.familyName);
-  if (familyName.length < 1 || familyName.length > 60) return bad('familyName', 'Enter the family name (1 to 60 characters).');
+  if (familyName.length < 1 || familyName.length > 60 || !NAME_RE.test(familyName)) return bad('familyName', 'Enter the family name (1 to 60 characters).');
   if (`${firstName} ${familyName}`.length > 120) return bad('familyName', 'Enter the family name (1 to 60 characters).');
 
   const phone = typeof b.phone === 'string' ? b.phone.trim() : '';
@@ -70,7 +72,7 @@ export function parseProfileIntake(body: any): IntakeResult {
   }
 
   const emergencyContactName = namePart(b.emergencyContactName);
-  if (emergencyContactName.length < 2 || emergencyContactName.length > 120) {
+  if (emergencyContactName.length < 2 || emergencyContactName.length > 120 || !NAME_RE.test(emergencyContactName)) {
     return bad('emergencyContactName', 'Enter the emergency contact name (2 to 120 characters).');
   }
   const emergencyContactPhone = typeof b.emergencyContactPhone === 'string' ? b.emergencyContactPhone.trim() : '';

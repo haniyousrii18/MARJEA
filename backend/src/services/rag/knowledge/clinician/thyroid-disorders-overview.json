@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "publisher": "NICE guideline NG145",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "التقييم السريري الأولي",
+        "text": "ابدأ بقصة موجهة تميّز بين قصور الغدة وفرط نشاطها: التعب وزيادة الوزن والإمساك وعدم تحمل البرد وجفاف الجلد في مقابل فقدان الوزن والخفقان والرعاش وعدم تحمل الحرارة والإسهال واضطراب النوم. اسأل عن تضخم الرقبة أو عقيداتها، وأمراض المناعة الذاتية، والحمل أو التخطيط له، وتاريخ العائلة، والأدوية المؤثرة مثل الأميودارون والليثيوم والبيوتين الذي قد يشوّش التحاليل. وافحص النبض وضغط الدم والوزن والرعاش والمنعكسات والجلد والعينين، وجسّ الغدة بحثاً عن تضخم منتشر أو عقيدة منفردة أو ألم يوحي بالتهاب الغدة، ووثّق أي أعراض ضاغطة على البلع أو التنفس. وقارن الوزن والنبض بالقياسات السابقة إن توفرت لتقدير سرعة التغير واتجاهه."
+      },
+      {
+        "heading": "التحاليل وتفسيرها",
+        "text": "يُعد الهرمون المحفز للغدة الدرقية اختبار الخط الأول عادة، ويُضاف الثيروكسين الحر عند اشتباه القصور أو عند اضطراب النتيجة، بينما يُقاس ثلاثي يودوثيرونين الحر عند اشتباه فرط النشاط مع انخفاض الهرمون المحفز. وتفيد الأجسام المضادة للبيروكسيداز في تأكيد التهاب هاشيموتو وتقدير خطورة التقدم، وتفيد أجسام مستقبلات الهرمون المحفز عند اشتباه داء غريفز. وأعد التحليل قبل تصنيف الاضطراب دون السريري، إذ قد تكون الاضطرابات العابرة نتيجة مرض حاد أو أدوية أو الحمل. وأحل إلى اختصاصي الغدد عند فرط النشاط، أو العقيدات المشتبهة، أو الحمل، أو صعوبة ضبط العلاج، أو اختلاف النتائج مع الصورة السريرية."
+      },
+      {
+        "heading": "المتابعة والعلامات التحذيرية",
+        "text": "بعد بدء الليفوثيروكسين أو تعديل جرعته، أعد قياس الهرمون المحفز بعد ستة إلى ثمانية أسابيع عادة، ثم سنوياً عند الاستقرار، مع مراجعة الالتزام وتوقيت الجرعة والتداخلات مع الحديد والكالسيوم وأدوية المعدة. أما فرط النشاط فيحتاج عادة إلى إشراف متخصص لاختيار العلاج الدوائي أو اليود المشع أو الجراحة ومراقبة كريات الدم ووظائف الكبد عند استخدام مضادات الغدة. وتستدعي الحمى مع تسارع شديد في القلب أو هياج أو تشوش اشتباه العاصفة الدرقية، بينما يوحي انخفاض الحرارة والوعي والتنفس بالوذمة المخاطية الشديدة، وكلتاهما حالة طارئة. كما تستوجب العقيدة سريعة النمو أو بحة الصوت أو صعوبة البلع تقييماً عاجلاً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Initial clinical assessment",
+        "text": "Begin with a directed history distinguishing hypothyroidism from hyperthyroidism: fatigue, weight gain, constipation, cold intolerance and dry skin versus weight loss, palpitations, tremor, heat intolerance, diarrhoea and disturbed sleep. Ask about neck swelling or nodules, autoimmune disease, pregnancy or pregnancy planning, family history, and interfering medicines such as amiodarone, lithium and biotin, which can distort assays. Examine pulse, blood pressure, weight, tremor, reflexes, skin and eyes, and palpate the gland for diffuse enlargement, a solitary nodule or tenderness suggesting thyroiditis, documenting any compressive symptoms affecting swallowing or breathing. Compare weight and pulse with previous measurements where available to judge the pace and direction of change."
+      },
+      {
+        "heading": "Tests and their interpretation",
+        "text": "Thyroid-stimulating hormone is usually the first-line test, with free thyroxine added when hypothyroidism is suspected or the result is abnormal, and free triiodothyronine measured when hyperthyroidism is suspected with a suppressed TSH. Thyroid peroxidase antibodies help confirm Hashimoto thyroiditis and estimate progression risk, while TSH-receptor antibodies support Graves disease. Repeat testing before labelling subclinical dysfunction, since transient abnormalities may reflect acute illness, medicines or pregnancy. Refer to endocrinology for hyperthyroidism, suspicious nodules, pregnancy, difficulty stabilising treatment, or results that conflict with the clinical picture. Interpret borderline results alongside symptoms rather than treating numbers in isolation."
+      },
+      {
+        "heading": "Monitoring and red flags",
+        "text": "After starting levothyroxine or changing its dose, recheck TSH usually after six to eight weeks, then annually once stable, reviewing adherence, dose timing and interactions with iron, calcium and gastric medicines. Hyperthyroidism generally needs specialist supervision to choose antithyroid drugs, radioiodine or surgery and to monitor blood count and liver function during drug treatment. Fever with severe tachycardia, agitation or confusion suggests thyroid storm, whereas hypothermia with reduced consciousness and breathing suggests severe myxoedema; both are emergencies. A rapidly growing nodule, hoarseness or dysphagia likewise requires urgent assessment. Educate patients on symptoms that should prompt earlier contact between scheduled reviews."
+      }
+    ]
+  },
+  "slug": "thyroid-disorders-overview",
+  "title": {
+    "ar": "اضطرابات الغدة الدرقية: نظرة عامة على التقييم",
+    "en": "Thyroid disorders: assessment overview"
+  },
+  "url": "https://www.nice.org.uk/guidance/ng145",
+  "version": "Marjea team summary v1 (original wording)"
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "ckd-monitoring",
+  "audience": "clinician",
+  "publisher": "NICE (UK) — cited as reference",
+  "url": "https://www.nice.org.uk/guidance/ng203",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "نظرة عامة على مراقبة مرض الكلى المزمن",
+    "en": "Chronic kidney disease monitoring overview"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "التشخيص والتصنيف",
+        "text": "يُشخَّص مرض الكلى المزمن باستمرار انخفاض معدل الترشيح الكبيبي التقديري أو علامات ضرر كلوي كالبيلة البروتينية لأكثر من ثلاثة أشهر، مع تأكيد النتائج وإعادة القياس لاستبعاد الإصابة الحادة. يُصنَّف المرض بمراحل معدل الترشيح وفئات نسبة الألبومين إلى الكرياتينين في البول، لأن البيلة البروتينية مؤشر مستقل لخطر التقدم وأمراض القلب. يُبحث عن السبب: السكري وارتفاع الضغط والأمراض المناعية والانسداد والأدوية السامة للكلى. يُجرى تصوير بالموجات فوق الصوتية عند الاستطباب، ويُحال المريض عند تدهور سريع أو بيلة دموية أو اشتباه مرض جهازي. تفسير تغير معدل الترشيح يحتاج مقارنة بمسار المريض السابق، فالتغير الصغير المفاجئ قد يعني إصابة حادة قابلة للعكس."
+      },
+      {
+        "heading": "المراقبة الدورية",
+        "text": "تتحدد وتيرة مراقبة معدل الترشيح ونسبة الألبومين إلى الكرياتينين بمرحلة المرض وسرعة التغير والأمراض المرافقة، وتزداد مع التقدم. تشمل المتابعة ضغط الدم والبوتاسيوم والبيكربونات والكالسيوم والفوسفات وهرمون جارات الدرق والهيموغلوبين وفق المرحلة، ومراجعة الأدوية وجرعاتها بما يناسب وظائف الكلى. يُرصد خطر القلب والأوعية ويُعالج بقوة، إذ يموت كثير من المرضى بأمراض القلب قبل بلوغ الفشل الكلوي. تُقدَّم نصائح غذائية ونمط حياة، ويُتجنب التباين الوريدي والأدوية السامة للكلى عند الإمكان. مراجعة جرعات الأدوية المطروحة كلوياً عند كل تغير مهم في الوظائف تمنع تراكماً ساماً غير ملحوظ تدريجياً. وهذا جزء من خطة رعاية آمنة ومتكاملة وشاملة."
+      },
+      {
+        "heading": "العلاج والتنبيهات",
+        "text": "تقوم الحماية الكلوية على ضبط الضغط، ومثبطات الإنزيم المحول أو حاصرات مستقبل الأنجيوتنسين عند البيلة البروتينية أو السكري، ومثبطات SGLT2 عند الاستطباب، وضبط السكري والدهون والإقلاع عن التدخين. تُراقب وظائف الكلى والبوتاسيوم بعد بدء هذه الأدوية أو تعديلها، ويُتقبَّل انخفاض محدود مبكر في معدل الترشيح ما لم يتجاوز حدود الإرشادات. تُعطى خطة أيام المرض: إيقاف مؤقت لبعض الأدوية عند جفاف أو عدوى حادة وفق الإرشادات المحلية. الإحالة المبكرة لأمراض الكلى عند المراحل المتقدمة تتيح التخطيط للعلاج التعويضي أو الرعاية المحافظة. مناقشة التطعيمات ومخاطر القلب مع المريض مبكراً تجعل خطة الرعاية وقائية شاملة لا مقتصرة على الكلى."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Diagnosis and classification",
+        "text": "Chronic kidney disease is diagnosed by persistently reduced estimated glomerular filtration rate or markers of kidney damage such as albuminuria for over three months, confirming results and repeating tests to exclude acute injury. Classify by filtration stages and urine albumin-to-creatinine ratio categories, because albuminuria independently predicts progression and cardiovascular risk. Seek the cause: diabetes, hypertension, immune disease, obstruction and nephrotoxic medicines. Arrange ultrasound when indicated and refer for rapid decline, haematuria or suspected systemic disease. Interpreting filtration change needs comparison with the patient's previous trajectory; a small sudden change may mean reversible acute injury."
+      },
+      {
+        "heading": "Periodic monitoring",
+        "text": "Monitoring frequency for filtration rate and albumin-to-creatinine ratio depends on stage, rate of change and comorbidities, increasing as disease advances. Follow-up includes blood pressure, potassium, bicarbonate, calcium, phosphate, parathyroid hormone and haemoglobin according to stage, plus review of medicines and doses for kidney function. Assess and treat cardiovascular risk vigorously, since many patients die of heart disease before reaching kidney failure. Offer dietary and lifestyle advice, and avoid intravenous contrast and nephrotoxic drugs where possible. Reviewing renally cleared drug doses at every significant function change prevents gradual unnoticed toxic accumulation."
+      },
+      {
+        "heading": "Treatment and alerts",
+        "text": "Kidney protection rests on blood pressure control, ACE inhibitors or angiotensin receptor blockers with albuminuria or diabetes, SGLT2 inhibitors when indicated, and control of diabetes and lipids plus smoking cessation. Monitor kidney function and potassium after starting or changing these drugs, accepting a limited early filtration dip within guideline limits. Provide sick-day guidance: temporarily pausing certain medicines during dehydration or acute illness per local guidance. Early nephrology referral in advanced stages allows planning for kidney replacement therapy or conservative care. Discussing vaccinations and cardiovascular risk early makes the care plan comprehensively preventive, not kidney-focused alone."
+      }
+    ]
+  }
+}

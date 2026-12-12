@@ -5,6 +5,7 @@ import { scrubDeadShares } from './routes/shareRoutes.js';
 import { pruneStaleTranslations } from './services/translation/service.js';
 import { registerBuiltInProviders } from './services/translation/providers.js';
 import { backfillNameScripts } from './services/names/backfill.js';
+import { warmEmbeddings } from './services/rag/embed.js';
 
 async function startServer() {
   try {
@@ -13,6 +14,8 @@ async function startServer() {
     console.log(`[Database] Connected to PostgreSQL on ${ENV.DB_HOST}:${ENV.DB_PORT}/${ENV.DB_NAME}`);
 
     registerBuiltInProviders();
+    // Load the local RAG embedding model now (if already downloaded) so the first assistant question is fast.
+    warmEmbeddings();
     const server = app.listen(ENV.PORT, () => {
       console.log(`[Marjea API] Server running in ${ENV.NODE_ENV} mode on http://localhost:${ENV.PORT}`);
     });

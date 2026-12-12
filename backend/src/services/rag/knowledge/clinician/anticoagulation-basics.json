@@ -1,0 +1,44 @@
+{
+  "slug": "anticoagulation-basics",
+  "audience": "clinician",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/bloodthinners.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "أساسيات مضادات التخثر واستشارة خطر النزيف",
+    "en": "Anticoagulation basics and bleeding-risk counselling"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "الاستطبابات واختيار الدواء",
+        "text": "تُستخدم مضادات التخثر للوقاية من الجلطات الوريدية وعلاجها، وللوقاية من السكتة في الرجفان الأذيني، ولصمامات القلب الميكانيكية. تشمل الخيارات مضادات فيتامين ك كالوارفارين، ومضادات التخثر الفموية المباشرة، والهيبارينات. يعتمد الاختيار على الاستطباب ووظائف الكلى والكبد والعمر والوزن والتفاعلات الدوائية والتزام المريض وتفضيله؛ فصمامات القلب الميكانيكية وبعض حالات متلازمة أضداد الفوسفوليبيد تستلزم الوارفارين عادة. يُقدَّر خطر الجلطة والنزيف معاً بأدوات معتمدة، وتُعالج عوامل النزيف القابلة للتعديل كارتفاع الضغط والكحول ومضادات الالتهاب قبل البدء وأثناء العلاج. تقدير خطر النزيف أداة لتعديل العوامل القابلة للإصلاح وزيادة المتابعة، لا سبب تلقائي لحرمان المريض العلاج."
+      },
+      {
+        "heading": "المراقبة والسلامة",
+        "text": "يحتاج الوارفارين مراقبة INR منتظمة وضبط الجرعة مع الانتباه لفيتامين ك الغذائي والتفاعلات الكثيرة. لا تحتاج مضادات التخثر الفموية المباشرة مراقبة تخثر روتينية، لكنها تستلزم مراجعة دورية لوظائف الكلى والكبد والهيموغلوبين والالتزام، لأن نصف عمرها القصير يجعل تفويت الجرعات مؤثراً سريعاً. تُراجع القائمة الدوائية كاملة عند كل زيارة، بما فيها الأدوية دون وصفة والمكملات. يُعلَّم المريض علامات النزيف: كدمات غير معتادة، وبول أو براز دموي، وقيء دموي، وصداع شديد بعد إصابة رأس، ومتى يطلب رعاية عاجلة. مراجعة ضغط الدم بانتظام جزء من سلامة مضادات التخثر، إذ يرفع ارتفاعه غير المضبوط خطر النزيف الدماغي."
+      },
+      {
+        "heading": "الاستشارة والمواقف الخاصة",
+        "text": "تشمل الاستشارة شرح سبب العلاج ومدته المتوقعة، وأن إيقافه دون مشورة يرفع خطر الجلطة، وخطة الإجراءات الجراحية وطب الأسنان التي تتطلب تنسيقاً مسبقاً لا إيقافاً ذاتياً. تُناقش وسائل منع الحمل والحمل، إذ تختلف سلامة الأدوية، ويُشجع حمل بطاقة تنبيه بمضاد التخثر. عند نزيف مهم يُوقف الدواء ويُطلب تقييم عاجل، وتتوفر عوامل عكس محددة لبعض الأدوية في المستشفى. تُوثَّق الاستشارة وخطة المتابعة ومراجعة استمرار الاستطباب دورياً، خاصة بعد جلطات مستثارة بعوامل عابرة حيث قد تكون المدة محدودة. إشراك الصيدلي في مراجعة التفاعلات عند إضافة أي دواء جديد يحمي من أخطاء شائعة وقابلة للوقاية تماماً."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Indications and drug choice",
+        "text": "Anticoagulants prevent and treat venous thromboembolism, prevent stroke in atrial fibrillation, and protect mechanical heart valves. Options include vitamin K antagonists such as warfarin, direct oral anticoagulants, and heparins. Choice depends on indication, kidney and liver function, age, weight, drug interactions, adherence and patient preference; mechanical valves and some antiphospholipid syndrome cases usually require warfarin. Estimate clot and bleeding risks together with validated tools, and address modifiable bleeding factors such as hypertension, alcohol and anti-inflammatory drugs before and during treatment. Bleeding-risk estimation is a tool to modify correctable factors and increase monitoring, not an automatic reason to withhold treatment."
+      },
+      {
+        "heading": "Monitoring and safety",
+        "text": "Warfarin needs regular INR monitoring and dose adjustment, with attention to dietary vitamin K and many interactions. Direct oral anticoagulants need no routine coagulation monitoring but require periodic kidney and liver function, haemoglobin and adherence review, because their short half-life makes missed doses matter quickly. Review the full medication list at every visit, including over-the-counter products and supplements. Teach bleeding signs: unusual bruising, bloody urine or stool, vomiting blood, severe headache after head injury, and when to seek urgent care. Regular blood pressure review is part of anticoagulant safety, since uncontrolled hypertension raises intracranial bleeding risk."
+      },
+      {
+        "heading": "Counselling and special situations",
+        "text": "Counselling covers why treatment is needed and its expected duration, that stopping without advice raises clot risk, and that surgery and dentistry need advance coordination, not self-stopping. Discuss contraception and pregnancy, since drug safety differs, and encourage carrying an anticoagulant alert card. With significant bleeding, stop the drug and seek urgent assessment; specific reversal agents exist for some drugs in hospital. Document counselling and follow-up, and review continuing indication periodically, especially after provoked clots where duration may be limited. Involving the pharmacist in interaction checks whenever a new medicine is added prevents common, entirely avoidable errors."
+      }
+    ]
+  }
+}

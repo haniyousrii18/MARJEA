@@ -1,0 +1,44 @@
+{
+  "slug": "blood-sugar-tests",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/bloodsugar.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "تحاليل سكر الدم: الصيام والعشوائي وتحمّل الغلوكوز",
+    "en": "Blood sugar tests: fasting, random and glucose tolerance"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "أنواع تحاليل سكر الدم",
+        "text": "تقيس تحاليل سكر الدم مستوى الغلوكوز، وهو سكر الوقود الأساسي للجسم، في عينة دم. يُسحب سكر الصيام بعد امتناع عن الأكل والشرب عدا الماء مدة يحددها المختبر، عادة طوال الليل، فيعطي قيمة أساسية للمقارنة. أما السكر العشوائي فيُقاس في أي وقت دون اعتبار لآخر وجبة، ويفيد خاصة عند وجود أعراض. وفي اختبار تحمّل الغلوكوز تشرب محلولاً سكرياً مقاساً ثم تُسحب عينات في أوقات محددة لمعرفة كيف يتعامل جسمك مع السكر، ويُستخدم كثيراً أثناء الحمل. وكل نوع يجيب عن سؤال مختلف قليلاً. ويختار الطبيب النوع المناسب بحسب سؤاله الطبي وأعراضك وما إذا كنت حاملاً."
+      },
+      {
+        "heading": "الاستعداد وما يؤثر في النتيجة",
+        "text": "اتبع تعليمات الصيام بدقة، فحتى وجبة خفيفة أو مشروب محلى قد يرفع النتيجة ويجعلها غير قابلة للمقارنة؛ والماء مسموح عادة ما لم يُطلب غير ذلك. وأخبر المختبر والطبيب بأدويتك، ولا توقف دواء سكري أو غيره إلا إذا طُلب منك ذلك صراحة. وقد يرفع المرض الحاد والتوتر والألم وقلة النوم وبعض الأدوية، كالكورتيزون، سكر الدم مؤقتاً، بينما يخفضه النشاط البدني الحديث. وتختلف النطاقات المرجعية والوحدات بين المختبرات، لذا اعتمد دائماً على النطاق المطبوع بجانب نتيجتك أنت. وسجّل وقت آخر وجبة وآخر جرعة دواء لتساعد الطبيب على تفسير النتيجة بدقة."
+      },
+      {
+        "heading": "ماذا تعني النتيجة ومتى تطلب الرعاية؟",
+        "text": "نتيجة واحدة مرتفعة أو منخفضة لا تكفي وحدها عادة لتشخيص السكري؛ إذ يعيد الأطباء التحليل أو يؤكدونه بفحص آخر مثل HbA1c، ويربطونه بأعراضك وتاريخك الصحي. واتجاه قراءاتك عبر الزمن، المسجل مع توقيت الوجبات والأدوية، يساعد طبيبك أكثر من أي رقم منفرد. لا تغيّر جرعات أدويتك بناءً على قراءة واحدة دون استشارة. واطلب الرعاية بسرعة عند عطش شديد وتبوّل مفرط وقيء وألم بطن أو تنفس سريع، أو عند رجفة وتعرّق وتشوّش قد تدل على انخفاض السكر، واسأل طبيبك عما تعنيه نتائجك لحالتك. واحتفظ بقراءاتك مرتبة بالتاريخ مع ملاحظة الأعراض المصاحبة لكل قياس إن وُجدت."
+      }
+    ],
+    "en": [
+      {
+        "heading": "The types of blood sugar test",
+        "text": "Blood sugar tests measure the level of glucose, the body's main fuel sugar, in a blood sample. A fasting glucose is taken after not eating or drinking anything except water for a period set by the laboratory, usually overnight, giving a baseline value for comparison. A random glucose is measured at any time regardless of your last meal, and is especially useful when symptoms are present. In a glucose tolerance test you drink a measured sugary solution and samples are taken at set times to see how your body handles sugar; it is often used during pregnancy. Each type answers a slightly different question."
+      },
+      {
+        "heading": "Preparation and what affects the result",
+        "text": "Follow fasting instructions exactly, because even a small snack or a sweetened drink can raise the result and make it impossible to compare; water is usually allowed unless you are told otherwise. Tell the laboratory and your doctor about your medicines, and do not stop a diabetes medicine or any other unless explicitly asked to. Acute illness, stress, pain, poor sleep and some medicines, such as steroids, can raise blood sugar temporarily, while recent physical activity can lower it. Reference ranges and units differ between laboratories, so always rely on the range printed beside your own result."
+      },
+      {
+        "heading": "What the result means and when to seek care",
+        "text": "A single high or low result is usually not enough on its own to diagnose diabetes; doctors repeat the test or confirm it with another one, such as HbA1c, and relate it to your symptoms and health history. The trend of your readings over time, recorded together with meal and medicine timing, helps your doctor more than any single number. Do not change medicine doses based on one reading without advice. Seek care promptly for severe thirst, excessive urination, vomiting, abdominal pain or rapid breathing, or for shakiness, sweating and confusion that may signal low sugar, and ask your doctor what your results mean for you."
+      }
+    ]
+  }
+}

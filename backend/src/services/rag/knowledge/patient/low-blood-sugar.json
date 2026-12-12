@@ -1,0 +1,44 @@
+{
+  "slug": "low-blood-sugar",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/hypoglycemia.html",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "انخفاض سكر الدم: العلامات والخطوات العامة الأولى",
+    "en": "Low blood sugar (hypoglycaemia): signs and general first steps"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "كيف قد تشعر؟",
+        "text": "انخفاض سكر الدم يعني أن مستوى الجلوكوز في الدم أقل مما يحتاجه الجسم، وهو أكثر شيوعاً لدى من يستخدمون الإنسولين أو بعض أدوية السكري. قد تشمل العلامات الارتعاش والتعرق وخفقان القلب والجوع والصداع والدوخة والتهيج وصعوبة التركيز وتشوش الرؤية. تختلف العلامات بين الأشخاص، وقد تضعف مع تكرار الانخفاضات. إذا شعرت بهذه الأعراض وكان لديك جهاز قياس وخطة متفق عليها مع طبيبك، فاتبع خطتك. لا تقُد السيارة وأنت تشعر بأعراض الانخفاض، واطلب مساعدة شخص قريب إن أمكن. وتعلم التعرف إلى علاماتك المبكرة الخاصة يساعدك على التصرف قبل أن تصبح الأعراض أشد أو يصعب عليك التفكير بوضوح."
+      },
+      {
+        "heading": "الخطوات العامة الأولى",
+        "text": "إذا كنت واعياً وقادراً على البلع بأمان، فاتبع خطة علاج الانخفاض التي وضعها لك فريقك الطبي، والتي تتضمن عادة مصدراً سريعاً للسكر ثم إعادة القياس بعد فترة قصيرة يحددها فريقك. لا تعتمد على الشوكولاتة أو وجبة دسمة لرفع السكر بسرعة، لأن الدهون تبطئ الامتصاص. بعد عودة السكر إلى النطاق المتفق عليه، قد تحتاج وجبة خفيفة بحسب خطتك وموعد وجبتك التالية. لا تغيّر أدويتك أو جرعاتك بنفسك بعد الحادثة؛ سجّل ما حدث وناقشه مع طبيبك، خاصة إذا تكرر الانخفاض. وإذا حدث الانخفاض قبل وجبة أو أثناء الرياضة أو بعدها، فدوّن التوقيت والطعام والنشاط والأدوية لمساعدة طبيبك على فهم النمط المتكرر."
+      },
+      {
+        "heading": "متى تطلب المساعدة فوراً؟",
+        "text": "اتصل بالإسعاف فوراً إذا كان الشخص غير قادر على البلع، أو مرتبكاً بشدة، أو أصيب بتشنجات، أو فقد الوعي؛ فلا تعطه طعاماً أو شراباً في هذه الحالة. إذا وصف الطبيب علاجاً طارئاً مثل الجلوكاجون ودرّب أهلك عليه، فيمكن لشخص مدرّب استخدامه بحسب التعليمات ثم طلب الإسعاف. اطلب الرعاية بسرعة أيضاً إذا لم تتحسن الأعراض، أو تكرر الانخفاض في اليوم نفسه، أو لم تعرف سببه. احمل دائماً ما يعرّف بأن لديك سكرياً، وأخبر أهلك وزملاءك بعلامات الانخفاض وكيفية مساعدتك. وكرر الاتفاق على الخطة مع أهلك من وقت لآخر، حتى يعرف الجميع أين يوجد العلاج الطارئ وكيف يتصرفون بهدوء وسرعة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "How it may feel",
+        "text": "Low blood sugar means the glucose level in your blood is lower than your body needs. It is most common in people who use insulin or certain diabetes medicines. Signs may include shakiness, sweating, a racing heartbeat, hunger, headache, dizziness, irritability, trouble concentrating and blurred vision. Signs differ between people and may become weaker after repeated episodes. If you feel these symptoms and have a meter and a plan agreed with your doctor, follow that plan. Do not drive while you feel low, and ask someone nearby for help if possible. Learning your own early signs helps you act before symptoms become stronger or clear thinking becomes difficult."
+      },
+      {
+        "heading": "General first steps",
+        "text": "If you are awake and can swallow safely, follow the low-blood-sugar plan your care team gave you, which usually involves a fast source of sugar and then rechecking after a short interval they specify. Do not rely on chocolate or a fatty meal to raise sugar quickly, because fat slows absorption. Once sugar returns to your agreed range, you may need a snack depending on your plan and when your next meal is due. Do not change medicines or doses yourself afterwards; record what happened and discuss it with your doctor, especially if lows repeat."
+      },
+      {
+        "heading": "When to get help immediately",
+        "text": "Call emergency services at once if the person cannot swallow, is severely confused, has a seizure, or loses consciousness; do not give food or drink in that situation. If a doctor has prescribed an emergency treatment such as glucagon and trained your family, a trained person may use it as instructed and then call for help. Also seek care promptly if symptoms do not improve, lows repeat the same day, or the cause is unclear. Carry diabetes identification and tell family and colleagues your warning signs and how to help."
+      }
+    ]
+  }
+}

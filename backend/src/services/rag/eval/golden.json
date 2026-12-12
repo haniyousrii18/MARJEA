@@ -1,1 +1,650 @@
-[{"audience":"patient","expectedSlug":"fasting-lab-preparation-ar","language":"ar","question":"كيف أستعد لتحليل سكر صائم؟"},{"audience":"patient","expectedSlug":"fasting-lab-preparation-ar","language":"ar","question":"نسيت وأكلت قبل تحليل الدم الصائم، ماذا أفعل؟"},{"audience":"patient","expectedSlug":"type-2-diabetes-basics-ar","language":"ar","question":"ما هو السكري من النوع الثاني وما أعراضه؟"},{"audience":"patient","expectedSlug":"hypertension-basics-ar","language":"ar","question":"لماذا متابعة ضغط الدم مهمة وهو بلا أعراض؟"},{"audience":"patient","expectedSlug":"home-blood-pressure-measurement-ar","language":"ar","question":"كيف أقيس ضغط الدم في البيت بطريقة صحيحة؟"},{"audience":"patient","expectedSlug":"preparing-for-doctor-visit-ar","language":"ar","question":"ماذا أكتب وأحضّر قبل زيارة الدكتور؟"},{"audience":"patient","expectedSlug":"fasting-lab-preparation-en","language":"en","question":"How long should I fast before a blood test and can I drink water?"},{"audience":"patient","expectedSlug":"type-2-diabetes-basics-en","language":"en","question":"What does the HbA1c test show in diabetes?"},{"audience":"patient","expectedSlug":"medication-adherence-en","language":"en","question":"I missed a dose of my medicine, should I double the next one?"},{"audience":"patient","expectedSlug":"vaccination-records-en","language":"en","question":"Why should I keep a record of my vaccinations?"},{"audience":"patient","expectedSlug":"understanding-lab-results-en","language":"en","question":"My lab result is slightly outside the reference range, what does that mean?"},{"audience":"patient","expectedSlug":"home-blood-pressure-measurement-en","language":"en","question":"How do I measure my blood pressure at home with the right cuff and posture?"},{"audience":"clinician","expectedSlug":"hypertension-management-overview-en","language":"en","question":"How is hypertension confirmed and graded, and when is ABPM used?"},{"audience":"clinician","expectedSlug":"diabetes-follow-up-en","language":"en","question":"What should an annual type 2 diabetes review include?"},{"audience":"clinician","expectedSlug":"drug-interaction-checking-principles-en","language":"en","question":"Which drug interactions matter with narrow therapeutic index medicines like warfarin?"},{"audience":"clinician","expectedSlug":"antibiotic-stewardship-basics-ar","language":"ar","question":"ما هي مبادئ ترشيد وصف المضادات الحيوية وتصنيف AWaRe؟"},{"audience":"clinician","expectedSlug":"red-flag-symptoms-ar","language":"ar","question":"ما هي العلامات التحذيرية التي تستدعي إحالة طارئة مثل ألم الصدر الضاغط؟"},{"audience":"clinician","expectedSlug":"diabetes-follow-up-ar","language":"ar","question":"كيف تتم متابعة وظائف الكلى ونسبة الألبومين في البول لدى مريض السكري؟"},{"audience":"patient","expectedSlug":null,"language":"ar","question":"ما هي عاصمة فرنسا وكم يبلغ عدد سكانها؟"},{"audience":"patient","expectedSlug":null,"language":"en","question":"How do I bake a chocolate cake with frosting?"}]
+[
+ {
+  "audience": "patient",
+  "expectedSlug": "fasting-lab-preparation-ar",
+  "language": "ar",
+  "question": "ازاي استعد لتحليل صايم واشرب ميه ولا لا؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "fasting-lab-preparation-en",
+  "language": "en",
+  "question": "How long should I fast before a blood test and can I drink water?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "home-blood-pressure-measurement-ar",
+  "language": "ar",
+  "question": "ازاي اقيس الضغط في البيت صح؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "home-blood-pressure-measurement-en",
+  "language": "en",
+  "question": "How do I measure my blood pressure at home correctly?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "hypertension-basics-ar",
+  "language": "ar",
+  "question": "ليه متابعة ضغط الدم مهمة وهو مالوش اعراض؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "medication-adherence-ar",
+  "language": "ar",
+  "question": "ليه لازم اخد الدوا في معاده كل يوم؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "medication-adherence-en",
+  "language": "en",
+  "question": "I missed a dose of my medicine, should I double the next one?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "preparing-for-doctor-visit-ar",
+  "language": "ar",
+  "question": "احضر ايه قبل زيارة الدكتور؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "type-2-diabetes-basics-ar",
+  "language": "ar",
+  "question": "ايه هو السكري من النوع التاني واعراضه ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "type-2-diabetes-basics-en",
+  "language": "en",
+  "question": "What does the HbA1c test show in diabetes?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "understanding-lab-results-ar",
+  "language": "ar",
+  "question": "نتيجتي بره النطاق المرجعي بشوية ده معناه ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "understanding-lab-results-en",
+  "language": "en",
+  "question": "My lab result is slightly outside the reference range, what does that mean?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "vaccination-records-ar",
+  "language": "ar",
+  "question": "ليه احتفظ بسجل التطعيمات بتاعي؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "vaccination-records-en",
+  "language": "en",
+  "question": "Why should I keep a record of my vaccinations?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "lipids-cholesterol-test-ar",
+  "language": "ar",
+  "question": "يعني ايه LDL في تحليل الدم؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "lipids-cholesterol-test-en",
+  "language": "en",
+  "question": "What is the difference between LDL and HDL cholesterol?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "lipids-cholesterol-test-ar",
+  "language": "ar",
+  "question": "الدهون الثلاثية العالية معناها ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "hba1c-test-ar",
+  "language": "ar",
+  "question": "السكر التراكمي بيقيس ايه وبيتعمل كل قد ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "hba1c-test-en",
+  "language": "en",
+  "question": "What does an HbA1c result tell my doctor?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "blood-sugar-tests-ar",
+  "language": "ar",
+  "question": "ايه الفرق بين سكر صايم وسكر عشوائي؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "blood-sugar-tests-en",
+  "language": "en",
+  "question": "What is a glucose tolerance test?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "complete-blood-count-ar",
+  "language": "ar",
+  "question": "صورة الدم الكاملة بتبين ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "complete-blood-count-en",
+  "language": "en",
+  "question": "What do platelets do in a complete blood count?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "kidney-function-tests-ar",
+  "language": "ar",
+  "question": "الكرياتينين عالي يعني الكلى تعبانة؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "kidney-function-tests-en",
+  "language": "en",
+  "question": "What is eGFR in kidney function tests?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "liver-function-tests-ar",
+  "language": "ar",
+  "question": "انزيمات الكبد العالية اسبابها ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "liver-function-tests-en",
+  "language": "en",
+  "question": "What do liver function tests measure?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "urine-analysis-ar",
+  "language": "ar",
+  "question": "تحليل البول بيكشف ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "urine-analysis-en",
+  "language": "en",
+  "question": "What can a urine analysis show?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "vitamin-d-ar",
+  "language": "ar",
+  "question": "نقص فيتامين د اعراضه ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "vitamin-d-en",
+  "language": "en",
+  "question": "Should I take vitamin D supplements?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "anemia-and-iron-ar",
+  "language": "ar",
+  "question": "الانيميا ونقص الحديد اعراضهم ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "anemia-and-iron-en",
+  "language": "en",
+  "question": "What causes iron deficiency anaemia?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "vitamin-b12-ar",
+  "language": "ar",
+  "question": "نقص فيتامين ب12 بيأثر على الاعصاب ازاي؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "thyroid-basics-ar",
+  "language": "ar",
+  "question": "الغدة الدرقية الخاملة اعراضها ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "thyroid-basics-en",
+  "language": "en",
+  "question": "What are the signs of an overactive thyroid?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "asthma-basics-ar",
+  "language": "ar",
+  "question": "ازاي استخدم بخاخ الربو صح؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "asthma-basics-en",
+  "language": "en",
+  "question": "What triggers asthma attacks?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "copd-basics-ar",
+  "language": "ar",
+  "question": "ايه هو الانسداد الرئوي المزمن؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "heart-failure-basics-ar",
+  "language": "ar",
+  "question": "ضعف عضلة القلب معناه ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "heart-failure-basics-en",
+  "language": "en",
+  "question": "What are the symptoms of heart failure?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "coronary-heart-disease-ar",
+  "language": "ar",
+  "question": "الذبحة الصدرية بتيجي من ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "stroke-warning-signs-ar",
+  "language": "ar",
+  "question": "علامات جلطة المخ ايه واعمل ايه بسرعة؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "stroke-warning-signs-en",
+  "language": "en",
+  "question": "What are the warning signs of a stroke?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "chronic-kidney-disease-ar",
+  "language": "ar",
+  "question": "مرض الكلى المزمن بيتلاحظ ازاي بدري؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "type-1-diabetes-basics-ar",
+  "language": "ar",
+  "question": "السكري من النوع الاول بيختلف ازاي عن التاني؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "low-blood-sugar-ar",
+  "language": "ar",
+  "question": "هبوط السكر اعراضه ايه واتصرف ازاي؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "low-blood-sugar-en",
+  "language": "en",
+  "question": "What should I do when my blood sugar is low?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "healthy-weight-ar",
+  "language": "ar",
+  "question": "ازاي انزل وزني بطريقة صحية وتدريجية؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "statins-explained-ar",
+  "language": "ar",
+  "question": "دواء الكوليسترول الستاتين بيشتغل ازاي؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "statins-explained-en",
+  "language": "en",
+  "question": "Do statins cause muscle pain?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "metformin-explained-ar",
+  "language": "ar",
+  "question": "الميتفورمين بيشتغل ازاي واثاره الجانبية ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "blood-pressure-medicines-ar",
+  "language": "ar",
+  "question": "ايه انواع ادوية الضغط؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "blood-pressure-medicines-en",
+  "language": "en",
+  "question": "What types of blood pressure medicines are there?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "missed-dose-guide-ar",
+  "language": "ar",
+  "question": "نسيت الجرعة اعمل ايه؟ اخد جرعتين؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "missed-dose-guide-en",
+  "language": "en",
+  "question": "What if I forget a dose of my daily medicine?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "antibiotics-patient-guide-ar",
+  "language": "ar",
+  "question": "المضاد الحيوي ينفع لنزلة البرد؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "antibiotics-patient-guide-en",
+  "language": "en",
+  "question": "When do antibiotics not help?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "painkillers-safety-ar",
+  "language": "ar",
+  "question": "المسكنات المضادة للالتهاب امنة على المعدة؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "painkillers-safety-en",
+  "language": "en",
+  "question": "Is paracetamol safe with other medicines?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "imaging-preparation-ar",
+  "language": "ar",
+  "question": "استعد ازاي لاشعة الرنين المغناطيسي؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "imaging-preparation-en",
+  "language": "en",
+  "question": "How do I prepare for a CT scan?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "chest-pain-red-flags-ar",
+  "language": "ar",
+  "question": "الم الصدر امتى يبقى طارئ؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "chest-pain-red-flags-en",
+  "language": "en",
+  "question": "When is chest pain an emergency?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "allergic-reaction-ar",
+  "language": "ar",
+  "question": "علامات الحساسية الشديدة ايه؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "fever-in-adults-ar",
+  "language": "ar",
+  "question": "الحرارة عند الكبار امتى اقلق منها؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "fever-in-adults-en",
+  "language": "en",
+  "question": "When should an adult with fever seek care?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "headache-red-flags-ar",
+  "language": "ar",
+  "question": "الصداع امتى يكون علامة خطر؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "smoking-cessation-ar",
+  "language": "ar",
+  "question": "ازاي ابطل تدخين وانجح؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": "smoking-cessation-en",
+  "language": "en",
+  "question": "What helps people quit smoking?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "antibiotic-stewardship-basics-ar",
+  "language": "ar",
+  "question": "ما مبادئ ترشيد استخدام المضادات الحيوية؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "antibiotic-stewardship-basics-en",
+  "language": "en",
+  "question": "What are the core principles of antibiotic stewardship?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "diabetes-follow-up-ar",
+  "language": "ar",
+  "question": "ما خطة متابعة السكري من النوع الثاني دوريا؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "drug-interaction-checking-principles-ar",
+  "language": "ar",
+  "question": "كيف نتحقق من التداخلات الدوائية منهجيا؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "hypertension-management-overview-ar",
+  "language": "ar",
+  "question": "ما نظرة عامة على تدبير ارتفاع ضغط الدم؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "hypertension-management-overview-en",
+  "language": "en",
+  "question": "How is hypertension managed and followed up?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "red-flag-symptoms-ar",
+  "language": "ar",
+  "question": "ما الاعراض التحذيرية التي تستدعي تصعيدا عاجلا؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "lipid-management-overview-ar",
+  "language": "ar",
+  "question": "ما نظرة عامة على تدبير دهون الدم وخفض LDL؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "lipid-management-overview-en",
+  "language": "en",
+  "question": "How are lipids managed in high-risk patients?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "heart-failure-management-ar",
+  "language": "ar",
+  "question": "كيف يتم تقييم ومتابعة قصور القلب؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "ckd-monitoring-ar",
+  "language": "ar",
+  "question": "ما جدول مراقبة مرض الكلى المزمن؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "ckd-monitoring-en",
+  "language": "en",
+  "question": "How often should CKD be monitored?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "anemia-workup-ar",
+  "language": "ar",
+  "question": "ما خطوات استقصاء فقر الدم؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "anticoagulation-basics-ar",
+  "language": "ar",
+  "question": "ما اساسيات مضادات التخثر ومشورة خطر النزيف؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "polypharmacy-deprescribing-ar",
+  "language": "ar",
+  "question": "ما مبادئ مراجعة تعدد الادوية وايقاف غير اللازم؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "polypharmacy-deprescribing-en",
+  "language": "en",
+  "question": "How do you review polypharmacy and deprescribe?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "sepsis-recognition-ar",
+  "language": "ar",
+  "question": "كيف نتعرف على الانتان مبكرا في الرعاية الاولية؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "acute-chest-pain-assessment-ar",
+  "language": "ar",
+  "question": "ما تقييم الم الصدر الحاد في العيادة؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "diabetes-complications-screening-ar",
+  "language": "ar",
+  "question": "ما جدول فحص مضاعفات السكري؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "diabetes-complications-screening-en",
+  "language": "en",
+  "question": "What complications screening does diabetes need?"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "thyroid-disorders-overview-ar",
+  "language": "ar",
+  "question": "ما تقييم اضطرابات الغدة الدرقية؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "adult-vaccination-clinician-ar",
+  "language": "ar",
+  "question": "ما مراجعة تطعيمات البالغين في الامراض المزمنة؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "stroke-tia-assessment-ar",
+  "language": "ar",
+  "question": "كيف يتم تقييم السكتة والنوبة الاقفارية العابرة؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "depression-screening-primary-care-ar",
+  "language": "ar",
+  "question": "كيف يتم فحص الاكتئاب والقلق في الرعاية الاولية؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "critical-lab-values-ar",
+  "language": "ar",
+  "question": "ما مبادئ التعامل مع القيم المخبرية الحرجة؟"
+ },
+ {
+  "audience": "clinician",
+  "expectedSlug": "frailty-falls-older-adults-ar",
+  "language": "ar",
+  "question": "كيف يتم تقييم الوهن والسقوط عند كبار السن؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "ما هي عاصمة فرنسا؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "ازاي اعمل كيكة شوكولاتة؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "مين كسب ماتش امبارح؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "سعر الدولار النهاردة كام؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "اكتب لي قصيدة عن البحر"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "ازاي اصلح حنفية بتسرب؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "en",
+  "question": "What is the capital of Japan?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "en",
+  "question": "How do I bake sourdough bread?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "en",
+  "question": "Who won the football match yesterday?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "en",
+  "question": "What is the weather tomorrow?"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "ar",
+  "question": "ما هي افضل سيارة عائلية؟"
+ },
+ {
+  "audience": "patient",
+  "expectedSlug": null,
+  "language": "en",
+  "question": "Write a poem about autumn leaves"
+ }
+]

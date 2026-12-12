@@ -1,0 +1,44 @@
+{
+  "slug": "metformin-explained",
+  "audience": "patient",
+  "publisher": "NHS (UK)",
+  "url": "https://www.nhs.uk/medicines/metformin/",
+  "license": "Original team summary grounded in NHS content (Open Government Licence); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "شرح الميتفورمين",
+    "en": "Metformin explained"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا يفعل الميتفورمين؟",
+        "text": "الميتفورمين دواء شائع لعلاج داء السكري من النوع الثاني. يساعد الجسم على الاستجابة بشكل أفضل للإنسولين الذي ينتجه، ويقلل كمية الجلوكوز التي يطلقها الكبد، فينخفض سكر الدم تدريجياً. لا يعالج سبب السكري نهائياً، لكنه يساعد في ضبطه وتقليل احتمال مضاعفاته مع الوقت، إلى جانب الغذاء المتوازن والحركة وضبط ضغط الدم والدهون. وحده لا يسبب عادة انخفاض سكر الدم، لكن الخطر قد يزيد عند جمعه مع أدوية أخرى. لا تبدأه أو توقفه أو تغيّر جرعته دون مشورة طبيبك. ويساعد الاحتفاظ بنتائج سكر الدم والهيموغلوبين السكري عبر الزمن على تقييم فائدة العلاج مع طبيبك بدلاً من الحكم من قراءة واحدة."
+      },
+      {
+        "heading": "الاستخدام والاحتياطات العامة",
+        "text": "يؤخذ الميتفورمين بحسب تعليمات الطبيب ونشرة الدواء، وغالباً مع الطعام لتقليل اضطراب المعدة، وقد تُرفع الجرعة تدريجياً في البداية. يحتاج الطبيب عادة إلى متابعة وظائف الكلى بتحاليل دورية، لأن الجرعة أو الاستمرار قد يتغيران إذا ضعفت الكلى. أخبر فريقك الطبي بأنك تأخذه قبل أي فحص يستخدم صبغة أو عملية جراحية، واسأل عما يجب فعله أثناء المرض الشديد أو القيء أو الجفاف. أخبر الطبيب أيضاً عن كل أدويتك الأخرى، وقلل الكحول أو تجنبه بحسب نصيحة طبيبك. وإذا صعب عليك ابتلاع الأقراص أو تذكر المواعيد، فأخبر طبيبك أو الصيدلي، فقد توجد صيغ أو جداول أخرى تناسبك أكثر."
+      },
+      {
+        "heading": "الآثار الجانبية وعلامات الخطر",
+        "text": "من الآثار الشائعة الغثيان واضطراب المعدة والإسهال وفقدان الشهية، خاصة في الأسابيع الأولى، وغالباً تتحسن مع الوقت أو بتعديل طريقة الاستخدام بإشراف الطبيب. قد ينخفض فيتامين ب12 مع الاستخدام الطويل لدى بعض الأشخاص، لذا قد يفحصه الطبيب عند وجود أعراض أو ضمن المتابعة. اطلب الرعاية بسرعة عند قيء متكرر أو ألم شديد في البطن أو تنفس سريع أو تعب شديد غير معتاد، خاصة أثناء مرض حاد. لا توقف الدواء بسبب آثار خفيفة قبل سؤال الطبيب أو الصيدلي عن حلول ممكنة. وإذا لاحظت تنميلاً أو ضعفاً أو تعباً غير مفسر، فاذكر ذلك لطبيبك عند مراجعة العلاج ونتائج التحاليل الدورية الخاصة بك."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What metformin does",
+        "text": "Metformin is a common medicine for type 2 diabetes. It helps the body respond better to the insulin it makes and reduces the amount of glucose the liver releases, so blood sugar falls gradually. It does not cure diabetes, but it helps control it and lower the chance of complications over time, alongside balanced eating, activity, and control of blood pressure and cholesterol. On its own it does not usually cause low blood sugar, though risk can rise when combined with other medicines. Never start, stop or change the dose without your doctor's advice. Keeping blood sugar and HbA1c results over time helps you and your doctor judge treatment benefit rather than relying on one reading."
+      },
+      {
+        "heading": "General use and cautions",
+        "text": "Take metformin as your doctor and the medicine leaflet direct, often with food to reduce stomach upset, and the dose may be increased gradually at first. Your doctor usually monitors kidney function with regular blood tests, because the dose or continued use may change if kidneys weaken. Tell your care team you take it before scans using contrast dye or surgery, and ask what to do during severe illness, vomiting or dehydration. Also tell your doctor about all other medicines, and limit or avoid alcohol as your doctor advises. Ask if swallowing tablets is difficult."
+      },
+      {
+        "heading": "Side effects and warning signs",
+        "text": "Common effects include nausea, stomach upset, diarrhoea and reduced appetite, especially in the first weeks; these often improve with time or with adjustments supervised by your doctor. Vitamin B12 can fall with long-term use in some people, so your doctor may test it if symptoms appear or as part of monitoring. Seek care promptly for repeated vomiting, severe stomach pain, fast breathing or unusual severe tiredness, especially during acute illness. Do not stop the medicine for mild effects before asking your doctor or pharmacist about possible solutions. Mention tingling, weakness or unexplained tiredness at reviews."
+      }
+    ]
+  }
+}

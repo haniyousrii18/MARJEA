@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@clerk/clerk-react": "^5.61.12",
     "motion": "^14.9.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

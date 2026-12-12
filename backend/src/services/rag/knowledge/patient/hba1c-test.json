@@ -1,0 +1,44 @@
+{
+  "slug": "hba1c-test",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "تحليل الهيموغلوبين السكري HbA1c",
+    "en": "The HbA1c (glycated haemoglobin) test"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا يقيس هذا التحليل؟",
+        "text": "يقيس تحليل HbA1c، ويسمّى أيضاً الهيموغلوبين السكري، نسبة الهيموغلوبين في كريات الدم الحمراء التي التصق بها سكر الغلوكوز. ولأن كريات الدم الحمراء تعيش نحو ثلاثة أشهر، تعكس النتيجة متوسط سكر الدم خلال الشهرين أو الثلاثة أشهر الماضية، لا مستوى السكر في لحظة سحب العينة. ولهذا يختلف عن قياس السكر المنزلي أو تحليل سكر الصيام، اللذين يصفان لحظة واحدة. وتُعرض النتيجة عادة كنسبة مئوية، وأحياناً بوحدة أخرى حسب المختبر، لذا قارن نتيجتك دائماً بالنطاق المرجعي المطبوع في تقريرك نفسه. ولذلك لا يعكس هذا التحليل تقلبات السكر اليومية صعوداً وهبوطاً خلال اليوم الواحد."
+      },
+      {
+        "heading": "لماذا يُطلب وهل يحتاج صياماً؟",
+        "text": "يُطلب هذا التحليل للمساعدة في تشخيص السكري أو مرحلة ما قبل السكري، ولمتابعة ضبط السكر لدى من شُخّصوا به، ولمعرفة ما إذا كانت خطة العلاج تحتاج تعديلاً. ولا يحتاج عادة إلى صيام، إذ لا تتأثر النتيجة بوجبة حديثة، لكن اتبع أي تعليمات خاصة من مختبرك إذا طُلبت تحاليل أخرى معه. وقد تشوّه النتيجةَ حالاتٌ تؤثر في كريات الدم الحمراء، مثل بعض أنواع فقر الدم أو نقل الدم الحديث أو الحمل، فيفسّرها الطبيب بحذر أو يطلب فحصاً بديلاً عند الحاجة. وإذا اختلفت نتيجته كثيراً عن قراءاتك المنزلية فاذكر ذلك لطبيبك عند المراجعة."
+      },
+      {
+        "heading": "كيف تُفسَّر النتيجة؟",
+        "text": "عموماً، كلما ارتفعت نسبة HbA1c كان متوسط سكر الدم في الأشهر الماضية أعلى، ويستخدم الأطباء حدوداً متفقاً عليها للمساعدة في التشخيص وتحديد الأهداف، لكن الهدف المناسب يختلف من شخص لآخر حسب العمر والأمراض الأخرى وخطر انخفاض السكر. لا تشخّص نفسك من رقم واحد؛ فالنتيجة غير المتوقعة تُعاد أو تُؤكَّد عادة بفحص آخر. واتجاه قيمك عبر الزمن أبلغ من قراءة منفردة. واسأل طبيبك عن هدفك الشخصي، واطلب الرعاية بسرعة عند عطش شديد وتبوّل مفرط وقيء أو تشوّش، فقد تدل على سكر مرتفع خطير. واحتفظ بنتائجك مرتبة بالتاريخ لمتابعة التحسن أو التراجع عبر الأشهر والسنوات."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What this test measures",
+        "text": "The HbA1c test, also called glycated haemoglobin, measures the share of haemoglobin in your red blood cells that has glucose attached to it. Because red blood cells live for about three months, the result reflects your average blood sugar over the past two to three months, not the level at the moment the sample was taken. That makes it different from a home finger-prick reading or a fasting glucose test, which describe a single moment. The result is usually shown as a percentage, sometimes in another unit depending on the laboratory, so always compare it with the reference range printed on your own report."
+      },
+      {
+        "heading": "Why it is ordered and whether you must fast",
+        "text": "Doctors order this test to help diagnose diabetes or prediabetes, to follow sugar control in people already diagnosed, and to see whether a treatment plan needs adjusting. It usually needs no fasting, since a recent meal does not affect the result, but follow any special instructions from your laboratory if other tests are requested at the same time. Conditions that affect red blood cells, such as some types of anaemia, a recent blood transfusion or pregnancy, can distort the result, so your doctor may interpret it cautiously or order an alternative test when needed."
+      },
+      {
+        "heading": "How the result is interpreted",
+        "text": "In general, the higher the HbA1c percentage, the higher your average blood sugar has been over recent months, and doctors use agreed thresholds to help with diagnosis and to set targets, but the right target differs from person to person depending on age, other illnesses and the risk of low blood sugar. Do not diagnose yourself from one number; an unexpected result is usually repeated or confirmed with another test. The trend of your values over time says more than a single reading. Ask your doctor about your personal target, and seek care promptly for severe thirst, excessive urination, vomiting or confusion, which can signal dangerously high sugar."
+      }
+    ]
+  }
+}

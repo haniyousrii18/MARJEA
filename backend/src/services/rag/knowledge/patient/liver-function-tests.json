@@ -1,0 +1,44 @@
+{
+  "slug": "liver-function-tests",
+  "audience": "patient",
+  "publisher": "MedlinePlus — U.S. National Library of Medicine",
+  "url": "https://medlineplus.gov/lab-tests/liver-function-tests/",
+  "license": "Original team summary grounded in MedlinePlus (U.S. federal public domain); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "تحاليل وظائف الكبد ببساطة",
+    "en": "Liver function tests explained"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ماذا تقيس تحاليل وظائف الكبد؟",
+        "text": "تحاليل وظائف الكبد مجموعة فحوصات دم تعطي مؤشرات عن صحة الكبد والقنوات الصفراوية، لا قياساً واحداً مباشراً لوظيفة واحدة. إنزيما ALT وAST يوجدان داخل خلايا الكبد، وارتفاعهما قد يدل على تهيّج أو أذية في هذه الخلايا. وإنزيما ALP وGGT يرتبطان أكثر بتدفق الصفراء، وقد يرتفعان عند انسداد القنوات أو لأسباب أخرى. أما البيليروبين فهو صبغة من تكسير كريات الدم الحمراء يعالجها الكبد، وارتفاعه قد يسبب اصفرار الجلد والعينين. ويعرض التقرير أحياناً الألبومين، وهو بروتين يصنعه الكبد. ولذلك لا يصف رقم واحد وحده حالة الكبد كاملة ولا يغني عن بقية الفحوصات."
+      },
+      {
+        "heading": "لماذا تُطلب وما يؤثر فيها؟",
+        "text": "يطلب الأطباء هذه التحاليل عند أعراض مثل اليرقان أو ألم أعلى البطن أو الحكة، ولمتابعة أمراض الكبد المعروفة، وللتحقق من أثر أدوية قد تؤثر في الكبد، وضمن فحوصات دورية. ولا تحتاج عادة إلى صيام، ما لم تُطلب تحاليل صائمة معها. وقد ترفع النتائجَ مؤقتاً أمورٌ كثيرة: الكحول، والكبد الدهني المرتبط بالوزن والسكري، والتهابات فيروسية، وبعض الأدوية والمكملات العشبية، وحتى الرياضة الشديدة بالنسبة إلى AST. وأخبر طبيبك بكل ما تتناوله، ولا توقف دواءً موصوفاً من نفسك. واذكر للطبيب أيضاً مقدار الكحول إن وُجد وأي مكملات رياضية أو عشبية تتناولها."
+      },
+      {
+        "heading": "قراءة النتيجة ومتى تطلب الرعاية",
+        "text": "ارتفاع بسيط في إنزيم واحد شائع ولا يحدد وحده سبباً ولا خطورة؛ إذ ينظر الطبيب إلى نمط القيم معاً، ويقارنها بنتائجك السابقة، وقد يعيد التحليل أو يطلب فحوصات إضافية أو تصويراً. واتجاه القيم عبر الزمن أبلغ من قراءة منفردة، وتختلف النطاقات المرجعية بين المختبرات فاعتمد على تقريرك. لا تبدأ مكملات «تنظيف الكبد» بناءً على النتيجة. واطلب الرعاية بسرعة عند اصفرار متزايد، أو قيء دموي أو براز أسود، أو ألم بطن شديد، أو نعاس وتشوّش غير معتادين، واسأل طبيبك عن تفسير نتيجتك وخطوة المتابعة. واحتفظ بنتائجك مرتبة بالتاريخ لتسهيل ملاحظة أي تحسن أو تدهور عبر المتابعات القادمة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What liver function tests measure",
+        "text": "Liver function tests are a group of blood tests that give clues about the health of the liver and bile ducts, rather than one direct measure of a single function. The enzymes ALT and AST sit inside liver cells, and raised levels can signal irritation or injury to those cells. The enzymes ALP and GGT relate more to bile flow and may rise when bile ducts are blocked or for other reasons. Bilirubin is a pigment from breaking down red blood cells that the liver processes; when it builds up it can yellow the skin and eyes. Reports sometimes include albumin, a protein the liver makes."
+      },
+      {
+        "heading": "Why they are ordered and what affects them",
+        "text": "Doctors order these tests for symptoms such as jaundice, upper abdominal pain or itching, to monitor known liver conditions, to check the effect of medicines that can affect the liver, and as part of routine check-ups. They usually need no fasting, unless fasting tests are requested alongside them. Many things can raise results temporarily: alcohol, fatty liver linked to weight and diabetes, viral infections, some medicines and herbal supplements, and even strenuous exercise in the case of AST. Tell your doctor everything you take, and do not stop a prescribed medicine on your own."
+      },
+      {
+        "heading": "Reading the result and when to seek care",
+        "text": "A mild rise in one enzyme is common and by itself identifies neither a cause nor a level of danger; your doctor looks at the pattern of values together, compares them with your previous results, and may repeat the test or order further tests or imaging. The trend over time says more than a single reading, and reference ranges differ between laboratories, so rely on your own report. Do not start 'liver cleanse' supplements based on the result. Seek care promptly for increasing yellowing, vomiting blood or black stools, severe abdominal pain, or unusual sleepiness and confusion, and ask your doctor to explain your result and the follow-up step."
+      }
+    ]
+  }
+}

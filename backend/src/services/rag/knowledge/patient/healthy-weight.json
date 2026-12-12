@@ -1,0 +1,44 @@
+{
+  "slug": "healthy-weight",
+  "audience": "patient",
+  "publisher": "NHS (UK)",
+  "url": "https://www.nhs.uk/conditions/obesity/",
+  "license": "Original team summary grounded in NHS content (Open Government Licence); pending clinical review",
+  "clinical_review": "pending",
+  "reviewed_at": "2026-12-11",
+  "version": "Marjea team summary v1 (original wording)",
+  "title": {
+    "ar": "الوزن الصحي والسمنة وفقدان الوزن التدريجي",
+    "en": "Healthy weight, obesity and gradual weight loss"
+  },
+  "sections": {
+    "ar": [
+      {
+        "heading": "ما الوزن الصحي؟",
+        "text": "لا يوجد رقم واحد يناسب الجميع؛ فالوزن الصحي يعتمد على الطول والعمر والجنس وكتلة العضلات وتوزيع الدهون والحالة الصحية العامة. يستخدم الأطباء غالباً مؤشر كتلة الجسم ومحيط الخصر كنقطتي بداية، لا كحكم نهائي على صحتك. زيادة الوزن والسمنة ترفعان احتمال الإصابة بالسكري من النوع الثاني وأمراض القلب وارتفاع ضغط الدم وآلام المفاصل وانقطاع النفس أثناء النوم، لكن الخطر يختلف من شخص لآخر. ناقش مع طبيبك ما يعنيه وزنك ومحيط خصرك في حالتك أنت، وما الهدف الواقعي المناسب لك. كما أن اللياقة والقوة وجودة النوم وصحة القلب عوامل مهمة لا يلخصها الميزان وحده مهما كان الرقم الذي يظهر عليه."
+      },
+      {
+        "heading": "فقدان تدريجي ومستدام",
+        "text": "عادة ما يكون فقدان الوزن التدريجي بعادات يمكن الاستمرار عليها أفضل من الحميات القاسية قصيرة الأجل. تساعد وجبات متوازنة غنية بالخضروات والبقوليات والحبوب الكاملة، وتقليل المشروبات المحلاة والأطعمة فائقة المعالجة، والانتباه لحجم الحصص، والنوم الكافي. الحركة المنتظمة التي تناسب قدرتك، مثل المشي وتمارين القوة، تدعم الصحة حتى قبل تغير كبير في الميزان. ضع أهدافاً صغيرة محددة، وسجّل تقدمك دون جلد للذات، واطلب دعماً مهنياً إذا كانت لديك حالة صحية أو أدوية تؤثر في الوزن. ويمكن أن يساعد تتبع الطعام والنشاط لفترة قصيرة على اكتشاف عادات خفية، مثل التسالي المسائية أو المشروبات الغنية بالسعرات دون انتباه."
+      },
+      {
+        "heading": "متى تطلب المشورة؟",
+        "text": "تحدث مع طبيبك إذا زاد وزنك بسرعة دون سبب واضح، أو صاحبه تعب شديد أو تورم أو ضيق نفس أو تغير في الشهية، فقد تحتاج الأسباب الطبية أو الأدوية إلى مراجعة. اطلب الرعاية بسرعة عند ألم في الصدر أو ضيق نفس شديد أثناء النشاط. قد يناقش الطبيب مع بعض الأشخاص برامج منظمة أو أدوية أو جراحة للسمنة، لكن هذه خيارات طبية لها فوائد ومخاطر وشروط، وليست مناسبة للجميع. لا تبدأ أدوية أو مكملات لإنقاص الوزن من الإنترنت دون مشورة طبية، فبعضها غير آمن أو غير فعال. واطلب إحالة إلى اختصاصي تغذية معتمد إذا أردت خطة تناسب حالتك الصحية وأدويتك وميزانيتك وأطعمتك المفضلة في حياتك اليومية."
+      }
+    ],
+    "en": [
+      {
+        "heading": "What a healthy weight means",
+        "text": "There is no single number that suits everyone. A healthy weight depends on height, age, sex, muscle mass, where fat is stored, and overall health. Doctors often use body mass index and waist measurement as starting points, not as a final judgement of your health. Overweight and obesity raise the chance of type 2 diabetes, heart disease, high blood pressure, joint pain and sleep apnoea, but risk varies between people. Ask your doctor what your weight and waist mean in your own case, and what realistic goal suits you. Fitness, strength, sleep quality and heart health also matter, and the scale alone cannot summarise them."
+      },
+      {
+        "heading": "Gradual, sustainable weight loss",
+        "text": "Gradual weight loss through habits you can maintain usually works better than strict short-term diets. Balanced meals rich in vegetables, beans and whole grains, fewer sugary drinks and highly processed foods, attention to portion sizes, and enough sleep all help. Regular movement suited to your ability, such as walking and strength exercises, supports health even before the scale changes much. Set small, specific goals, record progress without self-blame, and seek professional support if you have a health condition or take medicines that affect weight. Tracking food and activity for a short period can reveal hidden habits, such as evening snacking or calorie-rich drinks you barely notice."
+      },
+      {
+        "heading": "When to seek advice",
+        "text": "Talk to your doctor if your weight rises quickly without a clear reason, or comes with severe tiredness, swelling, breathlessness or appetite change, as medical causes or medicines may need review. Seek care promptly for chest pain or severe breathlessness during activity. For some people a doctor may discuss structured programmes, medicines or weight-loss surgery, but these are medical options with benefits, risks and conditions, and they do not suit everyone. Do not start weight-loss medicines or supplements bought online without medical advice; some are unsafe or ineffective. A registered dietitian can help build a plan that fits your health conditions, medicines, budget and favourite everyday foods."
+      }
+    ]
+  }
+}

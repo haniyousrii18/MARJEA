@@ -1,0 +1,44 @@
+{
+  "audience": "clinician",
+  "clinical_review": "pending",
+  "license": "Original team summary informed by NICE guidance (citation only, no text reuse); pending clinical review",
+  "publisher": "NICE guideline NG28",
+  "reviewed_at": "2026-12-11",
+  "sections": {
+    "ar": [
+      {
+        "heading": "الفحص السنوي المنهجي",
+        "text": "ينبغي أن يحصل كل بالغ مصاب بالسكري على مراجعة منهجية للمضاعفات مرة واحدة سنوياً على الأقل، حتى عند استقرار ضبط السكر وغياب الأعراض، لأن معظم المضاعفات تتطور بصمت في مراحلها المبكرة. تشمل المراجعة تصوير أو فحص شبكية العين ضمن برنامج فحص منظم، ووظائف الكلى مع نسبة الألبومين إلى الكرياتينين في البول، وفحص القدمين للإحساس والجس النبضي والجلد والتشوهات، إضافة إلى ضغط الدم والدهون والوزن وحالة التدخين ومراجعة الأدوية. اسأل أيضاً عن أعراض الاعتلال العصبي المؤلم، وضعف الانتصاب، واضطراب المزاج، ونوبات هبوط السكر، ووثّق النتائج بصورة تسمح بمقارنتها عبر السنوات. ويُشرك المريض في ترتيب أولويات المراجعة بحسب مخاوفه وأهدافه الصحية الشخصية."
+      },
+      {
+        "heading": "تصنيف الخطورة وفترات المتابعة",
+        "text": "حدّد فترات المتابعة بحسب الخطورة لا بجدول واحد ثابت لجميع المرضى. فالقدم منخفضة الخطورة تُفحص سنوياً، بينما تحتاج الخطورة المتوسطة أو المرتفعة إلى مراجعة أكثر تكراراً وإحالة إلى خدمات القدم المتخصصة، مع تثقيف واضح حول العناية اليومية والأحذية. وفي الكلى، تتبّع معدل الترشيح الكبيبي والألبومينوريا معاً، إذ يحددان معاً مرحلة المرض وخطورة القلب والأوعية، ويوجّهان اختيار الأدوية الواقية للكلى والقلب. وقيّم خطورة القلب والأوعية إجمالاً، وراجع أهداف ضغط الدم والدهون بصورة فردية، وكثّف المتابعة بعد أي نتيجة غير طبيعية حتى تستقر القيم أو يكتمل التقييم المتخصص المطلوب. ووثّق مستوى الخطورة وموعد المراجعة التالية في ملخص واضح يسلَّم للمريض."
+      },
+      {
+        "heading": "علامات تستدعي إحالة عاجلة",
+        "text": "أحل بصورة عاجلة عند وجود قرحة قدم جديدة، أو علامات عدوى أو نقص تروية، أو اشتباه قدم شاركو بسخونة وتورم دون ألم متناسب، إذ قد يهدد التأخير الطرف نفسه. ويستدعي فقدان البصر المفاجئ أو التدهور البصري السريع تقييماً عاجلاً للعيون، بينما يستدعي الارتفاع السريع في الألبومينوريا أو الانخفاض المتسارع في وظائف الكلى مراجعة الأدوية والضغط والبحث عن سبب إضافي. وانتبه أيضاً إلى فقدان الإحساس بهبوط السكر، والألم العصبي المعيق للنوم، وأي تخطيط للحمل، فكلها تستوجب تقييماً متخصصاً وتعديلاً مبكراً لخطة العلاج والمتابعة. ولا تنتظر الموعد السنوي التالي عند ظهور أي من هذه العلامات بين المراجعات المجدولة."
+      }
+    ],
+    "en": [
+      {
+        "heading": "Systematic annual screening",
+        "text": "Every adult with diabetes should receive a structured complications review at least once a year, even when glycaemic control is stable and there are no symptoms, because most complications develop silently in their early stages. The review includes retinal screening within an organised programme, renal function with urine albumin-to-creatinine ratio, and foot examination covering sensation, pulses, skin and deformity, alongside blood pressure, lipids, weight, smoking status and a medication review. Also ask about painful neuropathy, erectile dysfunction, mood disturbance and hypoglycaemic episodes, and record findings in a form that allows comparison across successive years."
+      },
+      {
+        "heading": "Risk stratification and intervals",
+        "text": "Set follow-up intervals according to risk rather than applying one fixed schedule to everyone. A low-risk foot is examined annually, whereas moderate or high risk needs more frequent review and referral to specialist foot services, with clear education on daily care and footwear. For the kidney, track estimated glomerular filtration rate and albuminuria together, since jointly they define disease stage and cardiovascular risk and guide selection of kidney- and heart-protective medicines. Assess overall cardiovascular risk, individualise blood pressure and lipid targets, and intensify monitoring after any abnormal result until values stabilise or specialist assessment is complete."
+      },
+      {
+        "heading": "Findings needing urgent referral",
+        "text": "Refer urgently for a new foot ulcer, signs of infection or ischaemia, or suspected Charcot foot with warmth and swelling out of proportion to pain, because delay can threaten the limb itself. Sudden visual loss or rapid visual deterioration needs urgent eye assessment, while a steep rise in albuminuria or accelerating decline in renal function should prompt review of medicines and blood pressure and a search for an additional cause. Also act on impaired hypoglycaemia awareness, neuropathic pain that disrupts sleep, and any pregnancy planning, each of which warrants specialist input and early adjustment of treatment and follow-up."
+      }
+    ]
+  },
+  "slug": "diabetes-complications-screening",
+  "title": {
+    "ar": "فحص مضاعفات السكري: نظرة عامة على الجدول",
+    "en": "Diabetes complications screening schedule overview"
+  },
+  "url": "https://www.nice.org.uk/guidance/ng28",
+  "version": "Marjea team summary v1 (original wording)"
+}

@@ -23,6 +23,8 @@ async function main() {
   const golden = JSON.parse(fs.readFileSync(goldenPath, 'utf-8')) as GoldenItem[];
   let hits = 0;
   let answerable = 0;
+  let reciprocalRankSum = 0;
+  const perLang: Record<string, { hits: number; total: number; rr: number }> = {};
   let rejections = 0;
   let rejectionTotal = 0;
   const misses: string[] = [];
@@ -39,13 +41,24 @@ async function main() {
     }
     answerable++;
     const rank = slugs.indexOf(item.expectedSlug);
-    if (rank >= 0) hits++;
+    const bucket = (perLang[item.language] ??= { hits: 0, total: 0, rr: 0 });
+    bucket.total++;
+    if (rank >= 0) {
+      hits++;
+      reciprocalRankSum += 1 / (rank + 1);
+      bucket.hits++;
+      bucket.rr += 1 / (rank + 1);
+    }
     else misses.push(item.question);
     console.log(`${rank === 0 ? 'HIT@1    ' : rank > 0 ? `HIT@${rank + 1}    ` : 'MISS     '} | ${item.question} -> top1=${slugs[0] ?? '∅'} (expected ${item.expectedSlug})`);
   }
 
   console.log('\n[rag:eval] ===== summary =====');
   console.log(`[rag:eval] answerable questions: ${answerable}, Recall@5 (hit rate): ${answerable ? ((hits / answerable) * 100).toFixed(1) : '0'}% (${hits}/${answerable})`);
+  console.log(`[rag:eval] MRR: ${answerable ? (reciprocalRankSum / answerable).toFixed(3) : '0'}`);
+  for (const [lang, b] of Object.entries(perLang)) {
+    console.log(`[rag:eval] ${lang}: Recall@5 ${((b.hits / b.total) * 100).toFixed(1)}% (${b.hits}/${b.total}), MRR ${(b.rr / b.total).toFixed(3)}`);
+  }
   console.log(`[rag:eval] off-topic controls: ${rejectionTotal}, correct rejections: ${rejections}/${rejectionTotal}`);
   if (misses.length) console.log(`[rag:eval] misses: ${misses.join(' | ')}`);
   await pool.end();
