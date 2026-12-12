@@ -5016,7 +5016,6 @@ button.hp-shm-doc{inline-size:100%;background:transparent;border:0;border-block-
 .hp-sh-activecard .hp-sh-top{justify-content:flex-start}
 .hp-shm-cathead .hp-sh-body{flex:1}
 .hp-shm-selcount{color:var(--color-accent-text);font-size:13.5px;font-weight:650;white-space:nowrap}
-
 /* ================================================================== floating filter, fifth pass: one glass panel over a gently blurred page */
 /* The scrim blurs the page a little (recognisable, not fog) so focus lands on the panel. */
 .hp-ff-scrim {
