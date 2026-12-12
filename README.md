@@ -75,7 +75,7 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 
 - **Frontend:** React 19, Vite 8, TypeScript, plain CSS with design tokens ([DESIGN.md](DESIGN.md)), installable PWA (`vite-plugin-pwa`), `qrcode` for the QR image.
 - **Backend:** Node.js, Express 5, TypeScript, `pg`. Email and password with a JWT behind a replaceable `IAuthProvider`.
-- **Database:** PostgreSQL 16+, plain SQL migrations `database/migrations/001-009` (rollbacks for 002-009).
+- **Database:** PostgreSQL 16+, plain SQL migrations `database/migrations/001-012` (rollbacks for 002-012).
 - **Email:** SMTP through `nodemailer`; optional, development prints the links ([accounts](docs/features/accounts.md)).
 - **Translation:** local glossary and local machine-translation models, no AI service ([translation](docs/features/translation.md)).
 - **AI:** provider-agnostic boundary (`backend/src/services/ai`): Google Gemini (HTTPS) or Anthropic (`@anthropic-ai/sdk`). Off by default.
@@ -85,7 +85,7 @@ The earlier multi-center clinic platform (doctor, reception, manager, coordinato
 ```text
 backend/    Express API, services, migrations runner, seeds script, tests
 frontend/   React app (public site in src/pages, signed-in app in src/app, health screens in src/app/health)
-database/   migrations/ (001-009, rollbacks in migrations/rollback/), seeds/
+database/   migrations/ (001-012, rollbacks in migrations/rollback/), seeds/
 docs/       guides/, reference/, features/, diagrams/, product/ (PRD, requirements), design/ (screens, project plan), academic/ (book)
 ```
 
@@ -101,7 +101,7 @@ cd MARJEA
 npm install
 cp .env.example .env             # set DB_PASSWORD (and DB_* if different)
 # once, in psql:  CREATE DATABASE marjea_dev;
-npm --prefix backend run migrate # tables (001-009)
+npm --prefix backend run migrate # tables (001-012)
 npm --prefix backend run seed    # small synthetic demo (empties every table first)
 npm run dev                      # API on :5000, app on :3000
 ```
@@ -166,7 +166,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/features/patient-record.md](docs/features/patient-record.md): the patient layer, rules enforced, configuration, limits.
 - [docs/reference/architecture.md](docs/reference/architecture.md), [docs/reference/api-spec.md](docs/reference/api-spec.md), [docs/reference/database-erd.md](docs/reference/database-erd.md).
 - [docs/README.md](docs/README.md): index of the whole documentation folder.
-- [docs/diagrams/](docs/diagrams/README.md): system analysis diagrams (context, DFD levels 0-2, activity, flowchart, use case, sequence, state, class, ERD and mapping).
+- [docs/diagrams/](docs/diagrams/README.md): system analysis diagrams (context, use case, sequence, class, activity, state, ERD and mapping).
 - [docs/guides/test-plan.md](docs/guides/test-plan.md), [docs/guides/user-guide.md](docs/guides/user-guide.md), [docs/guides/team-guide.md](docs/guides/team-guide.md).
 - [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [Marjea-PRD.md](docs/product/Marjea-PRD.md).
 - [docs/features/accounts.md](docs/features/accounts.md), [docs/features/bilingual-search.md](docs/features/bilingual-search.md), [docs/features/translation.md](docs/features/translation.md).
