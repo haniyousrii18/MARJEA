@@ -626,26 +626,26 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
               </section>
 
               <section aria-labelledby="sh-log">
-                <div className="hp-sh-logrect">
-                  <div className="hp-sh-loghead">
-                    <h2 id="sh-log">{S.logTitle}</h2>
-                    <div className="na-row">
-                      <button
-                        type="button"
-                        className="hp-sh-logfilter"
-                        aria-label={A.health.common.filters}
-                        aria-expanded={filterOpen}
-                        data-on={logFilter !== 'all' || undefined}
-                        onClick={() => setFilterOpen((v) => !v)}
-                      >
-                        <AppIcon name="settings" size={17} />
-                        {logFilter !== 'all' && <span className="hp-sh-logfilter-badge">1</span>}
-                      </button>
-                      <Button small disabled={shownLog.length === 0} onClick={downloadLog}>
-                        {S.logDownload}
-                      </Button>
-                    </div>
+                <div className="hp-sh-sechead">
+                  <h2 id="sh-log">{S.logTitle}</h2>
+                  <div className="na-row">
+                    <button
+                      type="button"
+                      className="hp-sh-logfilter"
+                      aria-label={A.health.common.filters}
+                      aria-expanded={filterOpen}
+                      data-on={logFilter !== 'all' || undefined}
+                      onClick={() => setFilterOpen((v) => !v)}
+                    >
+                      <AppIcon name="settings" size={17} />
+                      {logFilter !== 'all' && <span className="hp-sh-logfilter-badge">{formatNum(A.lang, 1)}</span>}
+                    </button>
+                    <Button small disabled={shownLog.length === 0} onClick={downloadLog}>
+                      {S.logDownload}
+                    </Button>
                   </div>
+                </div>
+                <div className="hp-sh-logrect">
                   {filterOpen && (
                     <div className="hp-sh-logfilters" role="group" aria-label={S.logFilterLabel}>
                       {([['all', S.logAll], ['opened', S.logOpened], ['ended', S.logEnded]] as [LogFilter, string][]).map(([k, t]) => (
