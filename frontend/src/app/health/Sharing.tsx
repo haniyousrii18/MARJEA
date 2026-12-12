@@ -303,11 +303,7 @@ const NewShare: React.FC<{ presetPrep: string | null; navigate: (r: string) => v
                           <strong>{c.name}</strong>
                           <span className="hp-sh-sub">{fill(S.catCount, { n: formatNum(A.lang, c.docs.length) })}</span>
                         </span>
-                        {sel > 0 && (
-                          <span className="hp-sh-badge" data-tone="ok">
-                            {fill(S.selectedCount, { n: formatNum(A.lang, sel) })}
-                          </span>
-                        )}
+                        {sel > 0 && <span className="hp-shm-selcount">{fill(S.selectedCount, { n: formatNum(A.lang, sel) })}</span>}
                         <span className="hp-shm-chev" aria-hidden="true">
                           <AppIcon name="chevron" size={16} />
                         </span>
@@ -473,6 +469,9 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
   const log = useApiData<LogEvent[]>(`/api/shares/access-log?v=${version}`);
   const preps = useApiData<Prep[]>('/api/prep?limit=50');
   const summary = useApiData<PortalSummary>('/api/portal/summary');
+  // Emergency-card status (settings PR #124); until it merges the endpoint may 404 — row degrades to "not set up".
+  const emergency = useApiData<{ active: boolean; issuedAt: string | null }>('/api/account/emergency-card');
+  const emergencyCard = emergency.state.status === 'ready' ? emergency.state.data : null;
   const [revoking, setRevoking] = useState<Share | null>(null);
   const [logFilter, setLogFilter] = useState<LogFilter>('all');
   const [filterOpen, setFilterOpen] = useState(false);
@@ -549,18 +548,33 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
               <p className="hp-sh-status" data-on={!!active || undefined} role="status">
                 <span className="hp-sh-dot" aria-hidden="true" />
                 <strong>{active ? fill(S.statusOne, { left: timeLeft(active.expiresAt, S) }) : S.statusNone}</strong>
-                {totalOpens > 0 && <span>{fill(S.statusOpens, { n: formatNum(A.lang, totalOpens) })}</span>}
+                {totalOpens > 0 && <span className="hp-sh-status-opens">{fill(S.statusOpens, { n: formatNum(A.lang, totalOpens) })}</span>}
               </p>
 
               <section aria-labelledby="sh-summary">
-                <div className="hp-sh-sechead">
+                <div className="hp-sh-sechead hp-sh-sechead--start">
                   <h2 id="sh-summary">{S.summaryTitle}</h2>
                   {latestPrep && <Pill tone={approvedPrep ? 'ok' : 'warn'}>{approvedPrep ? S.summaryReady : S.summaryDraft}</Pill>}
                 </div>
-                <div className="hp-sh-panel">
+                <div className="hp-sh-panel hp-sh-panel--ico">
+                  <span className="hp-sh-ico hp-sh-ico--accent" aria-hidden="true">
+                    <AppIcon name="visit" size={24} />
+                  </span>
                   <div className="hp-sh-body">
-                    <strong dir="auto">{latestPrep?.content.reason ? <UserText text={latestPrep.content.reason} /> : S.summaryNone}</strong>
-                    {latestPrep && <span className="hp-sh-sub">{fill(S.summaryUpdated, { date: formatDate(A.lang, latestPrep.updatedAt, true) })}</span>}
+                    <strong dir="auto">
+                      {latestPrep
+                        ? identityData
+                          ? fill(S.summaryOf, { name: A.lang === 'ar' ? identityData.full_name_ar || identityData.full_name_en : identityData.full_name_en || identityData.full_name_ar })
+                          : latestPrep.content.reason
+                            ? <UserText text={latestPrep.content.reason} />
+                            : S.summaryTitle
+                        : S.summaryNone}
+                    </strong>
+                    {latestPrep && (
+                      <span className="hp-sh-sub">
+                        {fill(S.summaryUpdated, { date: formatDate(A.lang, latestPrep.updatedAt, true) })} — {S.summaryContents}
+                      </span>
+                    )}
                   </div>
                   <div className="hp-sh-act">
                     <Button small onClick={() => navigate('patient/visits')}>
@@ -589,11 +603,21 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                 <div className="hp-sh-sechead">
                   <h2 id="sh-emergency">{S.emergencyTitle}</h2>
                 </div>
-                <div className="hp-sh-panel">
+                <div className="hp-sh-panel hp-sh-panel--ico">
+                  <span className="hp-sh-sos" aria-hidden="true">
+                    SOS
+                  </span>
                   <div className="hp-sh-body">
-                    <span className="hp-sh-sub">{S.emergencyBody}</span>
+                    <strong>{emergencyCard?.active ? S.emergencyActive : S.emergencyTitle}</strong>
+                    <span className="hp-sh-sub">
+                      {S.emergencyBody}
+                      {emergencyCard?.active && emergencyCard.issuedAt ? ` ${fill(S.emergencyIssued, { date: formatDate(A.lang, emergencyCard.issuedAt) })}` : ''}
+                    </span>
                   </div>
-                  <div className="hp-sh-act">
+                  <div className="hp-sh-act hp-sh-emergency-act">
+                    <span className="hp-sh-badge" data-tone={emergencyCard?.active ? 'ok' : 'muted'}>
+                      {emergencyCard?.active ? S.emergencyBadge : S.emergencyBadgeOff}
+                    </span>
                     <Button small onClick={() => navigate('patient/settings')}>
                       {S.emergencyManage}
                     </Button>

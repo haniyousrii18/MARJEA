@@ -5007,3 +5007,14 @@
 .hp-shm-success .hp-qr-paper.hp-shm-qr{padding:8px}
 .hp-shm-success .hp-qr-paper.hp-shm-qr .hp-qr{inline-size:248px;block-size:248px}
 button.hp-shm-doc{inline-size:100%;background:transparent;border:0;border-block-start:1px solid var(--color-border-subtle);color:var(--color-text-primary);font:inherit;text-align:start}
+
+/* mockup-fidelity fixes (Mostafa, 2026-12-12): emergency row, category header ends, status/summary/active alignment */
+.hp-sh-status-opens{margin-inline-start:auto}
+.hp-sh-sechead--start{justify-content:flex-start;gap:12px}
+@media(min-width:720px){.hp-sh-panel--ico{grid-template-columns:auto minmax(0,1fr) auto}}
+.hp-sh-ico--accent{background:var(--color-accent-surface);color:var(--color-accent-text);box-shadow:inset 0 0 0 1px var(--color-accent)}
+.hp-sh-sos{display:grid;place-items:center;inline-size:48px;block-size:48px;border-radius:14px;background:#7f1d1d;color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.18)}
+.hp-sh-emergency-act{align-items:center;gap:14px}
+.hp-sh-activecard .hp-sh-top{justify-content:flex-start}
+.hp-shm-cathead .hp-sh-body{flex:1}
+.hp-shm-selcount{color:var(--color-accent-text);font-size:13.5px;font-weight:650;white-space:nowrap}
