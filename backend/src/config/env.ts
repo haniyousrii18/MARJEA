@@ -36,6 +36,8 @@ export const ENV = {
   ASSISTANT_MAX_PER_HOUR: parseInt(process.env.ASSISTANT_MAX_PER_HOUR || '40', 10),
   // Temporary shares: the longest lifetime a patient may choose, in hours.
   SHARE_MAX_HOURS: parseInt(process.env.SHARE_MAX_HOURS || '168', 10),
+  // Server-only key encrypting the active share token so its owner can re-view the QR/link. Falls back to JWT_SECRET.
+  SHARE_TOKEN_KEY: process.env.SHARE_TOKEN_KEY || '',
   // Number of reverse proxies in front of the API (0 = none). Needed so rate limits see the real client address.
   TRUST_PROXY: parseInt(process.env.TRUST_PROXY || '0', 10),
   // Email for account verification and password reset. With SMTP_HOST empty, development prints each message (and its link) in the
