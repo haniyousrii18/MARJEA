@@ -146,7 +146,9 @@ describe('share tokens', () => {
     const enc = encryptToken(t);
     expect(enc).not.toContain(t);
     expect(decryptToken(enc)).toBe(t);
-    expect(decryptToken(enc.slice(0, -2) + 'xx')).toBeNull();
+    // Change a whole leading ciphertext char; trailing base64 chars can carry unused bits and decode unchanged.
+    const [v, iv, tag, body] = enc.split('.');
+    expect(decryptToken([v, iv, tag, (body[0] === 'A' ? 'B' : 'A') + body.slice(1)].join('.'))).toBeNull();
     expect(decryptToken('garbage')).toBeNull();
     expect(decryptToken(null)).toBeNull();
   });
