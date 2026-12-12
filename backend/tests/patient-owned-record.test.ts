@@ -262,7 +262,7 @@ describe('patient-owned record', () => {
       expect(res.body.error.code).toBe('INVALID_SOURCE');
     });
 
-    it('needs an explicit approval, then creates a share with the token shown once', async () => {
+    it('needs an explicit approval, then creates the one active share, re-viewable by its owner', async () => {
       const content = (await call('get', `/api/prep/${prepId}`, patient)).body.data.content;
       content.sections.find((s: any) => s.key === 'questions').items.push({ id: '22222222-2222-4222-8222-222222222222', text: 'Do I need a scan?', date: null, source: { kind: 'patient', ref: null, label: 'Entered by me' } });
       content.sections.find((s: any) => s.key === 'questions').included = true;
@@ -276,21 +276,29 @@ describe('patient-owned record', () => {
       expect((await call('post', '/api/shares', patient).send({ prep_id: prepId, expires_in_hours: 24 })).status).toBe(400); // no confirm
       expect((await call('post', '/api/shares', patient).send({ confirm: true, prep_id: prepId, expires_in_hours: 99999 })).status).toBe(400);
 
+      // One active link at a time: clear any seeded active link first.
+      for (const sh of (await call('get', '/api/shares', patient)).body.data.filter((x: any) => x.state === 'active'))
+        await call('post', `/api/shares/${sh.id}/revoke`, patient);
       const created = await call('post', '/api/shares', patient).send({ confirm: true, prep_id: prepId, expires_in_hours: 24, document_ids: [docId], include_identity: false, label: 'Dr Saad' });
       expect(created.status).toBe(201);
       token = created.body.data.token;
       shareId = created.body.data.id;
       expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
-      // Only a hash is stored, never the token.
-      const row = await pool.query('SELECT token_hash FROM record_shares WHERE id = $1', [shareId]);
+      // Lookup hash + encrypted token only; never plaintext in the database.
+      const row = await pool.query('SELECT token_hash, token_encrypted FROM record_shares WHERE id = $1', [shareId]);
       expect(row.rows[0].token_hash).not.toContain(token);
       expect(row.rows[0].token_hash).toMatch(/^[0-9a-f]{64}$/);
+      expect(row.rows[0].token_encrypted).not.toContain(token);
 
+      // The owner can re-view the active link's token; a second active link is refused.
       const list = await call('get', '/api/shares', patient);
       const mine = list.body.data.find((s: any) => s.id === shareId);
       expect(mine.state).toBe('active');
-      expect(JSON.stringify(list.body)).not.toContain(token);
+      expect(mine.token).toBe(token);
+      const second = await call('post', '/api/shares', patient).send({ confirm: true, prep_id: prepId, expires_in_minutes: 15 });
+      expect(second.status).toBe(409);
+      expect(second.body.error.code).toBe('SHARE_ACTIVE_EXISTS');
     });
 
     it('lets a clinician open it with no account, read-only, showing only what was approved', async () => {
@@ -299,7 +307,7 @@ describe('patient-owned record', () => {
       expect(res.headers['cache-control']).toContain('no-store');
       expect(res.headers['referrer-policy']).toBe('no-referrer');
       const snap = res.body.data.snapshot;
-      expect(snap.patient).toBeNull(); // identity switched off
+      expect(snap.patient?.name).toBeTruthy(); // name and age are always included
       expect(snap.reason).toBe('Persistent cough');
       expect(snap.documents.map((d: any) => d.id)).toEqual([docId]);
       expect(JSON.stringify(snap)).not.toMatch(/national_id|storage_path|token/i);
@@ -345,6 +353,11 @@ describe('patient-owned record', () => {
     it('stops working the moment it expires', async () => {
       await pool.query(`UPDATE record_shares SET expires_at = NOW() - INTERVAL '1 minute' WHERE id = $1`, [shareId]);
       const res = await request(app).post('/api/share-view/view').send({ token });
+      // After expiry the owner list no longer carries the token and the encrypted copy is cleared.
+      const list = await call('get', '/api/shares', patient);
+      expect(list.body.data.find((s: any) => s.id === shareId).token).toBeNull();
+      const row = await pool.query('SELECT token_encrypted FROM record_shares WHERE id = $1', [shareId]);
+      expect(row.rows[0].token_encrypted).toBeNull();
       expect(res.status).toBe(410);
       expect(res.body.error.code).toBe('SHARE_EXPIRED');
       expect(JSON.stringify(res.body)).not.toContain('Persistent cough');
@@ -357,6 +370,8 @@ describe('patient-owned record', () => {
       expect((await request(app).post('/api/share-view/view').send({ token: t })).status).toBe(200);
       expect((await call('post', `/api/shares/${fresh.body.data.id}/revoke`, doctor, NOOR)).status).toBe(403);
       expect((await call('post', `/api/shares/${fresh.body.data.id}/revoke`, patient)).status).toBe(200);
+      const row = await pool.query('SELECT token_encrypted FROM record_shares WHERE id = $1', [fresh.body.data.id]);
+      expect(row.rows[0].token_encrypted).toBeNull(); // revoked: encrypted token deleted
       const after = await request(app).post('/api/share-view/view').send({ token: t });
       expect(after.status).toBe(410);
       expect(after.body.error.code).toBe('SHARE_REVOKED');
