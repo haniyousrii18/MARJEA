@@ -6,7 +6,7 @@ import { authenticate } from '../middleware/auth.js';
 import { requirePatient } from '../middleware/rbac.js';
 import { logAuditEvent } from '../services/auditService.js';
 import { parsePrepContent, verifyRefs } from '../services/health/prep.js';
-import { deviceClass, generateToken, hashIp, hashToken, isTokenShape, parseLifetimeHours } from '../services/health/shareToken.js';
+import { decryptToken, deviceClass, encryptToken, generateToken, hashIp, hashToken, isTokenShape, parseLifetimeHours, parseLifetimeMinutes } from '../services/health/shareToken.js';
 import { rateLimit, SlidingWindow } from '../services/rateLimit.js';
 import { fileExists, resolveStoredPath } from '../services/storageService.js';
 import { apiError, clampInt, isUuid, serverError } from '../services/validation.js';
@@ -18,7 +18,9 @@ import { parseTarget, parseTexts, stringsIn, translateForPatient, type Translati
  *  - patientShareRouter  (/api/shares)      the signed-in patient creates, lists and revokes shares.
  *  - publicShareRouter   (/api/share-view)  the clinician opens a share with the token from the QR. No account, no app.
  *
- * A share holds a frozen copy of exactly what the patient approved. The token is shown once and only its SHA-256 is stored.
+ * A share holds a frozen copy of exactly what the patient approved. Lookup uses the token's SHA-256; the token itself is
+ * kept AES-256-GCM-encrypted (server key) only while the link is active so its owner can re-view the QR/link, and is
+ * cleared on revoke/expiry. At most ONE active share per patient.
  */
 export const patientShareRouter = Router();
 patientShareRouter.use(apiLimiter, authenticate, requirePatient);
@@ -32,6 +34,8 @@ const stateOf = (r: any): State => (r.revoked_at ? 'revoked' : new Date(r.expire
 
 const shareOut = (r: any) => ({
   id: r.id,
+  // Re-viewable by the owner only, and only while the link is active.
+  token: stateOf(r) === 'active' ? decryptToken(r.token_encrypted) : null,
   label: r.label,
   state: stateOf(r),
   createdAt: r.created_at,
@@ -43,13 +47,15 @@ const shareOut = (r: any) => ({
   prepId: r.prep_id,
 });
 
-const LIST_SQL = `SELECT s.id, s.label, s.created_at, s.expires_at, s.revoked_at, s.view_count, s.last_viewed_at, s.prep_id,
+const LIST_SQL = `SELECT s.id, s.label, s.created_at, s.expires_at, s.revoked_at, s.view_count, s.last_viewed_at, s.prep_id, s.token_encrypted,
   (SELECT COUNT(*)::int FROM share_documents sd WHERE sd.share_id = s.id) AS document_count FROM record_shares s`;
 
 // GET /api/shares
 patientShareRouter.get('/', async (req: Request, res: Response): Promise<void> => {
   const limit = clampInt(req.query.limit, 50, 1, 100);
   try {
+    // Expired/revoked links lose their encrypted token for good; the log keeps name/date/status only.
+    await query(`UPDATE record_shares SET token_encrypted = NULL WHERE patient_id = $1 AND token_encrypted IS NOT NULL AND (revoked_at IS NOT NULL OR expires_at <= NOW())`, [pid(req)]);
     const rows = await query(`${LIST_SQL} WHERE s.patient_id = $1 ORDER BY s.created_at DESC LIMIT $2`, [pid(req), limit]);
     res.json({ success: true, data: rows.rows.map(shareOut), meta: { maxHours: ENV.SHARE_MAX_HOURS } });
   } catch (err) {
@@ -62,12 +68,12 @@ patientShareRouter.post('/', async (req: Request, res: Response): Promise<void> 
   const b = req.body || {};
   if (b.confirm !== true) return void res.status(400).json(apiError('CONFIRMATION_REQUIRED', 'Confirm that you want to create this share.'));
   if (!isUuid(b.prep_id)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Choose an approved visit summary.'));
-  const hours = parseLifetimeHours(b.expires_in_hours);
-  if (!hours) return void res.status(400).json(apiError('VALIDATION_ERROR', `Choose a duration from 1 to ${ENV.SHARE_MAX_HOURS} hours.`));
+  const minutes = b.expires_in_minutes !== undefined ? parseLifetimeMinutes(b.expires_in_minutes) : (() => { const h = parseLifetimeHours(b.expires_in_hours); return h ? h * 60 : null; })();
+  if (!minutes) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Choose one of the offered link durations.'));
   const label = b.label === undefined || b.label === null || b.label === '' ? null : typeof b.label === 'string' && b.label.trim().length <= 120 ? b.label.trim() : false;
   if (label === false) return void res.status(400).json(apiError('VALIDATION_ERROR', 'The label is limited to 120 characters.'));
   const docIds: unknown = b.document_ids ?? [];
-  if (!Array.isArray(docIds) || docIds.length > 20 || !docIds.every(isUuid)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'document_ids is invalid.'));
+  if (!Array.isArray(docIds) || docIds.length > 100 || !docIds.every(isUuid)) return void res.status(400).json(apiError('VALIDATION_ERROR', 'document_ids is invalid.'));
   try {
     const prepRes = await query(`SELECT id, status, content, to_char(visit_date,'YYYY-MM-DD') AS visit_date FROM visit_preps WHERE id = $1 AND patient_id = $2`, [b.prep_id, pid(req)]);
     const prep = prepRes.rows[0];
@@ -88,11 +94,9 @@ patientShareRouter.post('/', async (req: Request, res: Response): Promise<void> 
       : [];
     if (docs.length !== unique.length) return void res.status(400).json(apiError('VALIDATION_ERROR', 'Choose documents from your own vault.'));
 
-    let patient: { name: string; dateOfBirth: string } | null = null;
-    if (b.include_identity !== false) {
-      const p = (await query(`SELECT full_name_ar, full_name_en, to_char(date_of_birth,'YYYY-MM-DD') AS dob FROM patient_profiles WHERE id = $1`, [pid(req)])).rows[0];
-      patient = { name: content.lang === 'ar' ? p.full_name_ar || p.full_name_en : p.full_name_en || p.full_name_ar, dateOfBirth: p.dob };
-    }
+    // Name and age are always part of a share (the doctor must know whose summary this is).
+    const prof = (await query(`SELECT full_name_ar, full_name_en, to_char(date_of_birth,'YYYY-MM-DD') AS dob FROM patient_profiles WHERE id = $1`, [pid(req)])).rows[0];
+    const patient = { name: content.lang === 'ar' ? prof.full_name_ar || prof.full_name_en : prof.full_name_en || prof.full_name_ar, dateOfBirth: prof.dob };
 
     const snapshot = {
       v: 1,
@@ -110,20 +114,62 @@ patientShareRouter.post('/', async (req: Request, res: Response): Promise<void> 
     };
 
     const token = generateToken();
-    const expiresAt = new Date(Date.now() + hours * 3600_000);
+    const expiresAt = new Date(Date.now() + minutes * 60_000);
     const share = await withTransaction(async (client) => {
+      // One active link at a time, enforced under a per-patient lock so two requests cannot race past it.
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`share:${pid(req)}`]);
+      await client.query(`UPDATE record_shares SET token_encrypted = NULL WHERE patient_id = $1 AND token_encrypted IS NOT NULL AND (revoked_at IS NOT NULL OR expires_at <= NOW())`, [pid(req)]);
+      const active = await client.query(`SELECT 1 FROM record_shares WHERE patient_id = $1 AND revoked_at IS NULL AND expires_at > NOW() LIMIT 1`, [pid(req)]);
+      if (active.rowCount) return null;
       const ins = await client.query(
-        `INSERT INTO record_shares (patient_id, prep_id, token_hash, label, snapshot, expires_at) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id, created_at`,
-        [pid(req), prep.id, hashToken(token), label, JSON.stringify(snapshot), expiresAt.toISOString()]
+        `INSERT INTO record_shares (patient_id, prep_id, token_hash, token_encrypted, label, snapshot, expires_at) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id, created_at`,
+        [pid(req), prep.id, hashToken(token), encryptToken(token), label, JSON.stringify(snapshot), expiresAt.toISOString()]
       );
       for (const d of docs) await client.query('INSERT INTO share_documents (share_id, document_id) VALUES ($1,$2)', [ins.rows[0].id, d.id]);
       return ins.rows[0];
     });
-    audit(req, 'SHARE_CREATE', share.id, { hours, documents: docs.length, identity: !!patient, prepId: prep.id });
-    // The token appears in this response only. It is not retrievable later; the patient creates a new share if the QR is lost.
-    res.status(201).json({ success: true, data: { id: share.id, token, expiresAt: expiresAt.toISOString(), createdAt: share.created_at } });
+    if (!share) return void res.status(409).json(apiError('SHARE_ACTIVE_EXISTS', 'You already have an active share link. Revoke it before creating a new one.'));
+    audit(req, 'SHARE_CREATE', share.id, { minutes, documents: docs.length, prepId: prep.id });
+    res.status(201).json({ success: true, data: { id: share.id, token, label, expiresAt: expiresAt.toISOString(), createdAt: share.created_at } });
   } catch (err) {
     console.error('Share create error:', (err as Error).message);
+    res.status(500).json(serverError(err));
+  }
+});
+
+// GET /api/shares/access-log  one timeline across every share: created, opened, denied, expired, revoked.
+// Expired/revoked shares live only here (the page lists active links only). No addresses, no content.
+patientShareRouter.get('/access-log', async (req: Request, res: Response): Promise<void> => {
+  const limit = clampInt(req.query.limit, 100, 1, 200);
+  try {
+    const rows = await query(
+      `SELECT * FROM (
+         SELECT e.id::text AS id, s.id AS share_id, s.label, e.event, e.device, e.ip_hash, e.occurred_at
+           FROM share_access_events e JOIN record_shares s ON s.id = e.share_id WHERE s.patient_id = $1
+         UNION ALL
+         SELECT 'created-' || s.id, s.id, s.label, 'created', NULL, NULL, s.created_at FROM record_shares s WHERE s.patient_id = $1
+         UNION ALL
+         SELECT 'revoked-' || s.id, s.id, s.label, 'revoked', NULL, NULL, s.revoked_at FROM record_shares s WHERE s.patient_id = $1 AND s.revoked_at IS NOT NULL
+         UNION ALL
+         SELECT 'expired-' || s.id, s.id, s.label, 'expired', NULL, NULL, s.expires_at FROM record_shares s
+           WHERE s.patient_id = $1 AND s.revoked_at IS NULL AND s.expires_at <= NOW()
+       ) log ORDER BY occurred_at DESC LIMIT $2`,
+      [pid(req), limit]
+    );
+    res.json({
+      success: true,
+      data: rows.rows.map((r) => ({
+        id: r.id,
+        shareId: r.share_id,
+        label: r.label,
+        event: r.event,
+        type: 'visit',
+        device: r.device,
+        deviceMark: r.ip_hash ? String(r.ip_hash).slice(0, 4) : null,
+        occurredAt: r.occurred_at,
+      })),
+    });
+  } catch (err) {
     res.status(500).json(serverError(err));
   }
 });
@@ -133,7 +179,7 @@ patientShareRouter.post('/:id/revoke', async (req: Request, res: Response): Prom
   const id = String(req.params.id);
   if (!isUuid(id)) return void res.status(404).json(apiError('SHARE_NOT_FOUND', 'Share not found.'));
   try {
-    const upd = await query(`UPDATE record_shares SET revoked_at = NOW() WHERE id = $1 AND patient_id = $2 AND revoked_at IS NULL RETURNING id`, [id, pid(req)]);
+    const upd = await query(`UPDATE record_shares SET revoked_at = NOW(), token_encrypted = NULL WHERE id = $1 AND patient_id = $2 AND revoked_at IS NULL RETURNING id`, [id, pid(req)]);
     if (upd.rowCount === 0) {
       const exists = await query('SELECT 1 FROM record_shares WHERE id = $1 AND patient_id = $2', [id, pid(req)]);
       return void res.status(exists.rowCount ? 200 : 404).json(exists.rowCount ? { success: true, data: { id, revoked: true } } : apiError('SHARE_NOT_FOUND', 'Share not found.'));
@@ -279,6 +325,7 @@ publicShareRouter.post('/document', async (req: Request, res: Response): Promise
  * document grants are removed. Access events stay (timestamps and device class only) so the patient keeps an access history.
  */
 export async function scrubDeadShares(): Promise<number> {
+  await query(`UPDATE record_shares SET token_encrypted = NULL WHERE token_encrypted IS NOT NULL AND (revoked_at IS NOT NULL OR expires_at <= NOW())`);
   const dead = await query(
     `UPDATE record_shares SET snapshot = '{}'::jsonb
      WHERE snapshot <> '{}'::jsonb AND (COALESCE(revoked_at, expires_at) < NOW() - INTERVAL '1 day' OR (revoked_at IS NULL AND expires_at < NOW() - INTERVAL '1 day'))

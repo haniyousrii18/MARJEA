@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isMedicalAdviceRequest, isUrgentText, looksUnsafeOutput, normalizeText } from '../src/services/health/safety.js';
 import { parseEntry, parseOnset, parseSymptom } from '../src/services/health/input.js';
-import { generateToken, hashToken, isTokenShape, parseLifetimeHours } from '../src/services/health/shareToken.js';
+import { decryptToken, encryptToken, generateToken, hashToken, isTokenShape, parseLifetimeHours, parseLifetimeMinutes } from '../src/services/health/shareToken.js';
 import { SlidingWindow } from '../src/services/rateLimit.js';
 import { parsePrepContent } from '../src/services/health/prep.js';
 import { preCheck, shapeReply, toLibraryContext, validateMessages } from '../src/services/health/assistantService.js';
@@ -141,7 +141,22 @@ describe('share tokens', () => {
     expect(isTokenShape("'; DROP TABLE x; --" + 'a'.repeat(30))).toBe(false);
   });
 
+  it('encrypts the token for owner re-view, never in plaintext, and rejects tampering', () => {
+    const t = generateToken();
+    const enc = encryptToken(t);
+    expect(enc).not.toContain(t);
+    expect(decryptToken(enc)).toBe(t);
+    expect(decryptToken(enc.slice(0, -2) + 'xx')).toBeNull();
+    expect(decryptToken('garbage')).toBeNull();
+    expect(decryptToken(null)).toBeNull();
+  });
+
   it('limits the lifetime', () => {
+    expect(parseLifetimeMinutes(15)).toBe(15);
+    expect(parseLifetimeMinutes(30)).toBe(30);
+    expect(parseLifetimeMinutes(1440)).toBe(1440);
+    expect(parseLifetimeMinutes(45)).toBeNull();
+    expect(parseLifetimeMinutes(2880)).toBeNull();
     expect(parseLifetimeHours(24, 168)).toBe(24);
     expect(parseLifetimeHours(0, 168)).toBeNull();
     expect(parseLifetimeHours(169, 168)).toBeNull();
