@@ -628,7 +628,7 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                     <span className="hp-sh-badge" data-tone={emergencyCard?.active ? 'ok' : 'muted'}>
                       {emergencyCard?.active ? S.emergencyBadge : S.emergencyBadgeOff}
                     </span>
-                    <Button small onClick={() => navigate('patient/settings')}>
+                    <Button small onClick={() => navigate('patient/settings?tab=privacy')}>
                       {S.emergencyManage}
                     </Button>
                   </div>
