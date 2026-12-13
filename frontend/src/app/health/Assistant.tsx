@@ -1,3 +1,4 @@
+import { BrandMark } from '../../components/BrandMark.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { UserText } from '../translate/UserText.js';
 import { useApiData, useRequest } from '../api.js';
@@ -581,7 +582,6 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
     end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
   }, [msgs.length, sending]);
 
-  const quick = [T.quick.lastTest, T.quick.meds, T.quick.symptom, T.quick.prepare];
 
   return (
     <>
@@ -608,9 +608,8 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
             <WovenField variant="waves" className="hp-ask-weave" intensity={0.7} />
             <ol className="hp-thread" aria-live="polite" aria-label={T.title}>
               {msgs.length === 0 && (
-                <li className="hp-msg">
-                  <span className="hp-msg-who">{T.assistant}</span>
-                  <p>{T.welcome}</p>
+                <li className="hp-thread-empty" aria-hidden="true">
+                  <BrandMark size={72} />
                 </li>
               )}
               {msgs.map((m) => (
@@ -656,15 +655,7 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
               </Notice>
             )}
 
-            {ready ? (
-              <div className="hp-chips" role="group" aria-label={T.suggestions}>
-                {quick.map((q) => (
-                  <button key={q} type="button" className="na-chip" disabled={sending} onClick={() => void send(q)}>
-                    {q}
-                  </button>
-                ))}
-              </div>
-            ) : (
+            {!ready && (
               // the assistant is the only entry point; these two work without AI, so they stay reachable when it is not connected
               <div className="hp-chips" role="group">
                 <button type="button" className="na-chip" onClick={() => setMode('symptom')}>

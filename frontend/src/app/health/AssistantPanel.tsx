@@ -1,3 +1,4 @@
+import { BrandMark } from '../../components/BrandMark.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { AppIcon } from '../AppIcons.js';
 import { Button, Drawer, Notice } from '../ui.js';
@@ -54,7 +55,6 @@ export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ na
     launcher.current?.focus();
   };
 
-  const quick = [T.quick.lastTest, T.quick.meds, T.quick.prepare];
 
   return (
     <>
@@ -85,9 +85,8 @@ export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ na
             )}
             <ol className="hp-thread" aria-live="polite" aria-label={T.title}>
               {c.msgs.length === 0 && (
-                <li className="hp-msg">
-                  <span className="hp-msg-who">{T.assistant}</span>
-                  <p>{T.welcome}</p>
+                <li className="hp-thread-empty" aria-hidden="true">
+                  <BrandMark size={72} />
                 </li>
               )}
               {c.msgs.map((m) => (
@@ -125,16 +124,6 @@ export const AssistantPanel: React.FC<{ navigate: (r: string) => void }> = ({ na
               </Notice>
             )}
           </div>
-
-          {c.ready && (
-            <div className="hp-ap-chips" role="group" aria-label={T.suggestions}>
-              {quick.map((q) => (
-                <button key={q} type="button" className="hp-ap-chip" disabled={c.sending} onClick={() => void c.send(q)}>
-                  {q}
-                </button>
-              ))}
-            </div>
-          )}
 
           <form
             className="hp-ap-composer"
