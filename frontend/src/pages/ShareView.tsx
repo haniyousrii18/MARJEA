@@ -40,18 +40,20 @@ export const ShareView: React.FC = () => {
   const [uiLang, setUiLang] = useState<'ar' | 'en'>(() => (document.documentElement.lang === 'en' ? 'en' : 'ar'));
   // Once the reader picks a language it stays, whatever language the summary was approved in.
   const chosen = useRef(false);
-  const { setTransient } = useTheme();
+  const { setTransient, resolved } = useTheme();
+  // Opens in the patient's theme; the reader can flip it. Never saved as the clinician's own choice.
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => readShareTheme() ?? resolved);
 
-  // Open in the patient's theme, without saving it as the clinician's own choice.
   useEffect(() => {
-    const sync = () => setTransient(readShareTheme());
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => {
-      window.removeEventListener('hashchange', sync);
-      setTransient(null);
+    const sync = () => {
+      const t = readShareTheme();
+      if (t) setTheme(t);
     };
-  }, [setTransient]);
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  useEffect(() => setTransient(theme), [theme, setTransient]);
+  useEffect(() => () => setTransient(null), [setTransient]);
 
   const load = useCallback(async () => {
     if (!token) return setState({ kind: 'error', code: 'SHARE_NOT_FOUND' });
@@ -128,6 +130,10 @@ export const ShareView: React.FC = () => {
             <AppIcon name="lock" size={14} />
             {T.readOnly}
           </span>
+          <button type="button" className="sv-lang sv-theme sv-noprint" aria-label={theme === 'dark' ? T.themeToLight : T.themeToDark} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+            <AppIcon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
+            {theme === 'dark' ? T.themeLight : T.themeDark}
+          </button>
           <button
             type="button"
             className="sv-lang sv-noprint"

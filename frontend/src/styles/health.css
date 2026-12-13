@@ -3508,6 +3508,11 @@
   border-radius: var(--radius-card);
 }
 
+.hp-sv-cols {
+  display: grid;
+  gap: 14px;
+}
+
 .hp-sv-sec > h2::before {
   counter-increment: sv;
   content: counter(sv) '.';
