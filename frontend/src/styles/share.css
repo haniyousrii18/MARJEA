@@ -351,3 +351,121 @@
     padding: 0 9px;
   }
 }
+
+.sv-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Dark reading mode: the sheet follows the theme on screen. Print keeps the fixed white paper. */
+@media screen {
+  :root[data-theme='dark'] .sv-page {
+    --paper: var(--color-bg-elevated);
+    --paper-ink: var(--color-ink);
+    --paper-muted: var(--color-body-gray);
+    --paper-line: var(--color-border-subtle);
+    --paper-wash: var(--color-bg-subtle);
+    --paper-accent: var(--color-accent);
+    --paper-accent-wash: var(--color-accent-surface);
+    --paper-warn-bg: var(--color-status-draft-bg);
+    --paper-warn-ink: var(--color-status-draft-text);
+    --paper-warn-line: var(--color-status-draft-border);
+  }
+}
+
+/* Desktop: use the whole page, not a phone column. Safety-critical blocks (allergies, reason) are full width and compact;
+   the remaining sections flow into two balanced columns so no block leaves a hole beside it. */
+@media (min-width: 1024px) {
+  .sv-main {
+    max-inline-size: 1240px;
+    padding: 24px 32px 40px;
+  }
+  .sv-head {
+    margin-block-end: 12px;
+  }
+  .sv-page .hp-sv {
+    max-inline-size: none;
+    gap: 12px;
+    padding: 20px 24px 16px;
+  }
+  .sv-page .hp-sv-id {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 12px 16px;
+  }
+  .sv-page .hp-sv-name {
+    font-size: 24px;
+  }
+  .sv-page .hp-sv-jump {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+  .sv-page .hp-sv-chip {
+    min-block-size: 34px;
+    padding: 0 12px;
+  }
+  .sv-page .hp-sv-sec {
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+  .sv-page .hp-sv-sec h2 {
+    margin-block-end: 6px;
+    font-size: 16px;
+  }
+  .sv-page .hp-sv-list li {
+    padding-block: 7px;
+    gap: 0;
+  }
+  .sv-page .hp-sv-item {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .sv-page .hp-sv-list li:not(.hp-sv-doc) .hp-sv-src {
+    max-inline-size: none;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  /* the reason is one line: label and text side by side */
+  .sv-page .hp-sv-lead {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .sv-page .hp-sv-lead h2 {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .sv-page .hp-sv-reason {
+    font-size: 17px;
+  }
+  /* allergies: severity order reads across, several per row */
+  .sv-page .hp-sv-sec--allergies .hp-sv-list {
+    grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+    column-gap: 24px;
+  }
+  .sv-page .hp-sv-sec--allergies .hp-sv-list li:nth-child(n) {
+    padding-block: 6px 0;
+    border-block-start: 0;
+  }
+  .sv-page .hp-sv-cols {
+    display: block;
+    column-count: 2;
+    column-gap: 12px;
+  }
+  .sv-page .hp-sv-cols > .hp-sv-sec {
+    break-inside: avoid;
+    margin-block-end: 12px;
+  }
+  .sv-page .hp-sv-disclaimer {
+    margin: 0;
+  }
+}
+
+@media (min-width: 1500px) {
+  .sv-main {
+    max-inline-size: 1360px;
+  }
+}
