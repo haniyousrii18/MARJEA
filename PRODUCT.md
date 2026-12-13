@@ -1,6 +1,6 @@
 # PRODUCT.md
 
-# Product: Naseej | نسيج (formerly Naseej | نَسيج)
+# Product: Naseej | نسيج
 
 <!-- impeccable:product-schema 1 -->
 
@@ -62,7 +62,7 @@ Design and rules: `docs/features/patient-record.md`.
 
 ## Brand Commitments
 
-- Name: **Naseej | نسيج** (reference). Renamed from Naseej | نَسيج in Nov 2026. Internal identifiers (package names, database, demo emails, browser storage keys) use the new name; saved browser values from the old keys are copied once (`frontend/src/lib/legacyStorage.ts`). Only two trigger-function names in migration 002 still read `naseej_*`, because renaming them would need a new migration.
+- Name: **Naseej | نسيج**. The product was named Marjea | مرجع from Nov 2026, and the name has since returned to Naseej. Internal identifiers (package names, database, demo emails, browser storage keys) still use the `marjea` spelling and were not renamed, so existing setups and saved browser values keep working (`frontend/src/lib/legacyStorage.ts` copies old `naseej_*` keys once). Two trigger-function names in migration 002 read `naseej_*`.
 - Tagline: «تاريخك الطبي كله في نسيج واحد».
 - Logo: the "Network M" glass tile, `frontend/public/logo-mark.svg` (floating variant `logo-mark-floating.svg`), in teal on a dark glass tile. The wordmark is set in El Messiri. Favicons and app icons in `frontend/public/icons/` are rendered from the SVG.
 - Visual language: calm clinical teal. A pale mist canvas (light) and deep slate (dark) with one teal brand and action color, defined in `DESIGN.md`.

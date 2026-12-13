@@ -108,7 +108,7 @@ npm run dev                      # API on :5000, app on :3000
 
 Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@marjea.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
 
-The project was called Naseej before it was renamed Naseej. If your local `.env` still says `DB_NAME=naseej_dev`, it keeps working; new setups use `marjea_dev` and the demo email `patient@marjea.health`. Details: [PRODUCT.md](PRODUCT.md).
+The product is called Naseej, but internal identifiers keep the earlier `marjea` spelling: new setups use `DB_NAME=marjea_dev` and the demo email `patient@marjea.health`. An older local `.env` with `DB_NAME=naseej_dev` keeps working. Details: [PRODUCT.md](PRODUCT.md).
 
 ---
 
