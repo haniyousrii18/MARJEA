@@ -542,6 +542,14 @@
   overscroll-behavior: contain;
 }
 
+.hp-thread-empty {
+  display: grid;
+  place-items: center;
+  margin-block: auto;
+  padding-block: 24px;
+  opacity: 0.9;
+}
+
 .hp-msg {
   display: grid;
   gap: 6px;
