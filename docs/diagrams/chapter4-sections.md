@@ -94,13 +94,13 @@ Table 4.6: Use-case scenario: Upload a document and review AI suggestions.
 
 ## 4.7 Activity Diagram
 
-The activity diagram follows the whole process of preparing and sharing a visit summary across three swim lanes: the patient, the Marjea system and the clinician. The patient reviews and approves the summary, then confirms a share. The system validates the request: on failure it shows an error and the patient retries, on success it stores the snapshot and the token hash. After the share exists the flow forks into two parallel paths: the clinician opens the link and, if the share is still valid, reads the summary and may open a document; at the same time the patient can revoke the share at any time, under the condition that an active share exists. Figure 4.7 shows the decision points, the failure and retry paths and the fork.
+The activity diagram follows the whole process of preparing and sharing a visit summary across three swim lanes: the patient, the Naseej system and the clinician. The patient reviews and approves the summary, then confirms a share. The system validates the request: on failure it shows an error and the patient retries, on success it stores the snapshot and the token hash. After the share exists the flow forks into two parallel paths: the clinician opens the link and, if the share is still valid, reads the summary and may open a document; at the same time the patient can revoke the share at any time, under the condition that an active share exists. Figure 4.7 shows the decision points, the failure and retry paths and the fork.
 
 [Figure 4.7: Activity diagram: preparing and sharing a visit summary. - file `5-activity-diagram`]
 
 ## 4.8 Sequence Diagram
 
-The sequence diagram shows the messages in order from the user to the interface, the API and the database. The patient only talks to the patient app in the browser, the app calls the Marjea API, and only the API reads or writes PostgreSQL. The clinician uses a separate share page in the browser. The diagram covers approving a summary, creating a share, the clinician opening the link (an `alt` frame for a valid or an expired or revoked share, with an `opt` frame for opening a document) and the patient revoking the share. Figure 4.8 shows the lifelines and messages.
+The sequence diagram shows the messages in order from the user to the interface, the API and the database. The patient only talks to the patient app in the browser, the app calls the Naseej API, and only the API reads or writes PostgreSQL. The clinician uses a separate share page in the browser. The diagram covers approving a summary, creating a share, the clinician opening the link (an `alt` frame for a valid or an expired or revoked share, with an `opt` frame for opening a document) and the patient revoking the share. Figure 4.8 shows the lifelines and messages.
 
 [Figure 4.8: Sequence diagram for approving, sharing and revoking a visit summary. - file `6-sequence-diagram`]
 

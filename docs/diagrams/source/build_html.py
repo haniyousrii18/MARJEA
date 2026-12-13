@@ -1,4 +1,4 @@
-"""Builds the Marjea diagrams as A4-portrait HTML pages (docs/diagrams/html/*.html).
+"""Builds the Naseej diagrams as A4-portrait HTML pages (docs/diagrams/html/*.html).
 
 Each page is 210 x 297 mm with the book's text block (150 mm wide, 30 mm side margins, 25 mm top and bottom), so a
 diagram can be printed or exported to PDF at exactly the book size. Run: python docs/diagrams/source/build_html.py
@@ -80,7 +80,7 @@ def d01():
     s.box('P', 2, 66, 24, 52, 'Patient', bold=True, size=3.2)
     s.box('C', 158, 66, 24, 52, 'Clinician' + nl + '(no account)', bold=True, size=2.8)
     s.box('A', 67, 4, 50, 18, 'AI services', bold=True, size=3.1, kind='tint')
-    s.box('S', 72, 62, 40, 60, 'Marjea' + nl + 'system', kind='key', bold=True, size=3.4, sw=0.5)
+    s.box('S', 72, 62, 40, 60, 'Naseej' + nl + 'system', kind='key', bold=True, size=3.4, sw=0.5)
     s.box('R', 67, 148, 50, 18, 'First responder' + nl + '(no account)', bold=True, size=2.8, dash=True)
 
     def flow(pts, text, lx, ly, anchor='middle'):
@@ -107,7 +107,7 @@ def d01():
 def d03():
     s = Svg(240)
     s.minfont = 2.3
-    L = [(0, 40, 'Patient'), (40, 70, 'Marjea System'), (110, 40, 'Clinician')]
+    L = [(0, 40, 'Patient'), (40, 70, 'Naseej System'), (110, 40, 'Clinician')]
     s.o.append('<rect x="0" y="0" width="150" height="240" fill="none" stroke="%s" stroke-width=".35"/>' % LN)
     for x, w, name in L:
         s.o.append(f'<rect x="{x}" y="0" width="{w}" height="7" fill="{T1}" stroke="{LN}" stroke-width=".3"/>')
@@ -292,7 +292,7 @@ def d04():
     s.minfont = 2.4
     bidx = len(s.o)
     s.o.append('')
-    s.text(76, 8, 'Marjea', size=3.2, bold=True)
+    s.text(76, 8, 'Naseej', size=3.2, bold=True)
     y = 18
     pos = {}
     for id, t, k in items:
@@ -335,7 +335,7 @@ def d04():
 def d05():
     nl = chr(10)
     X = {'P': 14, 'UI': 42, 'API': 70, 'DB': 98, 'PG': 126, 'CL': 154}
-    names = {'P': 'Patient', 'UI': 'Patient app' + nl + '(browser)', 'API': 'Marjea API', 'DB': 'PostgreSQL', 'PG': 'Share page' + nl + '(browser)', 'CL': 'Clinician'}
+    names = {'P': 'Patient', 'UI': 'Patient app' + nl + '(browser)', 'API': 'Naseej API', 'DB': 'PostgreSQL', 'PG': 'Share page' + nl + '(browser)', 'CL': 'Clinician'}
     LS, PITCH = 2.5, 5.5
     holes = []
     s = Svg(400, w=168)
@@ -1124,13 +1124,13 @@ if __name__ == '__main__':
     DIAGRAMS.sort(key=lambda d: d[0])
     for file, n, title, html_, (W, H) in DIAGRAMS:
         with open(os.path.join(OUT, file + '.html'), 'w', encoding='utf8') as fh:
-            fh.write(doc(f'{title} - Marjea', html_, W, H))
+            fh.write(doc(f'{title} - Naseej', html_, W, H))
     rows = ''.join(f'<tr><td>{n}</td><td><a href="{file}.html">{esc(title)}</a></td><td>{PAGES[file][0]}</td><td>{PAGES[file][2]:.1f} pt</td></tr>' for file, n, title, html_, wh in DIAGRAMS)
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8') as fh:
-        fh.write('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Marjea diagrams</title>'
+        fh.write('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Naseej diagrams</title>'
                  '<style>body{font:11pt Arial;color:#25312f;max-width:170mm;margin:12mm auto;padding:0 6mm}h1{color:#0f6b5f;font-size:16pt}'
                  'table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde5e2;padding:2mm;text-align:left}a{color:#0f6b5f}</style>'
-                 '<h1>Marjea diagrams</h1><p>One page per figure, A4 portrait. The PDF is vector, so every figure can be zoomed without losing quality.</p>'
+                 '<h1>Naseej diagrams</h1><p>One page per figure, A4 portrait. The PDF is vector, so every figure can be zoomed without losing quality.</p>'
                  f'<table><tr><th>Figure</th><th>Diagram</th><th>Page</th><th>Smallest text</th></tr>{rows}</table></html>')
     print(chr(10).join(WARN) or 'no text overflow warnings')
     for file, v in sorted(PAGES.items()):

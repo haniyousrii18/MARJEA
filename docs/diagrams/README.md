@@ -1,4 +1,4 @@
-# System analysis diagrams — Marjea | مرجع
+# System analysis diagrams — Naseej
 
 The diagrams of Chapter 4 in the order of the Dr's guide (4.4 to 4.9) plus two supplementary figures, drawn from the current code and migrations 001 to 012. Every figure is one A4 portrait page (210 x 297 mm); the PDF is vector and the PNG is 600 dpi, so every figure can be zoomed without losing quality. The figures describe the whole project: they do not mark what is implemented and what is not.
 
