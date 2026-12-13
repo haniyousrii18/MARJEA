@@ -63,7 +63,7 @@ async function issueToken(userId: string, purpose: 'verify_email' | 'reset_passw
 async function sendSignupCodes(userId: string, email: string, phone: string, lang: MailLang, name: string): Promise<void> {
   await sendMail(verifyCodeMail(email, lang, name, await issueCode(userId, 'email')));
   const code = await issueCode(userId, 'phone');
-  await sendSms(phone, lang === 'ar' ? `رمز التحقق في مرجع: ${code}` : `Your Marjea verification code: ${code}`);
+  await sendSms(phone, lang === 'ar' ? `رمز التحقق في نسيج: ${code}` : `Your Naseej verification code: ${code}`);
 }
 
 /** The unused, unexpired token row for a link, or null. The same answer for "wrong", "used" and "expired". */

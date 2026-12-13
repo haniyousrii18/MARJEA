@@ -69,7 +69,7 @@ const Empty: React.FC<{ title: string; body: string; action?: React.ReactNode }>
 
 /**
  * Home. One thing to do next, the four common tasks, then the next visit, current medicines, test results and the visit
- * summary. Everything shown comes from the patient's own record; Marjea books nothing, orders no refill and sends no
+ * summary. Everything shown comes from the patient's own record; Naseej books nothing, orders no refill and sends no
  * message, so every action says what it really does.
  */
 export const PatientToday: React.FC<{ navigate: (r: string) => void }> = ({ navigate }) => {

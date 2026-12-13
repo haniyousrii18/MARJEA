@@ -1,4 +1,4 @@
-# Marjea | مرجع — Product Requirements Document
+# Naseej | نسيج — Product Requirements Document
 
 **Product:** a patient-owned health history and visit-preparation app.
 **Version:** 2.2 (patient-first). Supersedes the 1.x PRD of the multi-center clinic platform, which was removed (see section 12). A formal requirements specification with acceptance criteria and traceability is in `docs/product/Marjea-Requirements.pdf` (version 1.2).
@@ -7,7 +7,7 @@
 ---
 
 ## 1. Purpose and vision
-Help a patient organize their medical journey, explain their symptoms clearly in a consultation, and securely share selected information with any doctor, clinic or hospital. Marjea organizes and informs; it is not a doctor and never diagnoses, prescribes treatment, or changes a dose.
+Help a patient organize their medical journey, explain their symptoms clearly in a consultation, and securely share selected information with any doctor, clinic or hospital. Naseej organizes and informs; it is not a doctor and never diagnoses, prescribes treatment, or changes a dose.
 
 Core loop: **record → organize (timeline) → prepare (assistant, summary) → review and approve → share by temporary QR → clinician reads read-only.**
 
@@ -97,4 +97,4 @@ Synthetic data only; prototype hosting; browser dictation depends on the browser
 - **1.x** a multi-tenant clinic platform with doctor, reception, manager, coordinator, admin and caregiver workspaces, cross-center consent and clinician approval workflows. Removed when the concept changed; available in Git history; its tables remain unused in the schema.
 - **2.0** patient-first scope.
 - **2.1** adds email sign-up, confirmation and password reset (migration 007), translation of typed text (migration 006), and the requirements specification PDF.
-- **2.2** adds bilingual record search (FR-19), the name-change rule (migration 008) and the name Marjea | مرجع.
+- **2.2** adds bilingual record search (FR-19), the name-change rule (migration 008) and the name Naseej | نسيج.

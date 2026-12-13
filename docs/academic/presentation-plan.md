@@ -1,4 +1,4 @@
-# Marjea: Presentation Plan (22 slides, five sections)
+# Naseej: Presentation Plan (22 slides, five sections)
 
 Plan for `Marjea-Presentation.pptx` / `.pdf`. This file is separate from the deck and is not embedded in it.
 
@@ -31,7 +31,7 @@ Target: 10 to 15 minutes of speaking, plus questions.
 
 | Slide | Section | Title | What it shows |
 |---|---|---|---|
-| 1 | Intro | Marjea (cover) | Name, subtitle, project no., team and IDs, supervisors, the five sections |
+| 1 | Intro | Naseej (cover) | Name, subtitle, project no., team and IDs, supervisors, the five sections |
 | 2 | Intro | The Problem and Who Experiences It | Three problems; patient and clinician |
 | 3 | Intro | The Proposed Solution | Six-step loop, three guarantees, proposal note |
 | 4 | Divider | Analysis | Section divider |

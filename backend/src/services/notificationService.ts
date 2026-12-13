@@ -440,12 +440,12 @@ async function emailReminder(userId: string, date: string): Promise<void> {
   try {
     const u = (await query('SELECT email FROM users WHERE id = $1 AND is_active', [userId])).rows[0];
     if (!u?.email) return;
-    const text = `عندك تذكير في مرجع بتاريخ ${date}. افتح التطبيق عشان تشوف التفاصيل: ${ENV.APP_URL}\n\nYou have a reminder in Marjea dated ${date}. Open the app to see the details: ${ENV.APP_URL}`;
+    const text = `عندك تذكير في نسيج بتاريخ ${date}. افتح التطبيق عشان تشوف التفاصيل: ${ENV.APP_URL}\n\nYou have a reminder in Naseej dated ${date}. Open the app to see the details: ${ENV.APP_URL}`;
     await sendMail({
       to: u.email,
-      subject: 'تذكير من مرجع | Marjea reminder',
+      subject: 'تذكير من نسيج | Naseej reminder',
       text,
-      html: `<p dir="rtl" lang="ar">عندك تذكير في مرجع بتاريخ ${date}. افتح التطبيق عشان تشوف التفاصيل.</p><p lang="en">You have a reminder in Marjea dated ${date}. Open the app to see the details.</p><p><a href="${ENV.APP_URL}">${ENV.APP_URL}</a></p>`,
+      html: `<p dir="rtl" lang="ar">عندك تذكير في نسيج بتاريخ ${date}. افتح التطبيق عشان تشوف التفاصيل.</p><p lang="en">You have a reminder in Naseej dated ${date}. Open the app to see the details.</p><p><a href="${ENV.APP_URL}">${ENV.APP_URL}</a></p>`,
     });
   } catch (err) {
     console.error('[NOTIFICATION ERROR] reminder email', err);

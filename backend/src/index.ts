@@ -17,7 +17,7 @@ async function startServer() {
     // Load the local RAG embedding model now (if already downloaded) so the first assistant question is fast.
     warmEmbeddings();
     const server = app.listen(ENV.PORT, () => {
-      console.log(`[Marjea API] Server running in ${ENV.NODE_ENV} mode on http://localhost:${ENV.PORT}`);
+      console.log(`[Naseej API] Server running in ${ENV.NODE_ENV} mode on http://localhost:${ENV.PORT}`);
     });
 
     // Erase the frozen copy of expired or revoked shares (data minimization); once now, then hourly.
@@ -37,7 +37,7 @@ async function startServer() {
     setInterval(prune, 24 * 60 * 60 * 1000).unref();
 
     const shutdown = async () => {
-      console.log('\n[Marjea API] Gracefully shutting down...');
+      console.log('\n[Naseej API] Gracefully shutting down...');
       server.close(async () => {
         await pool.end();
         console.log('[Database] Connection pool closed.');

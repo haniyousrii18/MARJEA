@@ -1,5 +1,5 @@
 -- =============================================================================
--- Marjea | مرجع — Synthetic demo data (100% synthetic, small on purpose)
+-- Naseej | نسيج — Synthetic demo data (100% synthetic, small on purpose)
 -- =============================================================================
 -- Applied by `npm --prefix backend run seed`, which first empties every table (see backend/scripts/seed.ts), then runs
 -- this file, writes the demo PDFs and creates the visit summaries and a share. Two or three examples per page.

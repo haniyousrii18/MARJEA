@@ -1,6 +1,6 @@
-# Contributing to Marjea
+# Contributing to Naseej
 
-Marjea is a graduation project developed by its team. Outside contributions are not accepted as code, but bug reports and suggestions are welcome through [issues](https://github.com/haniyousrii18/MARJEA/issues/new/choose).
+Naseej is a graduation project developed by its team. Outside contributions are not accepted as code, but bug reports and suggestions are welcome through [issues](https://github.com/haniyousrii18/MARJEA/issues/new/choose).
 
 ## Team workflow
 

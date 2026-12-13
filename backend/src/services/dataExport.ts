@@ -148,9 +148,9 @@ export async function collectPatientExport(patientId: string): Promise<PatientEx
 /* ------------------------------------------------------------------ wording */
 const T = {
   ar: {
-    brand: 'مرجع — MARJEA',
+    brand: 'نسيج — NASEEJ',
     title: 'ملخص السجل الصحي',
-    generated: 'تم إنشاء هذا الملف بتاريخ {date} بناءً على طلب المريض، من سجله الحالي في مرجع.',
+    generated: 'تم إنشاء هذا الملف بتاريخ {date} بناءً على طلب المريض، من سجله الحالي في نسيج.',
     name: 'الاسم',
     dob: 'تاريخ الميلاد',
     age: 'العمر',
@@ -191,16 +191,16 @@ const T = {
     plan: 'خطة العلاج',
     complaint: 'سبب الزيارة',
     docTypes: { lab_report: 'تقرير تحاليل', imaging_report: 'تقرير أشعة', prescription: 'روشتة', discharge_summary: 'ملخص خروج', clinical_note: 'ملاحظة طبية', referral: 'تحويل', vaccination_record: 'سجل تطعيم', administrative: 'مستند إداري', other: 'مستند' } as Record<string, string>,
-    documentsNote: 'قائمة بالمستندات فقط؛ الأصول نفسها موجودة في خزنة المستندات في مرجع ويمكن تنزيلها منها.',
+    documentsNote: 'قائمة بالمستندات فقط؛ الأصول نفسها موجودة في خزنة المستندات في نسيج ويمكن تنزيلها منها.',
     footer:
       'كل بند في هذا الملخص مكتوب بتاريخه ومصدره وحالة مراجعته كما هي في السجل. البيانات التي سجّلها المريض بنفسه لم يتحقق منها طبيب، فيُرجى مراجعة كل بند مع المريض قبل أي قرار علاجي. هذا الملف وُلّد لحظة الطلب من حساب المريض، وبعد تنزيله تصبح حمايته مسؤولية من يحتفظ به.',
     page: 'صفحة {n}',
     frequency: { once: 'مرة واحدة', constant: 'مستمر', intermittent: 'متقطع', daily: 'يومياً', weekly: 'أسبوعياً', occasional: 'أحياناً' } as Record<string, string>,
   },
   en: {
-    brand: 'MARJEA — مرجع',
+    brand: 'NASEEJ — نسيج',
     title: 'Health record summary',
-    generated: 'This file was generated on {date} at the patient’s request, from their current Marjea record.',
+    generated: 'This file was generated on {date} at the patient’s request, from their current Naseej record.',
     name: 'Name',
     dob: 'Date of birth',
     age: 'Age',
@@ -241,7 +241,7 @@ const T = {
     plan: 'Treatment plan',
     complaint: 'Reason for visit',
     docTypes: { lab_report: 'Lab report', imaging_report: 'Imaging report', prescription: 'Prescription', discharge_summary: 'Discharge summary', clinical_note: 'Clinical note', referral: 'Referral', vaccination_record: 'Vaccination record', administrative: 'Administrative document', other: 'Document' } as Record<string, string>,
-    documentsNote: 'A list of documents only; the originals live in the Marjea document vault and can be downloaded from there.',
+    documentsNote: 'A list of documents only; the originals live in the Naseej document vault and can be downloaded from there.',
     footer:
       'Every item in this summary carries its date, source and review state exactly as recorded. Anything the patient entered themselves has not been verified by a clinician, so please review each item with the patient before any treatment decision. This file was generated on demand from the patient’s account; after download, keeping it safe is the holder’s responsibility.',
     page: 'Page {n}',
@@ -532,7 +532,7 @@ export function buildFhirBundle(data: PatientExport): Record<string, unknown> {
       extension: [
         ext('record-source', d.source_type),
         ext('review-status', d.review_status),
-        ext('original-location', 'The original file stays in the Marjea document vault and is not embedded in this export.'),
+        ext('original-location', 'The original file stays in the Naseej document vault and is not embedded in this export.'),
       ],
       status: 'current',
       ...(d.doc_type ? { type: concept(d.doc_type) } : {}),
@@ -593,7 +593,7 @@ export function buildSummaryPdf(data: PatientExport, lang: ExportLang): Promise<
     size: 'A4',
     margins: { top: 48, bottom: 56, left: 50, right: 50 },
     bufferPages: true,
-    info: { Title: `${t.title} — MARJEA`, Author: 'MARJEA', CreationDate: data.generatedAt },
+    info: { Title: `${t.title} — NASEEJ`, Author: 'NASEEJ', CreationDate: data.generatedAt },
   });
   const chunks: Buffer[] = [];
   doc.on('data', (c: Buffer) => chunks.push(c));
