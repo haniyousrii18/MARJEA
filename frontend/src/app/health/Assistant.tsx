@@ -606,10 +606,6 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
           <div className="hp-as-layout">
           <section className="hp-panel hp-panel--ask" id="as-panel-ask">
             <WovenField variant="waves" className="hp-ask-weave" intensity={0.7} />
-            <p className="hp-scope">
-              <AppIcon name="shield" size={16} className="hp-scope-icon" />
-              {T.scope}
-            </p>
             <ol className="hp-thread" aria-live="polite" aria-label={T.title}>
               {msgs.length === 0 && (
                 <li className="hp-msg">
