@@ -71,6 +71,7 @@ const DraftCard: React.FC<{ draft: Record<string, any>; onReview: () => void; on
   ].filter(([, v]) => v) as Array<[string, string]>;
   return (
     <div className="hp-draft">
+      <span className="na-label">{A.health.assistant.action.label}</span>
       <strong>{D.title}</strong>
       <dl className="na-dl">
         {rows.map(([k, v]) => (
@@ -97,7 +98,7 @@ const DraftCard: React.FC<{ draft: Record<string, any>; onReview: () => void; on
  * Every record entry the answers in this conversation cite, once each, in the order they were first cited. A view of the
  * citations already in the thread: nothing here is fetched or stored.
  */
-const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = ({ msgs, navigate }) => {
+const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void; saved: Set<number>; discarded: Set<number> }> = ({ msgs, navigate, saved, discarded }) => {
   const A = useA();
   const T = A.health.assistant;
   const seen = new Map<string, Extract<Reply, { kind: 'reply' }>['citations'][number]>();
@@ -106,7 +107,40 @@ const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = (
   const seenLib = new Map<string, LibraryCitation>();
   for (const m of msgs) if (m.reply?.kind === 'reply') for (const c of m.reply.libraryCitations ?? []) if (!seenLib.has(c.slug)) seenLib.set(c.slug, c);
   const libCites = [...seenLib.values()];
+  const acts = msgs.flatMap((m) => {
+    const r = m.reply;
+    if (r?.kind !== 'reply') return [];
+    const out: Array<{ key: string; text: string; done: boolean }> = [];
+    if (r.symptomDraft && !discarded.has(m.id)) out.push({ key: `d${m.id}`, text: T.action.saveWhat, done: saved.has(m.id) });
+    if (r.navigateTo && NAV_ROUTE[r.navigateTo]) out.push({ key: `n${m.id}`, text: fill(T.action.openWhat, { where: T.where[r.navigateTo as keyof typeof T.where] ?? '' }), done: false });
+    return out;
+  });
   return (
+    <div className="hp-as-aside">
+    <section className="hp-as-actions" aria-labelledby="as-act-t">
+      <h2 id="as-act-t" className="hp-h2">
+        <span className="hp-as-sources-icon" aria-hidden="true">
+          <AppIcon name="check" size={18} />
+        </span>
+        {T.actionsLog}
+      </h2>
+      {acts.length === 0 ? (
+        <ul className="hp-as-can">
+          {[T.can.answer, T.can.act, T.can.ask].map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="hp-as-acts">
+          {acts.map((a) => (
+            <li key={a.key}>
+              <span dir="auto">{a.text}</span>
+              <Pill tone={a.done ? 'ok' : 'warn'}>{a.done ? T.action.done : T.action.pending}</Pill>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
     <aside className="hp-as-sources" aria-labelledby="as-sources-t">
       <h2 id="as-sources-t" className="hp-h2">
         <span className="hp-as-sources-icon" aria-hidden="true">
@@ -161,6 +195,7 @@ const SourcesPanel: React.FC<{ msgs: Msg[]; navigate: (r: string) => void }> = (
         </>
       )}
     </aside>
+    </div>
   );
 };
 
@@ -195,9 +230,15 @@ export const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: 
         </p>
       )}
       {r?.kind === 'reply' && r.intent === 'not_found' && <Pill tone="warn">{T.notFound}</Pill>}
+      {r?.kind === 'reply' && r.citations.length + (r.libraryCitations?.length ?? 0) > 0 && (
+        <p className="hp-grounded">
+          <AppIcon name="shield" size={14} aria-hidden="true" />
+          {fill(T.grounded, { n: r.citations.length + (r.libraryCitations?.length ?? 0) })}
+        </p>
+      )}
       {r?.kind === 'reply' && r.citations.length > 0 && (
         <div className="hp-cites">
-          <span className="na-label">{T.sources}</span>
+          <span className="na-label">{T.fromRecord}</span>
           <ul>
             {r.citations.map((c, i) => (
               <li key={c.ref}>
@@ -219,7 +260,7 @@ export const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: 
       )}
       {r?.kind === 'reply' && (r.libraryCitations?.length ?? 0) > 0 && (
         <div className="hp-cites">
-          <span className="na-label">{T.librarySources}</span>
+          <span className="na-label">{T.fromLibrary}</span>
           <ul>
             {r.libraryCitations!.map((c) => (
               <li key={c.slug}>
@@ -236,8 +277,10 @@ export const Bubble: React.FC<{ m: Msg; navigate: (r: string) => void; onDraft: 
       )}
       {r?.kind === 'reply' && r.symptomDraft && !discarded.has(m.id) && <DraftCard draft={r.symptomDraft} done={savedIds.has(m.id)} onReview={() => onDraft(r.symptomDraft!, m.id)} onDiscard={() => onDiscard(m.id)} />}
       {r?.kind === 'reply' && r.navigateTo && NAV_ROUTE[r.navigateTo] && (
-        <div>
-          <Button small onClick={() => navigate(NAV_ROUTE[r.navigateTo!])}>
+        <div className="hp-action">
+          <span className="na-label">{T.action.label}</span>
+          <p dir="auto">{fill(T.action.openWhat, { where: T.where[r.navigateTo as keyof typeof T.where] ?? '' })}</p>
+          <Button small variant="primary" onClick={() => navigate(NAV_ROUTE[r.navigateTo!])}>
             {fill(T.open, { where: T.where[r.navigateTo as keyof typeof T.where] ?? '' })}
           </Button>
         </div>
@@ -538,7 +581,7 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
     end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
   }, [msgs.length, sending]);
 
-  const quick = [T.quick.lastTest, T.quick.meds, T.quick.prepare];
+  const quick = [T.quick.lastTest, T.quick.meds, T.quick.symptom, T.quick.prepare];
 
   return (
     <>
@@ -559,17 +602,9 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
             </button>
           </Notice>
         )}
-        <div className="hp-modes" role="tablist" aria-label={T.title}>
-          {(['ask', 'symptom', 'search'] as const).map((m) => (
-            <button key={m} type="button" role="tab" id={`as-tab-${m}`} aria-selected={mode === m} aria-controls={`as-panel-${m}`} className="hp-mode" onClick={() => setMode(m)}>
-              {T.modes[m]}
-            </button>
-          ))}
-        </div>
-
         {mode === 'ask' && (
           <div className="hp-as-layout">
-          <section className="hp-panel hp-panel--ask" id="as-panel-ask" role="tabpanel" aria-labelledby="as-tab-ask">
+          <section className="hp-panel hp-panel--ask" id="as-panel-ask">
             <WovenField variant="waves" className="hp-ask-weave" intensity={0.7} />
             <p className="hp-scope">
               <AppIcon name="shield" size={16} className="hp-scope-icon" />
@@ -625,13 +660,23 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
               </Notice>
             )}
 
-            {ready && (
+            {ready ? (
               <div className="hp-chips" role="group" aria-label={T.suggestions}>
                 {quick.map((q) => (
                   <button key={q} type="button" className="na-chip" disabled={sending} onClick={() => void send(q)}>
                     {q}
                   </button>
                 ))}
+              </div>
+            ) : (
+              // the assistant is the only entry point; these two work without AI, so they stay reachable when it is not connected
+              <div className="hp-chips" role="group">
+                <button type="button" className="na-chip" onClick={() => setMode('symptom')}>
+                  {T.modes.symptom}
+                </button>
+                <button type="button" className="na-chip" onClick={() => setMode('search')}>
+                  {T.modes.search}
+                </button>
               </div>
             )}
 
@@ -671,12 +716,12 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
               </div>
             </form>
           </section>
-          <SourcesPanel msgs={msgs} navigate={navigate} />
+          <SourcesPanel msgs={msgs} navigate={navigate} saved={saved} discarded={discarded} />
           </div>
         )}
 
         {mode === 'symptom' && (
-          <section className="hp-panel" id="as-panel-symptom" role="tabpanel" aria-labelledby="as-tab-symptom">
+          <section className="hp-panel" id="as-panel-symptom">
             <Guided
               onCancel={() => setMode('ask')}
               onReview={(value, voiced) => {
@@ -688,8 +733,11 @@ export const PatientAssistant: React.FC<{ navigate: (r: string) => void }> = ({ 
         )}
 
         {mode === 'search' && (
-          <section className="hp-panel" id="as-panel-search" role="tabpanel" aria-labelledby="as-tab-search">
+          <section className="hp-panel" id="as-panel-search">
             <Search navigate={navigate} />
+            <Button variant="quiet" onClick={() => setMode('ask')}>
+              {T.guided.cancel}
+            </Button>
           </section>
         )}
       </div>

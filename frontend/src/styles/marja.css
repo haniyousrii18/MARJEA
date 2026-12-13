@@ -775,9 +775,79 @@
   box-shadow: var(--glass-shadow-raised);
 }
 
-.hp-as-sources {
+.hp-as-aside {
   position: sticky;
   inset-block-start: 96px;
+  display: grid;
+  gap: 16px;
+}
+
+.hp-as-actions {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--glass-line);
+  background: var(--surface-card);
+  box-shadow: var(--glass-shadow);
+}
+
+.hp-as-actions .hp-h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.hp-as-can,
+.hp-as-acts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.hp-as-can li {
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.hp-as-acts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* what an answer rests on, and what the assistant proposes to do: both sit inside the bubble */
+.hp-grounded {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--primary);
+}
+
+.hp-action {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--primary) 50%, transparent);
+  background: color-mix(in srgb, var(--accent-surface) 35%, transparent);
+}
+
+.hp-action p {
+  margin: 0;
+}
+
+.hp-as-sources {
   display: grid;
   gap: 14px;
   padding: 20px;
