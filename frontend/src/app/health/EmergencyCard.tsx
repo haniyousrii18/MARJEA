@@ -146,7 +146,7 @@ export const EmergencyCardSection: React.FC = () => {
   return (
     <div className="na-set-group">
       <h3 className="na-set-group-h">
-        {P.emergencyGroup} <Pill tone="info">{P.newBadge}</Pill>
+        {P.emergencyGroup}
       </h3>
       {flash && (
         <Notice tone={flash.tone} live>

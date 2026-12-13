@@ -26,3 +26,11 @@ describe('emergency card management link', () => {
     expect(sharing).not.toContain("navigate('patient/settings')");
   });
 });
+
+describe('new-feature badges', () => {
+  it('shows no «جديد»/New badge anywhere in settings privacy', () => {
+    for (const f of ['../src/app/health/EmergencyCard.tsx', '../src/app/health/PrivacyPanel.tsx', '../src/app/i18n/settings.ts']) {
+      expect(readFileSync(new URL(f, import.meta.url), 'utf8')).not.toContain('newBadge');
+    }
+  });
+});
