@@ -5029,11 +5029,6 @@ button.hp-shm-doc{inline-size:100%;background:transparent;border:0;border-block-
 .hp-sh-activecard .hp-sh-top{justify-content:flex-start}
 .hp-shm-cathead .hp-sh-body{flex:1}
 .hp-shm-selcount{color:var(--color-accent-text);font-size:13.5px;font-weight:650;white-space:nowrap}
-/* empty state exactly as approved mockup 3: solid card (never dashed), icon/title/text/button centred */
-.hp-sh-empty{display:grid;justify-items:center;gap:10px;padding:44px 24px 40px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-cards);background:var(--color-bg-surface);text-align:center}
-.hp-sh-empty-ico{display:grid;place-items:center;inline-size:84px;block-size:84px;border-radius:24px;background:var(--color-accent-surface);color:var(--color-accent-text);box-shadow:inset 0 0 0 1px var(--color-accent);margin-block-end:6px}
-.hp-sh-empty-title{margin:0;font-size:20px;font-weight:750;color:var(--color-text-primary)}
-.hp-sh-empty-body{margin:0 0 14px;max-inline-size:52ch;color:var(--color-text-secondary);font-size:15px;line-height:1.8}
 /* ================================================================== floating filter, fifth pass: one glass panel over a gently blurred page */
 /* The scrim blurs the page a little (recognisable, not fog) so focus lands on the panel. */
 .hp-ff-scrim {
@@ -5184,55 +5179,3 @@ button.hp-shm-doc{inline-size:100%;background:transparent;border:0;border-block-
     animation: none !important;
   }
 }
-
-/* ================================================================== floating filter, branch design (approved mockup v13) */
-/* Small round button above the assistant; branches curve out of its top to aligned pill chips;
-   a chip opens its panel beside the branches. Theme tokens only, so light/dark and AR/EN follow the app. */
-.hp-ff{inline-size:42px;block-size:42px}
-.hp-ff .hp-ff-fab{inline-size:42px;block-size:42px;background:linear-gradient(160deg,color-mix(in srgb,var(--primary-fill) 82%,#fff),var(--primary-fill));box-shadow:0 6px 22px color-mix(in srgb,var(--primary-fill) 45%,transparent)}
-.hp-ff[data-open] .hp-ff-fab{transform:none}
-.hp-ff-branches{position:absolute;inset-block-end:100%;left:0;z-index:1}
-:dir(ltr) .hp-ff-branches{left:auto;right:0}
-.hp-ff-curves{position:absolute;inset-block-end:0;left:0;overflow:visible;pointer-events:none}
-:dir(ltr) .hp-ff-curves{left:auto;right:0;transform:scaleX(-1)}
-.hp-ff-curve{fill:none;stroke:var(--primary-fill);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:hp-ff-draw 420ms cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc((var(--n,3) - 1 - var(--i,0)) * 60ms)}
-.hp-ff-branch-node{fill:var(--primary-fill);opacity:0;animation:hp-ff-branch-node-in 200ms ease-out forwards;animation-delay:calc((var(--n,3) - 1 - var(--i,0)) * 60ms + 330ms)}
-@keyframes hp-ff-draw{to{stroke-dashoffset:0}}
-@keyframes hp-ff-branch-node-in{to{opacity:1}}
-.hp-ff-chips{display:grid;gap:14px;padding-block-end:12px;margin-left:56px}
-:dir(ltr) .hp-ff-chips{margin-left:0;margin-right:56px}
-.hp-ff-chip{position:relative;inline-size:132px;block-size:36px;padding-inline:12px;border:1px solid color-mix(in srgb,var(--primary-fill) 35%,var(--border));border-radius:999px;background:color-mix(in srgb,var(--surface-raised) 88%,transparent);color:var(--text-primary);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgb(0 0 0/.18);animation:hp-ff-chip-in 380ms cubic-bezier(.34,1.4,.64,1) both;animation-delay:calc((var(--n,3) - 1 - var(--i,0)) * 60ms + 90ms);transition:background-color 160ms ease-out,color 160ms ease-out,transform 140ms ease-out}
-.hp-ff-chip:hover{transform:translateY(-1px)}
-.hp-ff-chip:active{transform:scale(.96)}
-.hp-ff-chip[data-on]{background:linear-gradient(120deg,color-mix(in srgb,var(--primary-fill) 78%,#fff),var(--primary-fill));border-color:transparent;color:var(--on-primary);font-weight:750}
-.hp-ff-chip-dot{position:absolute;inset-block-start:6px;inset-inline-end:10px;inline-size:6px;block-size:6px;border-radius:50%;background:var(--primary-fill)}
-@keyframes hp-ff-chip-in{from{opacity:0;transform:translateY(26px) scale(.7)}}
-.hp-ff[data-closing] .hp-ff-chip{animation:hp-ff-chip-out 240ms ease-in both;animation-delay:calc(var(--i,0) * 35ms)}
-.hp-ff[data-closing] .hp-ff-curve{animation:hp-ff-undraw 240ms ease-in forwards;animation-delay:calc(var(--i,0) * 35ms)}
-.hp-ff[data-closing] .hp-ff-branch-node{animation:none;opacity:0}
-@keyframes hp-ff-chip-out{to{opacity:0;transform:translateY(20px) scale(.75)}}
-@keyframes hp-ff-undraw{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
-.hp-ff .hp-ff-panel{position:absolute;inset-block-end:0;inset-inline-end:auto;left:204px;inline-size:min(252px,calc(100vw - 230px));max-block-size:min(520px,calc(calc(100 * var(--dvh,1vh)) - 170px));overflow-y:auto;padding:18px;border:1px solid color-mix(in srgb,var(--primary-fill) 26%,var(--border));border-radius:20px;background:color-mix(in srgb,var(--surface-raised) 92%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.12);backdrop-filter:blur(16px) saturate(1.12);box-shadow:var(--panel-shadow);animation:hp-ff-panel-in 240ms cubic-bezier(.22,1,.36,1) both}
-@keyframes hp-ff-panel-in{from{opacity:0;transform:translateY(10px) scale(.95)}}
-.hp-ff-panel>h2{margin:0 0 14px;font-size:16px;font-weight:750;color:var(--text-primary)}
-.hp-ff-panel .na-chips,.hp-ff-panel .hp-lib-types{display:grid;gap:2px}
-.hp-ff-panel .na-chip,.hp-ff-panel .hp-lib-chip{display:flex;align-items:center;gap:10px;inline-size:100%;min-block-size:42px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--text-primary);font:inherit;font-size:14px;text-align:start;cursor:pointer;transition:background-color 150ms ease-out,transform 120ms ease-out}
-.hp-ff-panel .na-chip::before,.hp-ff-panel .hp-lib-chip::before{content:'';flex:none;inline-size:18px;block-size:18px;border-radius:50%;border:2px solid var(--primary-fill);box-sizing:border-box}
-.hp-ff-panel .na-chip[aria-pressed='true'],.hp-ff-panel .hp-lib-chip[aria-pressed='true']{background:color-mix(in srgb,var(--primary-fill) 20%,transparent);font-weight:650}
-.hp-ff-panel .na-chip[aria-pressed='true']::before,.hp-ff-panel .hp-lib-chip[aria-pressed='true']::before{background:radial-gradient(circle,var(--primary-fill) 0 5px,transparent 6px)}
-.hp-ff-panel .na-chip:hover,.hp-ff-panel .hp-lib-chip:hover{background:color-mix(in srgb,var(--primary-fill) 12%,transparent)}
-.hp-ff-panel .na-chip:active,.hp-ff-panel .hp-lib-chip:active{transform:scale(.98)}
-.hp-ff-panel .na-chip b,.hp-ff-panel .hp-lib-chip b{margin-inline-start:auto;min-inline-size:0;padding:0;border-radius:0;background:transparent;font-weight:600;color:var(--text-secondary)}
-.hp-ff-panel .hp-lib-chip svg{display:none}
-.hp-ff-panel .hp-lib-dates,.hp-ff-panel .hp-pair{display:grid;gap:12px}
-.hp-ff-panel select{inline-size:100%}
-.hp-ff-panel .hp-ff-note{margin:0 0 10px;color:var(--text-secondary);font-size:13.5px;line-height:1.7}
-.hp-ff-foot{display:flex;gap:10px;margin-block-start:16px}
-.hp-ff-foot .hp-ff-apply,.hp-ff-foot .hp-ff-reset-btn{flex:1;min-block-size:46px;border-radius:12px;font-weight:700}
-.hp-ff-foot .hp-ff-apply{background:linear-gradient(120deg,color-mix(in srgb,var(--primary-fill) 78%,#fff),var(--primary-fill))}
-@media (max-width:560px){.hp-ff .hp-ff-panel{left:196px;inline-size:min(232px,calc(100vw - 216px))}}
-:dir(ltr) .hp-ff .hp-ff-panel{left:auto;right:204px}
-@media (max-width:560px){:dir(ltr) .hp-ff .hp-ff-panel{right:196px}}
-@media (prefers-reduced-motion:reduce){.hp-ff-curve,.hp-ff-branch-node,.hp-ff-chip,.hp-ff-panel{animation:none!important}.hp-ff-curve{stroke-dashoffset:0}.hp-ff-branch-node{opacity:1}}
-.na-app .hp-ff-panel .na-chip::before,.na-app .hp-ff-panel .hp-lib-chip::before{content:'';inline-size:18px;block-size:18px;border-radius:50%;border:2px solid var(--primary-fill);background:transparent;-webkit-mask:none;mask:none}
-.na-app .hp-ff-panel .na-chip[aria-pressed='true']::before,.na-app .hp-ff-panel .hp-lib-chip[aria-pressed='true']::before{background:radial-gradient(circle,var(--primary-fill) 0 5px,transparent 6px)}

@@ -3,7 +3,7 @@ import { useApiData, useFileDownload, useMutation } from '../api.js';
 import { useAuth } from '../../context/AuthContext.js';
 import { fill, formatDate } from '../format.js';
 import { AppIcon, type IconName } from '../AppIcons.js';
-import { Async, Button, Dialog, EmptyState, Field, Notice } from '../ui.js';
+import { Async, Button, Dialog, EmptyState, Field, Notice, Pill } from '../ui.js';
 import { useA } from '../useA.js';
 import { EmergencyCardSection } from './EmergencyCard.js';
 
@@ -191,9 +191,6 @@ export const PrivacySection: React.FC<{ navigate: (route: string) => void; accou
 
   return (
     <>
-      {/* Emergency card first, then active shares (Mostafa's approved order). */}
-      {account.isPatient && <EmergencyCardSection />}
-
       <div className="na-set-group">
         <h3 className="na-set-group-h">{P.sharesGroup}</h3>
         {flash && (
@@ -247,12 +244,14 @@ export const PrivacySection: React.FC<{ navigate: (route: string) => void; accou
 
       {account.isPatient && (
         <>
+          <EmergencyCardSection />
+
           <div className="na-set-group">
             <h3 className="na-set-group-h">{P.dataGroup}</h3>
             <div className="na-set-row">
               <div className="na-set-row-text">
                 <div className="na-set-row-title">
-                  {P.exportTitle}
+                  {P.exportTitle} <Pill tone="info">{P.newBadge}</Pill>
                 </div>
                 <p className="na-set-row-help">{P.exportHelp}</p>
               </div>
@@ -266,7 +265,7 @@ export const PrivacySection: React.FC<{ navigate: (route: string) => void; accou
 
           <div className="na-set-danger">
             <div className="na-set-row-title na-set-danger-title">
-              {P.deleteTitle}
+              {P.deleteTitle} <Pill tone="info">{P.newBadge}</Pill>
             </div>
             <p className="na-set-row-help">{P.deleteHelp}</p>
             <div>

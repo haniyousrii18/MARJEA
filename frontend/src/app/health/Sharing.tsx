@@ -220,7 +220,7 @@ const NewShare: React.FC<{ presetPrep: string | null; navigate: (r: string) => v
             <div className="hp-shm-sec" style={{ animationDelay: '0ms' }}>
               <div className="hp-shm-summary">
                 <span className="hp-sh-ico" aria-hidden="true">
-                  <AppIcon name="stethoscope" size={22} />
+                  <AppIcon name="visit" size={22} />
                 </span>
                 <div className="hp-sh-body">
                   {approved.length > 1 ? (
@@ -558,7 +558,7 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                 </div>
                 <div className="hp-sh-panel hp-sh-panel--ico">
                   <span className="hp-sh-ico hp-sh-ico--accent" aria-hidden="true">
-                    <AppIcon name="stethoscope" size={24} />
+                    <AppIcon name="visit" size={24} />
                   </span>
                   <div className="hp-sh-body">
                     <strong dir="auto">
@@ -590,23 +590,13 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
               <section aria-labelledby="sh-active">
                 <div className="hp-sh-sechead">
                   <h2 id="sh-active">{S.activeOneTitle}</h2>
-                </div>
-                {active ? (
-                  <ActiveCard s={active} onRevoke={setRevoking} />
-                ) : (
-                  /* Approved empty state (mockup 3): one solid card, everything centred, the
-                     create button inside the card — never in the section head. */
-                  <div className="hp-sh-empty">
-                    <span className="hp-sh-empty-ico" aria-hidden="true">
-                      <AppIcon name="link" size={36} />
-                    </span>
-                    <h3 className="hp-sh-empty-title">{S.noActive}</h3>
-                    <p className="hp-sh-empty-body">{S.noActiveBody}</p>
-                    <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
+                  {!active && (
+                    <Button small variant="primary" icon="plus" onClick={() => setCreating(true)}>
                       {S.createLink}
                     </Button>
-                  </div>
-                )}
+                  )}
+                </div>
+                {active ? <ActiveCard s={active} onRevoke={setRevoking} /> : <EmptyState title={S.noActive} body={S.noActiveBody} />}
               </section>
 
               <section aria-labelledby="sh-emergency">
@@ -618,7 +608,7 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                     SOS
                   </span>
                   <div className="hp-sh-body">
-                    <strong>{emergencyCard?.active ? S.emergencyActive : S.emergencyInactive}</strong>
+                    <strong>{emergencyCard?.active ? S.emergencyActive : S.emergencyTitle}</strong>
                     <span className="hp-sh-sub">
                       {S.emergencyBody}
                       {emergencyCard?.active && emergencyCard.issuedAt ? ` ${fill(S.emergencyIssued, { date: formatDate(A.lang, emergencyCard.issuedAt) })}` : ''}
@@ -628,7 +618,7 @@ export const PatientSharing: React.FC<{ navigate: (r: string) => void }> = ({ na
                     <span className="hp-sh-badge" data-tone={emergencyCard?.active ? 'ok' : 'muted'}>
                       {emergencyCard?.active ? S.emergencyBadge : S.emergencyBadgeOff}
                     </span>
-                    <Button small onClick={() => navigate('patient/settings?tab=privacy')}>
+                    <Button small onClick={() => navigate('patient/settings')}>
                       {S.emergencyManage}
                     </Button>
                   </div>
