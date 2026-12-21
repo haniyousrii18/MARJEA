@@ -277,7 +277,8 @@ def d04():
         ('u10', 'Translate record text' + nl + '(Arabic / English)', 'p'),
         ('u11', 'Prepare and approve visit summary', 'p'), ('u12', 'Create temporary QR share (optional)', 'p'),
         ('u13', 'Revoke share and' + nl + 'inspect access history', 'p'),
-        ('u14', 'Ask assistant about own record', 'ai'),
+        ('u14', 'Ask assistant (own record' + nl + 'and reviewed medical sources)', 'ai'),
+        ('u20', 'Approve or decline an action' + nl + 'the assistant proposes', 'ai'),
         ('u15', 'Receive notifications and' + nl + 'visit and refill reminders', 'p'),
         ('u16', 'Issue and print emergency card', 'plan'), ('u17', 'Disable or replace emergency card', 'plan'),
         ('u18', 'Request an assistant task' + nl + '(consent to run the task)', 'planai'),
@@ -286,7 +287,7 @@ def d04():
         ('c2', 'Open permitted shared document', 'c'),
         ('e1', 'View emergency page by' + nl + 'scanning the card QR code', 'plan'),
     ]
-    H = 18 + P * (len(items) - 1) + 14 + 3 + 12 + 4.2 + 3.5 + 11
+    H = 18 + P * (len(items) - 1) + 14 + 3 + 12 + 4.2 + 3.5 + 11 + 17.5
     s = Svg(H)
     s.minfont = 2.4
     bidx = len(s.o)
@@ -297,7 +298,7 @@ def d04():
     for id, t, k in items:
         s.box(id, 43, y - 3.7, 66, 7.4, t, shape='ellipse', size=2.5, kind='tint' if k in ('ai', 'planai') else 'plain', dash=k in ('plan', 'planai'))
         pos[id] = y
-        y += P + (14 if id == 'c2' else 3 if id in ('u4', 'u5', 'u11', 'u18', 'ct', 'c1') else 0)
+        y += P + (14 if id == 'c2' else 5.5 if id in ('u4', 'u5', 'u11', 'u14', 'u18', 'ct', 'c1') else 0)
     s.o[bidx] = f'<rect x="38" y="3" width="76" height="{f(pos["e1"] + 7 - 3)}" fill="none" stroke="{LN}" stroke-width=".45"/>'
     PX = 12
     AX = 136
@@ -312,13 +313,13 @@ def d04():
     fan(PX + 4, PY, [id for id, t_, k in items if k != 'c' and id != 'e1'], 'l')
     AY = (pos['u5'] + pos['u19']) / 2 + 6
     stick(s, AX, AY - 8, 'AI services')
-    fan(AX - 4, AY, ('u5', 'u6', 'u14', 'u18', 'u19'), 'r')
+    fan(AX - 4, AY, ('u5', 'u6', 'u14', 'u20', 'u18', 'u19'), 'r')
     CY = (pos['ct'] + pos['c2']) / 2 + 1
     stick(s, AX, CY - 8, 'Clinician' + nl + '(no account)')
     fan(AX - 4, CY, ('ct', 'c1', 'c2'), 'r')
     stick(s, AX, pos['e1'] - 8, 'First responder' + nl + '(no account)')
     fan(AX - 4, pos['e1'], ('e1',), 'r')
-    for a, b in (('u4', 'u5'), ('u5', 'u6'), ('u11', 'u12'), ('u18', 'u19')):
+    for a, b in (('u4', 'u5'), ('u5', 'u6'), ('u11', 'u12'), ('u14', 'u20'), ('u18', 'u19')):
         top, bot = s.A(a + '.b'), s.A(b + '.t')
         s.edge([bot, top], dash=True, head='ao')
         s.label(top[0] + 2, (top[1] + bot[1]) / 2, '<<extend>>', size=2.4, anchor='start')
@@ -327,7 +328,7 @@ def d04():
     top, bot = s.A('c1.b'), s.A('c2.t')
     s.edge([bot, top], dash=True, head='ao'); s.label(top[0] + 2, (top[1] + bot[1]) / 2, '<<extend>>', size=2.3, anchor='start')
     add1('2-use-case-diagram', '4.2', 'Primary use case diagram of the system', s,
-         'An extend arrow points to the base use case. AI tasks run only after the patient consents to the task; the patient then reviews the result and may accept it, so a result is never applied by the act of consenting.', key=True)
+         'An extend arrow points to the base use case. AI tasks run only after the patient consents to the task; the patient then reviews the result and may accept it, so a result is never applied by the act of consenting. An action the assistant proposes is carried out only after the patient approves it.', key=True)
 
 
 # ====================================================================== 5 sequence

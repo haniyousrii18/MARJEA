@@ -11,6 +11,7 @@ docs/
 ├── design/        book screens, project plan
 ├── diagrams/      system analysis diagrams (exports and editable sources)
 ├── academic/      graduation book, capstone deliverables
+├── book/          final graduation book F27_812 (docx, pdf) and its figure sources
 ├── samples/       synthetic sample files for trying the app
 └── archive/       superseded design notes kept for reference
 ```

@@ -5,7 +5,7 @@ import { ENV } from '../config/env.js';
 import { authenticate } from '../middleware/auth.js';
 import { requirePatient } from '../middleware/rbac.js';
 import { logAuditEvent } from '../services/auditService.js';
-import { parsePrepContent, verifyRefs } from '../services/health/prep.js';
+import { parsePrepContent, pruneDeadRefs } from '../services/health/prep.js';
 import { decryptToken, deviceClass, encryptToken, generateToken, hashIp, hashToken, isTokenShape, parseLifetimeHours, parseLifetimeMinutes } from '../services/health/shareToken.js';
 import { rateLimit, SlidingWindow } from '../services/rateLimit.js';
 import { fileExists, resolveStoredPath } from '../services/storageService.js';
@@ -80,8 +80,9 @@ patientShareRouter.post('/', async (req: Request, res: Response): Promise<void> 
     if (!prep) return void res.status(404).json(apiError('PREP_NOT_FOUND', 'Visit summary not found.'));
     if (prep.status !== 'approved') return void res.status(409).json(apiError('PREP_NOT_APPROVED', 'Approve the visit summary before sharing it.'));
     const parsed = parsePrepContent(prep.content);
-    if (!parsed.ok || !(await verifyRefs(pid(req), parsed.value))) return void res.status(409).json(apiError('PREP_OUTDATED', 'Some items no longer exist. Review the summary and approve it again.'));
-    const content = parsed.value;
+    if (!parsed.ok) return void res.status(409).json(apiError('PREP_OUTDATED', 'Some items no longer exist. Review the summary and approve it again.'));
+    // Items the patient deleted since approving are dropped, so they are never shared and never block the link.
+    const content = await pruneDeadRefs(pid(req), parsed.value);
 
     // Documents: only live documents of this patient, chosen explicitly.
     const unique = [...new Set(docIds as string[])];

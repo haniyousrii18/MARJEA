@@ -206,6 +206,19 @@ export async function verifyRefs(patientId: string, content: PrepContent): Promi
   return true;
 }
 
+/** The draft without items whose source row was deleted or is no longer valid, so one removed record cannot block a share. */
+export async function pruneDeadRefs(patientId: string, content: PrepContent): Promise<PrepContent> {
+  const alive = new Set<string>();
+  const byKind = new Map<string, Set<string>>();
+  for (const s of content.sections) for (const it of s.items) if (it.source.kind !== 'patient' && it.source.ref) byKind.set(it.source.kind, (byKind.get(it.source.kind) ?? new Set()).add(it.source.ref));
+  for (const [kind, refs] of byKind) {
+    const r = await query(TABLE_FOR_KIND[kind as Exclude<SourceKind, 'patient'>], [patientId, [...refs]]);
+    for (const row of r.rows) alive.add(`${kind}:${row.id}`);
+  }
+  const live = (it: PrepItem) => it.source.kind === 'patient' || alive.has(`${it.source.kind}:${it.source.ref}`);
+  return { ...content, sections: content.sections.map((s) => ({ ...s, items: s.items.filter(live) })) };
+}
+
 /** Documents the draft points at (only those in an included "documents" section). */
 export function documentRefs(content: PrepContent): string[] {
   const sec = content.sections.find((s) => s.key === 'documents');

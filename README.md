@@ -173,7 +173,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 - [docs/features/notifications.md](docs/features/notifications.md), [docs/features/pwa.md](docs/features/pwa.md), [SECURITY.md](SECURITY.md).
 - [docs/academic/deliverables.md](docs/academic/deliverables.md): capstone deliverables.
 - [docs/design/Marjea-Plan-and-Screens.pdf](docs/design/Marjea-Plan-and-Screens.pdf): project plan and the web screens; [docs/design/README.md](docs/design/README.md) indexes all design material.
-- [docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf](docs/academic/book/Marjea_Graduation_Book_Ch1-4.pdf) ([Word version](docs/academic/book/Marjea_Graduation_Book_Ch1-4.docx), diagram sources in [docs/academic/book/figures/](docs/academic/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
+- [docs/book/F27_812.pdf](docs/book/F27_812.pdf) ([Word version](docs/book/F27_812.docx), figure sources in [docs/book/figures/](docs/book/figures/) and [docs/academic/book/figures/](docs/academic/book/figures/)): graduation book, chapters 1 to 4, including the design and UI/UX screens.
 
 ---
 

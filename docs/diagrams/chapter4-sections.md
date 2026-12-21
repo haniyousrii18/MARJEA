@@ -53,7 +53,7 @@ The class diagram groups the system into the account classes (User, AuthToken, N
 
 ### 4.6.1 Primary Use-Case Diagram
 
-The patient is the main actor and performs every account, record, sharing, emergency-card and assistant use case. The clinician has no account and only reads an approved shared summary and the documents granted with it. The first responder has no account and only views the emergency page by scanning the card. The AI services are an external system that takes part in the AI use cases. Reviewing an AI result extends the use case that requested it, so an AI task starts only after the patient consents to run it and its result is applied only if the patient accepts it. Figure 4.6.1 shows the actors, the use cases and the `<<extend>>` relationships, each pointing to the base use case.
+The patient is the main actor and performs every account, record, sharing, emergency-card and assistant use case. The clinician has no account and only reads an approved shared summary and the documents granted with it. The first responder has no account and only views the emergency page by scanning the card. The AI services are an external system that takes part in the AI use cases. Reviewing an AI result extends the use case that requested it, so an AI task starts only after the patient consents to run it and its result is applied only if the patient accepts it. An action the assistant proposes is carried out only after the patient approves it. Figure 4.6.1 shows the actors, the use cases and the `<<extend>>` relationships, each pointing to the base use case.
 
 [Figure 4.6.1: Primary use-case diagram of the system. - file `4-use-case-diagram`]
 

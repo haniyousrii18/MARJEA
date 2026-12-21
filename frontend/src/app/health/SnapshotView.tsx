@@ -26,6 +26,8 @@ export interface Snapshot {
  * then what brought the patient in. The set of sections and their content are exactly what the patient approved.
  */
 const SECTION_ORDER = ['allergies', 'medications', 'conditions', 'symptoms', 'procedures', 'measurements', 'questions', 'notes'];
+/** Most dangerous first inside a section: severe, then moderate, then mild; anything unlabelled last (sort is stable). */
+const severityRank = (text: string) => (/severe|شديد/i.test(text) ? 0 : /moderate|متوسط/i.test(text) ? 1 : /mild|خفيف/i.test(text) ? 2 : 3);
 const SECTION_ICON: Record<string, IconName> = {
   allergies: 'alert',
   medications: 'pill',
@@ -54,7 +56,9 @@ export const SnapshotView: React.FC<{ snapshot: Snapshot; lang?: 'ar' | 'en'; on
   const L = lang ?? snapshot.lang;
   const T = appT[L].health.shareView;
   const V = appT[L].health.vault;
-  const sections = [...snapshot.sections].sort((a, b) => SECTION_ORDER.indexOf(a.key) - SECTION_ORDER.indexOf(b.key));
+  const sections = [...snapshot.sections]
+    .sort((a, b) => SECTION_ORDER.indexOf(a.key) - SECTION_ORDER.indexOf(b.key))
+    .map((s) => (s.key === 'allergies' ? { ...s, items: [...s.items].sort((a, b) => severityRank(a.text) - severityRank(b.text)) } : s));
   const sid = (key: string) => `sv-sec-${key}`;
   const hasDocs = snapshot.documents.length > 0;
   const stops = [...sections.map((s) => ({ id: sid(s.key), label: (T.sections as Record<string, string>)[s.key] ?? s.key, count: s.items.length, key: s.key })), ...(hasDocs ? [{ id: 'sv-sec-docs', label: T.documents, count: snapshot.documents.length, key: 'docs' }] : [])];
@@ -144,7 +148,7 @@ export const SnapshotView: React.FC<{ snapshot: Snapshot; lang?: 'ar' | 'en'; on
         </section>
       )}
 
-      {sections.filter((x) => x.key !== 'allergies').map(renderSection)}
+      <div className="hp-sv-cols">{sections.filter((x) => x.key !== 'allergies').map(renderSection)}</div>
 
       {hasDocs && (
         <section id="sv-sec-docs" tabIndex={-1} className="hp-sv-sec hp-sv-docs" aria-labelledby="sv-sec-docs-h">
