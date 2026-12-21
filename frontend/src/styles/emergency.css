@@ -37,8 +37,10 @@
 }
 
 /* ------------------------------------------------------------------ the printable card */
-/* Paper colours in both themes: what is shown is what prints. Sized like a wallet card, wide
-   enough for the allergy and condition lines to stay readable without a phone. */
+/* The on-screen preview follows the app theme (dark card in dark mode, light in light mode);
+   printing always forces the white, high-contrast paper version (see @media print below).
+   Sized like a wallet card, wide enough for the allergy and condition lines to stay readable
+   without a phone. */
 .na-emg-card {
   display: flex;
   gap: 18px;
@@ -46,10 +48,10 @@
   max-inline-size: 560px;
   margin-inline: auto;
   padding: 18px 20px;
-  border: 1.5px solid #0f766e;
+  border: 1.5px solid var(--color-accent);
   border-radius: 16px;
-  background: #ffffff;
-  color: #182b36;
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -67,16 +69,7 @@
   align-items: center;
   gap: 8px;
   font-weight: 750;
-  color: #0f766e;
-}
-
-/* The card is paper in both themes, so it always carries the light-theme logo build. */
-.na-emg-card .brand-lt {
-  display: block !important;
-}
-
-.na-emg-card .brand-dk {
-  display: none !important;
+  color: var(--color-accent-text);
 }
 
 .na-emg-card-name {
@@ -94,7 +87,7 @@
 
 .na-emg-card-blood span,
 .na-emg-card-line span {
-  color: #52707d;
+  color: var(--color-text-secondary);
   font-size: 0.9em;
   font-weight: 650;
   flex: none;
@@ -103,7 +96,7 @@
 .na-emg-card-blood strong {
   font-size: 2em;
   line-height: 1;
-  color: #b91c1c;
+  color: var(--color-status-danger-text);
 }
 
 .na-emg-card-line {
@@ -117,11 +110,11 @@
 }
 
 .na-emg-card-line--allergy strong {
-  color: #b91c1c;
+  color: var(--color-status-danger-text);
 }
 
 .na-emg-card-issued {
-  color: #52707d;
+  color: var(--color-text-secondary);
   font-size: 0.85em;
 }
 
@@ -133,17 +126,20 @@
   flex: none;
   text-align: center;
   font-size: 0.82em;
-  color: #52707d;
+  color: var(--color-text-secondary);
   max-inline-size: 150px;
 }
 
 .na-emg-qr {
   inline-size: 140px;
   block-size: 140px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #ffffff;
 }
 
 .na-emg-qr--wait {
-  background: #eef4f4;
+  background: var(--color-bg-subtle);
   border-radius: 8px;
 }
 
@@ -171,6 +167,29 @@
     inset-inline-start: 12mm;
     inline-size: 150mm;
     max-inline-size: none;
+    border-color: #0f766e;
+    background: #ffffff;
+    color: #182b36;
+  }
+  body.emg-printing-card .na-emg-card-head {
+    color: #0f766e;
+  }
+  body.emg-printing-card .na-emg-card-blood span,
+  body.emg-printing-card .na-emg-card-line span,
+  body.emg-printing-card .na-emg-card-issued,
+  body.emg-printing-card .na-emg-card-qr {
+    color: #52707d;
+  }
+  body.emg-printing-card .na-emg-card-blood strong,
+  body.emg-printing-card .na-emg-card-line--allergy strong {
+    color: #b91c1c;
+  }
+  /* Printed paper always carries the light-theme logo build. */
+  body.emg-printing-card .na-emg-card .brand-lt {
+    display: block !important;
+  }
+  body.emg-printing-card .na-emg-card .brand-dk {
+    display: none !important;
   }
   body.emg-printing-card .na-emg-noprint {
     display: none !important;
