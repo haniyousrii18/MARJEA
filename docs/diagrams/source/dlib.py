@@ -1,4 +1,4 @@
-"""Small SVG toolkit for the Marjea diagrams: millimetre units, A4-portrait book page, site colours used sparingly."""
+"""Small SVG toolkit for the Naseej diagrams: millimetre units, A4-portrait book page, site colours used sparingly."""
 import html
 import math
 import re

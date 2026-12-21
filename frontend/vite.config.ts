@@ -22,10 +22,10 @@ export default defineConfig(({ command }) => ({
       includeAssets: ['logo-mark.svg', 'logo-mark-dark.svg', 'icons/apple-touch-icon.png', 'icons/favicon-16.png', 'icons/favicon-32.png'],
       manifest: {
         id: './',
-        name: 'مرجع | Marjea',
-        short_name: 'مرجع',
+        name: 'نسيج | Naseej',
+        short_name: 'نسيج',
         description:
-          'مرجع: تاريخك الطبي كله في مرجع واحد. احفظ تاريخك الطبي وأعراضك ووثائقك، وجهّز ملخص زيارة، وشاركه مع طبيبك برابط مؤقت يمكنك إلغاؤه.',
+          'نسيج: تاريخك الطبي كله في نسيج واحد. احفظ تاريخك الطبي وأعراضك ووثائقك، وجهّز ملخص زيارة، وشاركه مع طبيبك برابط مؤقت يمكنك إلغاؤه.',
         lang: 'ar',
         dir: 'rtl',
         start_url: './',

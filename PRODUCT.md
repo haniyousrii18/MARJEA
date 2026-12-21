@@ -1,6 +1,6 @@
 # PRODUCT.md
 
-# Product: Marjea | مرجع (formerly Naseej | نَسيج)
+# Product: Naseej | نسيج
 
 <!-- impeccable:product-schema 1 -->
 
@@ -28,11 +28,11 @@ The earlier multi-center clinic platform (doctor, reception, center manager, car
 
 ## Product Purpose
 
-Marjea is a patient-owned health history and visit-preparation app. It helps a patient organize their medical journey, explain symptoms clearly during a consultation, and securely share selected information with any doctor, clinic or hospital. It makes no diagnosis, treatment recommendation or autonomous clinical decision.
+Naseej is a patient-owned health history and visit-preparation app. It helps a patient organize their medical journey, explain symptoms clearly during a consultation, and securely share selected information with any doctor, clinic or hospital. It makes no diagnosis, treatment recommendation or autonomous clinical decision.
 
 ## Positioning
 
-Unlike clinic EHRs that keep a patient's information inside one provider, Marjea puts the record with the patient. Sharing is an explicit act: choose the content, preview it, set an expiry, confirm, and revoke whenever you like.
+Unlike clinic EHRs that keep a patient's information inside one provider, Naseej puts the record with the patient. Sharing is an explicit act: choose the content, preview it, set an expiry, confirm, and revoke whenever you like.
 
 ## Operating Context
 
@@ -62,8 +62,8 @@ Design and rules: `docs/features/patient-record.md`.
 
 ## Brand Commitments
 
-- Name: **Marjea | مرجع** (reference). Renamed from Naseej | نَسيج in Nov 2026. Internal identifiers (package names, database, demo emails, browser storage keys) use the new name; saved browser values from the old keys are copied once (`frontend/src/lib/legacyStorage.ts`). Only two trigger-function names in migration 002 still read `naseej_*`, because renaming them would need a new migration.
-- Tagline: «تاريخك الطبي كله في مرجع واحد».
+- Name: **Naseej | نسيج**. The product was named Marjea | مرجع from Nov 2026, and the name has since returned to Naseej. Internal identifiers (package names, database, demo emails, browser storage keys) still use the `marjea` spelling and were not renamed, so existing setups and saved browser values keep working (`frontend/src/lib/legacyStorage.ts` copies old `naseej_*` keys once). Two trigger-function names in migration 002 read `naseej_*`.
+- Tagline: «تاريخك الطبي كله في نسيج واحد».
 - Logo: the "Network M" glass tile, `frontend/public/logo-mark.svg` (floating variant `logo-mark-floating.svg`), in teal on a dark glass tile. The wordmark is set in El Messiri. Favicons and app icons in `frontend/public/icons/` are rendered from the SVG.
 - Visual language: calm clinical teal. A pale mist canvas (light) and deep slate (dark) with one teal brand and action color, defined in `DESIGN.md`.
 

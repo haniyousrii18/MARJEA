@@ -13,7 +13,7 @@ import { apiLimiter } from '../services/apiLimit.js';
  *   (no `authenticate`/`requirePatient` here) nor from the public share page (no share token is accepted).
  * - The single gate is the X-Clinician-Session header, compared against ENV.CLINICIAN_SESSION_TOKEN.
  *   That token is a PLACEHOLDER for the future clinician verification session (the short-lived, single-use
- *   session a patient starts during a visit, proposed in the MARJEA proposals doc): when that session exists,
+ *   session a patient starts during a visit, proposed in the NASEEJ proposals doc): when that session exists,
  *   this middleware is where its validated session id will be checked instead of a shared token.
  * - When CLINICIAN_SESSION_TOKEN is empty the endpoint answers 503 (disabled), never open-by-default.
  */

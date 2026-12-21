@@ -237,7 +237,7 @@ describe('library-grounded general answers', () => {
 
   it('accepts a general answer grounded only in the library (no record mention needed)', () => {
     const r = shapeReply(
-      { intent: 'answer', message: 'LDL هو الكوليسترول الضار، حسب مكتبة مرجع الطبية. اسأل طبيبك عما يعنيه لك.', citations: [], library_citations: ['L1', 'L99'] },
+      { intent: 'answer', message: 'LDL هو الكوليسترول الضار، حسب مكتبة نسيج الطبية. اسأل طبيبك عما يعنيه لك.', citations: [], library_citations: ['L1', 'L99'] },
       new Map(), 'ar', aliasToSource,
     );
     expect(r.kind).toBe('reply');

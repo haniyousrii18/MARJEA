@@ -1,5 +1,5 @@
 /*
- * Marja brand layer (loaded after redesign.css). The UI palette stays the calm teal of theme.css; the logo's sky and deep
+ * Naseej brand layer (loaded after redesign.css). The UI palette stays the calm teal of theme.css; the logo's sky and deep
  * turquoise appear only on the mark, the wordmark, the logo halo and the focus glow. Logical properties only.
  */
 
@@ -927,7 +927,7 @@
   transform: scaleX(-1);
 }
 
-/* the assistant speaks with the Marja mark beside its bubbles */
+/* the assistant speaks with the Naseej mark beside its bubbles */
 .na-app .hp-thread .hp-msg:not(.hp-msg--me) {
   position: relative;
   margin-inline-start: 54px;

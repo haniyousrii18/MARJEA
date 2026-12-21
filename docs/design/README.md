@@ -1,4 +1,4 @@
-# Design — Marjea | مرجع
+# Design — Naseej | نسيج
 
 The design system itself (tokens, type, rules) is [DESIGN.md](../../DESIGN.md) and `frontend/src/styles/theme.css`. This folder holds the screens and the design documents built from them.
 

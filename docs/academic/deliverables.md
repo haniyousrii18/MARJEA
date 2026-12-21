@@ -1,7 +1,7 @@
-# Academic deliverables — Marjea | مرجع
+# Academic deliverables — Naseej | نسيج
 
 ## 1. Project
-**Marjea** — a patient-owned health history and visit-preparation app. Stack: React + Vite + TypeScript, Node.js + Express, PostgreSQL, AI services (OCR and a chatbot; not yet in operation). Arabic (RTL) first, English supported. Academic prototype, synthetic data only.
+**Naseej** — a patient-owned health history and visit-preparation app. Stack: React + Vite + TypeScript, Node.js + Express, PostgreSQL, AI services (OCR and a chatbot; not yet in operation). Arabic (RTL) first, English supported. Academic prototype, synthetic data only.
 
 ## 2. Deliverables
 | # | Deliverable | Location |

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="frontend/public/logo-mark.svg" alt="Marjea Logo" width="96" height="96" />
+<img src="frontend/public/logo-mark.svg" alt="Naseej Logo" width="96" height="96" />
 
-# Marjea | مرجع
+# Naseej | نسيج
 ### A patient-owned health history and visit-preparation app
 **سجلك الصحي منظَّم، وزيارتك جاهزة**
 
@@ -34,9 +34,9 @@
 
 ---
 
-## 1. What Marjea is
+## 1. What Naseej is
 
-Marjea helps a patient organize their medical history, explain their symptoms clearly in a consultation, and share **only what they choose** with any doctor, clinic or hospital.
+Naseej helps a patient organize their medical history, explain their symptoms clearly in a consultation, and share **only what they choose** with any doctor, clinic or hospital.
 
 The core loop:
 
@@ -97,7 +97,7 @@ Full guide with Git rules: **[docs/guides/team-guide.md](docs/guides/team-guide.
 
 ```bash
 git clone https://github.com/haniyousrii18/MARJEA.git
-cd MARJEA
+cd NASEEJ
 npm install
 cp .env.example .env             # set DB_PASSWORD (and DB_* if different)
 # once, in psql:  CREATE DATABASE marjea_dev;
@@ -108,13 +108,13 @@ npm run dev                      # API on :5000, app on :3000
 
 Open <http://localhost:3000>. Demo patient (synthetic, local use only): `patient@marjea.health` / `Password123!`. Only patient accounts can sign in (`PATIENT_ONLY_MODE`).
 
-The project was called Naseej before it was renamed Marjea. If your local `.env` still says `DB_NAME=naseej_dev`, it keeps working; new setups use `marjea_dev` and the demo email `patient@marjea.health`. Details: [PRODUCT.md](PRODUCT.md).
+The product is called Naseej, but internal identifiers keep the earlier `marjea` spelling: new setups use `DB_NAME=marjea_dev` and the demo email `patient@marjea.health`. An older local `.env` with `DB_NAME=naseej_dev` keeps working. Details: [PRODUCT.md](PRODUCT.md).
 
 ---
 
 ## 4. AI (assistant and document reading)
 
-AI is part of Marjea, but it is not in operation yet: the code for document reading and the record assistant is written and has never been run against a live provider. Retrieval over a reviewed medical source library and site tasks prepared by chat are planned. Until a provider key is set the app says the AI is not connected instead of simulating answers, and the rest of the app works without it. To connect it, set in `.env` (never commit a key):
+AI is part of Naseej, but it is not in operation yet: the code for document reading and the record assistant is written and has never been run against a live provider. Retrieval over a reviewed medical source library and site tasks prepared by chat are planned. Until a provider key is set the app says the AI is not connected instead of simulating answers, and the rest of the app works without it. To connect it, set in `.env` (never commit a key):
 
 ```ini
 AI_PROVIDER=gemini          # or anthropic
@@ -179,7 +179,7 @@ Restore into a fresh database with `pg_restore` and unpack the archive, then che
 
 ## 8. Limits and disclaimer
 
-Marjea is a graduation prototype. It is not certified, not clinically validated and not production-ready, and it claims no compliance with any healthcare regulation. All names and data are synthetic. The software does not diagnose, prescribe or give treatment advice, and AI output never replaces a clinician's judgment. Deployment requirements (encryption at rest, retention jobs, shared rate-limit store, clinical review, a data-processing agreement with any AI provider) are listed in [docs/features/patient-record.md](docs/features/patient-record.md).
+Naseej is a graduation prototype. It is not certified, not clinically validated and not production-ready, and it claims no compliance with any healthcare regulation. All names and data are synthetic. The software does not diagnose, prescribe or give treatment advice, and AI output never replaces a clinician's judgment. Deployment requirements (encryption at rest, retention jobs, shared rate-limit store, clinical review, a data-processing agreement with any AI provider) are listed in [docs/features/patient-record.md](docs/features/patient-record.md).
 
 ---
 

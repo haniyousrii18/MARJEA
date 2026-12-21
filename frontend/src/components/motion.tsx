@@ -1,4 +1,4 @@
-// Marja motion system (Framer Motion). One vocabulary used everywhere, shared with the CSS layer in theme.css:
+// Naseej motion system (Framer Motion). One vocabulary used everywhere, shared with the CSS layer in theme.css:
 //   enter    240-600ms, exponential ease-out, 14-28px travel; sections reveal on scroll
 //   stagger  50ms between siblings, capped at 8 so long lists never feel slow
 //   press    scale 0.98 on tap, plus a small lift on hover for interactive surfaces

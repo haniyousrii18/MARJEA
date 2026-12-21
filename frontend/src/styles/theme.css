@@ -1,5 +1,5 @@
 /* =============================================================================
-   Marja | مرجع — theme tokens. The single source of truth for colour.
+   Naseej | نسيج — theme tokens. The single source of truth for colour.
 
    Layer 1  semantic tokens (--background, --surface, --primary, --text-*, --border, ...)
             hold the raw values, once for light and once for dark.
@@ -1401,7 +1401,7 @@ svg {
 }
 
 
-/* ---- layer 4: redesign tokens (Marjea redesign brief 4.3). Added, never repurposed; both themes. ---- */
+/* ---- layer 4: redesign tokens (Naseej redesign brief 4.3). Added, never repurposed; both themes. ---- */
 :root {
   --sidebar-surface: #ffffff;
   --rail-active-surface: #dcf3f1;

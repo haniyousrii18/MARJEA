@@ -825,7 +825,7 @@ const ar = {
     title: 'الخصوصية والمساعد',
     assistantTitle: 'المساعد الذكي',
     assistantActive: 'مفعّل',
-    assistantOn: 'مفعّل دائماً. يُرسَل ملخص نصي من سجلك (العناوين والتواريخ والملاحظات القصيرة، بلا اسمك ولا رقمك الوطني ولا بيانات اتصالك) إلى مزوّد الذكاء الاصطناعي مع كل سؤال، ولا يُحفظ نص المحادثة على خوادم مرجع.',
+    assistantOn: 'مفعّل دائماً. يُرسَل ملخص نصي من سجلك (العناوين والتواريخ والملاحظات القصيرة، بلا اسمك ولا رقمك الوطني ولا بيانات اتصالك) إلى مزوّد الذكاء الاصطناعي مع كل سؤال، ولا يُحفظ نص المحادثة على خوادم نسيج.',
     assistantUnavailable: 'غير متصل بهذا الخادم.',
     sharesTitle: 'المشاركة',
     sharesBody: 'الروابط النشطة والمنتهية وسجل من فتحها.',
@@ -834,13 +834,13 @@ const ar = {
     trashBody: 'المستندات المحذوفة تبقى قابلة للاستعادة.',
     openTrash: 'فتح المحذوفات',
     storageTitle: 'ما نحفظه',
-    storageBody: 'سجلك وملفاتك على خادم مرجع. لا يُحفظ نص محادثة المساعد، ولا تُخزَّن بيانات صحية في متصفحك. تُمسح نسخة الملخص المشارَك بعد انتهاء الرابط بيوم.',
+    storageBody: 'سجلك وملفاتك على خادم نسيج. لا يُحفظ نص محادثة المساعد، ولا تُخزَّن بيانات صحية في متصفحك. تُمسح نسخة الملخص المشارَك بعد انتهاء الرابط بيوم.',
   },
 
   shareView: {
     loading: 'جارٍ فتح الملخص…',
     jumpTo: 'الانتقال إلى قسم',
-    brand: 'مرجع',
+    brand: 'نسيج',
     readOnly: 'للقراءة فقط',
     langSwitch: 'English',
     langSwitchLabel: 'عرض الصفحة بالإنجليزية',
@@ -883,7 +883,7 @@ const ar = {
 
   emergencyView: {
     loading: 'جارٍ فتح صفحة الطوارئ…',
-    brand: 'مرجع',
+    brand: 'نسيج',
     badge: 'بطاقة طوارئ',
     langSwitch: 'English',
     langSwitchLabel: 'عرض الصفحة بالإنجليزية',
@@ -1735,7 +1735,7 @@ const en: typeof ar = {
     title: 'Privacy & assistant',
     assistantTitle: 'AI assistant',
     assistantActive: 'On',
-    assistantOn: 'Always on. A text summary of your record (titles, dates and short notes; no name, national ID or contact details) is sent to the AI provider with each question, and the conversation text is not stored on Marjea servers.',
+    assistantOn: 'Always on. A text summary of your record (titles, dates and short notes; no name, national ID or contact details) is sent to the AI provider with each question, and the conversation text is not stored on Naseej servers.',
     assistantUnavailable: 'Not connected on this server.',
     sharesTitle: 'Sharing',
     sharesBody: 'Active and past links, and who opened them.',
@@ -1744,13 +1744,13 @@ const en: typeof ar = {
     trashBody: 'Deleted documents can still be restored.',
     openTrash: 'Open deleted documents',
     storageTitle: 'What we keep',
-    storageBody: 'Your record and files are on the Marjea server. Assistant conversation text is not stored, and no health data is kept in your browser. The frozen copy of a shared summary is erased a day after its link ends.',
+    storageBody: 'Your record and files are on the Naseej server. Assistant conversation text is not stored, and no health data is kept in your browser. The frozen copy of a shared summary is erased a day after its link ends.',
   },
 
   shareView: {
     loading: 'Opening the summary…',
     jumpTo: 'Jump to a section',
-    brand: 'Marjea',
+    brand: 'Naseej',
     readOnly: 'Read only',
     langSwitch: 'العربية',
     langSwitchLabel: 'View this page in Arabic',
@@ -1793,7 +1793,7 @@ const en: typeof ar = {
 
   emergencyView: {
     loading: 'Opening the emergency page…',
-    brand: 'Marjea',
+    brand: 'Naseej',
     badge: 'Emergency card',
     langSwitch: 'العربية',
     langSwitchLabel: 'View this page in Arabic',

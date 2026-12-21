@@ -1,4 +1,4 @@
-# Marjea | مرجع: proposed UI/UX plan and interactive design prototype
+# Naseej | نسيج: proposed UI/UX plan and interactive design prototype
 
 **Status of this document:** planning and design proposal for a development phase. Every screen, flow, token and interaction below is **proposed design work**, drafted in Figma for the team to review, correct and approve. The prototype is a visual simulation for review and usability feedback. It connects to no database and sends nothing.
 
@@ -30,9 +30,9 @@
 
 ## 1. Project understanding
 
-**Purpose [Fact].** Marjea is a patient-owned health history and visit-preparation product. It is meant to help a patient organise their medical journey, explain symptoms clearly in a consultation, and share selected information with any doctor, clinic or hospital through a temporary link. It is not a doctor: no diagnosis, treatment recommendation, dose change or autonomous clinical decision.
+**Purpose [Fact].** Naseej is a patient-owned health history and visit-preparation product. It is meant to help a patient organise their medical journey, explain symptoms clearly in a consultation, and share selected information with any doctor, clinic or hospital through a temporary link. It is not a doctor: no diagnosis, treatment recommendation, dose change or autonomous clinical decision.
 
-**Tagline [Fact]:** «تاريخك الطبي كله في مرجع واحد»
+**Tagline [Fact]:** «تاريخك الطبي كله في نسيج واحد»
 
 **Problem [Fact].** Clinic systems keep a patient's information inside one provider. History, medicines, allergies and papers are scattered and hard to explain in a short consultation. Handing over a paper file gives away everything, with no end date.
 
@@ -392,7 +392,7 @@ Privacy notice and account deletion (needed before real users); reminders; FHIR 
 
 ### 7.1 Setup in Figma
 
-1. Create a design file named `Marjea – UX proposal (next phase)`.
+1. Create a design file named `Naseej – UX proposal (next phase)`.
 2. Add the pages in section 13.1.
 3. On `02 Wireframes`, create a cover note: "Proposed design."
 4. Create frames with the Frame tool (F):
@@ -1018,7 +1018,7 @@ For every row also draw its listed states (section 6) in both themes.
 The design is split into two files with the same three pages:
 
 - **Web and tablet:** [Web & Tablet](https://www.figma.com/design/UigQO8bNSpFT6tzbWkzfkc) (the original file)
-- **Mobile:** [Marjea – Mobile](https://www.figma.com/design/ub9a2iGCT1ShwXDozAJO1N/Marjea-%E2%80%93-Mobile)
+- **Mobile:** [Naseej – Mobile](https://www.figma.com/design/ub9a2iGCT1ShwXDozAJO1N/Marjea-%E2%80%93-Mobile)
 
 | Page | Web and tablet | Mobile |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Documentation — Marjea | مرجع
+# Documentation — Naseej | نسيج
 
 Start with the repository [README](../README.md) for setup and an overview. This folder holds everything else, grouped by purpose.
 
@@ -42,7 +42,7 @@ Repository root: [README](../README.md), [PRODUCT.md](../PRODUCT.md) (product co
 | [bilingual-search.md](features/bilingual-search.md) | Searching the record in Arabic and English |
 | [notifications.md](features/notifications.md) | In-app notifications |
 | [translation.md](features/translation.md) | Arabic / English translation of typed text |
-| [pwa.md](features/pwa.md) | Installing Marjea as an app |
+| [pwa.md](features/pwa.md) | Installing Naseej as an app |
 
 ## Product
 | Document | For |

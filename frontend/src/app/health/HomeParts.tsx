@@ -40,7 +40,7 @@ export interface CalEvent {
 
 /**
  * The month as a calendar. A day with an appointment or visit is filled and opens its details; other days are plain.
- * Read-only: Marjea books nothing. Preparing for the visit is handed to the assistant.
+ * Read-only: Naseej books nothing. Preparing for the visit is handed to the assistant.
  */
 export const MonthCard: React.FC<{ events: CalEvent[]; navigate: (r: string) => void }> = ({ events, navigate }) => {
   const A = useA();
