@@ -762,6 +762,14 @@ export const PatientVault: React.FC = () => {
                 </kbd>
               )}
             </div>
+            <div className="hp-lib-seg" role="group" aria-label={L.viewLabel}>
+              <button type="button" aria-pressed={view === 'list'} aria-label={L.list} title={L.list} onClick={() => setView('list')}>
+                <AppIcon name="list" size={18} />
+              </button>
+              <button type="button" aria-pressed={view === 'grid'} aria-label={L.grid} title={L.grid} onClick={() => setView('grid')}>
+                <AppIcon name="grid" size={18} />
+              </button>
+            </div>
           </div>
 
           {!trash && (
@@ -772,21 +780,15 @@ export const PatientVault: React.FC = () => {
               onReset={reset}
               groups={[
                 {
-                  id: 'type',
-                  label: V.allTypes,
-                  icon: 'folder',
-                  active: !!type,
+                  id: 'sort',
+                  label: L.sortLabel,
+                  icon: 'list',
+                  active: sort !== 'date_desc',
                   content: (
-                    <div className="hp-lib-types" role="group" aria-label={L.typeFilter}>
-                      <button type="button" className="hp-lib-chip" aria-pressed={!type} onClick={() => setType('')}>
-                        {L.all}
-                        <b>{formatNum(A.lang, total)}</b>
-                      </button>
-                      {DOC_GROUPS.filter((t) => typeCounts.get(t)).map((t) => (
-                        <button key={t} type="button" className="hp-lib-chip" aria-pressed={type === t} onClick={() => setType(type === t ? '' : t)}>
-                          <AppIcon name={t === 'tests' ? 'flask' : t === 'reports' ? 'scroll' : 'documents'} size={15} />
-                          {V.groups[t]}
-                          <b>{formatNum(A.lang, typeCounts.get(t) ?? 0)}</b>
+                    <div className="na-chips" role="group" aria-label={L.sortLabel}>
+                      {SORTS.map((k) => (
+                        <button key={k} type="button" className="na-chip" aria-pressed={sort === k} onClick={() => setSort(k)}>
+                          {L.sort[k]}
                         </button>
                       ))}
                     </div>
@@ -809,33 +811,23 @@ export const PatientVault: React.FC = () => {
                   ),
                 },
                 {
-                  id: 'sort',
-                  label: L.sortLabel,
-                  icon: 'list',
-                  active: sort !== 'date_desc',
+                  id: 'type',
+                  label: V.allTypes,
+                  icon: 'folder',
+                  active: !!type,
                   content: (
-                    <Select className="na-select" value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={L.sortLabel}>
-                      {SORTS.map((k) => (
-                        <option key={k} value={k}>
-                          {L.sort[k]}
-                        </option>
+                    <div className="hp-lib-types" role="group" aria-label={L.typeFilter}>
+                      <button type="button" className="hp-lib-chip" aria-pressed={!type} onClick={() => setType('')}>
+                        {L.all}
+                        <b>{formatNum(A.lang, total)}</b>
+                      </button>
+                      {DOC_GROUPS.filter((t) => typeCounts.get(t)).map((t) => (
+                        <button key={t} type="button" className="hp-lib-chip" aria-pressed={type === t} onClick={() => setType(type === t ? '' : t)}>
+                          <AppIcon name={t === 'tests' ? 'flask' : t === 'reports' ? 'scroll' : 'documents'} size={15} />
+                          {V.groups[t]}
+                          <b>{formatNum(A.lang, typeCounts.get(t) ?? 0)}</b>
+                        </button>
                       ))}
-                    </Select>
-                  ),
-                },
-                {
-                  id: 'view',
-                  label: L.viewLabel,
-                  icon: 'grid',
-                  active: false,
-                  content: (
-                    <div className="hp-lib-seg" role="group" aria-label={L.viewLabel}>
-                      <button type="button" aria-pressed={view === 'list'} aria-label={L.list} title={L.list} onClick={() => setView('list')}>
-                        <AppIcon name="list" size={18} />
-                      </button>
-                      <button type="button" aria-pressed={view === 'grid'} aria-label={L.grid} title={L.grid} onClick={() => setView('grid')}>
-                        <AppIcon name="grid" size={18} />
-                      </button>
                     </div>
                   ),
                 },
