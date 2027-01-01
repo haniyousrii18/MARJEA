@@ -33,18 +33,6 @@ export const isStandalone = () =>
     (m) => window.matchMedia(`(display-mode: ${m})`).matches,
   ) || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-const DISMISS_KEY = 'marjea_pwa_install_dismissed_at';
-const DISMISS_MS = 30 * 24 * 60 * 60 * 1000; // do not nag again for 30 days
-
-const readDismissed = (): boolean => {
-  try {
-    const at = Number(localStorage.getItem(DISMISS_KEY));
-    return at > 0 && Date.now() - at < DISMISS_MS;
-  } catch {
-    return false;
-  }
-};
-
 interface InstallContextValue {
   /** The browser offered a native install prompt (Chrome, Edge, Android). */
   canPrompt: boolean;
@@ -55,9 +43,6 @@ interface InstallContextValue {
   /** The instructions panel is open. */
   helpOpen: boolean;
   closeHelp: () => void;
-  /** The user has not dismissed the proactive install suggestion recently. */
-  suggestionAllowed: boolean;
-  dismissSuggestion: () => void;
   install: () => Promise<void>;
 }
 
@@ -67,20 +52,17 @@ const InstallContext = createContext<InstallContextValue>({
   manualRoute: 'none',
   helpOpen: false,
   closeHelp: () => {},
-  suggestionAllowed: false,
-  dismissSuggestion: () => {},
   install: async () => {},
 });
 
 /**
- * Holds the one-shot `beforeinstallprompt` event so the suggestion toast and the site-bar button can share it.
- * Only a dismissal timestamp is stored. The action disappears once the app runs installed.
+ * Holds the one-shot `beforeinstallprompt` event for the site-bar install button.
+ * The action disappears once the app runs installed.
  */
 export const InstallProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(() => isStandalone());
   const [helpOpen, setHelpOpen] = useState(false);
-  const [dismissed, setDismissed] = useState(readDismissed);
   const manualRoute = useMemo(detectManualRoute, []);
   // Installation requires a secure context (HTTPS, or localhost for development).
   const secure = window.isSecureContext;
@@ -107,15 +89,6 @@ export const InstallProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
   }, []);
 
-  const dismissSuggestion = useCallback(() => {
-    setDismissed(true);
-    try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    } catch {
-      /* storage unavailable: dismissal lasts for this page view only */
-    }
-  }, []);
-
   const install = useCallback(async () => {
     if (!event) {
       setHelpOpen(true);
@@ -123,14 +96,12 @@ export const InstallProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
     try {
       await event.prompt();
-      const { outcome } = await event.userChoice;
-      // "installed" state comes from the appinstalled event, never from assuming success here.
-      if (outcome === 'dismissed') dismissSuggestion();
+      await event.userChoice; // "installed" comes from the appinstalled event, never assumed here
     } catch {
       setHelpOpen(true); // prompt() can reject if it was already used; fall back to the manual steps
     }
     setEvent(null); // the event can only be used once
-  }, [event, dismissSuggestion]);
+  }, [event]);
 
   const closeHelp = useCallback(() => setHelpOpen(false), []);
 
@@ -142,11 +113,9 @@ export const InstallProvider: React.FC<{ children: React.ReactNode }> = ({ child
       manualRoute,
       helpOpen: !installed && helpOpen,
       closeHelp,
-      suggestionAllowed: !dismissed,
-      dismissSuggestion,
       install,
     };
-  }, [installed, event, secure, manualRoute, helpOpen, closeHelp, dismissed, dismissSuggestion, install]);
+  }, [installed, event, secure, manualRoute, helpOpen, closeHelp, install]);
 
   return <InstallContext.Provider value={value}>{children}</InstallContext.Provider>;
 };

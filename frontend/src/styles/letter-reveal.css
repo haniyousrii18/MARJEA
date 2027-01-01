@@ -1,0 +1,88 @@
+/* ---------------------------------------------------------------- headline: the accent word writes itself in
+   Each letter is a copy of the whole word clipped to that letter (see LetterReveal.tsx), so Arabic letters keep
+   their joined forms while each one rises in on its own, in reading order. Then one band of light crosses the word. */
+.lr--ready {
+  animation: none;
+}
+
+.lr-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.lr--ready .lr-base {
+  visibility: hidden;
+}
+
+.lr-piece,
+.lr-shine {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
+.lr-piece {
+  transform-origin: 50% 85%;
+  animation: lr-letter 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  animation-delay: calc(var(--lr-delay) + var(--i) * 0.14s);
+}
+
+@keyframes lr-letter {
+  0% {
+    opacity: 0;
+    transform: translateY(0.42em) scale(0.82);
+  }
+  55% {
+    opacity: 1;
+    color: color-mix(in srgb, var(--primary) 45%, #ffffff);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.lr-shine {
+  color: transparent;
+  background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%) no-repeat;
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  pointer-events: none;
+  animation: lr-shine 1.3s ease-in-out both;
+  animation-delay: calc(var(--lr-delay) + var(--lr-count) * 0.14s + 0.45s);
+}
+
+@keyframes lr-shine {
+  0% {
+    opacity: 1;
+    background-position: 100% 0;
+  }
+  100% {
+    opacity: 1;
+    background-position: 0% 0;
+  }
+}
+
+[dir='rtl'] .lr-shine {
+  animation-name: lr-shine-rtl;
+}
+
+@keyframes lr-shine-rtl {
+  0% {
+    opacity: 1;
+    background-position: 0% 0;
+  }
+  100% {
+    opacity: 1;
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-piece,
+  .lr-shine {
+    animation: none !important;
+  }
+}
