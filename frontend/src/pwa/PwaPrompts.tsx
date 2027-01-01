@@ -15,10 +15,6 @@ const copy = {
     updateBody: 'حدّث الآن للحصول على آخر التحسينات. سيُعاد تحميل الصفحة، فأنهِ ما تكتبه أولاً.',
     updateNow: 'تحديث الآن',
     later: 'لاحقاً',
-    installTitle: 'ثبّت نسيج على جهازك',
-    installBody: 'وصول أسرع من شاشتك الرئيسية، ونافذة مستقلة بدون شريط المتصفح.',
-    install: 'تثبيت',
-    dismiss: 'إخفاء',
     close: 'إغلاق',
     stepsTitle: 'طريقة تثبيت نسيج',
     steps: {
@@ -39,10 +35,6 @@ const copy = {
     updateBody: 'Update now for the latest improvements. The page will reload, so finish anything you are typing first.',
     updateNow: 'Update now',
     later: 'Later',
-    installTitle: 'Install Naseej on your device',
-    installBody: 'Open it faster from your home screen or desktop, in its own window without browser bars.',
-    install: 'Install',
-    dismiss: 'Dismiss',
     close: 'Close',
     stepsTitle: 'How to install Naseej',
     steps: {
@@ -84,7 +76,7 @@ const onDark: React.CSSProperties = {
 export const PwaPrompts: React.FC<{ currentView: string }> = ({ currentView }) => {
   const { lang } = useLang();
   const c = copy[lang];
-  const { canPrompt, available, manualRoute, helpOpen, closeHelp, suggestionAllowed, dismissSuggestion, install } = useInstall();
+  const { canPrompt, manualRoute, helpOpen, closeHelp } = useInstall();
 
   const [needRefresh, setNeedRefresh] = useState(false);
   const [updateDeferred, setUpdateDeferred] = useState(false);
@@ -168,8 +160,6 @@ export const PwaPrompts: React.FC<{ currentView: string }> = ({ currentView }) =
   };
 
   const showUpdate = needRefresh && !updateDeferred;
-  // The proactive suggestion appears only on the public home view, never inside a clinical workspace.
-  const showSuggestion = available && suggestionAllowed && currentView === 'home' && !helpOpen;
   const steps = c.steps[manualRoute];
 
   return (
@@ -210,21 +200,6 @@ export const PwaPrompts: React.FC<{ currentView: string }> = ({ currentView }) =
             </button>
             <button type="button" className="btn-pill btn-pill-ghost" style={{ ...small, ...onDark }} onClick={() => setUpdateDeferred(true)}>
               {c.later}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showSuggestion && (
-        <div role="region" aria-label={c.installTitle} className="motion-toast-enter" style={{ ...cardStyle, maxWidth: 360 }}>
-          <strong style={{ fontSize: 15 }}>{c.installTitle}</strong>
-          <span>{c.installBody}</span>
-          <div style={row}>
-            <button type="button" className="btn-pill btn-pill-cloud" style={small} onClick={() => void install()}>
-              {c.install}
-            </button>
-            <button type="button" className="btn-pill btn-pill-ghost" style={{ ...small, ...onDark }} onClick={dismissSuggestion}>
-              {c.dismiss}
             </button>
           </div>
         </div>

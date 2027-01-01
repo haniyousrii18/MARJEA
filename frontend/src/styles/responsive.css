@@ -36,10 +36,6 @@
     height: 40px;
   }
 
-  .hero {
-    min-height: auto;
-  }
-
   /* workspace on phone/tablet widths: the top bar scrolls away with the page instead of staying pinned,
      and the tab bar drops its labels, so together they take a fifth of the height instead of a third */
   .na-app .na-top {
@@ -238,10 +234,6 @@
 
   .site-bar .site-account-role {
     display: none;
-  }
-
-  .landing .hero-inner {
-    padding-block: 20px 16px;
   }
 
   .landing .hero-copy {

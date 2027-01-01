@@ -32,7 +32,7 @@ const CONTENT = [
   '.site-bar, .na-side, .na-top, button, a, input, select, textarea, img, svg, table, [role="dialog"]',
   '.na-card, .hp-panel, .hp-td-block, .td-next, .td-task, .hp-tl-card, .hp-tl-kinds, .hp-vx-card, .hp-sh-card',
   '.hp-sh-stats > div, .hp-entry, .hp-doc, .hp-lib-panel, .hp-as-sources, .na-set-panel, .na-notice',
-  '.trust-tile, .hero-stage, .hero-pill, .auth-card, .auth-hero',
+  '.trust-tile, .hero-pill, .auth-card, .auth-hero',
 ].join(', ');
 
 const TAU = Math.PI * 2;

@@ -983,7 +983,6 @@
 }
 
 .na-app .na-btn--primary,
-.hero .btn-pill-charcoal,
 .site-act--primary,
 .site-cta--fill,
 .hp-tl-kind[aria-pressed='true'],
@@ -997,7 +996,6 @@
 }
 
 .na-app .na-btn--primary:hover:not(:disabled),
-.hero .btn-pill-charcoal:hover:not(:disabled),
 .site-act--primary:hover,
 .site-cta--fill:hover {
   background: var(--btn-primary-bg-hover);
@@ -1082,11 +1080,6 @@
 /* month headings on the timeline: the deeper teal keeps 4.5:1 on the tinted canvas */
 :root:not([data-theme='dark']) .hp-tl-year {
   color: var(--primary-hover);
-}
-
-/* landing hero: the soft lead text keeps 4.5:1 over the teal light wash */
-:root:not([data-theme='dark']) .hero {
-  --hero-soft: #3f5059;
 }
 
 /* the active nav icon takes the pill's ink (it was the accent colour, invisible on the filled pill in the icon rail) */

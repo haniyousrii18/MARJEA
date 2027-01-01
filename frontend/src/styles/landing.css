@@ -73,54 +73,6 @@
 
 /* ------------------------------------------------------------------ hero (full width) */
 /* Warm ivory in light, warm onyx in dark, with one soft orange light behind the illustration. Semantic tokens only. */
-.hero {
-  --hero-bg:
-    radial-gradient(60% 80% at 74% 42%, color-mix(in srgb, var(--color-accent) 11%, transparent) 0%, transparent 70%),
-    var(--gradient-hero-sky);
-  --hero-ink: var(--color-ink);
-  --hero-soft: var(--color-body-gray);
-  --hero-pill-bg: var(--color-bg-elevated);
-  --hero-pill-line: var(--color-border-strong);
-  --hero-ghost-line: var(--color-border-strong);
-  --hero-ghost-hover: var(--color-bg-subtle);
-  --hero-pt-bg: var(--color-bg-elevated);
-  --hero-pt-line: var(--color-border-subtle);
-  --hero-pt-ink: var(--color-text-primary);
-  --hero-pt-icon: var(--color-status-approved-text);
-
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: min(calc(100 * var(--dvh)), 780px);
-  padding-top: var(--bar-h);
-  background: var(--hero-bg);
-  color: var(--hero-ink);
-}
-
-.hero-visual {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: 56%;
-  z-index: -1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: clamp(16px, 3vw, 40px);
-  padding-block: calc(var(--bar-h) + 16px) 96px;
-}
-
-.hero-inner {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding-block: clamp(40px, 7vw, 88px) clamp(24px, 4vw, 40px);
-}
 
 .hero-copy {
   display: flex;
@@ -183,51 +135,6 @@
   min-height: 48px;
   padding-inline: 24px;
   font-size: 15px;
-}
-
-.hero .btn-pill-ghost {
-  color: var(--hero-ink);
-  border-color: var(--hero-ghost-line);
-}
-
-.hero .btn-pill-ghost:hover:not(:disabled) {
-  background: var(--hero-ghost-hover);
-  border-color: var(--hero-ink);
-}
-
-/* Supported points as pills along the bottom edge, set off by a hairline. */
-.hero-foot {
-  position: relative;
-  padding-bottom: clamp(20px, 3vw, 32px);
-}
-
-.hero-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 20px 0 0;
-  list-style: none;
-  border-top: 1px solid var(--hero-pt-line);
-}
-
-.hero-points li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-pills);
-  font-size: 14px;
-  color: var(--hero-pt-ink);
-  background: var(--hero-pt-bg);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--hero-pt-line);
-}
-
-.hero-points svg {
-  flex: none;
-  color: var(--hero-pt-icon);
 }
 
 /* ------------------------------------------------------------------ scene (hero illustration) */
@@ -575,25 +482,9 @@
 
 /* Narrow screens: the illustration sits on top and the text follows on the hero surface. */
 @media (max-width: 959px) {
-  .hero {
-    min-height: 0;
-  }
-
-  .hero-visual {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    order: -1;
-    z-index: 0;
-    padding: 16px 16px 0;
-  }
 
   .scene {
     max-width: 520px;
-  }
-
-  .hero-inner {
-    padding-block: 12px 20px;
   }
 }
 
